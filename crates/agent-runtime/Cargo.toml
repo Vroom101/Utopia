@@ -1,0 +1,15 @@
+[package]
+name = "agent-runtime"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+test-observation-capture = []
+
+[dependencies]
+canonical-codec = { path = "../canonical-codec" }
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = { version = "=1.0.154", features = ["float_roundtrip"] }
+
+[dev-dependencies]
+hex = "=0.4.3"
