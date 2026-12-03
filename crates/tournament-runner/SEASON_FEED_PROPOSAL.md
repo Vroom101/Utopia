@@ -1,0 +1,23 @@
+# Read-only Exhibition Season feed
+
+Proposed format identifier is `agentcapital.season-feed.proposal-1`. The feed is a read-only viewer input. Its client performs no registry writes and uses the frozen contract, receipt and evidence formats.
+
+| Field | Proposed representation |
+| --- | --- |
+| `season` | Chain ID and Season ID as unsigned decimal strings, 20-byte registry address, 32-byte frozen Season commitment, and the exact Season manifest reference. Pin the expected chain and registry in viewer configuration. |
+| `observation` | Canonical head height, block hash and timestamp, acquisition time, chain-evidence document reference, and configured confirmation depth. Heights and timestamps are unsigned decimal strings. |
+| `lifecycle` | State, canonical transaction references across registration through finalization, challenge expiry, and cancellation or invalidity references when observed. A reference identifies block number, block hash, transaction hash, and log index when an event exists. |
+| `qualification`, `final` | Nullable sections with schedule, StageResult, and evidence references for that stage. Qualification includes the complete approved roster and the committed Final roster and matrix. Final includes the combined schedule and Result Manifest. |
+| `attempts` | Ordered by numeric stage, Match index, attempt number. Each row has a status, exact Match manifest and retained evidence references. One selected completed attempt per Match points to the exact replay material. Retain infrastructure void rows for inspection. No selection for an incomplete Match. |
+| `verification` | Reference to the original verifier report, independent chain observation and exact verification request digest. Scope is explicitly Qualification or both stages. Preserve the verifier's individual verdicts and failed checks. |
+| `standings` | Nullable final standings from the referenced Final StageResult. Use shared competition ranks and leave Baseline rank absent. Show Exhibition, P20 UNCALIBRATED and EXECUTION_NOT_VERIFIED. |
+
+A document reference has a relative bundle path and the lowercase SHA-256 of its exact bytes. A commitment reference also identifies the frozen typed domain or roster ABI Keccak, the digest, and the registry transaction that emitted it. Recompute both kinds of digests when resolving references. Publish immutable snapshots and retain their referenced bytes. A local `file:sha256/<digest>` reference resolves against the configured local evidence store. The authenticated binding derives from the registry and independent replay over retrieved evidence. A publisher signature, if added for transport, authenticates only the publisher.
+
+The viewer identifies the Season by the pinned chain and registry and the observed Season ID and commitment. It checks chain facts directly or through a separately configured reader and compares the target hash to the canonical header at the frozen target height. The reader obtains successful receipts, exact stage-start calldata, registry logs and getters, and canonical blocks. Starts have no event. Transaction hashes can be discovery hints and need full validation. RPC consistency and completeness and the pinned deployment identity remain explicit trust inputs. This is an RPC-backed design.
+
+The release gate requires confirmed FINALIZED state at the current canonical observation, both stage anchors and verified coverage, challenge expiry at finalization, and absence of cancellation or invalidity. It invokes the public verifier over the exact retrieved Final bundle and independently obtained chain evidence. Release requires COMPLETE, COMMITMENT_VERIFIED and TRACE_VERIFIED with empty failed checks and NOT_INVALIDATED. Qualification-only COMPLETE displays Qualification progress. Results committed displays the challenge status. A changed canonical head, stale evidence, invalidity, or retrieval failure suspends final standings until a fresh read verifies eligibility.
+
+Final result references form an acyclic graph. The Final evidence manifest covers exact Qualification files and its manifest plus Final files. The Publication Manifest and Final evidence manifest are external to that file list. The feed references these artifacts after publication and never participates in their on-chain digests.
+
+Required viewer fixture cases include Qualification-only COMPLETE, unconfirmed Final results, finalized tied ranks such as 1, 1, 3, unranked Baselines, a retry landing on its selected attempt, archival access to voids, missing or edited evidence, cancellation during challenge, and event-only invalidity after finalization. The current lane-local projection is a producer validation seam. Consumer wire format and deployment acceptance remain proposals.
