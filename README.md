@@ -35,7 +35,7 @@ From the repository root, compile all Rust test targets and run the deterministi
 ```sh
 cargo test --offline --locked --workspace --no-run
 cargo test --offline --locked -p canonical-codec -p shared-schema -p economy-engine -p agent-runtime -p tournament-runner -p verifier
-cargo test --offline --locked -p match-runner --test coordinator_recovery --test formal_coordinator --test formal_sealed_export
+cargo test --offline --locked -p match-runner --test coordinator_recovery --test formal_coordinator
 forge test --offline --root contracts
 node interfaces/tools/check_boundaries.mjs
 sh docs/normative/verify_b0_freeze.sh
@@ -51,6 +51,8 @@ pnpm --dir apps/web typecheck
 pnpm --dir apps/web build
 python -m http.server 8000 --directory apps/web
 ```
+
+The formal sealed export regression also uses the retained development acceptance records and evidence archive. Those inputs are kept outside this checkout.
 
 Open `http://localhost:8000` to load a replay. Node adapters accept explicit `AGENTCAPITAL_BIN_*` paths to prebuilt executables.
 
