@@ -1,0 +1,9 @@
+node_modules/
+.pnpm-store/
+.cache/
+.state/
+.scratch/
+contracts/out/
+contracts/cache/
+__pycache__/
+target/
