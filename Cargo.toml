@@ -1,3 +1,3 @@
 [workspace]
-members = ["crates/agent-runtime", "crates/canonical-codec", "crates/economy-engine", "crates/shared-schema"]
+members = ["crates/agent-runtime", "crates/canonical-codec", "crates/economy-engine", "crates/native-agent", "crates/shared-schema"]
 resolver = "3"

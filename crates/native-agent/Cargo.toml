@@ -1,0 +1,12 @@
+[package]
+name = "native-agent"
+version = "0.1.0"
+edition = "2024"
+default-run = "native-agent"
+
+[dependencies]
+serde_json = { version = "=1.0.154", features = ["float_roundtrip"] }
+
+[dev-dependencies]
+agent-runtime = { path = "../agent-runtime" }
+canonical-codec = { path = "../canonical-codec" }
