@@ -1,0 +1,28 @@
+[package]
+name = "match-runner"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "match_runner"
+path = "src/lib.rs"
+
+[[bin]]
+name = "match-runner"
+path = "src/main.rs"
+
+[features]
+# Capture the exact Observation bytes written to each Agent pipe (agreement evidence). Off in the default build.
+delivered-capture = ["agent-runtime/test-observation-capture"]
+
+[dependencies]
+agent-runtime = { path = "../agent-runtime" }
+alloy-primitives = { version = "=1.7.3", default-features = false, features = ["std"] }
+canonical-codec = { path = "../canonical-codec" }
+economy-engine = { path = "../economy-engine" }
+hex = "=0.4.3"
+serde_json = { version = "=1.0.154", features = ["float_roundtrip"] }
+tournament-runner = { path = "../tournament-runner" }
+
+[dev-dependencies]
+agent-runtime = { path = "../agent-runtime", features = ["test-observation-capture"] }
