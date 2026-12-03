@@ -1,0 +1,7 @@
+{
+  "valid": "db5b8ab283c31cef79f269fe8d6005a042902e329766b5373f923f1c2c3a7554",
+  "wrong-event-hash": "62c6b41f8ee6385aa6759927e35f151ce3f84290713d70c6613b3cb5cef05ca6",
+  "wrong-commitment": "6565043052d17a5ea09fa9fa7e0213bf6e4c44bd0e5e540696b047d5431e07f6",
+  "missing-match": "94ebebfa4f460637070abeb55d0e7757f0274b61dfbbba4250ebdea85b2f20d3",
+  "ranked-passed-missing-gate": "1364710038aa1d6dcfa93a743072bef730d7b29537bdba12820c9ab5fd89851e"
+}

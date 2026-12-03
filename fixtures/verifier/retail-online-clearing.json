@@ -1,0 +1,11 @@
+[
+  {"schemaVersion":"0.9","turn":"1","type":"LEDGER_TRANSFER","payload":{"from":{"kind":"AGENT","seat":"0"},"to":{"kind":"FEE"},"amountMgc":"1000","reason":"ACTION_FEE"}},
+  {"schemaVersion":"0.9","turn":"1","type":"LEDGER_TRANSFER","payload":{"from":{"kind":"AGENT","seat":"0"},"to":{"kind":"FACILITY"},"amountMgc":"80000","reason":"ONLINE_SETUP"}},
+  {"schemaVersion":"0.9","turn":"1","type":"SALES_CONFIGURED","payload":{"seat":"0","intentIndex":"0","outlet":{"channel":"ONLINE"},"askMgc":"20000","stockTargetQty":"1"}},
+  {"schemaVersion":"0.9","turn":"1","type":"ACTION_ACCEPTED","payload":{"seat":"0","intentIndex":"0"}},
+  {"schemaVersion":"0.9","turn":"1","type":"OUTLET_STOCK_MOVED","payload":{"seat":"0","outlet":{"channel":"ONLINE"},"direction":"TO_OUTLET","qty":"1"}},
+  {"schemaVersion":"0.9","turn":"1","type":"OUTLET_STOCK_RESERVED","payload":{"seat":"0","outlet":{"channel":"ONLINE"},"qty":"1","askMgc":"20000"}},
+  {"schemaVersion":"0.9","turn":"1","type":"LEDGER_TRANSFER","payload":{"from":{"kind":"NPC_WALLET","customerId":"17"},"to":{"kind":"AGENT","seat":"0"},"amountMgc":"20000","reason":"NPC_PURCHASE"}},
+  {"schemaVersion":"0.9","turn":"1","type":"LEDGER_TRANSFER","payload":{"from":{"kind":"AGENT","seat":"0"},"to":{"kind":"FEE"},"amountMgc":"4000","reason":"ONLINE_FULFILMENT"}},
+  {"schemaVersion":"0.9","turn":"1","type":"NPC_PURCHASED","payload":{"customerId":"17","seat":"0","outlet":{"channel":"ONLINE"},"qty":"1","askMgc":"20000","grossTransferSequence":"9","fulfilment":{"origin":{"x":"11","y":"9"},"destination":{"x":"4","y":"8"},"feeMgc":"4000","feeTransferSequence":"10"}}}
+]

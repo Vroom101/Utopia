@@ -1,0 +1,6 @@
+[
+  {"schemaVersion":"0.9","sequence":"1","turn":"3","type":"LEDGER_TRANSFER","payload":{"from":{"kind":"AGENT","seat":"0"},"to":{"kind":"FEE"},"amountMgc":"1000","reason":"ACTION_FEE"}},
+  {"schemaVersion":"0.9","sequence":"2","turn":"3","type":"LEDGER_TRANSFER","payload":{"from":{"kind":"AGENT","seat":"0"},"to":{"kind":"FACILITY"},"amountMgc":"80000","reason":"ONLINE_SETUP"}},
+  {"schemaVersion":"0.9","sequence":"3","turn":"3","type":"SALES_CONFIGURED","payload":{"seat":"0","intentIndex":"0","outlet":{"channel":"ONLINE"},"askMgc":"120000","stockTargetQty":"0"}},
+  {"schemaVersion":"0.9","sequence":"4","turn":"3","type":"ACTION_ACCEPTED","payload":{"seat":"0","intentIndex":"0"}}
+]
