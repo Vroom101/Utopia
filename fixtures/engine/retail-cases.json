@@ -1,0 +1,57 @@
+{
+  "return-replenish-tie": {
+    "movement": [
+      {"seat":"0","outlet":{"channel":"STORE","siteId":"0"},"direction":"TO_WAREHOUSE","qty":"3"},
+      {"seat":"0","outlet":{"channel":"STORE","siteId":"1"},"direction":"TO_OUTLET","qty":"1"},
+      {"seat":"0","outlet":{"channel":"ONLINE"},"direction":"TO_OUTLET","qty":"1"}
+    ],
+    "reserved": [
+      {"seat":"0","outlet":{"channel":"STORE","siteId":"1"},"qty":"1","askMgc":"119000"},
+      {"seat":"0","outlet":{"channel":"ONLINE"},"qty":"1","askMgc":"120000"},
+      {"seat":"1","outlet":{"channel":"STORE","siteId":"11"},"qty":"1","askMgc":"119000"},
+      {"seat":"4","outlet":{"channel":"STORE","siteId":"1"},"qty":"1","askMgc":"119000"}
+    ],
+    "purchaseOrder": [
+      {"seat":"4","outlet":{"channel":"STORE","siteId":"1"}},
+      {"seat":"0","outlet":{"channel":"STORE","siteId":"1"}},
+      {"seat":"0","outlet":{"channel":"ONLINE"}}
+    ],
+    "released": [
+      {"seat":"1","outlet":{"channel":"STORE","siteId":"11"},"qty":"1"}
+    ],
+    "warehouseGoodsQty":"1",
+    "customerWalletMgc":"388269",
+    "customerUnfilledQty":"2",
+    "sales":{
+      "STORE":{"filledQty":"2","lowestAcceptedAskMgc":"119000","highestAcceptedAskMgc":"119000"},
+      "ONLINE":{"filledQty":"1","lowestAcceptedAskMgc":"120000","highestAcceptedAskMgc":"120000"}
+    }
+  },
+  "zero-target-online": {
+    "turn":"3",
+    "seat":"0",
+    "intent":{"type":"configure_sales","outlet":{"channel":"ONLINE"},"askMgc":"120000","stockTargetQty":"0"},
+    "cashMgc":"9919000",
+    "sinks":{"FACILITY":"80000","FEE":"1000","RECIPE":"0","SEIZURE":"0","GENESIS_PART":"10800000"},
+    "outlets":[{"outlet":{"channel":"ONLINE"},"activationTurn":"3","askMgc":"120000","stockTargetQty":"0","stockQty":"0"}]
+  },
+  "observation": {
+    "siteCatchments":["6","9","11","7","15","10","10","15","16","10","14","7"],
+    "residentCounts":["21","25","32","18"],
+    "turn4": {
+      "ownOutlets":[
+        {"outlet":{"channel":"STORE","siteId":"0"},"status":"ACTIVE","askMgc":"119000","stockQty":"0","stockTargetQty":"12","unmetTargetQty":"12","location":{"x":"1","y":"0"}},
+        {"outlet":{"channel":"ONLINE"},"status":"SUSPENDED","askMgc":"120000","stockQty":"0","stockTargetQty":"0","unmetTargetQty":"0","location":null}
+      ],
+      "previousCompetitorOutlets":[
+        {"seat":"1","outlet":{"channel":"STORE","siteId":"2"},"askMgc":"119000","location":{"x":"6","y":"1"}},
+        {"seat":"1","outlet":{"channel":"ONLINE"},"askMgc":"120000","location":null},
+        {"seat":"2","outlet":{"channel":"STORE","siteId":"1"},"askMgc":"119000","location":{"x":"3","y":"1"}}
+      ],
+      "previousCompetitorChannels":[
+        {"seat":"1","channels":["STORE","ONLINE"]},
+        {"seat":"2","channels":["STORE"]}
+      ]
+    }
+  }
+}

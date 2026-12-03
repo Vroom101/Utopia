@@ -1,0 +1,10 @@
+[package]
+name = "economy-engine"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+alloy-primitives = { version = "=1.7.3", default-features = false, features = ["std"] }
+canonical-codec = { path = "../canonical-codec" }
+serde_json = { version = "=1.0.154", features = ["float_roundtrip"] }
+hex = "=0.4.3"
