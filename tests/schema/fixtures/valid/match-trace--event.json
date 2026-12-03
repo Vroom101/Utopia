@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "0.8",
+  "type": "EVENT",
+  "event": {
+    "schemaVersion": "0.8",
+    "sequence": "1",
+    "turn": "1",
+    "type": "MATCH_START",
+    "payload": {
+      "genesisStateSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd"
+    }
+  },
+  "eventSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd"
+}

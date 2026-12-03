@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "0.8",
+  "baselines": [
+    {
+      "kind": "1",
+      "participantId": "0",
+      "slot": "0",
+      "baselineId": "Producer",
+      "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "kind": "1",
+      "participantId": "0",
+      "slot": "0",
+      "baselineId": "Manufacturer",
+      "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "kind": "1",
+      "participantId": "0",
+      "slot": "0",
+      "baselineId": "Trader",
+      "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000003"
+    },
+    {
+      "kind": "1",
+      "participantId": "0",
+      "slot": "0",
+      "baselineId": "Adaptive",
+      "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000004"
+    },
+    {
+      "kind": "1",
+      "participantId": "0",
+      "slot": "0",
+      "baselineId": "BuyAndHold",
+      "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000005"
+    }
+  ]
+}

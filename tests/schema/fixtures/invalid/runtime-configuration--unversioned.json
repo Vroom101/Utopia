@@ -1,0 +1,12 @@
+{
+  "byteLimits": {
+    "maxMessageBytes": "4096",
+    "maxTurnBytes": "16384",
+    "maxMatchBytes": "1048576"
+  },
+  "initTimeoutMs": "10000",
+  "messageTimeoutMs": "1000",
+  "turnTimeoutMs": "2000",
+  "matchCpuMs": "120000",
+  "memoryBytes": "268435456"
+}

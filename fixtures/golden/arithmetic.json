@@ -1,0 +1,390 @@
+{
+  "valid": [
+    {
+      "name": "uint8-min",
+      "input": "0",
+      "expected": "0",
+      "min": "0",
+      "max": "255",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "uint8-max",
+      "input": "255",
+      "expected": "255",
+      "min": "0",
+      "max": "255",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "uint16-min",
+      "input": "0",
+      "expected": "0",
+      "min": "0",
+      "max": "65535",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "uint16-max",
+      "input": "65535",
+      "expected": "65535",
+      "min": "0",
+      "max": "65535",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "uint32-min",
+      "input": "0",
+      "expected": "0",
+      "min": "0",
+      "max": "4294967295",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "uint32-max",
+      "input": "4294967295",
+      "expected": "4294967295",
+      "min": "0",
+      "max": "4294967295",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "uint64-min",
+      "input": "0",
+      "expected": "0",
+      "min": "0",
+      "max": "18446744073709551615",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "uint64-max",
+      "input": "18446744073709551615",
+      "expected": "18446744073709551615",
+      "min": "0",
+      "max": "18446744073709551615",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "uint128-min",
+      "input": "0",
+      "expected": "0",
+      "min": "0",
+      "max": "340282366920938463463374607431768211455",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "uint128-max",
+      "input": "340282366920938463463374607431768211455",
+      "expected": "340282366920938463463374607431768211455",
+      "min": "0",
+      "max": "340282366920938463463374607431768211455",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "uint256-min",
+      "input": "0",
+      "expected": "0",
+      "min": "0",
+      "max": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "uint256-max",
+      "input": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "expected": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "min": "0",
+      "max": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "int128-min",
+      "input": "-170141183460469231731687303715884105728",
+      "expected": "-170141183460469231731687303715884105728",
+      "min": "-170141183460469231731687303715884105728",
+      "max": "170141183460469231731687303715884105727",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "int128-max",
+      "input": "170141183460469231731687303715884105727",
+      "expected": "170141183460469231731687303715884105727",
+      "min": "-170141183460469231731687303715884105728",
+      "max": "170141183460469231731687303715884105727",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "balance-mgc-min",
+      "input": "0",
+      "expected": "0",
+      "min": "0",
+      "max": "9223372036854775807",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "balance-mgc-max",
+      "input": "9223372036854775807",
+      "expected": "9223372036854775807",
+      "min": "0",
+      "max": "9223372036854775807",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "resource-quantity-min",
+      "input": "0",
+      "expected": "0",
+      "min": "0",
+      "max": "1000000",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "resource-quantity-max",
+      "input": "1000000",
+      "expected": "1000000",
+      "min": "0",
+      "max": "1000000",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "above-js-safe-integer",
+      "input": "9007199254740993",
+      "expected": "9007199254740993",
+      "min": "0",
+      "max": "18446744073709551615",
+      "schemaVersion": "0.8"
+    }
+  ],
+  "invalid": [
+    {
+      "name": "uint8-under",
+      "input": "-1",
+      "expectedErrorCode": "INTEGER_RANGE",
+      "min": "0",
+      "max": "255",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "uint8-over",
+      "input": "256",
+      "expectedErrorCode": "INTEGER_RANGE",
+      "min": "0",
+      "max": "255",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "uint16-under",
+      "input": "-1",
+      "expectedErrorCode": "INTEGER_RANGE",
+      "min": "0",
+      "max": "65535",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "uint16-over",
+      "input": "65536",
+      "expectedErrorCode": "INTEGER_RANGE",
+      "min": "0",
+      "max": "65535",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "uint32-under",
+      "input": "-1",
+      "expectedErrorCode": "INTEGER_RANGE",
+      "min": "0",
+      "max": "4294967295",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "uint32-over",
+      "input": "4294967296",
+      "expectedErrorCode": "INTEGER_RANGE",
+      "min": "0",
+      "max": "4294967295",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "uint64-under",
+      "input": "-1",
+      "expectedErrorCode": "INTEGER_RANGE",
+      "min": "0",
+      "max": "18446744073709551615",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "uint64-over",
+      "input": "18446744073709551616",
+      "expectedErrorCode": "INTEGER_RANGE",
+      "min": "0",
+      "max": "18446744073709551615",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "uint128-under",
+      "input": "-1",
+      "expectedErrorCode": "INTEGER_RANGE",
+      "min": "0",
+      "max": "340282366920938463463374607431768211455",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "uint128-over",
+      "input": "340282366920938463463374607431768211456",
+      "expectedErrorCode": "INTEGER_RANGE",
+      "min": "0",
+      "max": "340282366920938463463374607431768211455",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "uint256-under",
+      "input": "-1",
+      "expectedErrorCode": "INTEGER_RANGE",
+      "min": "0",
+      "max": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "uint256-over",
+      "input": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+      "expectedErrorCode": "INTEGER_RANGE",
+      "min": "0",
+      "max": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "int128-under",
+      "input": "-170141183460469231731687303715884105729",
+      "expectedErrorCode": "INTEGER_RANGE",
+      "min": "-170141183460469231731687303715884105728",
+      "max": "170141183460469231731687303715884105727",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "int128-over",
+      "input": "170141183460469231731687303715884105728",
+      "expectedErrorCode": "INTEGER_RANGE",
+      "min": "-170141183460469231731687303715884105728",
+      "max": "170141183460469231731687303715884105727",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "balance-mgc-under",
+      "input": "-1",
+      "expectedErrorCode": "INTEGER_RANGE",
+      "min": "0",
+      "max": "9223372036854775807",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "balance-mgc-over",
+      "input": "9223372036854775808",
+      "expectedErrorCode": "INTEGER_RANGE",
+      "min": "0",
+      "max": "9223372036854775807",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "resource-quantity-under",
+      "input": "-1",
+      "expectedErrorCode": "INTEGER_RANGE",
+      "min": "0",
+      "max": "1000000",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "resource-quantity-over",
+      "input": "1000001",
+      "expectedErrorCode": "INTEGER_RANGE",
+      "min": "0",
+      "max": "1000000",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "negative-zero",
+      "input": "-0",
+      "min": "-10",
+      "max": "1000",
+      "expectedErrorCode": "INTEGER_SYNTAX",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "leading-zero",
+      "input": "01",
+      "min": "-10",
+      "max": "1000",
+      "expectedErrorCode": "INTEGER_SYNTAX",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "negative-leading-zero",
+      "input": "-01",
+      "min": "-10",
+      "max": "1000",
+      "expectedErrorCode": "INTEGER_SYNTAX",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "leading-plus",
+      "input": "+1",
+      "min": "-10",
+      "max": "1000",
+      "expectedErrorCode": "INTEGER_SYNTAX",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "exponent",
+      "input": "1e3",
+      "min": "-10",
+      "max": "1000",
+      "expectedErrorCode": "INTEGER_SYNTAX",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "decimal-point",
+      "input": "1.0",
+      "min": "-10",
+      "max": "1000",
+      "expectedErrorCode": "INTEGER_SYNTAX",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "leading-space",
+      "input": " 1",
+      "min": "-10",
+      "max": "1000",
+      "expectedErrorCode": "INTEGER_SYNTAX",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "final-newline",
+      "input": "1\n",
+      "min": "-10",
+      "max": "1000",
+      "expectedErrorCode": "INTEGER_SYNTAX",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "non-ascii-digit",
+      "input": "\u0661",
+      "min": "-10",
+      "max": "1000",
+      "expectedErrorCode": "INTEGER_SYNTAX",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "min": "-10",
+      "max": "1000",
+      "expectedErrorCode": "INTEGER_SYNTAX",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "json-number",
+      "input": 1,
+      "min": "-10",
+      "max": "1000",
+      "expectedErrorCode": "INTEGER_SYNTAX",
+      "schemaVersion": "0.8"
+    }
+  ]
+}

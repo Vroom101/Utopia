@@ -1,0 +1,2 @@
+SCHEMA
+["/scenarios/0/scenarioIndex", "pattern", "/scenarios/0/scenarioIndex"]

@@ -1,0 +1,2 @@
+SCHEMA Roster contains Participants.
+["/entries/0/participantId", "not", "/entries/0/participantId"]

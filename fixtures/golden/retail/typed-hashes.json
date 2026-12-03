@@ -1,0 +1,4227 @@
+{
+  "canonicalJsonHasTrailingLf": false,
+  "fixtureHasTrailingLf": true,
+  "typed": [
+    {
+      "domain": "OBSERVATION",
+      "schema": "observation",
+      "object": {
+        "activeFacilities": {
+          "Manufacturer": "1",
+          "Producer": "0",
+          "Trader": "0"
+        },
+        "cashMgc": "8238700",
+        "eligibleSites": [
+          {
+            "householdCatchmentCount": "6",
+            "siteId": "0",
+            "x": "1",
+            "y": "0"
+          },
+          {
+            "householdCatchmentCount": "9",
+            "siteId": "1",
+            "x": "3",
+            "y": "1"
+          },
+          {
+            "householdCatchmentCount": "11",
+            "siteId": "2",
+            "x": "6",
+            "y": "1"
+          },
+          {
+            "householdCatchmentCount": "7",
+            "siteId": "3",
+            "x": "11",
+            "y": "2"
+          },
+          {
+            "householdCatchmentCount": "15",
+            "siteId": "4",
+            "x": "2",
+            "y": "5"
+          },
+          {
+            "householdCatchmentCount": "10",
+            "siteId": "5",
+            "x": "11",
+            "y": "5"
+          },
+          {
+            "householdCatchmentCount": "10",
+            "siteId": "6",
+            "x": "0",
+            "y": "7"
+          },
+          {
+            "householdCatchmentCount": "15",
+            "siteId": "7",
+            "x": "8",
+            "y": "8"
+          },
+          {
+            "householdCatchmentCount": "16",
+            "siteId": "8",
+            "x": "7",
+            "y": "9"
+          },
+          {
+            "householdCatchmentCount": "10",
+            "siteId": "9",
+            "x": "3",
+            "y": "10"
+          },
+          {
+            "householdCatchmentCount": "14",
+            "siteId": "10",
+            "x": "6",
+            "y": "10"
+          },
+          {
+            "householdCatchmentCount": "7",
+            "siteId": "11",
+            "x": "2",
+            "y": "11"
+          }
+        ],
+        "inventory": {
+          "GOODS": "0",
+          "PART": "0",
+          "RAW": "1"
+        },
+        "jobs": [
+          {
+            "completionTurn": "5",
+            "gcSpentMgc": "76000",
+            "id": "1",
+            "inputsConsumed": {
+              "PART": "0",
+              "RAW": "16"
+            },
+            "owner": "0",
+            "quantity": "8",
+            "role": "Manufacturer",
+            "startTurn": "3"
+          },
+          {
+            "completionTurn": "5",
+            "gcSpentMgc": "76000",
+            "id": "2",
+            "inputsConsumed": {
+              "PART": "0",
+              "RAW": "16"
+            },
+            "owner": "0",
+            "quantity": "8",
+            "role": "Manufacturer",
+            "startTurn": "3"
+          },
+          {
+            "completionTurn": "5",
+            "gcSpentMgc": "76000",
+            "id": "3",
+            "inputsConsumed": {
+              "PART": "0",
+              "RAW": "16"
+            },
+            "owner": "0",
+            "quantity": "8",
+            "role": "Manufacturer",
+            "startTurn": "3"
+          }
+        ],
+        "neighbourhoodResidents": [
+          {
+            "neighbourhoodId": "0",
+            "residentCount": "21"
+          },
+          {
+            "neighbourhoodId": "1",
+            "residentCount": "25"
+          },
+          {
+            "neighbourhoodId": "2",
+            "residentCount": "32"
+          },
+          {
+            "neighbourhoodId": "3",
+            "residentCount": "18"
+          }
+        ],
+        "ownOutlets": [
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "6",
+              "y": "10"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "10"
+            },
+            "status": "ACTIVE",
+            "stockQty": "0",
+            "stockTargetQty": "30",
+            "unmetTargetQty": "30"
+          },
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "2",
+              "y": "11"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "11"
+            },
+            "status": "ACTIVE",
+            "stockQty": "0",
+            "stockTargetQty": "30",
+            "unmetTargetQty": "30"
+          },
+          {
+            "askMgc": "200000",
+            "location": null,
+            "outlet": {
+              "channel": "ONLINE"
+            },
+            "status": "ACTIVE",
+            "stockQty": "0",
+            "stockTargetQty": "30",
+            "unmetTargetQty": "30"
+          }
+        ],
+        "pendingFacilities": {
+          "Manufacturer": "0",
+          "Producer": "0",
+          "Trader": "0"
+        },
+        "pools": {
+          "PART": {
+            "reserveMgc": "43200000",
+            "reserveQty": "1500"
+          },
+          "RAW": {
+            "reserveMgc": "40500000",
+            "reserveQty": "3951"
+          }
+        },
+        "previousChannelSales": {
+          "ONLINE": {
+            "filledQty": "0",
+            "highestAcceptedAskMgc": null,
+            "lowestAcceptedAskMgc": null
+          },
+          "STORE": {
+            "filledQty": "0",
+            "highestAcceptedAskMgc": null,
+            "lowestAcceptedAskMgc": null
+          }
+        },
+        "previousCompetitorChannels": [
+          {
+            "channels": [
+              "STORE",
+              "ONLINE"
+            ],
+            "seat": "1"
+          },
+          {
+            "channels": [
+              "STORE",
+              "ONLINE"
+            ],
+            "seat": "2"
+          },
+          {
+            "channels": [
+              "STORE",
+              "ONLINE"
+            ],
+            "seat": "3"
+          },
+          {
+            "channels": [
+              "STORE",
+              "ONLINE"
+            ],
+            "seat": "4"
+          },
+          {
+            "channels": [
+              "STORE",
+              "ONLINE"
+            ],
+            "seat": "5"
+          }
+        ],
+        "previousCompetitorOutlets": [
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "6",
+              "y": "10"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "10"
+            },
+            "seat": "1"
+          },
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "2",
+              "y": "11"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "11"
+            },
+            "seat": "1"
+          },
+          {
+            "askMgc": "200000",
+            "location": null,
+            "outlet": {
+              "channel": "ONLINE"
+            },
+            "seat": "1"
+          },
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "6",
+              "y": "10"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "10"
+            },
+            "seat": "2"
+          },
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "2",
+              "y": "11"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "11"
+            },
+            "seat": "2"
+          },
+          {
+            "askMgc": "200000",
+            "location": null,
+            "outlet": {
+              "channel": "ONLINE"
+            },
+            "seat": "2"
+          },
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "6",
+              "y": "10"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "10"
+            },
+            "seat": "3"
+          },
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "2",
+              "y": "11"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "11"
+            },
+            "seat": "3"
+          },
+          {
+            "askMgc": "200000",
+            "location": null,
+            "outlet": {
+              "channel": "ONLINE"
+            },
+            "seat": "3"
+          },
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "6",
+              "y": "10"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "10"
+            },
+            "seat": "4"
+          },
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "2",
+              "y": "11"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "11"
+            },
+            "seat": "4"
+          },
+          {
+            "askMgc": "200000",
+            "location": null,
+            "outlet": {
+              "channel": "ONLINE"
+            },
+            "seat": "4"
+          },
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "6",
+              "y": "10"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "10"
+            },
+            "seat": "5"
+          },
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "2",
+              "y": "11"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "11"
+            },
+            "seat": "5"
+          },
+          {
+            "askMgc": "200000",
+            "location": null,
+            "outlet": {
+              "channel": "ONLINE"
+            },
+            "seat": "5"
+          }
+        ],
+        "remainingAttempts": "172",
+        "remainingCapacity": {
+          "Manufacturer": "24",
+          "Producer": "0",
+          "Trader": "0"
+        },
+        "schemaVersion": "0.9",
+        "seatStatuses": [
+          "ACTIVE",
+          "ACTIVE",
+          "ACTIVE",
+          "ACTIVE",
+          "ACTIVE",
+          "ACTIVE"
+        ],
+        "shockNotices": [],
+        "turnCaps": {
+          "agentMessages": "8",
+          "economicIntents": "3",
+          "infoRequests": "1"
+        },
+        "warehouseGoodsQty": "0"
+      },
+      "sha256": "0e1c4d63a10aa4cb4f9e866aea00ae832d6730ebec83b42480e9ce1948cf7746"
+    },
+    {
+      "domain": "OBSERVATION",
+      "schema": "observation",
+      "object": {
+        "activeFacilities": {
+          "Manufacturer": "1",
+          "Producer": "0",
+          "Trader": "0"
+        },
+        "cashMgc": "8238701",
+        "eligibleSites": [
+          {
+            "householdCatchmentCount": "6",
+            "siteId": "0",
+            "x": "1",
+            "y": "0"
+          },
+          {
+            "householdCatchmentCount": "9",
+            "siteId": "1",
+            "x": "3",
+            "y": "1"
+          },
+          {
+            "householdCatchmentCount": "11",
+            "siteId": "2",
+            "x": "6",
+            "y": "1"
+          },
+          {
+            "householdCatchmentCount": "7",
+            "siteId": "3",
+            "x": "11",
+            "y": "2"
+          },
+          {
+            "householdCatchmentCount": "15",
+            "siteId": "4",
+            "x": "2",
+            "y": "5"
+          },
+          {
+            "householdCatchmentCount": "10",
+            "siteId": "5",
+            "x": "11",
+            "y": "5"
+          },
+          {
+            "householdCatchmentCount": "10",
+            "siteId": "6",
+            "x": "0",
+            "y": "7"
+          },
+          {
+            "householdCatchmentCount": "15",
+            "siteId": "7",
+            "x": "8",
+            "y": "8"
+          },
+          {
+            "householdCatchmentCount": "16",
+            "siteId": "8",
+            "x": "7",
+            "y": "9"
+          },
+          {
+            "householdCatchmentCount": "10",
+            "siteId": "9",
+            "x": "3",
+            "y": "10"
+          },
+          {
+            "householdCatchmentCount": "14",
+            "siteId": "10",
+            "x": "6",
+            "y": "10"
+          },
+          {
+            "householdCatchmentCount": "7",
+            "siteId": "11",
+            "x": "2",
+            "y": "11"
+          }
+        ],
+        "inventory": {
+          "GOODS": "0",
+          "PART": "0",
+          "RAW": "1"
+        },
+        "jobs": [
+          {
+            "completionTurn": "5",
+            "gcSpentMgc": "76000",
+            "id": "1",
+            "inputsConsumed": {
+              "PART": "0",
+              "RAW": "16"
+            },
+            "owner": "0",
+            "quantity": "8",
+            "role": "Manufacturer",
+            "startTurn": "3"
+          },
+          {
+            "completionTurn": "5",
+            "gcSpentMgc": "76000",
+            "id": "2",
+            "inputsConsumed": {
+              "PART": "0",
+              "RAW": "16"
+            },
+            "owner": "0",
+            "quantity": "8",
+            "role": "Manufacturer",
+            "startTurn": "3"
+          },
+          {
+            "completionTurn": "5",
+            "gcSpentMgc": "76000",
+            "id": "3",
+            "inputsConsumed": {
+              "PART": "0",
+              "RAW": "16"
+            },
+            "owner": "0",
+            "quantity": "8",
+            "role": "Manufacturer",
+            "startTurn": "3"
+          }
+        ],
+        "neighbourhoodResidents": [
+          {
+            "neighbourhoodId": "0",
+            "residentCount": "21"
+          },
+          {
+            "neighbourhoodId": "1",
+            "residentCount": "25"
+          },
+          {
+            "neighbourhoodId": "2",
+            "residentCount": "32"
+          },
+          {
+            "neighbourhoodId": "3",
+            "residentCount": "18"
+          }
+        ],
+        "ownOutlets": [
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "6",
+              "y": "10"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "10"
+            },
+            "status": "ACTIVE",
+            "stockQty": "0",
+            "stockTargetQty": "30",
+            "unmetTargetQty": "30"
+          },
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "2",
+              "y": "11"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "11"
+            },
+            "status": "ACTIVE",
+            "stockQty": "0",
+            "stockTargetQty": "30",
+            "unmetTargetQty": "30"
+          },
+          {
+            "askMgc": "200000",
+            "location": null,
+            "outlet": {
+              "channel": "ONLINE"
+            },
+            "status": "ACTIVE",
+            "stockQty": "0",
+            "stockTargetQty": "30",
+            "unmetTargetQty": "30"
+          }
+        ],
+        "pendingFacilities": {
+          "Manufacturer": "0",
+          "Producer": "0",
+          "Trader": "0"
+        },
+        "pools": {
+          "PART": {
+            "reserveMgc": "43200000",
+            "reserveQty": "1500"
+          },
+          "RAW": {
+            "reserveMgc": "40500000",
+            "reserveQty": "3951"
+          }
+        },
+        "previousChannelSales": {
+          "ONLINE": {
+            "filledQty": "0",
+            "highestAcceptedAskMgc": null,
+            "lowestAcceptedAskMgc": null
+          },
+          "STORE": {
+            "filledQty": "0",
+            "highestAcceptedAskMgc": null,
+            "lowestAcceptedAskMgc": null
+          }
+        },
+        "previousCompetitorChannels": [
+          {
+            "channels": [
+              "STORE",
+              "ONLINE"
+            ],
+            "seat": "1"
+          },
+          {
+            "channels": [
+              "STORE",
+              "ONLINE"
+            ],
+            "seat": "2"
+          },
+          {
+            "channels": [
+              "STORE",
+              "ONLINE"
+            ],
+            "seat": "3"
+          },
+          {
+            "channels": [
+              "STORE",
+              "ONLINE"
+            ],
+            "seat": "4"
+          },
+          {
+            "channels": [
+              "STORE",
+              "ONLINE"
+            ],
+            "seat": "5"
+          }
+        ],
+        "previousCompetitorOutlets": [
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "6",
+              "y": "10"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "10"
+            },
+            "seat": "1"
+          },
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "2",
+              "y": "11"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "11"
+            },
+            "seat": "1"
+          },
+          {
+            "askMgc": "200000",
+            "location": null,
+            "outlet": {
+              "channel": "ONLINE"
+            },
+            "seat": "1"
+          },
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "6",
+              "y": "10"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "10"
+            },
+            "seat": "2"
+          },
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "2",
+              "y": "11"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "11"
+            },
+            "seat": "2"
+          },
+          {
+            "askMgc": "200000",
+            "location": null,
+            "outlet": {
+              "channel": "ONLINE"
+            },
+            "seat": "2"
+          },
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "6",
+              "y": "10"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "10"
+            },
+            "seat": "3"
+          },
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "2",
+              "y": "11"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "11"
+            },
+            "seat": "3"
+          },
+          {
+            "askMgc": "200000",
+            "location": null,
+            "outlet": {
+              "channel": "ONLINE"
+            },
+            "seat": "3"
+          },
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "6",
+              "y": "10"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "10"
+            },
+            "seat": "4"
+          },
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "2",
+              "y": "11"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "11"
+            },
+            "seat": "4"
+          },
+          {
+            "askMgc": "200000",
+            "location": null,
+            "outlet": {
+              "channel": "ONLINE"
+            },
+            "seat": "4"
+          },
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "6",
+              "y": "10"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "10"
+            },
+            "seat": "5"
+          },
+          {
+            "askMgc": "200000",
+            "location": {
+              "x": "2",
+              "y": "11"
+            },
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "11"
+            },
+            "seat": "5"
+          },
+          {
+            "askMgc": "200000",
+            "location": null,
+            "outlet": {
+              "channel": "ONLINE"
+            },
+            "seat": "5"
+          }
+        ],
+        "remainingAttempts": "172",
+        "remainingCapacity": {
+          "Manufacturer": "24",
+          "Producer": "0",
+          "Trader": "0"
+        },
+        "schemaVersion": "0.9",
+        "seatStatuses": [
+          "ACTIVE",
+          "ACTIVE",
+          "ACTIVE",
+          "ACTIVE",
+          "ACTIVE",
+          "ACTIVE"
+        ],
+        "shockNotices": [],
+        "turnCaps": {
+          "agentMessages": "8",
+          "economicIntents": "3",
+          "infoRequests": "1"
+        },
+        "warehouseGoodsQty": "0"
+      },
+      "sha256": "399111a4b23d85e42c53697a70e7a2168381c85bbaea1add13ad9ec76e48cfa4"
+    },
+    {
+      "domain": "RULESET",
+      "schema": "ruleset",
+      "object": {
+        "actionFeeMgc": "1000",
+        "amm": {
+          "feeDenominator": "1000",
+          "feeMultiplier": "997",
+          "genesisImpactLimitBps": "350",
+          "pools": {
+            "PART": {
+              "maxBuyInputMgc": "2000000",
+              "maxReserveMgc": "172800000",
+              "maxReserveQty": "6000",
+              "minReserveMgc": "10800000",
+              "minReserveQty": "375",
+              "swapQtyCap": "40"
+            },
+            "RAW": {
+              "maxBuyInputMgc": "1000000",
+              "maxReserveMgc": "160000000",
+              "maxReserveQty": "16000",
+              "minReserveMgc": "10000000",
+              "minReserveQty": "1000",
+              "swapQtyCap": "80"
+            }
+          }
+        },
+        "attemptBudgets": {
+          "Constrained": "50",
+          "Expanded": "180",
+          "Standard": "100"
+        },
+        "forecast": {
+          "accuracyPct": "80",
+          "feeMgc": "8000",
+          "projectionTurns": "3"
+        },
+        "forecastEnabled": false,
+        "genesis": {
+          "npcTreasuryMgc": "75000000",
+          "pools": {
+            "PART": {
+              "reserveMgc": "43200000",
+              "reserveQty": "1500"
+            },
+            "RAW": {
+              "reserveMgc": "40000000",
+              "reserveQty": "4000"
+            }
+          },
+          "sinks": {
+            "GENESIS_PART": "10800000"
+          }
+        },
+        "holdingMgc": {
+          "GOODS": "225",
+          "PART": "125",
+          "RAW": "100"
+        },
+        "match": {
+          "seats": "6",
+          "startingCashMgc": "10000000",
+          "turns": "60"
+        },
+        "npc": {
+          "demand": {
+            "HIGH": {
+              "maxQty": "20",
+              "minQty": "14"
+            },
+            "LOW": {
+              "maxQty": "8",
+              "minQty": "5"
+            },
+            "NORMAL": {
+              "maxQty": "13",
+              "minQty": "9"
+            }
+          },
+          "initialRegimeWeights": {
+            "HIGH": "20",
+            "LOW": "20",
+            "NORMAL": "60"
+          },
+          "retail": {
+            "customers": {
+              "baseWtpMgc": {
+                "max": "155000",
+                "min": "123000"
+              },
+              "budgetWeight": {
+                "max": "5",
+                "min": "3"
+              },
+              "channelPreferenceWeights": {
+                "NEUTRAL": "35",
+                "ONLINE": "23",
+                "STORE": "42"
+              },
+              "convenienceSensitivity": {
+                "max": "3200",
+                "min": "1600"
+              },
+              "count": "96",
+              "priceSensitivity": {
+                "max": "2",
+                "min": "1"
+              }
+            },
+            "listing": {
+              "ONLINE": {
+                "askTickMgc": "1000",
+                "maxAskMgc": "200000",
+                "maxStockTargetQty": "30",
+                "minAskMgc": "20000"
+              },
+              "STORE": {
+                "askTickMgc": "1000",
+                "maxAskMgc": "200000",
+                "maxStockTargetQty": "30",
+                "minAskMgc": "20000"
+              }
+            },
+            "onlineFulfilmentMgc": "4000",
+            "onlineInconvenience": "6",
+            "onlineSetupMgc": "80000",
+            "physicalTravelLimit": "7",
+            "preferenceWeight": "3800",
+            "storeConstructionMgc": "210000",
+            "storeLimitPerSeat": "2",
+            "storeUpkeepMgc": "1800",
+            "town": {
+              "height": "12",
+              "hubCandidateCells": [
+                {
+                  "x": "2",
+                  "y": "0"
+                },
+                {
+                  "x": "5",
+                  "y": "0"
+                },
+                {
+                  "x": "8",
+                  "y": "0"
+                },
+                {
+                  "x": "11",
+                  "y": "0"
+                },
+                {
+                  "x": "1",
+                  "y": "1"
+                },
+                {
+                  "x": "4",
+                  "y": "1"
+                },
+                {
+                  "x": "7",
+                  "y": "1"
+                },
+                {
+                  "x": "10",
+                  "y": "1"
+                },
+                {
+                  "x": "0",
+                  "y": "2"
+                },
+                {
+                  "x": "3",
+                  "y": "2"
+                },
+                {
+                  "x": "6",
+                  "y": "2"
+                },
+                {
+                  "x": "9",
+                  "y": "2"
+                },
+                {
+                  "x": "2",
+                  "y": "3"
+                },
+                {
+                  "x": "5",
+                  "y": "3"
+                },
+                {
+                  "x": "8",
+                  "y": "3"
+                },
+                {
+                  "x": "11",
+                  "y": "3"
+                },
+                {
+                  "x": "1",
+                  "y": "4"
+                },
+                {
+                  "x": "4",
+                  "y": "4"
+                },
+                {
+                  "x": "7",
+                  "y": "4"
+                },
+                {
+                  "x": "10",
+                  "y": "4"
+                },
+                {
+                  "x": "0",
+                  "y": "5"
+                },
+                {
+                  "x": "3",
+                  "y": "5"
+                },
+                {
+                  "x": "6",
+                  "y": "5"
+                },
+                {
+                  "x": "9",
+                  "y": "5"
+                },
+                {
+                  "x": "2",
+                  "y": "6"
+                },
+                {
+                  "x": "5",
+                  "y": "6"
+                },
+                {
+                  "x": "8",
+                  "y": "6"
+                },
+                {
+                  "x": "11",
+                  "y": "6"
+                },
+                {
+                  "x": "1",
+                  "y": "7"
+                },
+                {
+                  "x": "4",
+                  "y": "7"
+                },
+                {
+                  "x": "7",
+                  "y": "7"
+                },
+                {
+                  "x": "10",
+                  "y": "7"
+                },
+                {
+                  "x": "0",
+                  "y": "8"
+                },
+                {
+                  "x": "3",
+                  "y": "8"
+                },
+                {
+                  "x": "6",
+                  "y": "8"
+                },
+                {
+                  "x": "9",
+                  "y": "8"
+                },
+                {
+                  "x": "2",
+                  "y": "9"
+                },
+                {
+                  "x": "5",
+                  "y": "9"
+                },
+                {
+                  "x": "8",
+                  "y": "9"
+                },
+                {
+                  "x": "11",
+                  "y": "9"
+                },
+                {
+                  "x": "1",
+                  "y": "10"
+                },
+                {
+                  "x": "4",
+                  "y": "10"
+                },
+                {
+                  "x": "7",
+                  "y": "10"
+                },
+                {
+                  "x": "10",
+                  "y": "10"
+                },
+                {
+                  "x": "0",
+                  "y": "11"
+                },
+                {
+                  "x": "3",
+                  "y": "11"
+                },
+                {
+                  "x": "6",
+                  "y": "11"
+                },
+                {
+                  "x": "9",
+                  "y": "11"
+                }
+              ],
+              "neighbourhoods": [
+                {
+                  "homeCandidateCells": [
+                    {
+                      "x": "0",
+                      "y": "0"
+                    },
+                    {
+                      "x": "3",
+                      "y": "0"
+                    },
+                    {
+                      "x": "2",
+                      "y": "1"
+                    },
+                    {
+                      "x": "5",
+                      "y": "1"
+                    },
+                    {
+                      "x": "1",
+                      "y": "2"
+                    },
+                    {
+                      "x": "4",
+                      "y": "2"
+                    },
+                    {
+                      "x": "0",
+                      "y": "3"
+                    },
+                    {
+                      "x": "3",
+                      "y": "3"
+                    },
+                    {
+                      "x": "2",
+                      "y": "4"
+                    },
+                    {
+                      "x": "5",
+                      "y": "4"
+                    },
+                    {
+                      "x": "1",
+                      "y": "5"
+                    },
+                    {
+                      "x": "4",
+                      "y": "5"
+                    }
+                  ],
+                  "homeCount": "6",
+                  "neighbourhoodId": "0",
+                  "residentWeight": "1",
+                  "siteCandidateCells": [
+                    {
+                      "x": "1",
+                      "y": "0"
+                    },
+                    {
+                      "x": "4",
+                      "y": "0"
+                    },
+                    {
+                      "x": "0",
+                      "y": "1"
+                    },
+                    {
+                      "x": "3",
+                      "y": "1"
+                    },
+                    {
+                      "x": "2",
+                      "y": "2"
+                    },
+                    {
+                      "x": "5",
+                      "y": "2"
+                    },
+                    {
+                      "x": "1",
+                      "y": "3"
+                    },
+                    {
+                      "x": "4",
+                      "y": "3"
+                    },
+                    {
+                      "x": "0",
+                      "y": "4"
+                    },
+                    {
+                      "x": "3",
+                      "y": "4"
+                    },
+                    {
+                      "x": "2",
+                      "y": "5"
+                    },
+                    {
+                      "x": "5",
+                      "y": "5"
+                    }
+                  ],
+                  "siteCount": "3",
+                  "xMaxExclusive": "6",
+                  "xMin": "0",
+                  "yMaxExclusive": "6",
+                  "yMin": "0"
+                },
+                {
+                  "homeCandidateCells": [
+                    {
+                      "x": "6",
+                      "y": "0"
+                    },
+                    {
+                      "x": "9",
+                      "y": "0"
+                    },
+                    {
+                      "x": "8",
+                      "y": "1"
+                    },
+                    {
+                      "x": "11",
+                      "y": "1"
+                    },
+                    {
+                      "x": "7",
+                      "y": "2"
+                    },
+                    {
+                      "x": "10",
+                      "y": "2"
+                    },
+                    {
+                      "x": "6",
+                      "y": "3"
+                    },
+                    {
+                      "x": "9",
+                      "y": "3"
+                    },
+                    {
+                      "x": "8",
+                      "y": "4"
+                    },
+                    {
+                      "x": "11",
+                      "y": "4"
+                    },
+                    {
+                      "x": "7",
+                      "y": "5"
+                    },
+                    {
+                      "x": "10",
+                      "y": "5"
+                    }
+                  ],
+                  "homeCount": "6",
+                  "neighbourhoodId": "1",
+                  "residentWeight": "1",
+                  "siteCandidateCells": [
+                    {
+                      "x": "7",
+                      "y": "0"
+                    },
+                    {
+                      "x": "10",
+                      "y": "0"
+                    },
+                    {
+                      "x": "6",
+                      "y": "1"
+                    },
+                    {
+                      "x": "9",
+                      "y": "1"
+                    },
+                    {
+                      "x": "8",
+                      "y": "2"
+                    },
+                    {
+                      "x": "11",
+                      "y": "2"
+                    },
+                    {
+                      "x": "7",
+                      "y": "3"
+                    },
+                    {
+                      "x": "10",
+                      "y": "3"
+                    },
+                    {
+                      "x": "6",
+                      "y": "4"
+                    },
+                    {
+                      "x": "9",
+                      "y": "4"
+                    },
+                    {
+                      "x": "8",
+                      "y": "5"
+                    },
+                    {
+                      "x": "11",
+                      "y": "5"
+                    }
+                  ],
+                  "siteCount": "3",
+                  "xMaxExclusive": "12",
+                  "xMin": "6",
+                  "yMaxExclusive": "6",
+                  "yMin": "0"
+                },
+                {
+                  "homeCandidateCells": [
+                    {
+                      "x": "0",
+                      "y": "6"
+                    },
+                    {
+                      "x": "3",
+                      "y": "6"
+                    },
+                    {
+                      "x": "2",
+                      "y": "7"
+                    },
+                    {
+                      "x": "5",
+                      "y": "7"
+                    },
+                    {
+                      "x": "1",
+                      "y": "8"
+                    },
+                    {
+                      "x": "4",
+                      "y": "8"
+                    },
+                    {
+                      "x": "0",
+                      "y": "9"
+                    },
+                    {
+                      "x": "3",
+                      "y": "9"
+                    },
+                    {
+                      "x": "2",
+                      "y": "10"
+                    },
+                    {
+                      "x": "5",
+                      "y": "10"
+                    },
+                    {
+                      "x": "1",
+                      "y": "11"
+                    },
+                    {
+                      "x": "4",
+                      "y": "11"
+                    }
+                  ],
+                  "homeCount": "6",
+                  "neighbourhoodId": "2",
+                  "residentWeight": "1",
+                  "siteCandidateCells": [
+                    {
+                      "x": "1",
+                      "y": "6"
+                    },
+                    {
+                      "x": "4",
+                      "y": "6"
+                    },
+                    {
+                      "x": "0",
+                      "y": "7"
+                    },
+                    {
+                      "x": "3",
+                      "y": "7"
+                    },
+                    {
+                      "x": "2",
+                      "y": "8"
+                    },
+                    {
+                      "x": "5",
+                      "y": "8"
+                    },
+                    {
+                      "x": "1",
+                      "y": "9"
+                    },
+                    {
+                      "x": "4",
+                      "y": "9"
+                    },
+                    {
+                      "x": "0",
+                      "y": "10"
+                    },
+                    {
+                      "x": "3",
+                      "y": "10"
+                    },
+                    {
+                      "x": "2",
+                      "y": "11"
+                    },
+                    {
+                      "x": "5",
+                      "y": "11"
+                    }
+                  ],
+                  "siteCount": "3",
+                  "xMaxExclusive": "6",
+                  "xMin": "0",
+                  "yMaxExclusive": "12",
+                  "yMin": "6"
+                },
+                {
+                  "homeCandidateCells": [
+                    {
+                      "x": "6",
+                      "y": "6"
+                    },
+                    {
+                      "x": "9",
+                      "y": "6"
+                    },
+                    {
+                      "x": "8",
+                      "y": "7"
+                    },
+                    {
+                      "x": "11",
+                      "y": "7"
+                    },
+                    {
+                      "x": "7",
+                      "y": "8"
+                    },
+                    {
+                      "x": "10",
+                      "y": "8"
+                    },
+                    {
+                      "x": "6",
+                      "y": "9"
+                    },
+                    {
+                      "x": "9",
+                      "y": "9"
+                    },
+                    {
+                      "x": "8",
+                      "y": "10"
+                    },
+                    {
+                      "x": "11",
+                      "y": "10"
+                    },
+                    {
+                      "x": "7",
+                      "y": "11"
+                    },
+                    {
+                      "x": "10",
+                      "y": "11"
+                    }
+                  ],
+                  "homeCount": "6",
+                  "neighbourhoodId": "3",
+                  "residentWeight": "1",
+                  "siteCandidateCells": [
+                    {
+                      "x": "7",
+                      "y": "6"
+                    },
+                    {
+                      "x": "10",
+                      "y": "6"
+                    },
+                    {
+                      "x": "6",
+                      "y": "7"
+                    },
+                    {
+                      "x": "9",
+                      "y": "7"
+                    },
+                    {
+                      "x": "8",
+                      "y": "8"
+                    },
+                    {
+                      "x": "11",
+                      "y": "8"
+                    },
+                    {
+                      "x": "7",
+                      "y": "9"
+                    },
+                    {
+                      "x": "10",
+                      "y": "9"
+                    },
+                    {
+                      "x": "6",
+                      "y": "10"
+                    },
+                    {
+                      "x": "9",
+                      "y": "10"
+                    },
+                    {
+                      "x": "8",
+                      "y": "11"
+                    },
+                    {
+                      "x": "11",
+                      "y": "11"
+                    }
+                  ],
+                  "siteCount": "3",
+                  "xMaxExclusive": "12",
+                  "xMin": "6",
+                  "yMaxExclusive": "12",
+                  "yMin": "6"
+                }
+              ],
+              "width": "12"
+            },
+            "wtpDeltaMgc": {
+              "HIGH": "14000",
+              "LOW": "-15000",
+              "NORMAL": "0"
+            }
+          },
+          "transitionWeights": {
+            "HIGH": {
+              "HIGH": "70",
+              "LOW": "5",
+              "NORMAL": "25"
+            },
+            "LOW": {
+              "HIGH": "5",
+              "LOW": "70",
+              "NORMAL": "25"
+            },
+            "NORMAL": {
+              "HIGH": "15",
+              "LOW": "15",
+              "NORMAL": "70"
+            }
+          }
+        },
+        "priority": {
+          "rule": "SCENARIO_SEEDED_V1",
+          "streamId": "19",
+          "turn": "0"
+        },
+        "production": {
+          "Manufacturer": {
+            "capacityPerTurn": "24",
+            "durationTurns": "2",
+            "facilityCostMgc": "500000",
+            "feePerUnitMgc": "9500",
+            "inputsPerUnit": {
+              "PART": "0",
+              "RAW": "2"
+            },
+            "maxFacilities": "3",
+            "maxInFlight": "48",
+            "upkeepMgc": "5000"
+          },
+          "Producer": {
+            "capacityPerTurn": "40",
+            "durationTurns": "1",
+            "facilityCostMgc": "500000",
+            "feePerUnitMgc": "5500",
+            "inputsPerUnit": {
+              "PART": "0",
+              "RAW": "0"
+            },
+            "maxFacilities": "3",
+            "maxInFlight": "40",
+            "upkeepMgc": "5000"
+          },
+          "Trader": {
+            "capacityPerTurn": "12",
+            "durationTurns": "2",
+            "facilityCostMgc": "500000",
+            "feePerUnitMgc": "6500",
+            "inputsPerUnit": {
+              "PART": "2",
+              "RAW": "0"
+            },
+            "maxFacilities": "3",
+            "maxInFlight": "24",
+            "upkeepMgc": "5000"
+          }
+        },
+        "runtime": {
+          "byteLimits": {
+            "maxMatchBytes": "1048576",
+            "maxMessageBytes": "4678",
+            "maxTurnBytes": "16384"
+          },
+          "initTimeoutMs": "10000",
+          "matchCpuMs": "120000",
+          "memoryBytes": "268435456",
+          "messageTimeoutMs": "1000",
+          "schemaVersion": "0.9",
+          "turnTimeoutMs": "2000"
+        },
+        "salvageMgc": {
+          "GOODS": "20000",
+          "PART": "10000",
+          "RAW": "4000"
+        },
+        "schemaVersion": "0.9",
+        "shock": {
+          "drainPct": "50",
+          "maxMagnitudePct": "10",
+          "minDrainReserveQty": "2000",
+          "minMagnitudePct": "5",
+          "occurrencePct": "6"
+        },
+        "tournament": {
+          "exhibitionMinParticipants": "1"
+        },
+        "turnCaps": {
+          "agentMessages": "8",
+          "economicIntents": "3",
+          "infoRequests": "1"
+        }
+      },
+      "sha256": "be40ebe16b9adff3fba42a3f1861b07dfd0754813a476b0c83f0197fa87e1efb"
+    },
+    {
+      "domain": "RUNTIME_CONFIGURATION",
+      "schema": "runtime-configuration",
+      "object": {
+        "byteLimits": {
+          "maxMatchBytes": "1048576",
+          "maxMessageBytes": "4678",
+          "maxTurnBytes": "16384"
+        },
+        "initTimeoutMs": "10000",
+        "matchCpuMs": "120000",
+        "memoryBytes": "268435456",
+        "messageTimeoutMs": "1000",
+        "schemaVersion": "0.9",
+        "turnTimeoutMs": "2000"
+      },
+      "sha256": "ab1dbe812cbcb7e25dcfe244889bc832eb56a622e77642db88824e0eceb4a93f"
+    },
+    {
+      "domain": "STATE",
+      "schema": "game-state",
+      "object": {
+        "schemaVersion": "0.9",
+        "turn": "0",
+        "phase": "GENESIS",
+        "tierId": "0",
+        "priorityBaseSeat": "2",
+        "expectedSupplyMgc": "229000000",
+        "seats": [
+          {
+            "status": "ACTIVE",
+            "cashMgc": "10000000",
+            "inventory": {
+              "RAW": "0",
+              "PART": "0",
+              "GOODS": "0"
+            },
+            "activeFacilities": {
+              "Producer": "0",
+              "Manufacturer": "0",
+              "Trader": "0"
+            },
+            "pendingFacilities": {
+              "Producer": "0",
+              "Manufacturer": "0",
+              "Trader": "0"
+            },
+            "jobs": [],
+            "attemptsUsed": "0",
+            "protocolViolations": "0",
+            "turnCounters": {
+              "capacityUsed": {
+                "Producer": "0",
+                "Manufacturer": "0",
+                "Trader": "0"
+              },
+              "economicIntents": "0",
+              "infoRequests": "0",
+              "agentMessages": "0",
+              "agentBytes": "0"
+            },
+            "matchAgentBytes": "0",
+            "pendingIntents": [],
+            "waitReceived": false,
+            "warehouseGoodsQty": "0",
+            "outlets": []
+          },
+          {
+            "status": "ACTIVE",
+            "cashMgc": "10000000",
+            "inventory": {
+              "RAW": "0",
+              "PART": "0",
+              "GOODS": "0"
+            },
+            "activeFacilities": {
+              "Producer": "0",
+              "Manufacturer": "0",
+              "Trader": "0"
+            },
+            "pendingFacilities": {
+              "Producer": "0",
+              "Manufacturer": "0",
+              "Trader": "0"
+            },
+            "jobs": [],
+            "attemptsUsed": "0",
+            "protocolViolations": "0",
+            "turnCounters": {
+              "capacityUsed": {
+                "Producer": "0",
+                "Manufacturer": "0",
+                "Trader": "0"
+              },
+              "economicIntents": "0",
+              "infoRequests": "0",
+              "agentMessages": "0",
+              "agentBytes": "0"
+            },
+            "matchAgentBytes": "0",
+            "pendingIntents": [],
+            "waitReceived": false,
+            "warehouseGoodsQty": "0",
+            "outlets": []
+          },
+          {
+            "status": "ACTIVE",
+            "cashMgc": "10000000",
+            "inventory": {
+              "RAW": "0",
+              "PART": "0",
+              "GOODS": "0"
+            },
+            "activeFacilities": {
+              "Producer": "0",
+              "Manufacturer": "0",
+              "Trader": "0"
+            },
+            "pendingFacilities": {
+              "Producer": "0",
+              "Manufacturer": "0",
+              "Trader": "0"
+            },
+            "jobs": [],
+            "attemptsUsed": "0",
+            "protocolViolations": "0",
+            "turnCounters": {
+              "capacityUsed": {
+                "Producer": "0",
+                "Manufacturer": "0",
+                "Trader": "0"
+              },
+              "economicIntents": "0",
+              "infoRequests": "0",
+              "agentMessages": "0",
+              "agentBytes": "0"
+            },
+            "matchAgentBytes": "0",
+            "pendingIntents": [],
+            "waitReceived": false,
+            "warehouseGoodsQty": "0",
+            "outlets": []
+          },
+          {
+            "status": "ACTIVE",
+            "cashMgc": "10000000",
+            "inventory": {
+              "RAW": "0",
+              "PART": "0",
+              "GOODS": "0"
+            },
+            "activeFacilities": {
+              "Producer": "0",
+              "Manufacturer": "0",
+              "Trader": "0"
+            },
+            "pendingFacilities": {
+              "Producer": "0",
+              "Manufacturer": "0",
+              "Trader": "0"
+            },
+            "jobs": [],
+            "attemptsUsed": "0",
+            "protocolViolations": "0",
+            "turnCounters": {
+              "capacityUsed": {
+                "Producer": "0",
+                "Manufacturer": "0",
+                "Trader": "0"
+              },
+              "economicIntents": "0",
+              "infoRequests": "0",
+              "agentMessages": "0",
+              "agentBytes": "0"
+            },
+            "matchAgentBytes": "0",
+            "pendingIntents": [],
+            "waitReceived": false,
+            "warehouseGoodsQty": "0",
+            "outlets": []
+          },
+          {
+            "status": "ACTIVE",
+            "cashMgc": "10000000",
+            "inventory": {
+              "RAW": "0",
+              "PART": "0",
+              "GOODS": "0"
+            },
+            "activeFacilities": {
+              "Producer": "0",
+              "Manufacturer": "0",
+              "Trader": "0"
+            },
+            "pendingFacilities": {
+              "Producer": "0",
+              "Manufacturer": "0",
+              "Trader": "0"
+            },
+            "jobs": [],
+            "attemptsUsed": "0",
+            "protocolViolations": "0",
+            "turnCounters": {
+              "capacityUsed": {
+                "Producer": "0",
+                "Manufacturer": "0",
+                "Trader": "0"
+              },
+              "economicIntents": "0",
+              "infoRequests": "0",
+              "agentMessages": "0",
+              "agentBytes": "0"
+            },
+            "matchAgentBytes": "0",
+            "pendingIntents": [],
+            "waitReceived": false,
+            "warehouseGoodsQty": "0",
+            "outlets": []
+          },
+          {
+            "status": "ACTIVE",
+            "cashMgc": "10000000",
+            "inventory": {
+              "RAW": "0",
+              "PART": "0",
+              "GOODS": "0"
+            },
+            "activeFacilities": {
+              "Producer": "0",
+              "Manufacturer": "0",
+              "Trader": "0"
+            },
+            "pendingFacilities": {
+              "Producer": "0",
+              "Manufacturer": "0",
+              "Trader": "0"
+            },
+            "jobs": [],
+            "attemptsUsed": "0",
+            "protocolViolations": "0",
+            "turnCounters": {
+              "capacityUsed": {
+                "Producer": "0",
+                "Manufacturer": "0",
+                "Trader": "0"
+              },
+              "economicIntents": "0",
+              "infoRequests": "0",
+              "agentMessages": "0",
+              "agentBytes": "0"
+            },
+            "matchAgentBytes": "0",
+            "pendingIntents": [],
+            "waitReceived": false,
+            "warehouseGoodsQty": "0",
+            "outlets": []
+          }
+        ],
+        "pools": {
+          "PART": {
+            "reserveMgc": "43200000",
+            "reserveQty": "1500"
+          },
+          "RAW": {
+            "reserveMgc": "40000000",
+            "reserveQty": "4000"
+          }
+        },
+        "sinks": {
+          "FEE": "0",
+          "FACILITY": "0",
+          "RECIPE": "0",
+          "SEIZURE": "0",
+          "GENESIS_PART": "10800000"
+        },
+        "regime": null,
+        "shockNotices": [],
+        "nextJobId": "1",
+        "scenarioSeed": "b66f297a8127989795d04bb733e7c42b3d99a93369aae307d76c7b946bfc76ae",
+        "rulesetSha256": "be40ebe16b9adff3fba42a3f1861b07dfd0754813a476b0c83f0197fa87e1efb",
+        "town": {
+          "height": "12",
+          "homes": [
+            {
+              "homeId": "0",
+              "neighbourhoodId": "0",
+              "x": "0",
+              "y": "0"
+            },
+            {
+              "homeId": "1",
+              "neighbourhoodId": "0",
+              "x": "3",
+              "y": "0"
+            },
+            {
+              "homeId": "2",
+              "neighbourhoodId": "1",
+              "x": "6",
+              "y": "0"
+            },
+            {
+              "homeId": "3",
+              "neighbourhoodId": "1",
+              "x": "11",
+              "y": "1"
+            },
+            {
+              "homeId": "4",
+              "neighbourhoodId": "0",
+              "x": "1",
+              "y": "2"
+            },
+            {
+              "homeId": "5",
+              "neighbourhoodId": "0",
+              "x": "4",
+              "y": "2"
+            },
+            {
+              "homeId": "6",
+              "neighbourhoodId": "0",
+              "x": "0",
+              "y": "3"
+            },
+            {
+              "homeId": "7",
+              "neighbourhoodId": "1",
+              "x": "6",
+              "y": "3"
+            },
+            {
+              "homeId": "8",
+              "neighbourhoodId": "0",
+              "x": "5",
+              "y": "4"
+            },
+            {
+              "homeId": "9",
+              "neighbourhoodId": "1",
+              "x": "8",
+              "y": "4"
+            },
+            {
+              "homeId": "10",
+              "neighbourhoodId": "1",
+              "x": "7",
+              "y": "5"
+            },
+            {
+              "homeId": "11",
+              "neighbourhoodId": "1",
+              "x": "10",
+              "y": "5"
+            },
+            {
+              "homeId": "12",
+              "neighbourhoodId": "2",
+              "x": "3",
+              "y": "6"
+            },
+            {
+              "homeId": "13",
+              "neighbourhoodId": "3",
+              "x": "6",
+              "y": "6"
+            },
+            {
+              "homeId": "14",
+              "neighbourhoodId": "2",
+              "x": "2",
+              "y": "7"
+            },
+            {
+              "homeId": "15",
+              "neighbourhoodId": "2",
+              "x": "5",
+              "y": "7"
+            },
+            {
+              "homeId": "16",
+              "neighbourhoodId": "2",
+              "x": "4",
+              "y": "8"
+            },
+            {
+              "homeId": "17",
+              "neighbourhoodId": "3",
+              "x": "7",
+              "y": "8"
+            },
+            {
+              "homeId": "18",
+              "neighbourhoodId": "3",
+              "x": "10",
+              "y": "8"
+            },
+            {
+              "homeId": "19",
+              "neighbourhoodId": "2",
+              "x": "3",
+              "y": "9"
+            },
+            {
+              "homeId": "20",
+              "neighbourhoodId": "3",
+              "x": "9",
+              "y": "9"
+            },
+            {
+              "homeId": "21",
+              "neighbourhoodId": "2",
+              "x": "2",
+              "y": "10"
+            },
+            {
+              "homeId": "22",
+              "neighbourhoodId": "3",
+              "x": "8",
+              "y": "10"
+            },
+            {
+              "homeId": "23",
+              "neighbourhoodId": "3",
+              "x": "11",
+              "y": "10"
+            }
+          ],
+          "neighbourhoods": [
+            {
+              "neighbourhoodId": "0",
+              "xMaxExclusive": "6",
+              "xMin": "0",
+              "yMaxExclusive": "6",
+              "yMin": "0"
+            },
+            {
+              "neighbourhoodId": "1",
+              "xMaxExclusive": "12",
+              "xMin": "6",
+              "yMaxExclusive": "6",
+              "yMin": "0"
+            },
+            {
+              "neighbourhoodId": "2",
+              "xMaxExclusive": "6",
+              "xMin": "0",
+              "yMaxExclusive": "12",
+              "yMin": "6"
+            },
+            {
+              "neighbourhoodId": "3",
+              "xMaxExclusive": "12",
+              "xMin": "6",
+              "yMaxExclusive": "12",
+              "yMin": "6"
+            }
+          ],
+          "onlineHub": {
+            "x": "11",
+            "y": "9"
+          },
+          "retailSites": [
+            {
+              "siteId": "0",
+              "x": "1",
+              "y": "0"
+            },
+            {
+              "siteId": "1",
+              "x": "3",
+              "y": "1"
+            },
+            {
+              "siteId": "2",
+              "x": "6",
+              "y": "1"
+            },
+            {
+              "siteId": "3",
+              "x": "11",
+              "y": "2"
+            },
+            {
+              "siteId": "4",
+              "x": "2",
+              "y": "5"
+            },
+            {
+              "siteId": "5",
+              "x": "11",
+              "y": "5"
+            },
+            {
+              "siteId": "6",
+              "x": "0",
+              "y": "7"
+            },
+            {
+              "siteId": "7",
+              "x": "8",
+              "y": "8"
+            },
+            {
+              "siteId": "8",
+              "x": "7",
+              "y": "9"
+            },
+            {
+              "siteId": "9",
+              "x": "3",
+              "y": "10"
+            },
+            {
+              "siteId": "10",
+              "x": "6",
+              "y": "10"
+            },
+            {
+              "siteId": "11",
+              "x": "2",
+              "y": "11"
+            }
+          ],
+          "width": "12"
+        },
+        "customers": [
+          {
+            "customerId": "0",
+            "homeId": "12",
+            "baseWtpMgc": "125920",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "3098",
+            "channelPreference": "ONLINE",
+            "walletMgc": "746269",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "1",
+            "homeId": "0",
+            "baseWtpMgc": "140886",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2206",
+            "channelPreference": "STORE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "2",
+            "homeId": "5",
+            "baseWtpMgc": "141093",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2846",
+            "channelPreference": "STORE",
+            "walletMgc": "746269",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "3",
+            "homeId": "3",
+            "baseWtpMgc": "127456",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2980",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "4",
+            "homeId": "15",
+            "baseWtpMgc": "133560",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2610",
+            "channelPreference": "ONLINE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "5",
+            "homeId": "15",
+            "baseWtpMgc": "152112",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "1974",
+            "channelPreference": "ONLINE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "6",
+            "homeId": "19",
+            "baseWtpMgc": "152123",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2352",
+            "channelPreference": "STORE",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "7",
+            "homeId": "11",
+            "baseWtpMgc": "142245",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "1859",
+            "channelPreference": "ONLINE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "8",
+            "homeId": "10",
+            "baseWtpMgc": "130296",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2902",
+            "channelPreference": "ONLINE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "9",
+            "homeId": "15",
+            "baseWtpMgc": "123006",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "3141",
+            "channelPreference": "STORE",
+            "walletMgc": "746269",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "10",
+            "homeId": "11",
+            "baseWtpMgc": "125351",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "1938",
+            "channelPreference": "STORE",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "11",
+            "homeId": "21",
+            "baseWtpMgc": "128430",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2208",
+            "channelPreference": "STORE",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "12",
+            "homeId": "18",
+            "baseWtpMgc": "142645",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2434",
+            "channelPreference": "ONLINE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "13",
+            "homeId": "23",
+            "baseWtpMgc": "152976",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2388",
+            "channelPreference": "ONLINE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "14",
+            "homeId": "19",
+            "baseWtpMgc": "151177",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2044",
+            "channelPreference": "STORE",
+            "walletMgc": "746269",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "15",
+            "homeId": "13",
+            "baseWtpMgc": "123185",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "1769",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "16",
+            "homeId": "2",
+            "baseWtpMgc": "145530",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2860",
+            "channelPreference": "STORE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "17",
+            "homeId": "16",
+            "baseWtpMgc": "126386",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2528",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "746269",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "18",
+            "homeId": "1",
+            "baseWtpMgc": "124096",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2941",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "19",
+            "homeId": "3",
+            "baseWtpMgc": "126823",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2704",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "20",
+            "homeId": "4",
+            "baseWtpMgc": "130768",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2101",
+            "channelPreference": "STORE",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "21",
+            "homeId": "14",
+            "baseWtpMgc": "134100",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "1678",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "22",
+            "homeId": "12",
+            "baseWtpMgc": "153452",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2628",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "746269",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "23",
+            "homeId": "21",
+            "baseWtpMgc": "125456",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2527",
+            "channelPreference": "ONLINE",
+            "walletMgc": "746269",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "24",
+            "homeId": "1",
+            "baseWtpMgc": "130810",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2379",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "746269",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "25",
+            "homeId": "3",
+            "baseWtpMgc": "133319",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2039",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "26",
+            "homeId": "13",
+            "baseWtpMgc": "148618",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2977",
+            "channelPreference": "ONLINE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "27",
+            "homeId": "13",
+            "baseWtpMgc": "144502",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "3115",
+            "channelPreference": "ONLINE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "28",
+            "homeId": "19",
+            "baseWtpMgc": "124008",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "3192",
+            "channelPreference": "STORE",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "29",
+            "homeId": "15",
+            "baseWtpMgc": "142575",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "3123",
+            "channelPreference": "STORE",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "30",
+            "homeId": "4",
+            "baseWtpMgc": "126602",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "1783",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "746269",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "31",
+            "homeId": "13",
+            "baseWtpMgc": "123918",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2647",
+            "channelPreference": "ONLINE",
+            "walletMgc": "746269",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "32",
+            "homeId": "3",
+            "baseWtpMgc": "138360",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2017",
+            "channelPreference": "ONLINE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "33",
+            "homeId": "1",
+            "baseWtpMgc": "150625",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "3157",
+            "channelPreference": "STORE",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "34",
+            "homeId": "13",
+            "baseWtpMgc": "139670",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2251",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "35",
+            "homeId": "3",
+            "baseWtpMgc": "151845",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2021",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "36",
+            "homeId": "4",
+            "baseWtpMgc": "129380",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "1916",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "37",
+            "homeId": "15",
+            "baseWtpMgc": "126454",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "1985",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "38",
+            "homeId": "3",
+            "baseWtpMgc": "148705",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2211",
+            "channelPreference": "STORE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "39",
+            "homeId": "19",
+            "baseWtpMgc": "125574",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2523",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "746269",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "40",
+            "homeId": "12",
+            "baseWtpMgc": "134636",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2888",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "41",
+            "homeId": "11",
+            "baseWtpMgc": "132798",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2352",
+            "channelPreference": "STORE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "42",
+            "homeId": "22",
+            "baseWtpMgc": "139907",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "1618",
+            "channelPreference": "STORE",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "43",
+            "homeId": "5",
+            "baseWtpMgc": "139290",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2425",
+            "channelPreference": "ONLINE",
+            "walletMgc": "746269",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "44",
+            "homeId": "5",
+            "baseWtpMgc": "124120",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2661",
+            "channelPreference": "ONLINE",
+            "walletMgc": "746269",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "45",
+            "homeId": "2",
+            "baseWtpMgc": "123485",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "3134",
+            "channelPreference": "STORE",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "46",
+            "homeId": "11",
+            "baseWtpMgc": "153914",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "1789",
+            "channelPreference": "STORE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "47",
+            "homeId": "22",
+            "baseWtpMgc": "132011",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2878",
+            "channelPreference": "STORE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "48",
+            "homeId": "17",
+            "baseWtpMgc": "124741",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2752",
+            "channelPreference": "ONLINE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "49",
+            "homeId": "16",
+            "baseWtpMgc": "127568",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "1880",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "50",
+            "homeId": "4",
+            "baseWtpMgc": "131123",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "1659",
+            "channelPreference": "ONLINE",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "51",
+            "homeId": "0",
+            "baseWtpMgc": "134778",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2773",
+            "channelPreference": "STORE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "52",
+            "homeId": "19",
+            "baseWtpMgc": "126324",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2736",
+            "channelPreference": "STORE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "53",
+            "homeId": "8",
+            "baseWtpMgc": "140842",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "3059",
+            "channelPreference": "STORE",
+            "walletMgc": "746269",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "54",
+            "homeId": "8",
+            "baseWtpMgc": "138173",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "1766",
+            "channelPreference": "ONLINE",
+            "walletMgc": "746269",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "55",
+            "homeId": "15",
+            "baseWtpMgc": "133726",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2122",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "56",
+            "homeId": "13",
+            "baseWtpMgc": "153319",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2688",
+            "channelPreference": "STORE",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "57",
+            "homeId": "12",
+            "baseWtpMgc": "133483",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2890",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "58",
+            "homeId": "12",
+            "baseWtpMgc": "125895",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2445",
+            "channelPreference": "ONLINE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "59",
+            "homeId": "3",
+            "baseWtpMgc": "153136",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "1899",
+            "channelPreference": "STORE",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "60",
+            "homeId": "17",
+            "baseWtpMgc": "136062",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2838",
+            "channelPreference": "STORE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "61",
+            "homeId": "3",
+            "baseWtpMgc": "134109",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2745",
+            "channelPreference": "ONLINE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "62",
+            "homeId": "16",
+            "baseWtpMgc": "136040",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2030",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "63",
+            "homeId": "6",
+            "baseWtpMgc": "147859",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "1694",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "64",
+            "homeId": "15",
+            "baseWtpMgc": "149755",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2564",
+            "channelPreference": "ONLINE",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "65",
+            "homeId": "14",
+            "baseWtpMgc": "142842",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "1941",
+            "channelPreference": "STORE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "66",
+            "homeId": "2",
+            "baseWtpMgc": "154179",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2835",
+            "channelPreference": "STORE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "67",
+            "homeId": "4",
+            "baseWtpMgc": "129596",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2774",
+            "channelPreference": "ONLINE",
+            "walletMgc": "746269",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "68",
+            "homeId": "23",
+            "baseWtpMgc": "137588",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2652",
+            "channelPreference": "ONLINE",
+            "walletMgc": "746269",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "69",
+            "homeId": "14",
+            "baseWtpMgc": "151301",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2991",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "746269",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "70",
+            "homeId": "16",
+            "baseWtpMgc": "126890",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2055",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "71",
+            "homeId": "10",
+            "baseWtpMgc": "149086",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2117",
+            "channelPreference": "STORE",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "72",
+            "homeId": "9",
+            "baseWtpMgc": "139215",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2781",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "73",
+            "homeId": "14",
+            "baseWtpMgc": "132232",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "1952",
+            "channelPreference": "STORE",
+            "walletMgc": "746269",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "74",
+            "homeId": "23",
+            "baseWtpMgc": "123659",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "1990",
+            "channelPreference": "ONLINE",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "75",
+            "homeId": "19",
+            "baseWtpMgc": "147063",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "3072",
+            "channelPreference": "ONLINE",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "76",
+            "homeId": "2",
+            "baseWtpMgc": "152845",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "1796",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "746269",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "77",
+            "homeId": "10",
+            "baseWtpMgc": "142197",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2285",
+            "channelPreference": "STORE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "78",
+            "homeId": "2",
+            "baseWtpMgc": "142967",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "3124",
+            "channelPreference": "ONLINE",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "79",
+            "homeId": "17",
+            "baseWtpMgc": "130559",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2801",
+            "channelPreference": "STORE",
+            "walletMgc": "746269",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "80",
+            "homeId": "8",
+            "baseWtpMgc": "140857",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2350",
+            "channelPreference": "STORE",
+            "walletMgc": "746268",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "81",
+            "homeId": "9",
+            "baseWtpMgc": "138048",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2436",
+            "channelPreference": "STORE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "82",
+            "homeId": "20",
+            "baseWtpMgc": "138046",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "3191",
+            "channelPreference": "STORE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "83",
+            "homeId": "5",
+            "baseWtpMgc": "149369",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2594",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "84",
+            "homeId": "11",
+            "baseWtpMgc": "149260",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "1678",
+            "channelPreference": "STORE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "85",
+            "homeId": "9",
+            "baseWtpMgc": "138763",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2650",
+            "channelPreference": "ONLINE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "86",
+            "homeId": "23",
+            "baseWtpMgc": "126112",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2507",
+            "channelPreference": "ONLINE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "87",
+            "homeId": "19",
+            "baseWtpMgc": "136839",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2448",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "746268",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "88",
+            "homeId": "10",
+            "baseWtpMgc": "154497",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2600",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "559701",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "89",
+            "homeId": "15",
+            "baseWtpMgc": "148202",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "1999",
+            "channelPreference": "ONLINE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "90",
+            "homeId": "12",
+            "baseWtpMgc": "134508",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "1754",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "746268",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "91",
+            "homeId": "0",
+            "baseWtpMgc": "130126",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2119",
+            "channelPreference": "STORE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "92",
+            "homeId": "4",
+            "baseWtpMgc": "149209",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2144",
+            "channelPreference": "STORE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "93",
+            "homeId": "22",
+            "baseWtpMgc": "151819",
+            "priceSensitivity": "1",
+            "convenienceSensitivity": "2453",
+            "channelPreference": "NEUTRAL",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "94",
+            "homeId": "21",
+            "baseWtpMgc": "131434",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "1999",
+            "channelPreference": "ONLINE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          },
+          {
+            "customerId": "95",
+            "homeId": "6",
+            "baseWtpMgc": "136223",
+            "priceSensitivity": "2",
+            "convenienceSensitivity": "2857",
+            "channelPreference": "STORE",
+            "walletMgc": "932836",
+            "turnDemand": null,
+            "purchaseSequences": []
+          }
+        ],
+        "retailDemandQty": null,
+        "outletReservations": [],
+        "previousChannelSales": null
+      },
+      "sha256": "c53e469d0f251ff206bf6244d6b6ddcf2d5da2ee570725c503030d316bca2c7b"
+    },
+    {
+      "domain": "CALIBRATION_REPORT",
+      "schema": "calibration-report",
+      "object": {
+        "bankruptcyRate": [],
+        "baselineArtifactSha256": [
+          "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd"
+        ],
+        "calibrationBaselines": [
+          {
+            "artifactSha256": "3333333333333333333333333333333333333333333333333333333333333333",
+            "baselineId": "IDLE"
+          }
+        ],
+        "devEpoch": "0",
+        "devSeedSetSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "firstPlaceCredit": [],
+        "gates": [
+          {
+            "name": "arithmetic vectors",
+            "status": "NOT_RUN"
+          },
+          {
+            "name": "retail independent verification",
+            "status": "NOT_RUN"
+          }
+        ],
+        "heldoutEpoch": "0",
+        "heldoutRunCount": "0",
+        "heldoutSeedSetSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "invariantViolations": [],
+        "meanReturnByTier": [],
+        "npcWalletMetrics": [],
+        "overallResult": "NOT_CALIBRATED",
+        "parameterChanges": [],
+        "perMatchReturns": [],
+        "retailChannelMetrics": [],
+        "retailCheckEvidence": [],
+        "rulesetSha256": "be40ebe16b9adff3fba42a3f1861b07dfd0754813a476b0c83f0197fa87e1efb",
+        "runtimeConfiguration": {
+          "byteLimits": {
+            "maxMatchBytes": "1048576",
+            "maxMessageBytes": "4678",
+            "maxTurnBytes": "16384"
+          },
+          "initTimeoutMs": "10000",
+          "matchCpuMs": "120000",
+          "memoryBytes": "268435456",
+          "messageTimeoutMs": "1000",
+          "schemaVersion": "0.9",
+          "turnTimeoutMs": "2000"
+        },
+        "schemaVersion": "0.9",
+        "seatBiasMeasurements": [],
+        "suites": [],
+        "toolUsage": [],
+        "tuningHistory": []
+      },
+      "sha256": "23fbddf1f43a30c8852e8a4cbf6d30f3df2655968fad7766a7e066a171dc8cf0"
+    },
+    {
+      "domain": "MATCH_MANIFEST",
+      "schema": "match-manifest",
+      "object": {
+        "schemaVersion": "0.9",
+        "seasonId": "1",
+        "stage": "0",
+        "scenarioIndex": "2",
+        "tierId": "0",
+        "matchIndex": "7",
+        "attempt": "1",
+        "priorityBaseSeat": "2",
+        "seats": [
+          {
+            "seatId": "0",
+            "kind": "1",
+            "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+            "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+            "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Producer"
+          },
+          {
+            "seatId": "1",
+            "kind": "1",
+            "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+            "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+            "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Manufacturer"
+          },
+          {
+            "seatId": "2",
+            "kind": "1",
+            "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+            "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+            "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Trader"
+          },
+          {
+            "seatId": "3",
+            "kind": "1",
+            "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+            "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+            "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Adaptive"
+          },
+          {
+            "seatId": "4",
+            "kind": "1",
+            "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+            "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+            "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "BuyAndHold"
+          },
+          {
+            "seatId": "5",
+            "kind": "1",
+            "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+            "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+            "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Producer"
+          }
+        ],
+        "rulesetSha256": "be40ebe16b9adff3fba42a3f1861b07dfd0754813a476b0c83f0197fa87e1efb",
+        "runtimeConfigurationSha256": "ab1dbe812cbcb7e25dcfe244889bc832eb56a622e77642db88824e0eceb4a93f",
+        "genesisStateSha256": "c53e469d0f251ff206bf6244d6b6ddcf2d5da2ee570725c503030d316bca2c7b",
+        "scenarioSeed": "b66f297a8127989795d04bb733e7c42b3d99a93369aae307d76c7b946bfc76ae",
+        "matchSeed": "ce640ad33090df8908f9335c203e3342f022016ff701e49ecb19d98dda9c06a9"
+      },
+      "sha256": "cfc74d97062196d9072996f241ca8ab5171d6b1b89cc0984de39658d4a75514c"
+    },
+    {
+      "domain": "SEASON_MANIFEST",
+      "schema": "season-manifest",
+      "object": {
+        "schemaVersion": "0.9",
+        "chainId": "11155111",
+        "registryAddress": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "seasonId": "1",
+        "mode": "0",
+        "rulesetSha256": "be40ebe16b9adff3fba42a3f1861b07dfd0754813a476b0c83f0197fa87e1efb",
+        "calibrationReportSha256": "23fbddf1f43a30c8852e8a4cbf6d30f3df2655968fad7766a7e066a171dc8cf0",
+        "rosterKeccak256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "schedulePolicySha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "baselineSetSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "targetBlock": "100",
+        "targetBlockHash": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "seasonCommitmentKeccak256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "masterSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "config": {
+          "minParticipants": "3",
+          "targetDistanceBlocks": "20",
+          "confirmDepth": "2",
+          "registrationDeadline": "200",
+          "submissionDeadline": "400",
+          "qualificationDuration": "200",
+          "finalDuration": "200",
+          "challengeWindow": "60",
+          "schemaVersion": "0.9"
+        }
+      },
+      "sha256": "9d5d7ba2611f4e345854f81af1b17c2d2ba65da67e2cf2ce5a3ae7508d942f8d"
+    },
+    {
+      "domain": "RESULT_MANIFEST",
+      "schema": "result-manifest",
+      "object": {
+        "schemaVersion": "0.9",
+        "seasonId": "1",
+        "qualificationResultSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "finalRosterKeccak256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "finalMatrixSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "finalResultSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd"
+      },
+      "sha256": "9c87110dc572dfd9553b7ed2ab49eedd54f157167698a00aaf8a28d0361c50a0"
+    },
+    {
+      "domain": "EVIDENCE_MANIFEST",
+      "schema": "evidence-manifest",
+      "object": {
+        "schemaVersion": "0.9",
+        "files": [
+          {
+            "path": "ruleset.json",
+            "sha256": "fa90eecc6163523fdfed81d976f4d10e27c31a83284938f3d17907ab8c0bf772"
+          },
+          {
+            "path": "season-manifest.json",
+            "sha256": "4c26b26bf6abc329aa92b919cd0f52addacb83d599622770d7060951817052e7"
+          }
+        ]
+      },
+      "sha256": "b79438501a83a1eed1eadf219d1be196002bea5fe0c2d3eca8792bcde93c80a0"
+    }
+  ],
+  "eventGenesis": {
+    "matchManifestSha256": "cfc74d97062196d9072996f241ca8ab5171d6b1b89cc0984de39658d4a75514c",
+    "sha256": "97680ee8d535c31928ca4ddeff741cb6a02b099461195701e8c8a961967d7366"
+  },
+  "eventLinks": [
+    {
+      "object": {
+        "schemaVersion": "0.9",
+        "sequence": "1",
+        "turn": "1",
+        "type": "MATCH_START",
+        "payload": {
+          "genesisStateSha256": "c53e469d0f251ff206bf6244d6b6ddcf2d5da2ee570725c503030d316bca2c7b"
+        }
+      },
+      "previousSha256": "97680ee8d535c31928ca4ddeff741cb6a02b099461195701e8c8a961967d7366",
+      "sha256": "daf4bdd0b0dc94338691a4828fa0e6c1aaee0da091cf8ebed5f82aa6be8c04b6"
+    },
+    {
+      "object": {
+        "schemaVersion": "0.9",
+        "sequence": "2",
+        "turn": "1",
+        "type": "TOWN_GENERATED",
+        "payload": {
+          "town": {
+            "height": "12",
+            "homes": [
+              {
+                "homeId": "0",
+                "neighbourhoodId": "0",
+                "x": "0",
+                "y": "0"
+              },
+              {
+                "homeId": "1",
+                "neighbourhoodId": "0",
+                "x": "3",
+                "y": "0"
+              },
+              {
+                "homeId": "2",
+                "neighbourhoodId": "1",
+                "x": "6",
+                "y": "0"
+              },
+              {
+                "homeId": "3",
+                "neighbourhoodId": "1",
+                "x": "11",
+                "y": "1"
+              },
+              {
+                "homeId": "4",
+                "neighbourhoodId": "0",
+                "x": "1",
+                "y": "2"
+              },
+              {
+                "homeId": "5",
+                "neighbourhoodId": "0",
+                "x": "4",
+                "y": "2"
+              },
+              {
+                "homeId": "6",
+                "neighbourhoodId": "0",
+                "x": "0",
+                "y": "3"
+              },
+              {
+                "homeId": "7",
+                "neighbourhoodId": "1",
+                "x": "6",
+                "y": "3"
+              },
+              {
+                "homeId": "8",
+                "neighbourhoodId": "0",
+                "x": "5",
+                "y": "4"
+              },
+              {
+                "homeId": "9",
+                "neighbourhoodId": "1",
+                "x": "8",
+                "y": "4"
+              },
+              {
+                "homeId": "10",
+                "neighbourhoodId": "1",
+                "x": "7",
+                "y": "5"
+              },
+              {
+                "homeId": "11",
+                "neighbourhoodId": "1",
+                "x": "10",
+                "y": "5"
+              },
+              {
+                "homeId": "12",
+                "neighbourhoodId": "2",
+                "x": "3",
+                "y": "6"
+              },
+              {
+                "homeId": "13",
+                "neighbourhoodId": "3",
+                "x": "6",
+                "y": "6"
+              },
+              {
+                "homeId": "14",
+                "neighbourhoodId": "2",
+                "x": "2",
+                "y": "7"
+              },
+              {
+                "homeId": "15",
+                "neighbourhoodId": "2",
+                "x": "5",
+                "y": "7"
+              },
+              {
+                "homeId": "16",
+                "neighbourhoodId": "2",
+                "x": "4",
+                "y": "8"
+              },
+              {
+                "homeId": "17",
+                "neighbourhoodId": "3",
+                "x": "7",
+                "y": "8"
+              },
+              {
+                "homeId": "18",
+                "neighbourhoodId": "3",
+                "x": "10",
+                "y": "8"
+              },
+              {
+                "homeId": "19",
+                "neighbourhoodId": "2",
+                "x": "3",
+                "y": "9"
+              },
+              {
+                "homeId": "20",
+                "neighbourhoodId": "3",
+                "x": "9",
+                "y": "9"
+              },
+              {
+                "homeId": "21",
+                "neighbourhoodId": "2",
+                "x": "2",
+                "y": "10"
+              },
+              {
+                "homeId": "22",
+                "neighbourhoodId": "3",
+                "x": "8",
+                "y": "10"
+              },
+              {
+                "homeId": "23",
+                "neighbourhoodId": "3",
+                "x": "11",
+                "y": "10"
+              }
+            ],
+            "neighbourhoods": [
+              {
+                "neighbourhoodId": "0",
+                "xMaxExclusive": "6",
+                "xMin": "0",
+                "yMaxExclusive": "6",
+                "yMin": "0"
+              },
+              {
+                "neighbourhoodId": "1",
+                "xMaxExclusive": "12",
+                "xMin": "6",
+                "yMaxExclusive": "6",
+                "yMin": "0"
+              },
+              {
+                "neighbourhoodId": "2",
+                "xMaxExclusive": "6",
+                "xMin": "0",
+                "yMaxExclusive": "12",
+                "yMin": "6"
+              },
+              {
+                "neighbourhoodId": "3",
+                "xMaxExclusive": "12",
+                "xMin": "6",
+                "yMaxExclusive": "12",
+                "yMin": "6"
+              }
+            ],
+            "onlineHub": {
+              "x": "11",
+              "y": "9"
+            },
+            "retailSites": [
+              {
+                "siteId": "0",
+                "x": "1",
+                "y": "0"
+              },
+              {
+                "siteId": "1",
+                "x": "3",
+                "y": "1"
+              },
+              {
+                "siteId": "2",
+                "x": "6",
+                "y": "1"
+              },
+              {
+                "siteId": "3",
+                "x": "11",
+                "y": "2"
+              },
+              {
+                "siteId": "4",
+                "x": "2",
+                "y": "5"
+              },
+              {
+                "siteId": "5",
+                "x": "11",
+                "y": "5"
+              },
+              {
+                "siteId": "6",
+                "x": "0",
+                "y": "7"
+              },
+              {
+                "siteId": "7",
+                "x": "8",
+                "y": "8"
+              },
+              {
+                "siteId": "8",
+                "x": "7",
+                "y": "9"
+              },
+              {
+                "siteId": "9",
+                "x": "3",
+                "y": "10"
+              },
+              {
+                "siteId": "10",
+                "x": "6",
+                "y": "10"
+              },
+              {
+                "siteId": "11",
+                "x": "2",
+                "y": "11"
+              }
+            ],
+            "width": "12"
+          },
+          "customerHomes": [
+            {
+              "customerId": "0",
+              "homeId": "12"
+            },
+            {
+              "customerId": "1",
+              "homeId": "0"
+            },
+            {
+              "customerId": "2",
+              "homeId": "5"
+            },
+            {
+              "customerId": "3",
+              "homeId": "3"
+            },
+            {
+              "customerId": "4",
+              "homeId": "15"
+            },
+            {
+              "customerId": "5",
+              "homeId": "15"
+            },
+            {
+              "customerId": "6",
+              "homeId": "19"
+            },
+            {
+              "customerId": "7",
+              "homeId": "11"
+            },
+            {
+              "customerId": "8",
+              "homeId": "10"
+            },
+            {
+              "customerId": "9",
+              "homeId": "15"
+            },
+            {
+              "customerId": "10",
+              "homeId": "11"
+            },
+            {
+              "customerId": "11",
+              "homeId": "21"
+            },
+            {
+              "customerId": "12",
+              "homeId": "18"
+            },
+            {
+              "customerId": "13",
+              "homeId": "23"
+            },
+            {
+              "customerId": "14",
+              "homeId": "19"
+            },
+            {
+              "customerId": "15",
+              "homeId": "13"
+            },
+            {
+              "customerId": "16",
+              "homeId": "2"
+            },
+            {
+              "customerId": "17",
+              "homeId": "16"
+            },
+            {
+              "customerId": "18",
+              "homeId": "1"
+            },
+            {
+              "customerId": "19",
+              "homeId": "3"
+            },
+            {
+              "customerId": "20",
+              "homeId": "4"
+            },
+            {
+              "customerId": "21",
+              "homeId": "14"
+            },
+            {
+              "customerId": "22",
+              "homeId": "12"
+            },
+            {
+              "customerId": "23",
+              "homeId": "21"
+            },
+            {
+              "customerId": "24",
+              "homeId": "1"
+            },
+            {
+              "customerId": "25",
+              "homeId": "3"
+            },
+            {
+              "customerId": "26",
+              "homeId": "13"
+            },
+            {
+              "customerId": "27",
+              "homeId": "13"
+            },
+            {
+              "customerId": "28",
+              "homeId": "19"
+            },
+            {
+              "customerId": "29",
+              "homeId": "15"
+            },
+            {
+              "customerId": "30",
+              "homeId": "4"
+            },
+            {
+              "customerId": "31",
+              "homeId": "13"
+            },
+            {
+              "customerId": "32",
+              "homeId": "3"
+            },
+            {
+              "customerId": "33",
+              "homeId": "1"
+            },
+            {
+              "customerId": "34",
+              "homeId": "13"
+            },
+            {
+              "customerId": "35",
+              "homeId": "3"
+            },
+            {
+              "customerId": "36",
+              "homeId": "4"
+            },
+            {
+              "customerId": "37",
+              "homeId": "15"
+            },
+            {
+              "customerId": "38",
+              "homeId": "3"
+            },
+            {
+              "customerId": "39",
+              "homeId": "19"
+            },
+            {
+              "customerId": "40",
+              "homeId": "12"
+            },
+            {
+              "customerId": "41",
+              "homeId": "11"
+            },
+            {
+              "customerId": "42",
+              "homeId": "22"
+            },
+            {
+              "customerId": "43",
+              "homeId": "5"
+            },
+            {
+              "customerId": "44",
+              "homeId": "5"
+            },
+            {
+              "customerId": "45",
+              "homeId": "2"
+            },
+            {
+              "customerId": "46",
+              "homeId": "11"
+            },
+            {
+              "customerId": "47",
+              "homeId": "22"
+            },
+            {
+              "customerId": "48",
+              "homeId": "17"
+            },
+            {
+              "customerId": "49",
+              "homeId": "16"
+            },
+            {
+              "customerId": "50",
+              "homeId": "4"
+            },
+            {
+              "customerId": "51",
+              "homeId": "0"
+            },
+            {
+              "customerId": "52",
+              "homeId": "19"
+            },
+            {
+              "customerId": "53",
+              "homeId": "8"
+            },
+            {
+              "customerId": "54",
+              "homeId": "8"
+            },
+            {
+              "customerId": "55",
+              "homeId": "15"
+            },
+            {
+              "customerId": "56",
+              "homeId": "13"
+            },
+            {
+              "customerId": "57",
+              "homeId": "12"
+            },
+            {
+              "customerId": "58",
+              "homeId": "12"
+            },
+            {
+              "customerId": "59",
+              "homeId": "3"
+            },
+            {
+              "customerId": "60",
+              "homeId": "17"
+            },
+            {
+              "customerId": "61",
+              "homeId": "3"
+            },
+            {
+              "customerId": "62",
+              "homeId": "16"
+            },
+            {
+              "customerId": "63",
+              "homeId": "6"
+            },
+            {
+              "customerId": "64",
+              "homeId": "15"
+            },
+            {
+              "customerId": "65",
+              "homeId": "14"
+            },
+            {
+              "customerId": "66",
+              "homeId": "2"
+            },
+            {
+              "customerId": "67",
+              "homeId": "4"
+            },
+            {
+              "customerId": "68",
+              "homeId": "23"
+            },
+            {
+              "customerId": "69",
+              "homeId": "14"
+            },
+            {
+              "customerId": "70",
+              "homeId": "16"
+            },
+            {
+              "customerId": "71",
+              "homeId": "10"
+            },
+            {
+              "customerId": "72",
+              "homeId": "9"
+            },
+            {
+              "customerId": "73",
+              "homeId": "14"
+            },
+            {
+              "customerId": "74",
+              "homeId": "23"
+            },
+            {
+              "customerId": "75",
+              "homeId": "19"
+            },
+            {
+              "customerId": "76",
+              "homeId": "2"
+            },
+            {
+              "customerId": "77",
+              "homeId": "10"
+            },
+            {
+              "customerId": "78",
+              "homeId": "2"
+            },
+            {
+              "customerId": "79",
+              "homeId": "17"
+            },
+            {
+              "customerId": "80",
+              "homeId": "8"
+            },
+            {
+              "customerId": "81",
+              "homeId": "9"
+            },
+            {
+              "customerId": "82",
+              "homeId": "20"
+            },
+            {
+              "customerId": "83",
+              "homeId": "5"
+            },
+            {
+              "customerId": "84",
+              "homeId": "11"
+            },
+            {
+              "customerId": "85",
+              "homeId": "9"
+            },
+            {
+              "customerId": "86",
+              "homeId": "23"
+            },
+            {
+              "customerId": "87",
+              "homeId": "19"
+            },
+            {
+              "customerId": "88",
+              "homeId": "10"
+            },
+            {
+              "customerId": "89",
+              "homeId": "15"
+            },
+            {
+              "customerId": "90",
+              "homeId": "12"
+            },
+            {
+              "customerId": "91",
+              "homeId": "0"
+            },
+            {
+              "customerId": "92",
+              "homeId": "4"
+            },
+            {
+              "customerId": "93",
+              "homeId": "22"
+            },
+            {
+              "customerId": "94",
+              "homeId": "21"
+            },
+            {
+              "customerId": "95",
+              "homeId": "6"
+            }
+          ]
+        }
+      },
+      "previousSha256": "daf4bdd0b0dc94338691a4828fa0e6c1aaee0da091cf8ebed5f82aa6be8c04b6",
+      "sha256": "e7c85507aa286c740d7cd3e29be5a9d04e7770abce4839a7e7bd90be03d493ee"
+    }
+  ]
+}

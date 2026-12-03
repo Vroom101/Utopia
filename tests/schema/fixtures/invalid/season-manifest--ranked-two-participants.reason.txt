@@ -1,0 +1,3 @@
+SCHEMA Ranked Seasons must configure at least three eligible Participants.
+["", "if", ""]
+["/config/minParticipants", "pattern", "/config/minParticipants"]

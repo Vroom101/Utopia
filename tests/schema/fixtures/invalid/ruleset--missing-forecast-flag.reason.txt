@@ -1,0 +1,2 @@
+SCHEMA Ruleset commits to forecastEnabled.
+["", "required", "forecastEnabled"]

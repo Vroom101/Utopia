@@ -1,0 +1,2 @@
+SCHEMA Missing config version.
+["/config", "required", "schemaVersion"]

@@ -1,0 +1,2 @@
+SCHEMA Each account balance is capped at 2^63 minus 1 mGC.
+["/seats/0/cashMgc", "pattern", "/seats/0/cashMgc"]

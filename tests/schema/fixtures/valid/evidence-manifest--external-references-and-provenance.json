@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "0.8",
+  "files": [
+    {
+      "path": "native/artifact/native-build-provenance.json",
+      "sha256": "3dbda8f8dafe2502fc2a2726d4a74fc0aae3f820e929f039f92e0847191a93f5"
+    },
+    {
+      "path": "season-manifest.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "externalReferences": [
+    {
+      "kind": "SOURCE_MANIFEST",
+      "algorithm": "SHA-256",
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "availability": "SUPPLIED",
+      "contentVerification": "VERIFIED",
+      "path": "sources/manifest.json"
+    },
+    {
+      "kind": "REVIEW_EVIDENCE",
+      "algorithm": "SHA-256",
+      "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "availability": "NOT_SUPPLIED",
+      "contentVerification": "NOT_VERIFIED"
+    }
+  ]
+}

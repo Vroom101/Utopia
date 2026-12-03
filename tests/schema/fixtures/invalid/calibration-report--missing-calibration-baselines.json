@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "0.8",
+  "rulesetSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+  "devEpoch": "0",
+  "heldoutEpoch": "0",
+  "devSeedSetSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+  "heldoutSeedSetSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+  "parameterChanges": [],
+  "baselineArtifactSha256": [
+    "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd"
+  ],
+  "runtimeConfiguration": {
+    "byteLimits": {
+      "maxMessageBytes": "4096",
+      "maxTurnBytes": "16384",
+      "maxMatchBytes": "1048576"
+    },
+    "initTimeoutMs": "10000",
+    "messageTimeoutMs": "1000",
+    "turnTimeoutMs": "2000",
+    "matchCpuMs": "120000",
+    "memoryBytes": "268435456",
+    "schemaVersion": "0.8"
+  },
+  "suites": [],
+  "perMatchReturns": [],
+  "meanReturnByTier": [],
+  "firstPlaceCredit": [],
+  "bankruptcyRate": [],
+  "toolUsage": [],
+  "seatBiasMeasurements": [],
+  "treasuryDepletion": [],
+  "invariantViolations": [],
+  "tuningHistory": [],
+  "heldoutRunCount": "0",
+  "gates": [
+    {
+      "name": "arithmetic vectors",
+      "status": "NOT_RUN"
+    }
+  ],
+  "overallResult": "CALIBRATION_INCOMPLETE"
+}

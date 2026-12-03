@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "0.8",
+  "entries": [
+    {
+      "participantId": "0",
+      "slot": "0",
+      "submissionSeq": "1",
+      "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ]
+}

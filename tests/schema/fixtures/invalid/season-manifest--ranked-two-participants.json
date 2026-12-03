@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "0.8",
+  "chainId": "11155111",
+  "registryAddress": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "seasonId": "1",
+  "mode": "0",
+  "rulesetSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+  "calibrationReportSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+  "rosterKeccak256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+  "schedulePolicySha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+  "baselineSetSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+  "targetBlock": "100",
+  "targetBlockHash": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+  "seasonCommitmentKeccak256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+  "masterSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+  "config": {
+    "minParticipants": "2",
+    "targetDistanceBlocks": "20",
+    "confirmDepth": "2",
+    "registrationDeadline": "200",
+    "submissionDeadline": "400",
+    "qualificationDuration": "200",
+    "finalDuration": "200",
+    "challengeWindow": "60",
+    "schemaVersion": "0.8"
+  }
+}

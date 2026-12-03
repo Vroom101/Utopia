@@ -1,0 +1,3 @@
+SCHEMA
+["/calibrationBaselines", "contains", "/calibrationBaselines"]
+["/calibrationBaselines/0/baselineId", "const", "/calibrationBaselines/0/baselineId"]

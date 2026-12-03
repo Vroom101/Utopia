@@ -1,0 +1,2 @@
+SCHEMA Hex encodes whole bytes.
+["/frames/0/rawPayloadHex", "pattern", "/frames/0/rawPayloadHex"]

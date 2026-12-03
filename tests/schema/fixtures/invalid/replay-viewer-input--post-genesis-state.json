@@ -1,0 +1,429 @@
+{
+  "schemaVersion": "0.8",
+  "matchManifest": {
+    "schemaVersion": "0.8",
+    "seasonId": "1",
+    "stage": "0",
+    "scenarioIndex": "2",
+    "tierId": "1",
+    "matchIndex": "7",
+    "attempt": "1",
+    "priorityBaseSeat": "0",
+    "seats": [
+      {
+        "seatId": "0",
+        "kind": "1",
+        "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "participantId": "0",
+        "slot": "0",
+        "baselineId": "Producer"
+      },
+      {
+        "seatId": "1",
+        "kind": "1",
+        "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "participantId": "0",
+        "slot": "0",
+        "baselineId": "Manufacturer"
+      },
+      {
+        "seatId": "2",
+        "kind": "1",
+        "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "participantId": "0",
+        "slot": "0",
+        "baselineId": "Trader"
+      },
+      {
+        "seatId": "3",
+        "kind": "1",
+        "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "participantId": "0",
+        "slot": "0",
+        "baselineId": "Adaptive"
+      },
+      {
+        "seatId": "4",
+        "kind": "1",
+        "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "participantId": "0",
+        "slot": "0",
+        "baselineId": "BuyAndHold"
+      },
+      {
+        "seatId": "5",
+        "kind": "1",
+        "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+        "participantId": "0",
+        "slot": "0",
+        "baselineId": "Producer"
+      }
+    ],
+    "rulesetSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+    "runtimeConfigurationSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+    "genesisStateSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+    "scenarioSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+    "matchSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd"
+  },
+  "initialState": {
+    "schemaVersion": "0.8",
+    "turn": "1",
+    "phase": "START",
+    "tierId": "1",
+    "priorityBaseSeat": "0",
+    "expectedSupplyMgc": "229000000",
+    "seats": [
+      {
+        "status": "ACTIVE",
+        "cashMgc": "10000000",
+        "inventory": {
+          "RAW": "0",
+          "PART": "0",
+          "GOODS": "0"
+        },
+        "activeFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "pendingFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "jobs": [],
+        "attemptsUsed": "0",
+        "protocolViolations": "0",
+        "turnCounters": {
+          "capacityUsed": {
+            "Producer": "0",
+            "Manufacturer": "0",
+            "Trader": "0"
+          },
+          "economicIntents": "0",
+          "infoRequests": "0",
+          "agentMessages": "0",
+          "agentBytes": "0"
+        },
+        "matchAgentBytes": "0",
+        "pendingIntents": [],
+        "waitReceived": false
+      },
+      {
+        "status": "ACTIVE",
+        "cashMgc": "10000000",
+        "inventory": {
+          "RAW": "0",
+          "PART": "0",
+          "GOODS": "0"
+        },
+        "activeFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "pendingFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "jobs": [],
+        "attemptsUsed": "0",
+        "protocolViolations": "0",
+        "turnCounters": {
+          "capacityUsed": {
+            "Producer": "0",
+            "Manufacturer": "0",
+            "Trader": "0"
+          },
+          "economicIntents": "0",
+          "infoRequests": "0",
+          "agentMessages": "0",
+          "agentBytes": "0"
+        },
+        "matchAgentBytes": "0",
+        "pendingIntents": [],
+        "waitReceived": false
+      },
+      {
+        "status": "ACTIVE",
+        "cashMgc": "10000000",
+        "inventory": {
+          "RAW": "0",
+          "PART": "0",
+          "GOODS": "0"
+        },
+        "activeFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "pendingFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "jobs": [],
+        "attemptsUsed": "0",
+        "protocolViolations": "0",
+        "turnCounters": {
+          "capacityUsed": {
+            "Producer": "0",
+            "Manufacturer": "0",
+            "Trader": "0"
+          },
+          "economicIntents": "0",
+          "infoRequests": "0",
+          "agentMessages": "0",
+          "agentBytes": "0"
+        },
+        "matchAgentBytes": "0",
+        "pendingIntents": [],
+        "waitReceived": false
+      },
+      {
+        "status": "ACTIVE",
+        "cashMgc": "10000000",
+        "inventory": {
+          "RAW": "0",
+          "PART": "0",
+          "GOODS": "0"
+        },
+        "activeFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "pendingFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "jobs": [],
+        "attemptsUsed": "0",
+        "protocolViolations": "0",
+        "turnCounters": {
+          "capacityUsed": {
+            "Producer": "0",
+            "Manufacturer": "0",
+            "Trader": "0"
+          },
+          "economicIntents": "0",
+          "infoRequests": "0",
+          "agentMessages": "0",
+          "agentBytes": "0"
+        },
+        "matchAgentBytes": "0",
+        "pendingIntents": [],
+        "waitReceived": false
+      },
+      {
+        "status": "ACTIVE",
+        "cashMgc": "10000000",
+        "inventory": {
+          "RAW": "0",
+          "PART": "0",
+          "GOODS": "0"
+        },
+        "activeFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "pendingFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "jobs": [],
+        "attemptsUsed": "0",
+        "protocolViolations": "0",
+        "turnCounters": {
+          "capacityUsed": {
+            "Producer": "0",
+            "Manufacturer": "0",
+            "Trader": "0"
+          },
+          "economicIntents": "0",
+          "infoRequests": "0",
+          "agentMessages": "0",
+          "agentBytes": "0"
+        },
+        "matchAgentBytes": "0",
+        "pendingIntents": [],
+        "waitReceived": false
+      },
+      {
+        "status": "ACTIVE",
+        "cashMgc": "10000000",
+        "inventory": {
+          "RAW": "0",
+          "PART": "0",
+          "GOODS": "0"
+        },
+        "activeFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "pendingFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "jobs": [],
+        "attemptsUsed": "0",
+        "protocolViolations": "0",
+        "turnCounters": {
+          "capacityUsed": {
+            "Producer": "0",
+            "Manufacturer": "0",
+            "Trader": "0"
+          },
+          "economicIntents": "0",
+          "infoRequests": "0",
+          "agentMessages": "0",
+          "agentBytes": "0"
+        },
+        "matchAgentBytes": "0",
+        "pendingIntents": [],
+        "waitReceived": false
+      }
+    ],
+    "pools": {
+      "RAW": {
+        "reserveQty": "4000",
+        "reserveMgc": "40000000"
+      },
+      "PART": {
+        "reserveQty": "1500",
+        "reserveMgc": "54000000"
+      }
+    },
+    "npcTreasuryMgc": "75000000",
+    "sinks": {
+      "FEE": "0",
+      "FACILITY": "0",
+      "RECIPE": "0",
+      "SEIZURE": "0"
+    },
+    "regime": null,
+    "demand": null,
+    "reservations": [],
+    "shockNotices": [],
+    "previousNpcResult": null,
+    "nextJobId": "1"
+  },
+  "events": [
+    {
+      "schemaVersion": "0.8",
+      "type": "FACILITY_BUILT",
+      "sequence": "1",
+      "turn": "1",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "0",
+        "role": "Producer"
+      }
+    }
+  ],
+  "seatOwnership": [
+    {
+      "seatId": "0",
+      "kind": "1",
+      "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+      "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+      "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+      "participantId": "0",
+      "slot": "0",
+      "baselineId": "Producer"
+    },
+    {
+      "seatId": "1",
+      "kind": "1",
+      "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+      "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+      "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+      "participantId": "0",
+      "slot": "0",
+      "baselineId": "Manufacturer"
+    },
+    {
+      "seatId": "2",
+      "kind": "1",
+      "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+      "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+      "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+      "participantId": "0",
+      "slot": "0",
+      "baselineId": "Trader"
+    },
+    {
+      "seatId": "3",
+      "kind": "1",
+      "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+      "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+      "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+      "participantId": "0",
+      "slot": "0",
+      "baselineId": "Adaptive"
+    },
+    {
+      "seatId": "4",
+      "kind": "1",
+      "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+      "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+      "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+      "participantId": "0",
+      "slot": "0",
+      "baselineId": "BuyAndHold"
+    },
+    {
+      "seatId": "5",
+      "kind": "1",
+      "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+      "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+      "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+      "participantId": "0",
+      "slot": "0",
+      "baselineId": "Producer"
+    }
+  ],
+  "financialUpdates": [
+    {
+      "sequence": "1",
+      "seat": "0",
+      "cashMgc": "10000000",
+      "attemptsUsed": "1"
+    }
+  ],
+  "calibrationReportSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "verification": {
+    "schemaVersion": "0.8",
+    "ruleset": "CALIBRATION_INCOMPLETE",
+    "mode": "EXHIBITION",
+    "evidence": "INCOMPLETE",
+    "commitment": "COMMITMENT_UNVERIFIED",
+    "transitions": "VERIFICATION_FAILED",
+    "execution": "EXECUTION_NOT_VERIFIED",
+    "validity": "NOT_INVALIDATED",
+    "failedChecks": [
+      "Schedule missing"
+    ],
+    "trustedFacts": [
+      "Runtime timeouts and crashes"
+    ]
+  }
+}

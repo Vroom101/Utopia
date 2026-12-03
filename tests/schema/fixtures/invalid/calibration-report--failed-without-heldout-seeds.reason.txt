@@ -1,0 +1,4 @@
+SCHEMA
+["", "if", ""]
+["/seedSetSha256", "contains", "/seedSetSha256"]
+["/seedSetSha256/0/calibrationSuiteId", "const", "/seedSetSha256/0/calibrationSuiteId"]

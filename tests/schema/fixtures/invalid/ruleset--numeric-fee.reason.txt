@@ -1,0 +1,3 @@
+SCHEMA Fees are decimal strings in mGC.
+["/actionFeeMgc", "const", "/actionFeeMgc"]
+["/actionFeeMgc", "type", "/actionFeeMgc"]

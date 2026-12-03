@@ -1,0 +1,96 @@
+{
+  "valid": [
+    {
+      "name": "recursive-object-order-and-array-order",
+      "inputHex": "207b202232223a7b227a223a312c2261223a307d2c20223130223a5b7b227a223a747275652c2261223a6e756c6c7d2c66616c73655d2c202230223a5b5d207d20",
+      "canonicalHex": "7b2230223a5b5d2c223130223a5b7b2261223a6e756c6c2c227a223a747275657d2c66616c73655d2c2232223a7b2261223a302c227a223a317d7d",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "utf16-code-unit-order",
+      "inputHex": "7b225c7566666666223a342c225c7565303030223a332c225c75643833645c7564653030223a322c225c7532306163223a312c2261223a307d",
+      "canonicalHex": "7b2261223a302c22e282ac223a312c22f09f9880223a322c22ee8080223a332c22efbfbf223a347d",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "escape-minimization-and-no-normalization",
+      "inputHex": "7b2274657874223a225c75303036315c2f5c75303030665c625c745c6e5c665c725c225c5c5c7530306539655c7530333031227d",
+      "canonicalHex": "7b2274657874223a22612f5c75303030665c625c745c6e5c665c725c225c5cc3a965cc81227d",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "binary64-serialization",
+      "inputHex": "5b3333333333333333332e33333333333332392c2d302c35652d3332342c312e37393736393331333438363233313537652b3330382c31452d362c31652d372c316532302c316532315d",
+      "canonicalHex": "5b3333333333333333332e333333333333332c302c35652d3332342c312e37393736393331333438363233313537652b3330382c302e3030303030312c31652d372c3130303030303030303030303030303030303030302c31652b32315d",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "top-level-string",
+      "inputHex": "20225c75303036312220",
+      "canonicalHex": "226122",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "top-level-null",
+      "inputHex": "206e756c6c20",
+      "canonicalHex": "6e756c6c",
+      "schemaVersion": "0.8"
+    }
+  ],
+  "invalid": [
+    {
+      "name": "duplicate-key",
+      "inputHex": "7b2278223a302c2278223a317d",
+      "expectedErrorCode": "DUPLICATE_KEY",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "duplicate-escaped-nested-key",
+      "inputHex": "7b226f75746572223a5b7b2261223a302c225c7530303631223a317d5d7d",
+      "expectedErrorCode": "DUPLICATE_KEY",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "invalid-utf8",
+      "inputHex": "7b2278223a22c328227d",
+      "expectedErrorCode": "UTF8",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "lone-surrogate-value",
+      "inputHex": "7b2278223a225c7564383030227d",
+      "expectedErrorCode": "JSON",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "lone-surrogate-key",
+      "inputHex": "7b225c7564666666223a307d",
+      "expectedErrorCode": "JSON",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "overflow-to-infinity",
+      "inputHex": "3165343030",
+      "expectedErrorCode": "NUMBER_RANGE",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "non-json-nan",
+      "inputHex": "4e614e",
+      "expectedErrorCode": "JSON",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "invalid-number",
+      "inputHex": "3031",
+      "expectedErrorCode": "JSON",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "trailing-data",
+      "inputHex": "6e756c6c2074727565",
+      "expectedErrorCode": "JSON",
+      "schemaVersion": "0.8"
+    }
+  ]
+}

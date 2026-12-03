@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "0.8",
+  "calibrationSuiteId": "3",
+  "calibrationEpoch": "1",
+  "scenarios": [
+    {
+      "scenarioIndex": "0",
+      "seed": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "0.8",
+  "match": {
+    "seats": "6",
+    "turns": "60",
+    "startingCashMgc": "10000000"
+  },
+  "genesis": {
+    "npcTreasuryMgc": "75000000",
+    "pools": {
+      "RAW": {
+        "reserveQty": "4000",
+        "reserveMgc": "40000000"
+      },
+      "PART": {
+        "reserveQty": "1500",
+        "reserveMgc": "54000000"
+      }
+    }
+  },
+  "production": {
+    "Producer": {
+      "inputsPerUnit": {
+        "RAW": "0",
+        "PART": "0"
+      },
+      "feePerUnitMgc": "8000",
+      "durationTurns": "1",
+      "capacityPerTurn": "40",
+      "maxInFlight": "40",
+      "maxFacilities": "3",
+      "facilityCostMgc": "500000",
+      "upkeepMgc": "5000"
+    },
+    "Manufacturer": {
+      "inputsPerUnit": {
+        "RAW": "2",
+        "PART": "0"
+      },
+      "feePerUnitMgc": "12000",
+      "durationTurns": "2",
+      "capacityPerTurn": "20",
+      "maxInFlight": "40",
+      "maxFacilities": "3",
+      "facilityCostMgc": "500000",
+      "upkeepMgc": "5000"
+    },
+    "Trader": {
+      "inputsPerUnit": {
+        "RAW": "0",
+        "PART": "2"
+      },
+      "feePerUnitMgc": "15000",
+      "durationTurns": "2",
+      "capacityPerTurn": "10",
+      "maxInFlight": "20",
+      "maxFacilities": "3",
+      "facilityCostMgc": "500000",
+      "upkeepMgc": "5000"
+    }
+  },
+  "holdingMgc": {
+    "RAW": "100",
+    "PART": "400",
+    "GOODS": "900"
+  },
+  "salvageMgc": {
+    "RAW": "4000",
+    "PART": "10000",
+    "GOODS": "20000"
+  },
+  "amm": {
+    "feeMultiplier": "997",
+    "feeDenominator": "1000",
+    "genesisImpactLimitBps": "350",
+    "pools": {
+      "RAW": {
+        "swapQtyCap": "80",
+        "maxBuyInputMgc": "1000000",
+        "minReserveQty": "1000",
+        "maxReserveQty": "16000",
+        "minReserveMgc": "10000000",
+        "maxReserveMgc": "160000000"
+      },
+      "PART": {
+        "swapQtyCap": "40",
+        "maxBuyInputMgc": "2000000",
+        "minReserveQty": "375",
+        "maxReserveQty": "6000",
+        "minReserveMgc": "13500000",
+        "maxReserveMgc": "216000000"
+      }
+    }
+  },
+  "npc": {
+    "initialRegimeWeights": {
+      "LOW": "20",
+      "NORMAL": "60",
+      "HIGH": "20"
+    },
+    "transitionWeights": {
+      "LOW": {
+        "LOW": "70",
+        "NORMAL": "25",
+        "HIGH": "5"
+      },
+      "NORMAL": {
+        "LOW": "15",
+        "NORMAL": "70",
+        "HIGH": "15"
+      },
+      "HIGH": {
+        "LOW": "5",
+        "NORMAL": "25",
+        "HIGH": "70"
+      }
+    },
+    "demand": {
+      "LOW": {
+        "minQty": "3",
+        "maxQty": "5",
+        "minCapMgc": "70000",
+        "maxCapMgc": "90000"
+      },
+      "NORMAL": {
+        "minQty": "6",
+        "maxQty": "10",
+        "minCapMgc": "90000",
+        "maxCapMgc": "110000"
+      },
+      "HIGH": {
+        "minQty": "11",
+        "maxQty": "17",
+        "minCapMgc": "105000",
+        "maxCapMgc": "130000"
+      }
+    },
+    "offers": {
+      "minQty": "1",
+      "maxQty": "30",
+      "minAskMgc": "20000",
+      "maxAskMgc": "200000",
+      "askTickMgc": "1000"
+    }
+  },
+  "shock": {
+    "occurrencePct": "6",
+    "drainPct": "50",
+    "minMagnitudePct": "5",
+    "maxMagnitudePct": "10",
+    "minDrainReserveQty": "2000"
+  },
+  "forecastEnabled": false,
+  "forecast": {
+    "feeMgc": "8000",
+    "accuracyPct": "80",
+    "projectionTurns": "3"
+  },
+  "actionFeeMgc": 1000,
+  "attemptBudgets": {
+    "Constrained": "50",
+    "Standard": "100",
+    "Expanded": "180"
+  },
+  "turnCaps": {
+    "economicIntents": "3",
+    "infoRequests": "1",
+    "agentMessages": "8"
+  },
+  "runtime": {
+    "byteLimits": {
+      "maxMessageBytes": "4096",
+      "maxTurnBytes": "16384",
+      "maxMatchBytes": "1048576"
+    },
+    "initTimeoutMs": "10000",
+    "messageTimeoutMs": "1000",
+    "turnTimeoutMs": "2000",
+    "matchCpuMs": "120000",
+    "memoryBytes": "268435456",
+    "schemaVersion": "0.8"
+  },
+  "tournament": {
+    "exhibitionMinParticipants": "1"
+  }
+}

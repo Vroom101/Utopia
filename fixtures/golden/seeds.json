@@ -1,0 +1,80 @@
+{
+  "valid": [
+    {
+      "name": "exhibition-qualification",
+      "season": {
+        "chainId": "11155111",
+        "registryAddress": "00112233445566778899aabbccddeeff00112233",
+        "seasonId": "18446744073709551615",
+        "mode": "1",
+        "rulesetSha256": "e3f16fb535f17e1e84bc82e6630ce6e2fa9aa8c4223300b557dcdd40362ea2f8",
+        "calibrationReportSha256": "78e801bcf50a168b08a047b93dc53d4532a01ade4f12dc58b58dc8a29765eb70",
+        "rosterKeccak256": "1f03c00ed402f863bfa21a3ea2da39a7cb07af0580ea21dc56cc5bb2e57c9e5a",
+        "schedulePolicySha256": "a0811095b1a6acb4467b5b92f26da72d28d097395fbab524c89ac57ad8729318",
+        "baselineSetSha256": "75840011042dd3a89872536e35c09eecb8b375860899b0d3792abc95ab35f972",
+        "targetBlock": "9007199254740993"
+      },
+      "targetBlockHash": "6666666666666666666666666666666666666666666666666666666666666666",
+      "scenario": {
+        "stage": "0",
+        "scenarioIndex": "0"
+      },
+      "match": {
+        "tierId": "0",
+        "matchIndex": "0"
+      },
+      "agent": {
+        "seatId": "0"
+      },
+      "seasonCommitment": "b0d8e5ae246f30cefa76f3cea5ad14b6cc7976152db7448c76e5f33b77e61745",
+      "masterSeed": "161aa6df3e11b877aa5025dc5173e3dbfeb48a65d17cd50995be42944778d050",
+      "scenarioSeed": "542c50ae5d328ae57789cb5fd27762cd9dd9d77eb9813664012dd900a39e7720",
+      "matchSeed": "4e45389b446be9578f0e0cb01ff03939628952ce784c29dd5ac92a5f0d1d3e0b",
+      "agentSeed": "5f4188f9a78b6a2022cb1ae96e9d4e89f4346f6150063785f3847c5ebc49de86",
+      "baseline": {
+        "kind": "1",
+        "participantId": "0",
+        "slot": "0",
+        "baselineId": "Producer",
+        "artifactSha256": "5223bde8e6cdae6ba62094ba62d0a8a265ef5360dfa5b2f9c409b87f7eb4f190",
+        "tierId": "2",
+        "seatId": "5"
+      },
+      "baselineSeed": "6ab0e357c1c47443eb8797ab345e7f917f6e75f5f80d3456317289895bb8eeee",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "ranked-final-width-boundaries",
+      "season": {
+        "chainId": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+        "registryAddress": "00112233445566778899aabbccddeeff00112233",
+        "seasonId": "18446744073709551615",
+        "mode": "0",
+        "rulesetSha256": "e3f16fb535f17e1e84bc82e6630ce6e2fa9aa8c4223300b557dcdd40362ea2f8",
+        "calibrationReportSha256": "78e801bcf50a168b08a047b93dc53d4532a01ade4f12dc58b58dc8a29765eb70",
+        "rosterKeccak256": "1f03c00ed402f863bfa21a3ea2da39a7cb07af0580ea21dc56cc5bb2e57c9e5a",
+        "schedulePolicySha256": "a0811095b1a6acb4467b5b92f26da72d28d097395fbab524c89ac57ad8729318",
+        "baselineSetSha256": "75840011042dd3a89872536e35c09eecb8b375860899b0d3792abc95ab35f972",
+        "targetBlock": "18446744073709551615"
+      },
+      "targetBlockHash": "6767676767676767676767676767676767676767676767676767676767676767",
+      "scenario": {
+        "stage": "1",
+        "scenarioIndex": "4294967295"
+      },
+      "match": {
+        "tierId": "2",
+        "matchIndex": "4294967295"
+      },
+      "agent": {
+        "seatId": "5"
+      },
+      "seasonCommitment": "fdd762f49913f8553416f6553b3e40f486c2aa66993362361946f470daaf54ad",
+      "masterSeed": "c43bc27982698795c2b80ce0b1ff93ce5a3eeb881661576cc5a0fb3ad68c45ee",
+      "scenarioSeed": "739c0e780657d902db3baab1e99124e998d71e4bc0e6b4e8353bd588926243ec",
+      "matchSeed": "43088eca2c99747a57ca64be5cb5a74d5fc702775cec9fbe11c7efebcab26c77",
+      "agentSeed": "a3ae21128c774ed01ef98b9ec40f90351636dfcebce6ba64622ce65e3d920b22",
+      "schemaVersion": "0.8"
+    }
+  ]
+}

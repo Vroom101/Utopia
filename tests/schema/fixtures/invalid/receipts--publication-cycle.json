@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "0.8",
+  "season": {
+    "schemaVersion": "0.8",
+    "chainId": "11155111",
+    "registryAddress": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "seasonId": "1",
+    "mode": "1",
+    "rulesetSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+    "calibrationReportSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+    "rosterKeccak256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+    "schedulePolicySha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+    "baselineSetSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+    "targetBlock": "30",
+    "targetBlockHash": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+    "seasonCommitmentKeccak256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+    "masterSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+    "config": {
+      "minParticipants": "1",
+      "targetDistanceBlocks": "20",
+      "confirmDepth": "1",
+      "registrationDeadline": "100",
+      "submissionDeadline": "200",
+      "qualificationDuration": "200",
+      "finalDuration": "200",
+      "challengeWindow": "60",
+      "schemaVersion": "0.8"
+    }
+  },
+  "roster": [
+    {
+      "participantId": "1",
+      "slot": "0",
+      "submissionSeq": "1",
+      "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "frozenBlock": "10",
+  "seedFinalizedBlock": "31",
+  "qualificationStartedBlock": "32",
+  "qualificationStartedAt": "210",
+  "registrations": [
+    {
+      "participantId": "1",
+      "blockNumber": "5",
+      "timestamp": "99"
+    }
+  ],
+  "submissions": [
+    {
+      "participantId": "1",
+      "slot": "0",
+      "blockNumber": "9",
+      "timestamp": "199"
+    }
+  ],
+  "evidenceManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

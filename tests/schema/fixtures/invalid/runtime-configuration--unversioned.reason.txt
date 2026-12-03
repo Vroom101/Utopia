@@ -1,0 +1,2 @@
+SCHEMA Missing schemaVersion.
+["", "required", "schemaVersion"]

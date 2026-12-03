@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "0.8",
+  "seasonId": "1",
+  "stage": "1",
+  "rankings": [
+    {
+      "kind": "1",
+      "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+      "tierScores": {
+        "Constrained": "0",
+        "Standard": "0",
+        "Expanded": "0"
+      },
+      "stageScore": "0",
+      "worstTier": "0",
+      "toolAttempts": "0",
+      "rank": "2",
+      "participantId": "0",
+      "slot": "0",
+      "baselineId": "Producer"
+    }
+  ]
+}

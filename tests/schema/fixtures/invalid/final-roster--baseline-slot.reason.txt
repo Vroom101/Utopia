@@ -1,0 +1,6 @@
+SCHEMA Baselines use slot zero.
+["/entrants/1", "additionalProperties", "baselineId"]
+["/entrants/1", "oneOf", "/entrants/1"]
+["/entrants/1/kind", "const", "/entrants/1/kind"]
+["/entrants/1/participantId", "not", "/entrants/1/participantId"]
+["/entrants/1/slot", "const", "/entrants/1/slot"]

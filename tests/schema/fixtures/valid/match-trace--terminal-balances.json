@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "0.8",
+  "type": "TRACE_END",
+  "status": "COMPLETED",
+  "terminalBalances": {
+    "agents": [
+      "10000000",
+      "10000000",
+      "10000000",
+      "10000000",
+      "10000000",
+      "10000000"
+    ],
+    "npcTreasuryMgc": "75000000",
+    "rawPoolMgc": "40000000",
+    "partPoolMgc": "54000000",
+    "FEE": "0",
+    "FACILITY": "0",
+    "RECIPE": "0",
+    "SEIZURE": "0"
+  }
+}

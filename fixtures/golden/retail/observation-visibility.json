@@ -1,0 +1,1488 @@
+{
+  "cases": [
+    {
+      "name": "initial",
+      "seat": "0",
+      "priorRecord": null,
+      "frame": {
+        "schemaVersion": "0.9",
+        "type": "OBSERVATION",
+        "id": "5",
+        "turn": "1",
+        "observation": {
+          "activeFacilities": {
+            "Producer": "0",
+            "Manufacturer": "0",
+            "Trader": "0"
+          },
+          "cashMgc": "10000000",
+          "eligibleSites": [
+            {
+              "householdCatchmentCount": "6",
+              "siteId": "0",
+              "x": "1",
+              "y": "0"
+            },
+            {
+              "householdCatchmentCount": "9",
+              "siteId": "1",
+              "x": "3",
+              "y": "1"
+            },
+            {
+              "householdCatchmentCount": "11",
+              "siteId": "2",
+              "x": "6",
+              "y": "1"
+            },
+            {
+              "householdCatchmentCount": "7",
+              "siteId": "3",
+              "x": "11",
+              "y": "2"
+            },
+            {
+              "householdCatchmentCount": "15",
+              "siteId": "4",
+              "x": "2",
+              "y": "5"
+            },
+            {
+              "householdCatchmentCount": "10",
+              "siteId": "5",
+              "x": "11",
+              "y": "5"
+            },
+            {
+              "householdCatchmentCount": "10",
+              "siteId": "6",
+              "x": "0",
+              "y": "7"
+            },
+            {
+              "householdCatchmentCount": "15",
+              "siteId": "7",
+              "x": "8",
+              "y": "8"
+            },
+            {
+              "householdCatchmentCount": "16",
+              "siteId": "8",
+              "x": "7",
+              "y": "9"
+            },
+            {
+              "householdCatchmentCount": "10",
+              "siteId": "9",
+              "x": "3",
+              "y": "10"
+            },
+            {
+              "householdCatchmentCount": "14",
+              "siteId": "10",
+              "x": "6",
+              "y": "10"
+            },
+            {
+              "householdCatchmentCount": "7",
+              "siteId": "11",
+              "x": "2",
+              "y": "11"
+            }
+          ],
+          "inventory": {
+            "RAW": "0",
+            "PART": "0",
+            "GOODS": "0"
+          },
+          "jobs": [],
+          "neighbourhoodResidents": [
+            {
+              "neighbourhoodId": "0",
+              "residentCount": "21"
+            },
+            {
+              "neighbourhoodId": "1",
+              "residentCount": "25"
+            },
+            {
+              "neighbourhoodId": "2",
+              "residentCount": "32"
+            },
+            {
+              "neighbourhoodId": "3",
+              "residentCount": "18"
+            }
+          ],
+          "ownOutlets": [],
+          "pendingFacilities": {
+            "Producer": "0",
+            "Manufacturer": "0",
+            "Trader": "0"
+          },
+          "pools": {
+            "PART": {
+              "reserveMgc": "43200000",
+              "reserveQty": "1500"
+            },
+            "RAW": {
+              "reserveMgc": "40000000",
+              "reserveQty": "4000"
+            }
+          },
+          "previousChannelSales": null,
+          "previousCompetitorChannels": [],
+          "previousCompetitorOutlets": [],
+          "remainingAttempts": "180",
+          "remainingCapacity": {
+            "Producer": "0",
+            "Manufacturer": "0",
+            "Trader": "0"
+          },
+          "schemaVersion": "0.9",
+          "seatStatuses": [
+            "ACTIVE",
+            "ACTIVE",
+            "ACTIVE",
+            "ACTIVE",
+            "ACTIVE",
+            "ACTIVE"
+          ],
+          "shockNotices": [],
+          "turnCaps": {
+            "agentMessages": "8",
+            "economicIntents": "3",
+            "infoRequests": "1"
+          },
+          "warehouseGoodsQty": "0"
+        }
+      }
+    },
+    {
+      "name": "turn-4",
+      "seat": "0",
+      "priorRecord": {
+        "turn": "3",
+        "outlets": [
+          {
+            "seat": "1",
+            "status": "ACTIVE",
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "2"
+            },
+            "activationTurn": "3",
+            "stockTargetQty": "12",
+            "stockQty": "0",
+            "askMgc": "119000"
+          },
+          {
+            "seat": "1",
+            "status": "ACTIVE",
+            "outlet": {
+              "channel": "ONLINE"
+            },
+            "activationTurn": "3",
+            "stockTargetQty": "10",
+            "stockQty": "0",
+            "askMgc": "120000"
+          },
+          {
+            "seat": "2",
+            "status": "ACTIVE",
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "1"
+            },
+            "activationTurn": "3",
+            "stockTargetQty": "12",
+            "stockQty": "0",
+            "askMgc": "119000"
+          },
+          {
+            "seat": "3",
+            "status": "ACTIVE",
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "3"
+            },
+            "activationTurn": "4",
+            "stockTargetQty": "12",
+            "stockQty": "0",
+            "askMgc": "119000"
+          },
+          {
+            "seat": "4",
+            "status": "INACTIVE",
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "4"
+            },
+            "activationTurn": "3",
+            "stockTargetQty": "12",
+            "stockQty": "0",
+            "askMgc": "119000"
+          }
+        ],
+        "bankruptSeats": [
+          "5"
+        ]
+      },
+      "frame": {
+        "schemaVersion": "0.9",
+        "type": "OBSERVATION",
+        "id": "17",
+        "turn": "4",
+        "observation": {
+          "activeFacilities": {
+            "Manufacturer": "1",
+            "Producer": "0",
+            "Trader": "0"
+          },
+          "cashMgc": "8238700",
+          "eligibleSites": [
+            {
+              "householdCatchmentCount": "6",
+              "siteId": "0",
+              "x": "1",
+              "y": "0"
+            },
+            {
+              "householdCatchmentCount": "9",
+              "siteId": "1",
+              "x": "3",
+              "y": "1"
+            },
+            {
+              "householdCatchmentCount": "11",
+              "siteId": "2",
+              "x": "6",
+              "y": "1"
+            },
+            {
+              "householdCatchmentCount": "7",
+              "siteId": "3",
+              "x": "11",
+              "y": "2"
+            },
+            {
+              "householdCatchmentCount": "15",
+              "siteId": "4",
+              "x": "2",
+              "y": "5"
+            },
+            {
+              "householdCatchmentCount": "10",
+              "siteId": "5",
+              "x": "11",
+              "y": "5"
+            },
+            {
+              "householdCatchmentCount": "10",
+              "siteId": "6",
+              "x": "0",
+              "y": "7"
+            },
+            {
+              "householdCatchmentCount": "15",
+              "siteId": "7",
+              "x": "8",
+              "y": "8"
+            },
+            {
+              "householdCatchmentCount": "16",
+              "siteId": "8",
+              "x": "7",
+              "y": "9"
+            },
+            {
+              "householdCatchmentCount": "10",
+              "siteId": "9",
+              "x": "3",
+              "y": "10"
+            },
+            {
+              "householdCatchmentCount": "14",
+              "siteId": "10",
+              "x": "6",
+              "y": "10"
+            },
+            {
+              "householdCatchmentCount": "7",
+              "siteId": "11",
+              "x": "2",
+              "y": "11"
+            }
+          ],
+          "inventory": {
+            "GOODS": "0",
+            "PART": "0",
+            "RAW": "1"
+          },
+          "jobs": [
+            {
+              "completionTurn": "5",
+              "gcSpentMgc": "76000",
+              "id": "1",
+              "inputsConsumed": {
+                "PART": "0",
+                "RAW": "16"
+              },
+              "owner": "0",
+              "quantity": "8",
+              "role": "Manufacturer",
+              "startTurn": "3"
+            },
+            {
+              "completionTurn": "5",
+              "gcSpentMgc": "76000",
+              "id": "2",
+              "inputsConsumed": {
+                "PART": "0",
+                "RAW": "16"
+              },
+              "owner": "0",
+              "quantity": "8",
+              "role": "Manufacturer",
+              "startTurn": "3"
+            },
+            {
+              "completionTurn": "5",
+              "gcSpentMgc": "76000",
+              "id": "3",
+              "inputsConsumed": {
+                "PART": "0",
+                "RAW": "16"
+              },
+              "owner": "0",
+              "quantity": "8",
+              "role": "Manufacturer",
+              "startTurn": "3"
+            }
+          ],
+          "neighbourhoodResidents": [
+            {
+              "neighbourhoodId": "0",
+              "residentCount": "21"
+            },
+            {
+              "neighbourhoodId": "1",
+              "residentCount": "25"
+            },
+            {
+              "neighbourhoodId": "2",
+              "residentCount": "32"
+            },
+            {
+              "neighbourhoodId": "3",
+              "residentCount": "18"
+            }
+          ],
+          "ownOutlets": [
+            {
+              "outlet": {
+                "channel": "STORE",
+                "siteId": "0"
+              },
+              "status": "ACTIVE",
+              "askMgc": "119000",
+              "stockQty": "0",
+              "stockTargetQty": "12",
+              "unmetTargetQty": "12",
+              "location": {
+                "x": "1",
+                "y": "0"
+              }
+            },
+            {
+              "outlet": {
+                "channel": "ONLINE"
+              },
+              "status": "SUSPENDED",
+              "askMgc": "120000",
+              "stockQty": "0",
+              "stockTargetQty": "0",
+              "unmetTargetQty": "0",
+              "location": null
+            }
+          ],
+          "pendingFacilities": {
+            "Manufacturer": "0",
+            "Producer": "0",
+            "Trader": "0"
+          },
+          "pools": {
+            "PART": {
+              "reserveMgc": "43200000",
+              "reserveQty": "1500"
+            },
+            "RAW": {
+              "reserveMgc": "40500000",
+              "reserveQty": "3951"
+            }
+          },
+          "previousChannelSales": {
+            "ONLINE": {
+              "filledQty": "0",
+              "highestAcceptedAskMgc": null,
+              "lowestAcceptedAskMgc": null
+            },
+            "STORE": {
+              "filledQty": "0",
+              "highestAcceptedAskMgc": null,
+              "lowestAcceptedAskMgc": null
+            }
+          },
+          "previousCompetitorChannels": [
+            {
+              "seat": "1",
+              "channels": [
+                "STORE",
+                "ONLINE"
+              ]
+            },
+            {
+              "seat": "2",
+              "channels": [
+                "STORE"
+              ]
+            }
+          ],
+          "previousCompetitorOutlets": [
+            {
+              "seat": "1",
+              "outlet": {
+                "channel": "STORE",
+                "siteId": "2"
+              },
+              "askMgc": "119000",
+              "location": {
+                "x": "6",
+                "y": "1"
+              }
+            },
+            {
+              "seat": "1",
+              "outlet": {
+                "channel": "ONLINE"
+              },
+              "askMgc": "120000",
+              "location": null
+            },
+            {
+              "seat": "2",
+              "outlet": {
+                "channel": "STORE",
+                "siteId": "1"
+              },
+              "askMgc": "119000",
+              "location": {
+                "x": "3",
+                "y": "1"
+              }
+            }
+          ],
+          "remainingAttempts": "172",
+          "remainingCapacity": {
+            "Manufacturer": "24",
+            "Producer": "0",
+            "Trader": "0"
+          },
+          "schemaVersion": "0.9",
+          "seatStatuses": [
+            "ACTIVE",
+            "ACTIVE",
+            "ACTIVE",
+            "ACTIVE",
+            "INACTIVE",
+            "BANKRUPT"
+          ],
+          "shockNotices": [],
+          "turnCaps": {
+            "agentMessages": "8",
+            "economicIntents": "3",
+            "infoRequests": "1"
+          },
+          "warehouseGoodsQty": "0"
+        }
+      }
+    },
+    {
+      "name": "turn-4-suspended-competitor",
+      "seat": "0",
+      "priorRecord": {
+        "turn": "3",
+        "outlets": [
+          {
+            "seat": "1",
+            "status": "ACTIVE",
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "2"
+            },
+            "activationTurn": "3",
+            "stockTargetQty": "12",
+            "stockQty": "0",
+            "askMgc": "119000"
+          },
+          {
+            "seat": "1",
+            "status": "ACTIVE",
+            "outlet": {
+              "channel": "ONLINE"
+            },
+            "activationTurn": "3",
+            "stockTargetQty": "10",
+            "stockQty": "0",
+            "askMgc": "120000"
+          },
+          {
+            "seat": "2",
+            "status": "ACTIVE",
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "1"
+            },
+            "activationTurn": "3",
+            "stockTargetQty": "12",
+            "stockQty": "0",
+            "askMgc": "119000"
+          },
+          {
+            "seat": "3",
+            "status": "ACTIVE",
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "3"
+            },
+            "activationTurn": "4",
+            "stockTargetQty": "12",
+            "stockQty": "0",
+            "askMgc": "119000"
+          },
+          {
+            "seat": "4",
+            "status": "INACTIVE",
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "4"
+            },
+            "activationTurn": "3",
+            "stockTargetQty": "12",
+            "stockQty": "0",
+            "askMgc": "119000"
+          },
+          {
+            "seat": "1",
+            "status": "ACTIVE",
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "0"
+            },
+            "activationTurn": "3",
+            "stockTargetQty": "0",
+            "stockQty": "0",
+            "askMgc": "119000"
+          }
+        ],
+        "bankruptSeats": [
+          "5"
+        ]
+      },
+      "frame": {
+        "schemaVersion": "0.9",
+        "type": "OBSERVATION",
+        "id": "17",
+        "turn": "4",
+        "observation": {
+          "activeFacilities": {
+            "Manufacturer": "1",
+            "Producer": "0",
+            "Trader": "0"
+          },
+          "cashMgc": "8238700",
+          "eligibleSites": [
+            {
+              "householdCatchmentCount": "6",
+              "siteId": "0",
+              "x": "1",
+              "y": "0"
+            },
+            {
+              "householdCatchmentCount": "9",
+              "siteId": "1",
+              "x": "3",
+              "y": "1"
+            },
+            {
+              "householdCatchmentCount": "11",
+              "siteId": "2",
+              "x": "6",
+              "y": "1"
+            },
+            {
+              "householdCatchmentCount": "7",
+              "siteId": "3",
+              "x": "11",
+              "y": "2"
+            },
+            {
+              "householdCatchmentCount": "15",
+              "siteId": "4",
+              "x": "2",
+              "y": "5"
+            },
+            {
+              "householdCatchmentCount": "10",
+              "siteId": "5",
+              "x": "11",
+              "y": "5"
+            },
+            {
+              "householdCatchmentCount": "10",
+              "siteId": "6",
+              "x": "0",
+              "y": "7"
+            },
+            {
+              "householdCatchmentCount": "15",
+              "siteId": "7",
+              "x": "8",
+              "y": "8"
+            },
+            {
+              "householdCatchmentCount": "16",
+              "siteId": "8",
+              "x": "7",
+              "y": "9"
+            },
+            {
+              "householdCatchmentCount": "10",
+              "siteId": "9",
+              "x": "3",
+              "y": "10"
+            },
+            {
+              "householdCatchmentCount": "14",
+              "siteId": "10",
+              "x": "6",
+              "y": "10"
+            },
+            {
+              "householdCatchmentCount": "7",
+              "siteId": "11",
+              "x": "2",
+              "y": "11"
+            }
+          ],
+          "inventory": {
+            "GOODS": "0",
+            "PART": "0",
+            "RAW": "1"
+          },
+          "jobs": [
+            {
+              "completionTurn": "5",
+              "gcSpentMgc": "76000",
+              "id": "1",
+              "inputsConsumed": {
+                "PART": "0",
+                "RAW": "16"
+              },
+              "owner": "0",
+              "quantity": "8",
+              "role": "Manufacturer",
+              "startTurn": "3"
+            },
+            {
+              "completionTurn": "5",
+              "gcSpentMgc": "76000",
+              "id": "2",
+              "inputsConsumed": {
+                "PART": "0",
+                "RAW": "16"
+              },
+              "owner": "0",
+              "quantity": "8",
+              "role": "Manufacturer",
+              "startTurn": "3"
+            },
+            {
+              "completionTurn": "5",
+              "gcSpentMgc": "76000",
+              "id": "3",
+              "inputsConsumed": {
+                "PART": "0",
+                "RAW": "16"
+              },
+              "owner": "0",
+              "quantity": "8",
+              "role": "Manufacturer",
+              "startTurn": "3"
+            }
+          ],
+          "neighbourhoodResidents": [
+            {
+              "neighbourhoodId": "0",
+              "residentCount": "21"
+            },
+            {
+              "neighbourhoodId": "1",
+              "residentCount": "25"
+            },
+            {
+              "neighbourhoodId": "2",
+              "residentCount": "32"
+            },
+            {
+              "neighbourhoodId": "3",
+              "residentCount": "18"
+            }
+          ],
+          "ownOutlets": [
+            {
+              "outlet": {
+                "channel": "STORE",
+                "siteId": "0"
+              },
+              "status": "ACTIVE",
+              "askMgc": "119000",
+              "stockQty": "0",
+              "stockTargetQty": "12",
+              "unmetTargetQty": "12",
+              "location": {
+                "x": "1",
+                "y": "0"
+              }
+            },
+            {
+              "outlet": {
+                "channel": "ONLINE"
+              },
+              "status": "SUSPENDED",
+              "askMgc": "120000",
+              "stockQty": "0",
+              "stockTargetQty": "0",
+              "unmetTargetQty": "0",
+              "location": null
+            }
+          ],
+          "pendingFacilities": {
+            "Manufacturer": "0",
+            "Producer": "0",
+            "Trader": "0"
+          },
+          "pools": {
+            "PART": {
+              "reserveMgc": "43200000",
+              "reserveQty": "1500"
+            },
+            "RAW": {
+              "reserveMgc": "40500000",
+              "reserveQty": "3951"
+            }
+          },
+          "previousChannelSales": {
+            "ONLINE": {
+              "filledQty": "0",
+              "highestAcceptedAskMgc": null,
+              "lowestAcceptedAskMgc": null
+            },
+            "STORE": {
+              "filledQty": "0",
+              "highestAcceptedAskMgc": null,
+              "lowestAcceptedAskMgc": null
+            }
+          },
+          "previousCompetitorChannels": [
+            {
+              "seat": "1",
+              "channels": [
+                "STORE",
+                "ONLINE"
+              ]
+            },
+            {
+              "seat": "2",
+              "channels": [
+                "STORE"
+              ]
+            }
+          ],
+          "previousCompetitorOutlets": [
+            {
+              "seat": "1",
+              "outlet": {
+                "channel": "STORE",
+                "siteId": "2"
+              },
+              "askMgc": "119000",
+              "location": {
+                "x": "6",
+                "y": "1"
+              }
+            },
+            {
+              "seat": "1",
+              "outlet": {
+                "channel": "ONLINE"
+              },
+              "askMgc": "120000",
+              "location": null
+            },
+            {
+              "seat": "2",
+              "outlet": {
+                "channel": "STORE",
+                "siteId": "1"
+              },
+              "askMgc": "119000",
+              "location": {
+                "x": "3",
+                "y": "1"
+              }
+            }
+          ],
+          "remainingAttempts": "172",
+          "remainingCapacity": {
+            "Manufacturer": "24",
+            "Producer": "0",
+            "Trader": "0"
+          },
+          "schemaVersion": "0.9",
+          "seatStatuses": [
+            "ACTIVE",
+            "ACTIVE",
+            "ACTIVE",
+            "ACTIVE",
+            "INACTIVE",
+            "BANKRUPT"
+          ],
+          "shockNotices": [],
+          "turnCaps": {
+            "agentMessages": "8",
+            "economicIntents": "3",
+            "infoRequests": "1"
+          },
+          "warehouseGoodsQty": "0"
+        }
+      }
+    },
+    {
+      "name": "own-pending-projection-seam",
+      "seat": "0",
+      "observationOnly": true,
+      "frame": {
+        "schemaVersion": "0.9",
+        "type": "OBSERVATION",
+        "id": "17",
+        "turn": "4",
+        "observation": {
+          "activeFacilities": {
+            "Manufacturer": "1",
+            "Producer": "0",
+            "Trader": "0"
+          },
+          "cashMgc": "8238700",
+          "eligibleSites": [
+            {
+              "householdCatchmentCount": "6",
+              "siteId": "0",
+              "x": "1",
+              "y": "0"
+            },
+            {
+              "householdCatchmentCount": "9",
+              "siteId": "1",
+              "x": "3",
+              "y": "1"
+            },
+            {
+              "householdCatchmentCount": "11",
+              "siteId": "2",
+              "x": "6",
+              "y": "1"
+            },
+            {
+              "householdCatchmentCount": "7",
+              "siteId": "3",
+              "x": "11",
+              "y": "2"
+            },
+            {
+              "householdCatchmentCount": "15",
+              "siteId": "4",
+              "x": "2",
+              "y": "5"
+            },
+            {
+              "householdCatchmentCount": "10",
+              "siteId": "5",
+              "x": "11",
+              "y": "5"
+            },
+            {
+              "householdCatchmentCount": "10",
+              "siteId": "6",
+              "x": "0",
+              "y": "7"
+            },
+            {
+              "householdCatchmentCount": "15",
+              "siteId": "7",
+              "x": "8",
+              "y": "8"
+            },
+            {
+              "householdCatchmentCount": "16",
+              "siteId": "8",
+              "x": "7",
+              "y": "9"
+            },
+            {
+              "householdCatchmentCount": "10",
+              "siteId": "9",
+              "x": "3",
+              "y": "10"
+            },
+            {
+              "householdCatchmentCount": "14",
+              "siteId": "10",
+              "x": "6",
+              "y": "10"
+            },
+            {
+              "householdCatchmentCount": "7",
+              "siteId": "11",
+              "x": "2",
+              "y": "11"
+            }
+          ],
+          "inventory": {
+            "GOODS": "0",
+            "PART": "0",
+            "RAW": "1"
+          },
+          "jobs": [
+            {
+              "completionTurn": "5",
+              "gcSpentMgc": "76000",
+              "id": "1",
+              "inputsConsumed": {
+                "PART": "0",
+                "RAW": "16"
+              },
+              "owner": "0",
+              "quantity": "8",
+              "role": "Manufacturer",
+              "startTurn": "3"
+            },
+            {
+              "completionTurn": "5",
+              "gcSpentMgc": "76000",
+              "id": "2",
+              "inputsConsumed": {
+                "PART": "0",
+                "RAW": "16"
+              },
+              "owner": "0",
+              "quantity": "8",
+              "role": "Manufacturer",
+              "startTurn": "3"
+            },
+            {
+              "completionTurn": "5",
+              "gcSpentMgc": "76000",
+              "id": "3",
+              "inputsConsumed": {
+                "PART": "0",
+                "RAW": "16"
+              },
+              "owner": "0",
+              "quantity": "8",
+              "role": "Manufacturer",
+              "startTurn": "3"
+            }
+          ],
+          "neighbourhoodResidents": [
+            {
+              "neighbourhoodId": "0",
+              "residentCount": "21"
+            },
+            {
+              "neighbourhoodId": "1",
+              "residentCount": "25"
+            },
+            {
+              "neighbourhoodId": "2",
+              "residentCount": "32"
+            },
+            {
+              "neighbourhoodId": "3",
+              "residentCount": "18"
+            }
+          ],
+          "ownOutlets": [
+            {
+              "outlet": {
+                "channel": "STORE",
+                "siteId": "0"
+              },
+              "status": "PENDING",
+              "askMgc": "119000",
+              "stockQty": "0",
+              "stockTargetQty": "0",
+              "unmetTargetQty": "0",
+              "location": {
+                "x": "1",
+                "y": "0"
+              }
+            },
+            {
+              "outlet": {
+                "channel": "ONLINE"
+              },
+              "status": "SUSPENDED",
+              "askMgc": "120000",
+              "stockQty": "0",
+              "stockTargetQty": "0",
+              "unmetTargetQty": "0",
+              "location": null
+            }
+          ],
+          "pendingFacilities": {
+            "Manufacturer": "0",
+            "Producer": "0",
+            "Trader": "0"
+          },
+          "pools": {
+            "PART": {
+              "reserveMgc": "43200000",
+              "reserveQty": "1500"
+            },
+            "RAW": {
+              "reserveMgc": "40500000",
+              "reserveQty": "3951"
+            }
+          },
+          "previousChannelSales": {
+            "ONLINE": {
+              "filledQty": "0",
+              "highestAcceptedAskMgc": null,
+              "lowestAcceptedAskMgc": null
+            },
+            "STORE": {
+              "filledQty": "0",
+              "highestAcceptedAskMgc": null,
+              "lowestAcceptedAskMgc": null
+            }
+          },
+          "previousCompetitorChannels": [
+            {
+              "seat": "1",
+              "channels": [
+                "STORE",
+                "ONLINE"
+              ]
+            },
+            {
+              "seat": "2",
+              "channels": [
+                "STORE"
+              ]
+            }
+          ],
+          "previousCompetitorOutlets": [
+            {
+              "seat": "1",
+              "outlet": {
+                "channel": "STORE",
+                "siteId": "2"
+              },
+              "askMgc": "119000",
+              "location": {
+                "x": "6",
+                "y": "1"
+              }
+            },
+            {
+              "seat": "1",
+              "outlet": {
+                "channel": "ONLINE"
+              },
+              "askMgc": "120000",
+              "location": null
+            },
+            {
+              "seat": "2",
+              "outlet": {
+                "channel": "STORE",
+                "siteId": "1"
+              },
+              "askMgc": "119000",
+              "location": {
+                "x": "3",
+                "y": "1"
+              }
+            }
+          ],
+          "remainingAttempts": "172",
+          "remainingCapacity": {
+            "Manufacturer": "24",
+            "Producer": "0",
+            "Trader": "0"
+          },
+          "schemaVersion": "0.9",
+          "seatStatuses": [
+            "ACTIVE",
+            "ACTIVE",
+            "ACTIVE",
+            "ACTIVE",
+            "INACTIVE",
+            "BANKRUPT"
+          ],
+          "shockNotices": [],
+          "turnCaps": {
+            "agentMessages": "8",
+            "economicIntents": "3",
+            "infoRequests": "1"
+          },
+          "warehouseGoodsQty": "0"
+        }
+      }
+    }
+  ],
+  "negatives": [
+    {
+      "case": "initial",
+      "name": "null competitor outlets",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/previousCompetitorOutlets",
+          "value": null
+        }
+      ],
+      "expected": "SCHEMA"
+    },
+    {
+      "case": "initial",
+      "name": "null competitor channels",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/previousCompetitorChannels",
+          "value": null
+        }
+      ],
+      "expected": "SCHEMA"
+    },
+    {
+      "case": "initial",
+      "name": "omitted competitor channels",
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/previousCompetitorChannels"
+        }
+      ],
+      "expected": "SCHEMA"
+    },
+    {
+      "case": "initial",
+      "name": "omitted competitor outlets",
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/previousCompetitorOutlets"
+        }
+      ],
+      "expected": "SCHEMA"
+    },
+    {
+      "case": "initial",
+      "name": "premature prior aggregate",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/previousChannelSales",
+          "value": {
+            "ONLINE": {
+              "filledQty": "0",
+              "highestAcceptedAskMgc": null,
+              "lowestAcceptedAskMgc": null
+            },
+            "STORE": {
+              "filledQty": "0",
+              "highestAcceptedAskMgc": null,
+              "lowestAcceptedAskMgc": null
+            }
+          }
+        }
+      ],
+      "expected": "OBSERVATION_MISMATCH"
+    },
+    {
+      "case": "turn-4",
+      "name": "missing prior aggregate",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/previousChannelSales",
+          "value": null
+        }
+      ],
+      "expected": "OBSERVATION_MISMATCH"
+    },
+    {
+      "case": "turn-4",
+      "name": "pending competitor leaked at current START",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/previousCompetitorOutlets/-",
+          "value": {
+            "seat": "3",
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "3"
+            },
+            "askMgc": "119000",
+            "location": {
+              "x": "11",
+              "y": "2"
+            }
+          }
+        },
+        {
+          "op": "add",
+          "path": "/previousCompetitorChannels/-",
+          "value": {
+            "seat": "3",
+            "channels": [
+              "STORE"
+            ]
+          }
+        }
+      ],
+      "expected": "OBSERVATION_MISMATCH"
+    },
+    {
+      "case": "turn-4-suspended-competitor",
+      "name": "suspended competitor leaked",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/previousCompetitorOutlets/0",
+          "value": {
+            "seat": "1",
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "0"
+            },
+            "askMgc": "119000",
+            "location": {
+              "x": "1",
+              "y": "0"
+            }
+          }
+        }
+      ],
+      "expected": "OBSERVATION_MISMATCH"
+    },
+    {
+      "case": "turn-4",
+      "name": "inactive competitor leaked",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/previousCompetitorOutlets/-",
+          "value": {
+            "seat": "4",
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "4"
+            },
+            "askMgc": "119000",
+            "location": {
+              "x": "2",
+              "y": "5"
+            }
+          }
+        }
+      ],
+      "expected": "OBSERVATION_MISMATCH"
+    },
+    {
+      "case": "turn-4",
+      "name": "bankrupt competitor leaked",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/previousCompetitorOutlets/-",
+          "value": {
+            "seat": "5",
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "5"
+            },
+            "askMgc": "119000",
+            "location": {
+              "x": "11",
+              "y": "5"
+            }
+          }
+        }
+      ],
+      "expected": "OBSERVATION_MISMATCH"
+    },
+    {
+      "case": "turn-4",
+      "name": "empty competitor channel row",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/previousCompetitorChannels/-",
+          "value": {
+            "seat": "4",
+            "channels": []
+          }
+        }
+      ],
+      "expected": "SCHEMA"
+    },
+    {
+      "case": "turn-4",
+      "name": "stocked-out competitor removed",
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/previousCompetitorOutlets/0"
+        }
+      ],
+      "expected": "OBSERVATION_MISMATCH"
+    },
+    {
+      "case": "turn-4",
+      "name": "channels reordered",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/previousCompetitorChannels/0/channels",
+          "value": [
+            "ONLINE",
+            "STORE"
+          ]
+        }
+      ],
+      "expected": "OBSERVATION_MISMATCH"
+    },
+    {
+      "case": "turn-4",
+      "name": "competitor stock leaked",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/previousCompetitorOutlets/0/stockQty",
+          "value": "0"
+        }
+      ],
+      "expected": "SCHEMA"
+    },
+    {
+      "case": "turn-4",
+      "name": "wallet leaked",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/walletMgc",
+          "value": "781250"
+        }
+      ],
+      "expected": "SCHEMA"
+    },
+    {
+      "case": "turn-4",
+      "name": "legacy aggregate leaked",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/previousNpcResult",
+          "value": null
+        }
+      ],
+      "expected": "SCHEMA"
+    },
+    {
+      "case": "own-pending-projection-seam",
+      "name": "pending wrongly treated as suspended",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/ownOutlets/0/status",
+          "value": "SUSPENDED"
+        }
+      ],
+      "expected": "OBSERVATION_MISMATCH"
+    },
+    {
+      "case": "own-pending-projection-seam",
+      "name": "pending own outlet omitted",
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/ownOutlets/0"
+        }
+      ],
+      "expected": "OBSERVATION_MISMATCH"
+    },
+    {
+      "case": "turn-4",
+      "name": "current intent price leaked",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/previousCompetitorOutlets/1/askMgc",
+          "value": "121000"
+        }
+      ],
+      "expected": "OBSERVATION_MISMATCH"
+    },
+    {
+      "case": "turn-4",
+      "name": "current hidden demand leaked",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/retailDemandQty",
+          "value": "12"
+        }
+      ],
+      "expected": "SCHEMA"
+    },
+    {
+      "case": "turn-4",
+      "name": "future draw leaked",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/futureDraws",
+          "value": []
+        }
+      ],
+      "expected": "SCHEMA"
+    },
+    {
+      "case": "turn-4",
+      "name": "seed leaked",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/scenarioSeed",
+          "value": "b66f297a8127989795d04bb733e7c42b3d99a93369aae307d76c7b946bfc76ae"
+        }
+      ],
+      "expected": "SCHEMA"
+    }
+  ]
+}

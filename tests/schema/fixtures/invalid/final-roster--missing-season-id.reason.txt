@@ -1,0 +1,2 @@
+SCHEMA Final roster requires seasonId.
+["", "required", "seasonId"]

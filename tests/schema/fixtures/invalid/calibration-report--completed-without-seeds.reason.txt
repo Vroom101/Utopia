@@ -1,0 +1,3 @@
+SCHEMA
+["", "if", ""]
+["", "required", "seedSetSha256"]

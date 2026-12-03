@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "0.8",
+  "frames": [
+    {
+      "turn": "1",
+      "seatId": "0",
+      "beforeInput": "0",
+      "rawPayloadHex": "a",
+      "countersBefore": {
+        "turnMessages": "0",
+        "turnBytes": "0",
+        "matchBytes": "0"
+      },
+      "countersAfter": {
+        "turnMessages": "1",
+        "turnBytes": "57",
+        "matchBytes": "57"
+      },
+      "failure": null
+    }
+  ]
+}

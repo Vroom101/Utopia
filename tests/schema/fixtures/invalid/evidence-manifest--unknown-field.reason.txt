@@ -1,0 +1,2 @@
+SCHEMA Each listed file has only its path and SHA-256.
+["/files/0", "additionalProperties", "hash"]

@@ -1,0 +1,2 @@
+SCHEMA Schedule policy has its own domain.
+["/schedulePolicyHashDomain", "const", "/schedulePolicyHashDomain"]

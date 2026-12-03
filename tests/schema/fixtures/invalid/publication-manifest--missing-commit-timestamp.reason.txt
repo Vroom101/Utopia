@@ -1,0 +1,4 @@
+SCHEMA Challenge clock needs committedAt.
+["/resultsCommitment", "anyOf", "/resultsCommitment"]
+["/resultsCommitment", "required", "committedAt"]
+["/resultsCommitment", "type", "/resultsCommitment"]

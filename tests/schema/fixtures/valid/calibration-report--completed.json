@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "0.8",
+  "rulesetSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+  "devEpoch": "0",
+  "heldoutEpoch": "1",
+  "devSeedSetSha256": "f4b53032d3d7deaec94fe456d66e6d2b83c91af701521949c6834ecaef9860be",
+  "heldoutSeedSetSha256": "1fcb92e5262ebfccb103be7fb8f96e3e06d0ac69efaee97f63a91a6480c249a9",
+  "parameterChanges": [],
+  "baselineArtifactSha256": [
+    "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd"
+  ],
+  "runtimeConfiguration": {
+    "byteLimits": {
+      "maxMessageBytes": "4096",
+      "maxTurnBytes": "16384",
+      "maxMatchBytes": "1048576"
+    },
+    "initTimeoutMs": "10000",
+    "messageTimeoutMs": "1000",
+    "turnTimeoutMs": "2000",
+    "matchCpuMs": "120000",
+    "memoryBytes": "268435456",
+    "schemaVersion": "0.8"
+  },
+  "suites": [
+    {
+      "stage": "2",
+      "scenarioIndices": [
+        "2",
+        "10"
+      ],
+      "tierIds": [
+        "0"
+      ]
+    },
+    {
+      "stage": "3",
+      "scenarioIndices": [
+        "0"
+      ],
+      "tierIds": [
+        "0"
+      ]
+    }
+  ],
+  "perMatchReturns": [],
+  "meanReturnByTier": [],
+  "firstPlaceCredit": [],
+  "bankruptcyRate": [],
+  "toolUsage": [],
+  "seatBiasMeasurements": [],
+  "treasuryDepletion": [],
+  "invariantViolations": [],
+  "tuningHistory": [],
+  "heldoutRunCount": "1",
+  "gates": [
+    {
+      "name": "forecast value",
+      "status": "PASSED"
+    }
+  ],
+  "overallResult": "CALIBRATION_PASSED",
+  "calibrationBaselines": [
+    {
+      "baselineId": "IDLE",
+      "artifactSha256": "3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    {
+      "baselineId": "ADAPTIVE_F",
+      "artifactSha256": "4444444444444444444444444444444444444444444444444444444444444444"
+    }
+  ],
+  "seedSetSha256": [
+    {
+      "calibrationSuiteId": "2",
+      "calibrationEpoch": "0",
+      "seedSetSha256": "f4b53032d3d7deaec94fe456d66e6d2b83c91af701521949c6834ecaef9860be"
+    },
+    {
+      "calibrationSuiteId": "3",
+      "calibrationEpoch": "1",
+      "seedSetSha256": "1fcb92e5262ebfccb103be7fb8f96e3e06d0ac69efaee97f63a91a6480c249a9"
+    }
+  ]
+}

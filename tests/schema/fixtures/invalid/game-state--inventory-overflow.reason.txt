@@ -1,0 +1,2 @@
+SCHEMA Agent inventory is capped at one million units per resource.
+["/seats/0/inventory/RAW", "pattern", "/seats/0/inventory/RAW"]

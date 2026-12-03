@@ -1,0 +1,5 @@
+SCHEMA Baseline requires baselineId.
+["/entrants/1", "oneOf", "/entrants/1"]
+["/entrants/1", "required", "baselineId"]
+["/entrants/1/kind", "const", "/entrants/1/kind"]
+["/entrants/1/participantId", "not", "/entrants/1/participantId"]

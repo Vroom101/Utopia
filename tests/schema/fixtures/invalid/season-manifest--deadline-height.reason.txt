@@ -1,0 +1,2 @@
+SCHEMA Deadline uses Unix seconds.
+["/config", "additionalProperties", "registrationDeadlineBlock"]

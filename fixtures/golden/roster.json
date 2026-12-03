@@ -1,0 +1,181 @@
+{
+  "valid": [
+    {
+      "name": "empty-tuple-array",
+      "seasonId": "0",
+      "entries": [],
+      "abiHex": "aa82a20e3b10c6c908260ed60889516a5692750d25872dd427caee13ebfd970f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000000",
+      "digestHex": "5508c4df7020ce2b678f9ebf7f757e2e80ce8b913005d21c746bc8dcf8dfcbd8",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "ordered-roster-with-width-boundaries",
+      "seasonId": "18446744073709551615",
+      "entries": [
+        [
+          "1",
+          "0",
+          "5",
+          "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "1111111111111111111111111111111111111111111111111111111111111111"
+        ],
+        [
+          "1",
+          "2",
+          "9007199254740993",
+          "a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+          "1212121212121212121212121212121212121212121212121212121212121212"
+        ],
+        [
+          "2",
+          "0",
+          "6",
+          "a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4",
+          "1414141414141414141414141414141414141414141414141414141414141414"
+        ],
+        [
+          "4294967295",
+          "1",
+          "18446744073709551615",
+          "a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3",
+          "1313131313131313131313131313131313131313131313131313131313131313"
+        ]
+      ],
+      "abiHex": "aa82a20e3b10c6c908260ed60889516a5692750d25872dd427caee13ebfd970f000000000000000000000000000000000000000000000000ffffffffffffffff00000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a11111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000020000000000001a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a21212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4141414141414141414141414141414141414141414141414141414141414141400000000000000000000000000000000000000000000000000000000ffffffff0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000ffffffffffffffffa3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a31313131313131313131313131313131313131313131313131313131313131313",
+      "digestHex": "1f03c00ed402f863bfa21a3ea2da39a7cb07af0580ea21dc56cc5bb2e57c9e5a",
+      "roster": {
+        "schemaVersion": "0.8",
+        "entries": [
+          {
+            "participantId": "1",
+            "slot": "0",
+            "submissionSeq": "5",
+            "artifactSha256": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "sourceManifestSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          {
+            "participantId": "1",
+            "slot": "2",
+            "submissionSeq": "9007199254740993",
+            "artifactSha256": "a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+            "sourceManifestSha256": "1212121212121212121212121212121212121212121212121212121212121212"
+          },
+          {
+            "participantId": "2",
+            "slot": "0",
+            "submissionSeq": "6",
+            "artifactSha256": "a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4",
+            "sourceManifestSha256": "1414141414141414141414141414141414141414141414141414141414141414"
+          },
+          {
+            "participantId": "4294967295",
+            "slot": "1",
+            "submissionSeq": "18446744073709551615",
+            "artifactSha256": "a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3",
+            "sourceManifestSha256": "1313131313131313131313131313131313131313131313131313131313131313"
+          }
+        ]
+      },
+      "schemaVersion": "0.8"
+    }
+  ],
+  "invalid": [
+    {
+      "name": "season-id-u64-overflow",
+      "seasonId": "18446744073709551616",
+      "entries": [],
+      "expectedErrorCode": "INTEGER_RANGE",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "participant-u32-overflow",
+      "seasonId": "1",
+      "entries": [
+        [
+          "4294967296",
+          "0",
+          "5",
+          "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "1111111111111111111111111111111111111111111111111111111111111111"
+        ]
+      ],
+      "expectedErrorCode": "INTEGER_RANGE",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "participant-u32-underflow",
+      "seasonId": "1",
+      "entries": [
+        [
+          "-1",
+          "0",
+          "5",
+          "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "1111111111111111111111111111111111111111111111111111111111111111"
+        ]
+      ],
+      "expectedErrorCode": "INTEGER_RANGE",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "slot-u8-overflow",
+      "seasonId": "1",
+      "entries": [
+        [
+          "1",
+          "256",
+          "5",
+          "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "1111111111111111111111111111111111111111111111111111111111111111"
+        ]
+      ],
+      "expectedErrorCode": "INTEGER_RANGE",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "sequence-u64-overflow",
+      "seasonId": "1",
+      "entries": [
+        [
+          "1",
+          "0",
+          "18446744073709551616",
+          "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "1111111111111111111111111111111111111111111111111111111111111111"
+        ]
+      ],
+      "expectedErrorCode": "INTEGER_RANGE",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "short-artifact-digest",
+      "seasonId": "1",
+      "entries": [
+        [
+          "1",
+          "0",
+          "5",
+          "ababababababababababababababababababababababababababababababab",
+          "1111111111111111111111111111111111111111111111111111111111111111"
+        ]
+      ],
+      "expectedErrorCode": "DIGEST_LENGTH",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "long-source-digest",
+      "seasonId": "1",
+      "entries": [
+        [
+          "1",
+          "0",
+          "5",
+          "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "ababababababababababababababababababababababababababababababababab"
+        ]
+      ],
+      "expectedErrorCode": "DIGEST_LENGTH",
+      "schemaVersion": "0.8"
+    }
+  ]
+}

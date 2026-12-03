@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "0.8",
+  "seasonId": "1",
+  "qualificationResultSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+  "finalRosterKeccak256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+  "finalMatrixSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+  "finalResultSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd"
+}

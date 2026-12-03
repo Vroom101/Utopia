@@ -1,0 +1,650 @@
+{
+  "valid": [
+    {
+      "name": "final-roster-with-versioned-baseline-set",
+      "roster": {
+        "schemaVersion": "0.8",
+        "seasonId": "18446744073709551615",
+        "entrants": [
+          {
+            "kind": "0",
+            "participantId": "1",
+            "slot": "0",
+            "artifactSha256": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Producer",
+            "artifactSha256": "5223bde8e6cdae6ba62094ba62d0a8a265ef5360dfa5b2f9c409b87f7eb4f190"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Manufacturer",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000002"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Trader",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000003"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Adaptive",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000004"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "BuyAndHold",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000005"
+          }
+        ]
+      },
+      "baselineSet": {
+        "schemaVersion": "0.8",
+        "baselines": [
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Producer",
+            "artifactSha256": "5223bde8e6cdae6ba62094ba62d0a8a265ef5360dfa5b2f9c409b87f7eb4f190"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Manufacturer",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000002"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Trader",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000003"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Adaptive",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000004"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "BuyAndHold",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000005"
+          }
+        ]
+      },
+      "abiHex": "4631985e07e5b12efe100ebcd383640fc08e5ebe14123d0dcca45ed1977a1790000000000000000000000000000000000000000000000000ffffffffffffffff00000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a10000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005223bde8e6cdae6ba62094ba62d0a8a265ef5360dfa5b2f9c409b87f7eb4f1900000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005",
+      "digestHex": "1af690e62dc14dc3ac2e12a5d8c534a42fde921207215cbc85032fd93b455996",
+      "schemaVersion": "0.8"
+    }
+  ],
+  "invalid": [
+    {
+      "name": "missing-season-id",
+      "roster": {
+        "schemaVersion": "0.8",
+        "entrants": [
+          {
+            "kind": "0",
+            "participantId": "1",
+            "slot": "0",
+            "artifactSha256": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Producer",
+            "artifactSha256": "5223bde8e6cdae6ba62094ba62d0a8a265ef5360dfa5b2f9c409b87f7eb4f190"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Manufacturer",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000002"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Trader",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000003"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Adaptive",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000004"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "BuyAndHold",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000005"
+          }
+        ]
+      },
+      "baselineSet": {
+        "schemaVersion": "0.8",
+        "baselines": [
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Producer",
+            "artifactSha256": "5223bde8e6cdae6ba62094ba62d0a8a265ef5360dfa5b2f9c409b87f7eb4f190"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Manufacturer",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000002"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Trader",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000003"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Adaptive",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000004"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "BuyAndHold",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000005"
+          }
+        ]
+      },
+      "expectedErrorCode": "SCHEMA",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "participant-uses-baseline-sentinel",
+      "roster": {
+        "schemaVersion": "0.8",
+        "seasonId": "18446744073709551615",
+        "entrants": [
+          {
+            "kind": "0",
+            "participantId": "0",
+            "slot": "0",
+            "artifactSha256": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Producer",
+            "artifactSha256": "5223bde8e6cdae6ba62094ba62d0a8a265ef5360dfa5b2f9c409b87f7eb4f190"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Manufacturer",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000002"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Trader",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000003"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Adaptive",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000004"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "BuyAndHold",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000005"
+          }
+        ]
+      },
+      "baselineSet": {
+        "schemaVersion": "0.8",
+        "baselines": [
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Producer",
+            "artifactSha256": "5223bde8e6cdae6ba62094ba62d0a8a265ef5360dfa5b2f9c409b87f7eb4f190"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Manufacturer",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000002"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Trader",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000003"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Adaptive",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000004"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "BuyAndHold",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000005"
+          }
+        ]
+      },
+      "expectedErrorCode": "SCHEMA",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "baseline-participant-id",
+      "roster": {
+        "schemaVersion": "0.8",
+        "seasonId": "18446744073709551615",
+        "entrants": [
+          {
+            "kind": "0",
+            "participantId": "1",
+            "slot": "0",
+            "artifactSha256": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+          },
+          {
+            "kind": "1",
+            "participantId": "1",
+            "slot": "0",
+            "baselineId": "Producer",
+            "artifactSha256": "5223bde8e6cdae6ba62094ba62d0a8a265ef5360dfa5b2f9c409b87f7eb4f190"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Manufacturer",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000002"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Trader",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000003"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Adaptive",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000004"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "BuyAndHold",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000005"
+          }
+        ]
+      },
+      "baselineSet": {
+        "schemaVersion": "0.8",
+        "baselines": [
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Producer",
+            "artifactSha256": "5223bde8e6cdae6ba62094ba62d0a8a265ef5360dfa5b2f9c409b87f7eb4f190"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Manufacturer",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000002"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Trader",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000003"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Adaptive",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000004"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "BuyAndHold",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000005"
+          }
+        ]
+      },
+      "expectedErrorCode": "SCHEMA",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "baseline-slot",
+      "roster": {
+        "schemaVersion": "0.8",
+        "seasonId": "18446744073709551615",
+        "entrants": [
+          {
+            "kind": "0",
+            "participantId": "1",
+            "slot": "0",
+            "artifactSha256": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "1",
+            "baselineId": "Producer",
+            "artifactSha256": "5223bde8e6cdae6ba62094ba62d0a8a265ef5360dfa5b2f9c409b87f7eb4f190"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Manufacturer",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000002"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Trader",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000003"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Adaptive",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000004"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "BuyAndHold",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000005"
+          }
+        ]
+      },
+      "baselineSet": {
+        "schemaVersion": "0.8",
+        "baselines": [
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Producer",
+            "artifactSha256": "5223bde8e6cdae6ba62094ba62d0a8a265ef5360dfa5b2f9c409b87f7eb4f190"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Manufacturer",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000002"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Trader",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000003"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Adaptive",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000004"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "BuyAndHold",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000005"
+          }
+        ]
+      },
+      "expectedErrorCode": "SCHEMA",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "baseline-identifier-mismatch",
+      "roster": {
+        "schemaVersion": "0.8",
+        "seasonId": "18446744073709551615",
+        "entrants": [
+          {
+            "kind": "0",
+            "participantId": "1",
+            "slot": "0",
+            "artifactSha256": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Manufacturer",
+            "artifactSha256": "5223bde8e6cdae6ba62094ba62d0a8a265ef5360dfa5b2f9c409b87f7eb4f190"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Manufacturer",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000002"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Trader",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000003"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Adaptive",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000004"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "BuyAndHold",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000005"
+          }
+        ]
+      },
+      "baselineSet": {
+        "schemaVersion": "0.8",
+        "baselines": [
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Producer",
+            "artifactSha256": "5223bde8e6cdae6ba62094ba62d0a8a265ef5360dfa5b2f9c409b87f7eb4f190"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Manufacturer",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000002"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Trader",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000003"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Adaptive",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000004"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "BuyAndHold",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000005"
+          }
+        ]
+      },
+      "expectedErrorCode": "BASELINE_IDENTITY_MISMATCH",
+      "schemaVersion": "0.8"
+    },
+    {
+      "name": "baseline-artifact-mismatch",
+      "roster": {
+        "schemaVersion": "0.8",
+        "seasonId": "18446744073709551615",
+        "entrants": [
+          {
+            "kind": "0",
+            "participantId": "1",
+            "slot": "0",
+            "artifactSha256": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Producer",
+            "artifactSha256": "fefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefe"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Manufacturer",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000002"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Trader",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000003"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Adaptive",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000004"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "BuyAndHold",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000005"
+          }
+        ]
+      },
+      "baselineSet": {
+        "schemaVersion": "0.8",
+        "baselines": [
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Producer",
+            "artifactSha256": "5223bde8e6cdae6ba62094ba62d0a8a265ef5360dfa5b2f9c409b87f7eb4f190"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Manufacturer",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000002"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Trader",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000003"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "Adaptive",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000004"
+          },
+          {
+            "kind": "1",
+            "participantId": "0",
+            "slot": "0",
+            "baselineId": "BuyAndHold",
+            "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000005"
+          }
+        ]
+      },
+      "expectedErrorCode": "BASELINE_IDENTITY_MISMATCH",
+      "schemaVersion": "0.8"
+    }
+  ]
+}

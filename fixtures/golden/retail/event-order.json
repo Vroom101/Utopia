@@ -1,0 +1,890 @@
+{
+  "cases": [
+    {
+      "name": "store construction",
+      "phase": "ACTION_RESOLUTION",
+      "turn": "3",
+      "before": "Unoccupied valid site and at least 211000 mGC",
+      "after": "Pending store with zero stock",
+      "events": [
+        {
+          "type": "LEDGER_TRANSFER",
+          "payload": {
+            "from": {
+              "kind": "AGENT",
+              "seat": "0"
+            },
+            "to": {
+              "kind": "FEE"
+            },
+            "amountMgc": "1000",
+            "reason": "ACTION_FEE"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "10",
+          "turn": "3"
+        },
+        {
+          "type": "LEDGER_TRANSFER",
+          "payload": {
+            "from": {
+              "kind": "AGENT",
+              "seat": "0"
+            },
+            "to": {
+              "kind": "FACILITY"
+            },
+            "amountMgc": "210000",
+            "reason": "RETAIL_CONSTRUCTION"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "11",
+          "turn": "3"
+        },
+        {
+          "type": "RETAIL_STORE_BUILT",
+          "payload": {
+            "seat": "0",
+            "intentIndex": "0",
+            "siteId": "0",
+            "activationTurn": "4",
+            "askMgc": "119000",
+            "stockTargetQty": "12"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "12",
+          "turn": "3"
+        },
+        {
+          "type": "ACTION_ACCEPTED",
+          "payload": {
+            "seat": "0",
+            "intentIndex": "0"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "13",
+          "turn": "3"
+        }
+      ]
+    },
+    {
+      "name": "rejected construction LIMIT_REACHED",
+      "phase": "ACTION_RESOLUTION",
+      "turn": "3",
+      "before": "Own slot already occupied",
+      "events": [
+        {
+          "type": "LEDGER_TRANSFER",
+          "payload": {
+            "from": {
+              "kind": "AGENT",
+              "seat": "0"
+            },
+            "to": {
+              "kind": "FEE"
+            },
+            "amountMgc": "1000",
+            "reason": "ACTION_FEE"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "10",
+          "turn": "3"
+        },
+        {
+          "type": "ACTION_REJECTED",
+          "payload": {
+            "seat": "0",
+            "intentIndex": "0",
+            "code": "LIMIT_REACHED"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "11",
+          "turn": "3"
+        }
+      ]
+    },
+    {
+      "name": "rejected construction PARAMS",
+      "phase": "ACTION_RESOLUTION",
+      "turn": "3",
+      "before": "Unknown site or non-tick ask",
+      "events": [
+        {
+          "type": "LEDGER_TRANSFER",
+          "payload": {
+            "from": {
+              "kind": "AGENT",
+              "seat": "0"
+            },
+            "to": {
+              "kind": "FEE"
+            },
+            "amountMgc": "1000",
+            "reason": "ACTION_FEE"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "10",
+          "turn": "3"
+        },
+        {
+          "type": "ACTION_REJECTED",
+          "payload": {
+            "seat": "0",
+            "intentIndex": "0",
+            "code": "PARAMS"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "11",
+          "turn": "3"
+        }
+      ]
+    },
+    {
+      "name": "rejected construction INSUFFICIENT_CASH",
+      "phase": "ACTION_RESOLUTION",
+      "turn": "3",
+      "before": "Available slot and 210999 mGC",
+      "events": [
+        {
+          "type": "LEDGER_TRANSFER",
+          "payload": {
+            "from": {
+              "kind": "AGENT",
+              "seat": "0"
+            },
+            "to": {
+              "kind": "FEE"
+            },
+            "amountMgc": "1000",
+            "reason": "ACTION_FEE"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "10",
+          "turn": "3"
+        },
+        {
+          "type": "ACTION_REJECTED",
+          "payload": {
+            "seat": "0",
+            "intentIndex": "0",
+            "code": "INSUFFICIENT_CASH"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "11",
+          "turn": "3"
+        }
+      ]
+    },
+    {
+      "name": "rejected construction NO_FEE_CASH",
+      "phase": "ACTION_RESOLUTION",
+      "turn": "3",
+      "before": "Less than 1000 mGC",
+      "events": [
+        {
+          "type": "ACTION_REJECTED",
+          "payload": {
+            "seat": "0",
+            "intentIndex": "0",
+            "code": "NO_FEE_CASH"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "10",
+          "turn": "3"
+        }
+      ]
+    },
+    {
+      "name": "store activation",
+      "phase": "START",
+      "turn": "4",
+      "events": [
+        {
+          "type": "FACILITY_ACTIVATED",
+          "payload": {
+            "seat": "0",
+            "role": "Manufacturer"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "10",
+          "turn": "4"
+        },
+        {
+          "type": "RETAIL_STORE_ACTIVATED",
+          "payload": {
+            "seat": "0",
+            "siteId": "0"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "11",
+          "turn": "4"
+        }
+      ]
+    },
+    {
+      "name": "first online setup",
+      "phase": "ACTION_RESOLUTION",
+      "turn": "3",
+      "before": "No online outlet and at least 81000 mGC",
+      "events": [
+        {
+          "type": "LEDGER_TRANSFER",
+          "payload": {
+            "from": {
+              "kind": "AGENT",
+              "seat": "0"
+            },
+            "to": {
+              "kind": "FEE"
+            },
+            "amountMgc": "1000",
+            "reason": "ACTION_FEE"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "10",
+          "turn": "3"
+        },
+        {
+          "type": "LEDGER_TRANSFER",
+          "payload": {
+            "from": {
+              "kind": "AGENT",
+              "seat": "0"
+            },
+            "to": {
+              "kind": "FACILITY"
+            },
+            "amountMgc": "80000",
+            "reason": "ONLINE_SETUP"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "11",
+          "turn": "3"
+        },
+        {
+          "type": "SALES_CONFIGURED",
+          "payload": {
+            "seat": "0",
+            "intentIndex": "0",
+            "outlet": {
+              "channel": "ONLINE"
+            },
+            "askMgc": "120000",
+            "stockTargetQty": "10"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "12",
+          "turn": "3"
+        },
+        {
+          "type": "ACTION_ACCEPTED",
+          "payload": {
+            "seat": "0",
+            "intentIndex": "0"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "13",
+          "turn": "3"
+        }
+      ]
+    },
+    {
+      "name": "first online setup at zero target",
+      "phase": "ACTION_RESOLUTION",
+      "turn": "3",
+      "before": "No online outlet and at least 81000 mGC",
+      "after": "Suspended online outlet exists",
+      "events": [
+        {
+          "type": "LEDGER_TRANSFER",
+          "payload": {
+            "from": {
+              "kind": "AGENT",
+              "seat": "0"
+            },
+            "to": {
+              "kind": "FEE"
+            },
+            "amountMgc": "1000",
+            "reason": "ACTION_FEE"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "10",
+          "turn": "3"
+        },
+        {
+          "type": "LEDGER_TRANSFER",
+          "payload": {
+            "from": {
+              "kind": "AGENT",
+              "seat": "0"
+            },
+            "to": {
+              "kind": "FACILITY"
+            },
+            "amountMgc": "80000",
+            "reason": "ONLINE_SETUP"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "11",
+          "turn": "3"
+        },
+        {
+          "type": "SALES_CONFIGURED",
+          "payload": {
+            "seat": "0",
+            "intentIndex": "0",
+            "outlet": {
+              "channel": "ONLINE"
+            },
+            "askMgc": "120000",
+            "stockTargetQty": "0"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "12",
+          "turn": "3"
+        },
+        {
+          "type": "ACTION_ACCEPTED",
+          "payload": {
+            "seat": "0",
+            "intentIndex": "0"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "13",
+          "turn": "3"
+        }
+      ]
+    },
+    {
+      "name": "subsequent online configuration",
+      "phase": "ACTION_RESOLUTION",
+      "turn": "3",
+      "before": "Online outlet already exists",
+      "events": [
+        {
+          "type": "LEDGER_TRANSFER",
+          "payload": {
+            "from": {
+              "kind": "AGENT",
+              "seat": "0"
+            },
+            "to": {
+              "kind": "FEE"
+            },
+            "amountMgc": "1000",
+            "reason": "ACTION_FEE"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "10",
+          "turn": "3"
+        },
+        {
+          "type": "SALES_CONFIGURED",
+          "payload": {
+            "seat": "0",
+            "intentIndex": "0",
+            "outlet": {
+              "channel": "ONLINE"
+            },
+            "askMgc": "119000",
+            "stockTargetQty": "12"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "11",
+          "turn": "3"
+        },
+        {
+          "type": "ACTION_ACCEPTED",
+          "payload": {
+            "seat": "0",
+            "intentIndex": "0"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "12",
+          "turn": "3"
+        }
+      ]
+    },
+    {
+      "name": "zero-target suspension",
+      "phase": "ACTION_RESOLUTION",
+      "turn": "3",
+      "before": "Activated store with 4 units",
+      "events": [
+        {
+          "type": "LEDGER_TRANSFER",
+          "payload": {
+            "from": {
+              "kind": "AGENT",
+              "seat": "0"
+            },
+            "to": {
+              "kind": "FEE"
+            },
+            "amountMgc": "1000",
+            "reason": "ACTION_FEE"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "10",
+          "turn": "3"
+        },
+        {
+          "type": "SALES_CONFIGURED",
+          "payload": {
+            "seat": "0",
+            "intentIndex": "0",
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "0"
+            },
+            "askMgc": "119000",
+            "stockTargetQty": "0"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "11",
+          "turn": "3"
+        },
+        {
+          "type": "ACTION_ACCEPTED",
+          "payload": {
+            "seat": "0",
+            "intentIndex": "0"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "12",
+          "turn": "3"
+        }
+      ]
+    },
+    {
+      "name": "suspended stock return",
+      "phase": "GOODS_CLEARING",
+      "turn": "3",
+      "before": "Final target still zero and ACTIVE Seat",
+      "events": [
+        {
+          "type": "OUTLET_STOCK_MOVED",
+          "payload": {
+            "seat": "0",
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "0"
+            },
+            "direction": "TO_WAREHOUSE",
+            "qty": "4"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "10",
+          "turn": "3"
+        }
+      ]
+    },
+    {
+      "name": "failed configuration",
+      "phase": "ACTION_RESOLUTION",
+      "turn": "3",
+      "before": "Non-tick ask or store absent",
+      "events": [
+        {
+          "type": "LEDGER_TRANSFER",
+          "payload": {
+            "from": {
+              "kind": "AGENT",
+              "seat": "0"
+            },
+            "to": {
+              "kind": "FEE"
+            },
+            "amountMgc": "1000",
+            "reason": "ACTION_FEE"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "10",
+          "turn": "3"
+        },
+        {
+          "type": "ACTION_REJECTED",
+          "payload": {
+            "seat": "0",
+            "intentIndex": "0",
+            "code": "PARAMS"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "11",
+          "turn": "3"
+        }
+      ]
+    },
+    {
+      "name": "failed first online setup at zero target",
+      "phase": "ACTION_RESOLUTION",
+      "turn": "3",
+      "before": "No online outlet and 80999 mGC",
+      "after": "No outlet, 79999 mGC",
+      "events": [
+        {
+          "type": "LEDGER_TRANSFER",
+          "payload": {
+            "from": {
+              "kind": "AGENT",
+              "seat": "0"
+            },
+            "to": {
+              "kind": "FEE"
+            },
+            "amountMgc": "1000",
+            "reason": "ACTION_FEE"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "10",
+          "turn": "3"
+        },
+        {
+          "type": "ACTION_REJECTED",
+          "payload": {
+            "seat": "0",
+            "intentIndex": "0",
+            "code": "INSUFFICIENT_CASH"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "11",
+          "turn": "3"
+        }
+      ]
+    },
+    {
+      "name": "physical sale",
+      "phase": "GOODS_CLEARING",
+      "turn": "3",
+      "events": [
+        {
+          "type": "LEDGER_TRANSFER",
+          "payload": {
+            "from": {
+              "kind": "NPC_WALLET",
+              "customerId": "0"
+            },
+            "to": {
+              "kind": "AGENT",
+              "seat": "0"
+            },
+            "amountMgc": "119000",
+            "reason": "NPC_PURCHASE"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "40",
+          "turn": "3"
+        },
+        {
+          "type": "NPC_PURCHASED",
+          "payload": {
+            "customerId": "0",
+            "seat": "0",
+            "outlet": {
+              "channel": "STORE",
+              "siteId": "0"
+            },
+            "qty": "1",
+            "askMgc": "119000",
+            "grossTransferSequence": "40",
+            "fulfilment": null
+          },
+          "schemaVersion": "0.9",
+          "sequence": "41",
+          "turn": "3"
+        }
+      ]
+    },
+    {
+      "name": "online sale",
+      "phase": "GOODS_CLEARING",
+      "turn": "3",
+      "events": [
+        {
+          "type": "LEDGER_TRANSFER",
+          "payload": {
+            "from": {
+              "kind": "NPC_WALLET",
+              "customerId": "0"
+            },
+            "to": {
+              "kind": "AGENT",
+              "seat": "0"
+            },
+            "amountMgc": "120000",
+            "reason": "NPC_PURCHASE"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "40",
+          "turn": "3"
+        },
+        {
+          "type": "LEDGER_TRANSFER",
+          "payload": {
+            "from": {
+              "kind": "AGENT",
+              "seat": "0"
+            },
+            "to": {
+              "kind": "FEE"
+            },
+            "amountMgc": "4000",
+            "reason": "ONLINE_FULFILMENT"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "41",
+          "turn": "3"
+        },
+        {
+          "type": "NPC_PURCHASED",
+          "payload": {
+            "customerId": "0",
+            "seat": "0",
+            "outlet": {
+              "channel": "ONLINE"
+            },
+            "qty": "1",
+            "askMgc": "120000",
+            "grossTransferSequence": "40",
+            "fulfilment": {
+              "origin": {
+                "x": "11",
+                "y": "9"
+              },
+              "destination": {
+                "x": "0",
+                "y": "0"
+              },
+              "feeMgc": "4000",
+              "feeTransferSequence": "41"
+            }
+          },
+          "schemaVersion": "0.9",
+          "sequence": "42",
+          "turn": "3"
+        }
+      ]
+    },
+    {
+      "name": "mandatory charges",
+      "phase": "MANDATORY_CHARGES",
+      "turn": "3",
+      "events": [
+        {
+          "type": "LEDGER_TRANSFER",
+          "payload": {
+            "from": {
+              "kind": "AGENT",
+              "seat": "0"
+            },
+            "to": {
+              "kind": "FEE"
+            },
+            "amountMgc": "8275",
+            "reason": "MANDATORY_CHARGES"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "10",
+          "turn": "3"
+        },
+        {
+          "type": "CHARGES_APPLIED",
+          "payload": {
+            "seat": "0",
+            "upkeepMgc": "5000",
+            "holdingMgc": "1475",
+            "storeUpkeepMgc": "1800"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "11",
+          "turn": "3"
+        }
+      ]
+    },
+    {
+      "name": "bankruptcy",
+      "phase": "MANDATORY_CHARGES",
+      "turn": "3",
+      "events": [
+        {
+          "type": "LEDGER_TRANSFER",
+          "payload": {
+            "from": {
+              "kind": "AGENT",
+              "seat": "0"
+            },
+            "to": {
+              "kind": "SEIZURE"
+            },
+            "amountMgc": "8274",
+            "reason": "BANKRUPTCY_SEIZURE"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "10",
+          "turn": "3"
+        },
+        {
+          "type": "RESOURCE_DESTROYED",
+          "payload": {
+            "seat": "0",
+            "resource": "RAW",
+            "qty": "2",
+            "reason": "BANKRUPTCY_INVENTORY"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "11",
+          "turn": "3"
+        },
+        {
+          "type": "RESOURCE_DESTROYED",
+          "payload": {
+            "seat": "0",
+            "resource": "PART",
+            "qty": "3",
+            "reason": "BANKRUPTCY_INVENTORY"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "12",
+          "turn": "3"
+        },
+        {
+          "type": "RESOURCE_DESTROYED",
+          "payload": {
+            "seat": "0",
+            "resource": "GOODS",
+            "qty": "4",
+            "reason": "BANKRUPTCY_INVENTORY"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "13",
+          "turn": "3"
+        },
+        {
+          "type": "RESOURCE_DESTROYED",
+          "payload": {
+            "seat": "0",
+            "resource": "GOODS",
+            "qty": "2",
+            "reason": "BANKRUPTCY_WORK_IN_PROGRESS"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "14",
+          "turn": "3"
+        },
+        {
+          "type": "BANKRUPTCY",
+          "payload": {
+            "seat": "0",
+            "seizedMgc": "8274"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "15",
+          "turn": "3"
+        }
+      ]
+    },
+    {
+      "name": "bankruptcy with zero cash",
+      "phase": "MANDATORY_CHARGES",
+      "turn": "3",
+      "events": [
+        {
+          "type": "RESOURCE_DESTROYED",
+          "payload": {
+            "seat": "0",
+            "resource": "RAW",
+            "qty": "2",
+            "reason": "BANKRUPTCY_INVENTORY"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "10",
+          "turn": "3"
+        },
+        {
+          "type": "RESOURCE_DESTROYED",
+          "payload": {
+            "seat": "0",
+            "resource": "PART",
+            "qty": "3",
+            "reason": "BANKRUPTCY_INVENTORY"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "11",
+          "turn": "3"
+        },
+        {
+          "type": "RESOURCE_DESTROYED",
+          "payload": {
+            "seat": "0",
+            "resource": "GOODS",
+            "qty": "4",
+            "reason": "BANKRUPTCY_INVENTORY"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "12",
+          "turn": "3"
+        },
+        {
+          "type": "RESOURCE_DESTROYED",
+          "payload": {
+            "seat": "0",
+            "resource": "GOODS",
+            "qty": "2",
+            "reason": "BANKRUPTCY_WORK_IN_PROGRESS"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "13",
+          "turn": "3"
+        },
+        {
+          "type": "BANKRUPTCY",
+          "payload": {
+            "seat": "0",
+            "seizedMgc": "0"
+          },
+          "schemaVersion": "0.9",
+          "sequence": "14",
+          "turn": "3"
+        }
+      ]
+    }
+  ],
+  "negatives": [
+    {
+      "case": "first online setup at zero target",
+      "mutation": "Omit ONLINE_SETUP leg and rebase sequence and links",
+      "expected": "RETAIL_SETUP_COST"
+    },
+    {
+      "case": "subsequent online configuration",
+      "mutation": "Insert a second ONLINE_SETUP transfer",
+      "expected": "RETAIL_SETUP_COST"
+    },
+    {
+      "case": "store construction",
+      "mutation": "Move ACTION_ACCEPTED before RETAIL_STORE_BUILT",
+      "expected": "EVENT_ORDER"
+    },
+    {
+      "case": "online sale",
+      "mutation": "Omit fulfilment leg and rebase dependent references",
+      "expected": "NPC_FULFILMENT_MISSING"
+    },
+    {
+      "case": "bankruptcy",
+      "mutation": "Move BANKRUPTCY before RESOURCE_DESTROYED",
+      "expected": "EVENT_ORDER"
+    },
+    {
+      "case": "bankruptcy",
+      "mutation": "Destroy outlet GOODS in a second completed-GOODS row",
+      "expected": "RETAIL_BANKRUPTCY_MISMATCH"
+    },
+    {
+      "case": "first online setup",
+      "mutation": "Replace FACILITY with GENESIS_PART",
+      "expected": "SCHEMA"
+    }
+  ]
+}

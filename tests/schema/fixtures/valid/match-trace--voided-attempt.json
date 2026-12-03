@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "0.8",
+  "type": "TRACE_END",
+  "status": "VOIDED",
+  "reason": "HOST_CRASH"
+}

@@ -1,0 +1,2 @@
+SCHEMA Runtime payload stays public.
+["/observations/0/observation", "additionalProperties", "regime"]

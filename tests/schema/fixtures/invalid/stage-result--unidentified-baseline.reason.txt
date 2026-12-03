@@ -1,0 +1,7 @@
+SCHEMA Baseline requires its declared id.
+["/rankings/1", "oneOf", "/rankings/1"]
+["/rankings/1", "required", "baselineId"]
+["/rankings/1", "required", "rank"]
+["/rankings/1", "required", "submissionSeq"]
+["/rankings/1/kind", "const", "/rankings/1/kind"]
+["/rankings/1/participantId", "not", "/rankings/1/participantId"]

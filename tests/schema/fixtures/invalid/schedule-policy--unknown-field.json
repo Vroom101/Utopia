@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "0.8",
+  "qualificationScenarios": "1",
+  "qualificationEvaluatedSeats": [
+    "0"
+  ],
+  "finalScenarios": "1",
+  "tiers": [
+    "0",
+    "1",
+    "2"
+  ],
+  "algorithm": "example"
+}

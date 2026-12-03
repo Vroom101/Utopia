@@ -1,0 +1,249 @@
+{
+  "schemaVersion": "0.8",
+  "turn": "0",
+  "phase": "GENESIS",
+  "tierId": "0",
+  "priorityBaseSeat": "0",
+  "expectedSupplyMgc": "229000000",
+  "seats": [
+    {
+      "status": "ACTIVE",
+      "cashMgc": "10000000",
+      "inventory": {
+        "RAW": "0",
+        "PART": "0",
+        "GOODS": "0"
+      },
+      "activeFacilities": {
+        "Producer": "0",
+        "Manufacturer": "0",
+        "Trader": "0"
+      },
+      "pendingFacilities": {
+        "Producer": "0",
+        "Manufacturer": "0",
+        "Trader": "0"
+      },
+      "jobs": [],
+      "attemptsUsed": "0",
+      "protocolViolations": "0",
+      "turnCounters": {
+        "capacityUsed": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "economicIntents": "0",
+        "infoRequests": "0",
+        "agentMessages": "0",
+        "agentBytes": "0"
+      },
+      "matchAgentBytes": "0",
+      "pendingIntents": [],
+      "waitReceived": false
+    },
+    {
+      "status": "ACTIVE",
+      "cashMgc": "10000000",
+      "inventory": {
+        "RAW": "0",
+        "PART": "0",
+        "GOODS": "0"
+      },
+      "activeFacilities": {
+        "Producer": "0",
+        "Manufacturer": "0",
+        "Trader": "0"
+      },
+      "pendingFacilities": {
+        "Producer": "0",
+        "Manufacturer": "0",
+        "Trader": "0"
+      },
+      "jobs": [],
+      "attemptsUsed": "0",
+      "protocolViolations": "0",
+      "turnCounters": {
+        "capacityUsed": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "economicIntents": "0",
+        "infoRequests": "0",
+        "agentMessages": "0",
+        "agentBytes": "0"
+      },
+      "matchAgentBytes": "0",
+      "pendingIntents": [],
+      "waitReceived": false
+    },
+    {
+      "status": "ACTIVE",
+      "cashMgc": "10000000",
+      "inventory": {
+        "RAW": "0",
+        "PART": "0",
+        "GOODS": "0"
+      },
+      "activeFacilities": {
+        "Producer": "0",
+        "Manufacturer": "0",
+        "Trader": "0"
+      },
+      "pendingFacilities": {
+        "Producer": "0",
+        "Manufacturer": "0",
+        "Trader": "0"
+      },
+      "jobs": [],
+      "attemptsUsed": "0",
+      "protocolViolations": "0",
+      "turnCounters": {
+        "capacityUsed": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "economicIntents": "0",
+        "infoRequests": "0",
+        "agentMessages": "0",
+        "agentBytes": "0"
+      },
+      "matchAgentBytes": "0",
+      "pendingIntents": [],
+      "waitReceived": false
+    },
+    {
+      "status": "ACTIVE",
+      "cashMgc": "10000000",
+      "inventory": {
+        "RAW": "0",
+        "PART": "0",
+        "GOODS": "0"
+      },
+      "activeFacilities": {
+        "Producer": "0",
+        "Manufacturer": "0",
+        "Trader": "0"
+      },
+      "pendingFacilities": {
+        "Producer": "0",
+        "Manufacturer": "0",
+        "Trader": "0"
+      },
+      "jobs": [],
+      "attemptsUsed": "0",
+      "protocolViolations": "0",
+      "turnCounters": {
+        "capacityUsed": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "economicIntents": "0",
+        "infoRequests": "0",
+        "agentMessages": "0",
+        "agentBytes": "0"
+      },
+      "matchAgentBytes": "0",
+      "pendingIntents": [],
+      "waitReceived": false
+    },
+    {
+      "status": "ACTIVE",
+      "cashMgc": "10000000",
+      "inventory": {
+        "RAW": "0",
+        "PART": "0",
+        "GOODS": "0"
+      },
+      "activeFacilities": {
+        "Producer": "0",
+        "Manufacturer": "0",
+        "Trader": "0"
+      },
+      "pendingFacilities": {
+        "Producer": "0",
+        "Manufacturer": "0",
+        "Trader": "0"
+      },
+      "jobs": [],
+      "attemptsUsed": "0",
+      "protocolViolations": "0",
+      "turnCounters": {
+        "capacityUsed": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "economicIntents": "0",
+        "infoRequests": "0",
+        "agentMessages": "0",
+        "agentBytes": "0"
+      },
+      "matchAgentBytes": "0",
+      "pendingIntents": [],
+      "waitReceived": false
+    },
+    {
+      "status": "ACTIVE",
+      "cashMgc": "10000000",
+      "inventory": {
+        "RAW": "0",
+        "PART": "0",
+        "GOODS": "0"
+      },
+      "activeFacilities": {
+        "Producer": "0",
+        "Manufacturer": "0",
+        "Trader": "0"
+      },
+      "pendingFacilities": {
+        "Producer": "0",
+        "Manufacturer": "0",
+        "Trader": "0"
+      },
+      "jobs": [],
+      "attemptsUsed": "0",
+      "protocolViolations": "0",
+      "turnCounters": {
+        "capacityUsed": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "economicIntents": "0",
+        "infoRequests": "0",
+        "agentMessages": "0",
+        "agentBytes": "0"
+      },
+      "matchAgentBytes": "0",
+      "pendingIntents": [],
+      "waitReceived": false
+    }
+  ],
+  "pools": {
+    "RAW": {
+      "reserveQty": "4000",
+      "reserveMgc": "40000000"
+    },
+    "PART": {
+      "reserveQty": "1500",
+      "reserveMgc": "54000000"
+    }
+  },
+  "npcTreasuryMgc": "75000000",
+  "sinks": {
+    "FEE": "0",
+    "FACILITY": "0",
+    "RECIPE": "0",
+    "SEIZURE": "0"
+  },
+  "regime": null,
+  "demand": null,
+  "reservations": [],
+  "shockNotices": [],
+  "previousNpcResult": null,
+  "nextJobId": "2"
+}

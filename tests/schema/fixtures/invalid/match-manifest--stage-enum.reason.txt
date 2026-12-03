@@ -1,0 +1,2 @@
+SCHEMA Stages use identifiers 0 through 3.
+["/stage", "enum", "/stage"]

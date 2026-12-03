@@ -1,0 +1,2 @@
+SCHEMA Bundle entries reference paths relative to the bundle.
+["/files/0/path", "pattern", "/files/0/path"]

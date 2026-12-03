@@ -1,0 +1,2 @@
+SCHEMA Every evidence file has a schema version.
+["", "required", "schemaVersion"]

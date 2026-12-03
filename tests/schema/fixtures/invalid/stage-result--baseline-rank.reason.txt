@@ -1,0 +1,7 @@
+SCHEMA Final Baselines carry scores without championship rank.
+["/rankings/0", "additionalProperties", "baselineId"]
+["/rankings/0", "additionalProperties", "rank"]
+["/rankings/0", "oneOf", "/rankings/0"]
+["/rankings/0", "required", "submissionSeq"]
+["/rankings/0/kind", "const", "/rankings/0/kind"]
+["/rankings/0/participantId", "not", "/rankings/0/participantId"]

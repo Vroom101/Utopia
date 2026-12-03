@@ -1,0 +1,2 @@
+SCHEMA Only Agent-originated types are allowed.
+["/inputs/0/message/type", "enum", "/inputs/0/message/type"]

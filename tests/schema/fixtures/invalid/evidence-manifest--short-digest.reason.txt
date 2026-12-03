@@ -1,0 +1,2 @@
+SCHEMA SHA-256 is exactly 64 lowercase hexadecimal characters.
+["/files/0/sha256", "pattern", "/files/0/sha256"]

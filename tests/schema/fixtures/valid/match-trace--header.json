@@ -1,0 +1,5 @@
+{
+  "schemaVersion": "0.8",
+  "type": "TRACE_HEADER",
+  "matchManifestSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd"
+}

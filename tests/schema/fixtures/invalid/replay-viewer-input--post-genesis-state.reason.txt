@@ -1,0 +1,3 @@
+SCHEMA Initial state is genesis.
+["/initialState/phase", "const", "/initialState/phase"]
+["/initialState/turn", "const", "/initialState/turn"]

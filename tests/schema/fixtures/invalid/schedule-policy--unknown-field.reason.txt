@@ -1,0 +1,2 @@
+SCHEMA Unknown scheduling parameter.
+["", "additionalProperties", "algorithm"]

@@ -1,0 +1,6 @@
+SCHEMA Participant zero is reserved.
+["/entrants/0", "oneOf", "/entrants/0"]
+["/entrants/0", "required", "baselineId"]
+["/entrants/0/kind", "const", "/entrants/0/kind"]
+["/entrants/0/participantId", "not", "/entrants/0/participantId"]
+["/entrants/0/slot", "const", "/entrants/0/slot"]

@@ -1,0 +1,2 @@
+SCHEMA Registry address is lowercase hex.
+["/registryAddress", "pattern", "/registryAddress"]

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "0.8",
+  "observations": [
+    {
+      "turn": "1",
+      "seatId": "0",
+      "observation": {
+        "cashMgc": "10000000",
+        "inventory": {
+          "RAW": "0",
+          "PART": "0",
+          "GOODS": "0"
+        },
+        "activeFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "pendingFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "remainingCapacity": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "remainingAttempts": "100",
+        "turnCaps": {
+          "economicIntents": "3",
+          "infoRequests": "1",
+          "agentMessages": "8"
+        },
+        "pools": {
+          "RAW": {
+            "reserveQty": "4000",
+            "reserveMgc": "40000000"
+          },
+          "PART": {
+            "reserveQty": "1500",
+            "reserveMgc": "54000000"
+          }
+        },
+        "jobs": [],
+        "seatStatuses": [
+          "ACTIVE",
+          "ACTIVE",
+          "ACTIVE",
+          "ACTIVE",
+          "ACTIVE",
+          "ACTIVE"
+        ],
+        "shockNotices": [],
+        "previousNpcResult": null
+      }
+    }
+  ]
+}

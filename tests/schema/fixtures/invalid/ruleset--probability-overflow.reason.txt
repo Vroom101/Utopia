@@ -1,0 +1,2 @@
+SCHEMA Percentage weights are bounded by 100.
+["/shock/occurrencePct", "pattern", "/shock/occurrencePct"]

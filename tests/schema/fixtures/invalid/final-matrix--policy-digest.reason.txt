@@ -1,0 +1,2 @@
+SCHEMA Digest lives in ScheduleManifest.
+["", "additionalProperties", "schedulePolicySha256"]

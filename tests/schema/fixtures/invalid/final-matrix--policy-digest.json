@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "0.8",
+  "seasonId": "1",
+  "matches": [
+    {
+      "stage": "1",
+      "scenarioIndex": "2",
+      "tierId": "1",
+      "matchIndex": "7",
+      "priorityBaseSeat": "0",
+      "seats": [
+        {
+          "seatId": "0",
+          "kind": "1",
+          "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+          "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+          "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+          "participantId": "0",
+          "slot": "0",
+          "baselineId": "Producer"
+        },
+        {
+          "seatId": "1",
+          "kind": "1",
+          "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+          "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+          "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+          "participantId": "0",
+          "slot": "0",
+          "baselineId": "Manufacturer"
+        },
+        {
+          "seatId": "2",
+          "kind": "1",
+          "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+          "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+          "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+          "participantId": "0",
+          "slot": "0",
+          "baselineId": "Trader"
+        },
+        {
+          "seatId": "3",
+          "kind": "1",
+          "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+          "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+          "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+          "participantId": "0",
+          "slot": "0",
+          "baselineId": "Adaptive"
+        },
+        {
+          "seatId": "4",
+          "kind": "1",
+          "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+          "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+          "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+          "participantId": "0",
+          "slot": "0",
+          "baselineId": "BuyAndHold"
+        },
+        {
+          "seatId": "5",
+          "kind": "1",
+          "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+          "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+          "baselineSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+          "participantId": "0",
+          "slot": "0",
+          "baselineId": "Producer"
+        }
+      ],
+      "scenarioSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+      "matchSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd"
+    }
+  ],
+  "schedulePolicySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

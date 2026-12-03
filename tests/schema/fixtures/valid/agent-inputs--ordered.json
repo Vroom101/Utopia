@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "0.8",
+  "inputs": [
+    {
+      "seatId": "0",
+      "message": {
+        "schemaVersion": "0.8",
+        "id": "0",
+        "type": "WAIT",
+        "turn": "1"
+      }
+    }
+  ]
+}

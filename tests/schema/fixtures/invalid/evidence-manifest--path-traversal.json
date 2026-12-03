@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "0.8",
+  "files": [
+    {
+      "path": "matches/../ruleset.json",
+      "sha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd"
+    }
+  ]
+}

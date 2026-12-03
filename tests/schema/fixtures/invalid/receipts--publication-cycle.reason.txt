@@ -1,0 +1,2 @@
+SCHEMA Hashed receipts omit publication anchors.
+["", "additionalProperties", "evidenceManifestSha256"]

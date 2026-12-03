@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "0.8",
+  "seasonId": "1",
+  "entrants": [
+    {
+      "kind": "0",
+      "participantId": "2",
+      "slot": "1",
+      "artifactSha256": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd"
+    },
+    {
+      "kind": "1",
+      "participantId": "1",
+      "slot": "0",
+      "artifactSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "baselineId": "Producer"
+    },
+    {
+      "kind": "1",
+      "participantId": "0",
+      "slot": "0",
+      "artifactSha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "baselineId": "Manufacturer"
+    },
+    {
+      "kind": "1",
+      "participantId": "0",
+      "slot": "0",
+      "artifactSha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "baselineId": "Trader"
+    },
+    {
+      "kind": "1",
+      "participantId": "0",
+      "slot": "0",
+      "artifactSha256": "8888888888888888888888888888888888888888888888888888888888888888",
+      "baselineId": "Adaptive"
+    },
+    {
+      "kind": "1",
+      "participantId": "0",
+      "slot": "0",
+      "artifactSha256": "9999999999999999999999999999999999999999999999999999999999999999",
+      "baselineId": "BuyAndHold"
+    }
+  ]
+}
