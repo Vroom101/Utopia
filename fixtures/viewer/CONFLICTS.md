@@ -1,0 +1,2 @@
+- SPEC-GAP: `schemas/verification-report.schema.json` has no unchecked transition status. The incomplete replay uses `VERIFICATION_FAILED` for missing trace evidence.
+- SPEC-GAP: The shared viewer contract defines the operations and diagnostic codes but leaves the seek output shape open. The fixture uses an inclusive Turn cut, derives `nextJobId` from genesis and committed `JOB_STARTED` events, and includes cumulative shock event rows.

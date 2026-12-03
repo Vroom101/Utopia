@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "0.8",
+  "rulesetSha256": "e3f16fb535f17e1e84bc82e6630ce6e2fa9aa8c4223300b557dcdd40362ea2f8",
+  "devEpoch": "0",
+  "heldoutEpoch": "1",
+  "devSeedSetSha256": "f4b53032d3d7deaec94fe456d66e6d2b83c91af701521949c6834ecaef9860be",
+  "heldoutSeedSetSha256": "1fcb92e5262ebfccb103be7fb8f96e3e06d0ac69efaee97f63a91a6480c249a9",
+  "parameterChanges": [],
+  "baselineArtifactSha256": [
+    "ae187f516cc2fe626532bf75709ec3da706e9436ad44726707e489469605b8c6",
+    "1f9df512d385d2de00000b1bb97f6c838c05f48fed4687cae25932d4141d4c3b",
+    "4f331594a18e202c0e1be6432cf0e7901d2c5b240a85aca45a66593ffeeeaf55",
+    "05eca3032c92258a905254ae406e567ee860b08334db21cd64f49088d22a3633",
+    "8df7e9ca1494f556cff2ff346cd1e51ac6aba072c9f713c15cc19aa46195fedc"
+  ],
+  "runtimeConfiguration": {
+    "byteLimits": {
+      "maxMessageBytes": "4096",
+      "maxTurnBytes": "16384",
+      "maxMatchBytes": "1048576"
+    },
+    "initTimeoutMs": "10000",
+    "messageTimeoutMs": "1000",
+    "turnTimeoutMs": "2000",
+    "matchCpuMs": "120000",
+    "memoryBytes": "268435456",
+    "schemaVersion": "0.8"
+  },
+  "suites": [],
+  "perMatchReturns": [],
+  "meanReturnByTier": [],
+  "firstPlaceCredit": [],
+  "bankruptcyRate": [],
+  "toolUsage": [],
+  "seatBiasMeasurements": [],
+  "treasuryDepletion": [],
+  "invariantViolations": [],
+  "tuningHistory": [],
+  "heldoutRunCount": "0",
+  "gates": [
+    {
+      "name": "arithmetic vectors",
+      "status": "NOT_RUN"
+    }
+  ],
+  "overallResult": "CALIBRATION_INCOMPLETE",
+  "calibrationBaselines": [
+    {
+      "baselineId": "IDLE",
+      "artifactSha256": "6d9912162163e09976378a8bd8dbe3973fcacbf150376ac94b2d44d37ec2955e"
+    }
+  ],
+  "seedSetSha256": [
+    {
+      "calibrationSuiteId": "2",
+      "calibrationEpoch": "0",
+      "seedSetSha256": "f4b53032d3d7deaec94fe456d66e6d2b83c91af701521949c6834ecaef9860be"
+    },
+    {
+      "calibrationSuiteId": "3",
+      "calibrationEpoch": "1",
+      "seedSetSha256": "1fcb92e5262ebfccb103be7fb8f96e3e06d0ac69efaee97f63a91a6480c249a9"
+    }
+  ]
+}

@@ -1,0 +1,3030 @@
+{
+  "schemaVersion": "0.8",
+  "matchManifest": {
+    "schemaVersion": "0.8",
+    "seasonId": "1",
+    "stage": "0",
+    "scenarioIndex": "0",
+    "tierId": "0",
+    "matchIndex": "0",
+    "attempt": "1",
+    "priorityBaseSeat": "0",
+    "seats": [
+      {
+        "kind": "0",
+        "seatId": "0",
+        "participantId": "1",
+        "slot": "0",
+        "submissionSeq": "1",
+        "artifactSha256": "aa16ac3f83fc5231eee3fb132423693b42a100c64849d7bff6cc042ee3c39157",
+        "agentSeed": "46c69cedd1b2b94d320493b5224ebdcbe242104db4b5a9456edd2c7ac3b4c581"
+      },
+      {
+        "kind": "1",
+        "seatId": "1",
+        "participantId": "0",
+        "slot": "0",
+        "baselineId": "Producer",
+        "artifactSha256": "ae187f516cc2fe626532bf75709ec3da706e9436ad44726707e489469605b8c6",
+        "agentSeed": "d7d49e5a6d69b450f789ea69686a04c4cff64302b3dec12f5a2310da7b912463",
+        "baselineSeed": "2a65bcf7c966669382978cda670c6f8f4d8b13471ca1ef6f689cba480afd8dd4"
+      },
+      {
+        "kind": "1",
+        "seatId": "2",
+        "participantId": "0",
+        "slot": "0",
+        "baselineId": "Manufacturer",
+        "artifactSha256": "1f9df512d385d2de00000b1bb97f6c838c05f48fed4687cae25932d4141d4c3b",
+        "agentSeed": "7b09fc73feefb27501b381baf6bc712918dc005d3fa35ec05d1c4d4a721ff7bf",
+        "baselineSeed": "9ad2aba465af226ff0d2a2a892eaf286a69a9e413dadc83348638893e54d5c4a"
+      },
+      {
+        "kind": "1",
+        "seatId": "3",
+        "participantId": "0",
+        "slot": "0",
+        "baselineId": "Trader",
+        "artifactSha256": "4f331594a18e202c0e1be6432cf0e7901d2c5b240a85aca45a66593ffeeeaf55",
+        "agentSeed": "04675313fa1293299ead4aecea0d3ffcc99f2c71b1b7d91a6f8157bda5b88275",
+        "baselineSeed": "5bc3bb4eb9270bdc0d7b25d147795aa93eeb2783da2d084efa18cc066585b29e"
+      },
+      {
+        "kind": "1",
+        "seatId": "4",
+        "participantId": "0",
+        "slot": "0",
+        "baselineId": "Adaptive",
+        "artifactSha256": "05eca3032c92258a905254ae406e567ee860b08334db21cd64f49088d22a3633",
+        "agentSeed": "4f35a3bdd556483cd4f94e7afbfd0c6548a6d83e2995a605f9730a85d206036e",
+        "baselineSeed": "12422b0f33b446ca48c17161d8b8d66c2896e73a421adc628ad552a168bf5ec3"
+      },
+      {
+        "kind": "1",
+        "seatId": "5",
+        "participantId": "0",
+        "slot": "0",
+        "baselineId": "BuyAndHold",
+        "artifactSha256": "8df7e9ca1494f556cff2ff346cd1e51ac6aba072c9f713c15cc19aa46195fedc",
+        "agentSeed": "636b21dce2844fb2ed844a9a000996d26cf29ff42c4391d63cbe1b1a02274fa4",
+        "baselineSeed": "750138c16715fdafd29135ad71abed53fe3d1dffc026e2e2fc4c20110ab4232c"
+      }
+    ],
+    "scenarioSeed": "0c0494414c1472fd874aa1a39634e052d8707070b5d12b6e2acd49807c36da44",
+    "matchSeed": "1a43466e4da9e544027eb30677eac94d2bd5f6231142b08bb7bd9481979ee599",
+    "rulesetSha256": "e3f16fb535f17e1e84bc82e6630ce6e2fa9aa8c4223300b557dcdd40362ea2f8",
+    "runtimeConfigurationSha256": "11fce5265cdaa32fd9cf0bcc5cb7d288b6a6fee8ca4e8c9336afab9aa5984b3c",
+    "genesisStateSha256": "f2ba6d622007251abf39e886c9807e03a738e8cdbb2a5efd2105fc385482d80e"
+  },
+  "initialState": {
+    "schemaVersion": "0.8",
+    "turn": "0",
+    "tierId": "0",
+    "priorityBaseSeat": "0",
+    "phase": "GENESIS",
+    "nextJobId": "1",
+    "expectedSupplyMgc": "229000000",
+    "pools": {
+      "RAW": {
+        "reserveQty": "4000",
+        "reserveMgc": "40000000"
+      },
+      "PART": {
+        "reserveQty": "1500",
+        "reserveMgc": "54000000"
+      }
+    },
+    "npcTreasuryMgc": "75000000",
+    "seats": [
+      {
+        "status": "ACTIVE",
+        "cashMgc": "10000000",
+        "inventory": {
+          "RAW": "0",
+          "PART": "0",
+          "GOODS": "0"
+        },
+        "activeFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "pendingFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "jobs": [],
+        "attemptsUsed": "0",
+        "protocolViolations": "0",
+        "matchAgentBytes": "0",
+        "pendingIntents": [],
+        "waitReceived": false,
+        "turnCounters": {
+          "capacityUsed": {
+            "Producer": "0",
+            "Manufacturer": "0",
+            "Trader": "0"
+          },
+          "economicIntents": "0",
+          "infoRequests": "0",
+          "agentMessages": "0",
+          "agentBytes": "0"
+        }
+      },
+      {
+        "status": "ACTIVE",
+        "cashMgc": "10000000",
+        "inventory": {
+          "RAW": "0",
+          "PART": "0",
+          "GOODS": "0"
+        },
+        "activeFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "pendingFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "jobs": [],
+        "attemptsUsed": "0",
+        "protocolViolations": "0",
+        "matchAgentBytes": "0",
+        "pendingIntents": [],
+        "waitReceived": false,
+        "turnCounters": {
+          "capacityUsed": {
+            "Producer": "0",
+            "Manufacturer": "0",
+            "Trader": "0"
+          },
+          "economicIntents": "0",
+          "infoRequests": "0",
+          "agentMessages": "0",
+          "agentBytes": "0"
+        }
+      },
+      {
+        "status": "ACTIVE",
+        "cashMgc": "10000000",
+        "inventory": {
+          "RAW": "0",
+          "PART": "0",
+          "GOODS": "0"
+        },
+        "activeFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "pendingFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "jobs": [],
+        "attemptsUsed": "0",
+        "protocolViolations": "0",
+        "matchAgentBytes": "0",
+        "pendingIntents": [],
+        "waitReceived": false,
+        "turnCounters": {
+          "capacityUsed": {
+            "Producer": "0",
+            "Manufacturer": "0",
+            "Trader": "0"
+          },
+          "economicIntents": "0",
+          "infoRequests": "0",
+          "agentMessages": "0",
+          "agentBytes": "0"
+        }
+      },
+      {
+        "status": "ACTIVE",
+        "cashMgc": "10000000",
+        "inventory": {
+          "RAW": "0",
+          "PART": "0",
+          "GOODS": "0"
+        },
+        "activeFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "pendingFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "jobs": [],
+        "attemptsUsed": "0",
+        "protocolViolations": "0",
+        "matchAgentBytes": "0",
+        "pendingIntents": [],
+        "waitReceived": false,
+        "turnCounters": {
+          "capacityUsed": {
+            "Producer": "0",
+            "Manufacturer": "0",
+            "Trader": "0"
+          },
+          "economicIntents": "0",
+          "infoRequests": "0",
+          "agentMessages": "0",
+          "agentBytes": "0"
+        }
+      },
+      {
+        "status": "ACTIVE",
+        "cashMgc": "10000000",
+        "inventory": {
+          "RAW": "0",
+          "PART": "0",
+          "GOODS": "0"
+        },
+        "activeFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "pendingFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "jobs": [],
+        "attemptsUsed": "0",
+        "protocolViolations": "0",
+        "matchAgentBytes": "0",
+        "pendingIntents": [],
+        "waitReceived": false,
+        "turnCounters": {
+          "capacityUsed": {
+            "Producer": "0",
+            "Manufacturer": "0",
+            "Trader": "0"
+          },
+          "economicIntents": "0",
+          "infoRequests": "0",
+          "agentMessages": "0",
+          "agentBytes": "0"
+        }
+      },
+      {
+        "status": "ACTIVE",
+        "cashMgc": "10000000",
+        "inventory": {
+          "RAW": "0",
+          "PART": "0",
+          "GOODS": "0"
+        },
+        "activeFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "pendingFacilities": {
+          "Producer": "0",
+          "Manufacturer": "0",
+          "Trader": "0"
+        },
+        "jobs": [],
+        "attemptsUsed": "0",
+        "protocolViolations": "0",
+        "matchAgentBytes": "0",
+        "pendingIntents": [],
+        "waitReceived": false,
+        "turnCounters": {
+          "capacityUsed": {
+            "Producer": "0",
+            "Manufacturer": "0",
+            "Trader": "0"
+          },
+          "economicIntents": "0",
+          "infoRequests": "0",
+          "agentMessages": "0",
+          "agentBytes": "0"
+        }
+      }
+    ],
+    "sinks": {
+      "FEE": "0",
+      "FACILITY": "0",
+      "RECIPE": "0",
+      "SEIZURE": "0"
+    },
+    "regime": null,
+    "demand": null,
+    "reservations": [],
+    "shockNotices": [],
+    "previousNpcResult": null
+  },
+  "events": [
+    {
+      "schemaVersion": "0.8",
+      "turn": "1",
+      "sequence": "1",
+      "type": "MATCH_START",
+      "payload": {
+        "genesisStateSha256": "f2ba6d622007251abf39e886c9807e03a738e8cdbb2a5efd2105fc385482d80e"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "1",
+      "sequence": "2",
+      "type": "SHOCK_APPLIED",
+      "payload": {
+        "direction": "DRAIN",
+        "requestedQty": "400",
+        "realizedQty": "400",
+        "previousReserveQty": "4000",
+        "newReserveQty": "3600"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "1",
+      "sequence": "3",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "1",
+      "sequence": "4",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "1",
+      "sequence": "5",
+      "type": "INTENT_COLLECTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "0",
+        "intent": {
+          "type": "produce",
+          "role": "Trader",
+          "qty": "5"
+        },
+        "attemptsUsed": "1",
+        "attemptsRemaining": "49"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "1",
+      "sequence": "6",
+      "type": "INTENT_COLLECTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "1",
+        "intent": {
+          "type": "build",
+          "role": "Trader"
+        },
+        "attemptsUsed": "2",
+        "attemptsRemaining": "48"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "1",
+      "sequence": "7",
+      "type": "INTENT_COLLECTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "2",
+        "intent": {
+          "type": "swap",
+          "pool": "PART",
+          "direction": "buy",
+          "amountIn": "1400000",
+          "minOut": "37"
+        },
+        "attemptsUsed": "3",
+        "attemptsRemaining": "47"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "1",
+      "sequence": "8",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "FEE"
+        },
+        "amountMgc": "1000",
+        "reason": "ACTION_FEE"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "1",
+      "sequence": "9",
+      "type": "ACTION_REJECTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "0",
+        "code": "NO_FACILITY"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "1",
+      "sequence": "10",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "FEE"
+        },
+        "amountMgc": "1000",
+        "reason": "ACTION_FEE"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "1",
+      "sequence": "11",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "FACILITY"
+        },
+        "amountMgc": "500000",
+        "reason": "FACILITY_COST"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "1",
+      "sequence": "12",
+      "type": "FACILITY_BUILT",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "1",
+        "role": "Trader"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "1",
+      "sequence": "13",
+      "type": "ACTION_ACCEPTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "1"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "1",
+      "sequence": "14",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "FEE"
+        },
+        "amountMgc": "1000",
+        "reason": "ACTION_FEE"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "1",
+      "sequence": "15",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "POOL",
+          "pool": "PART"
+        },
+        "amountMgc": "1400000",
+        "reason": "SWAP"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "1",
+      "sequence": "16",
+      "type": "SWAP_EXECUTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "2",
+        "pool": "PART",
+        "direction": "buy",
+        "amountIn": "1400000",
+        "amountOut": "37",
+        "previousReserves": {
+          "reserveQty": "1500",
+          "reserveMgc": "54000000"
+        },
+        "newReserves": {
+          "reserveQty": "1463",
+          "reserveMgc": "55400000"
+        }
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "1",
+      "sequence": "17",
+      "type": "ACTION_ACCEPTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "2"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "1",
+      "sequence": "18",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "FEE"
+        },
+        "amountMgc": "14800",
+        "reason": "MANDATORY_CHARGES"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "1",
+      "sequence": "19",
+      "type": "CHARGES_APPLIED",
+      "payload": {
+        "seat": "0",
+        "upkeepMgc": "0",
+        "holdingMgc": "14800"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "2",
+      "sequence": "20",
+      "type": "FACILITY_ACTIVATED",
+      "payload": {
+        "seat": "0",
+        "role": "Trader"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "2",
+      "sequence": "21",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "2",
+      "sequence": "22",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "2",
+      "sequence": "23",
+      "type": "INTENT_COLLECTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "0",
+        "intent": {
+          "type": "produce",
+          "role": "Trader",
+          "qty": "5"
+        },
+        "attemptsUsed": "4",
+        "attemptsRemaining": "46"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "2",
+      "sequence": "24",
+      "type": "INTENT_COLLECTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "1",
+        "intent": {
+          "type": "swap",
+          "pool": "PART",
+          "direction": "buy",
+          "amountIn": "1400000",
+          "minOut": "35"
+        },
+        "attemptsUsed": "5",
+        "attemptsRemaining": "45"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "2",
+      "sequence": "25",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "FEE"
+        },
+        "amountMgc": "1000",
+        "reason": "ACTION_FEE"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "2",
+      "sequence": "26",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "RECIPE"
+        },
+        "amountMgc": "75000",
+        "reason": "RECIPE_FEE"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "2",
+      "sequence": "27",
+      "type": "JOB_STARTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "0",
+        "job": {
+          "id": "1",
+          "owner": "0",
+          "role": "Trader",
+          "quantity": "5",
+          "inputsConsumed": {
+            "RAW": "0",
+            "PART": "10"
+          },
+          "gcSpentMgc": "75000",
+          "startTurn": "2",
+          "completionTurn": "4"
+        }
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "2",
+      "sequence": "28",
+      "type": "ACTION_ACCEPTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "0"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "2",
+      "sequence": "29",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "FEE"
+        },
+        "amountMgc": "1000",
+        "reason": "ACTION_FEE"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "2",
+      "sequence": "30",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "POOL",
+          "pool": "PART"
+        },
+        "amountMgc": "1400000",
+        "reason": "SWAP"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "2",
+      "sequence": "31",
+      "type": "SWAP_EXECUTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "1",
+        "pool": "PART",
+        "direction": "buy",
+        "amountIn": "1400000",
+        "amountOut": "35",
+        "previousReserves": {
+          "reserveQty": "1463",
+          "reserveMgc": "55400000"
+        },
+        "newReserves": {
+          "reserveQty": "1428",
+          "reserveMgc": "56800000"
+        }
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "2",
+      "sequence": "32",
+      "type": "ACTION_ACCEPTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "1"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "2",
+      "sequence": "33",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "FEE"
+        },
+        "amountMgc": "29800",
+        "reason": "MANDATORY_CHARGES"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "2",
+      "sequence": "34",
+      "type": "CHARGES_APPLIED",
+      "payload": {
+        "seat": "0",
+        "upkeepMgc": "5000",
+        "holdingMgc": "24800"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "3",
+      "sequence": "35",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "3",
+      "sequence": "36",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "3",
+      "sequence": "37",
+      "type": "INTENT_COLLECTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "0",
+        "intent": {
+          "type": "swap",
+          "pool": "PART",
+          "direction": "buy",
+          "amountIn": "1400000",
+          "minOut": "34"
+        },
+        "attemptsUsed": "6",
+        "attemptsRemaining": "44"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "3",
+      "sequence": "38",
+      "type": "INTENT_COLLECTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "1",
+        "intent": {
+          "type": "swap",
+          "pool": "PART",
+          "direction": "buy",
+          "amountIn": "1400000",
+          "minOut": "32"
+        },
+        "attemptsUsed": "7",
+        "attemptsRemaining": "43"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "3",
+      "sequence": "39",
+      "type": "INTENT_COLLECTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "2",
+        "intent": {
+          "type": "swap",
+          "pool": "PART",
+          "direction": "buy",
+          "amountIn": "1400000",
+          "minOut": "31"
+        },
+        "attemptsUsed": "8",
+        "attemptsRemaining": "42"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "3",
+      "sequence": "40",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "FEE"
+        },
+        "amountMgc": "1000",
+        "reason": "ACTION_FEE"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "3",
+      "sequence": "41",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "POOL",
+          "pool": "PART"
+        },
+        "amountMgc": "1400000",
+        "reason": "SWAP"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "3",
+      "sequence": "42",
+      "type": "SWAP_EXECUTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "0",
+        "pool": "PART",
+        "direction": "buy",
+        "amountIn": "1400000",
+        "amountOut": "34",
+        "previousReserves": {
+          "reserveQty": "1428",
+          "reserveMgc": "56800000"
+        },
+        "newReserves": {
+          "reserveQty": "1394",
+          "reserveMgc": "58200000"
+        }
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "3",
+      "sequence": "43",
+      "type": "ACTION_ACCEPTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "0"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "3",
+      "sequence": "44",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "FEE"
+        },
+        "amountMgc": "1000",
+        "reason": "ACTION_FEE"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "3",
+      "sequence": "45",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "POOL",
+          "pool": "PART"
+        },
+        "amountMgc": "1400000",
+        "reason": "SWAP"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "3",
+      "sequence": "46",
+      "type": "SWAP_EXECUTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "1",
+        "pool": "PART",
+        "direction": "buy",
+        "amountIn": "1400000",
+        "amountOut": "32",
+        "previousReserves": {
+          "reserveQty": "1394",
+          "reserveMgc": "58200000"
+        },
+        "newReserves": {
+          "reserveQty": "1362",
+          "reserveMgc": "59600000"
+        }
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "3",
+      "sequence": "47",
+      "type": "ACTION_ACCEPTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "1"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "3",
+      "sequence": "48",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "FEE"
+        },
+        "amountMgc": "1000",
+        "reason": "ACTION_FEE"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "3",
+      "sequence": "49",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "POOL",
+          "pool": "PART"
+        },
+        "amountMgc": "1400000",
+        "reason": "SWAP"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "3",
+      "sequence": "50",
+      "type": "SWAP_EXECUTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "2",
+        "pool": "PART",
+        "direction": "buy",
+        "amountIn": "1400000",
+        "amountOut": "31",
+        "previousReserves": {
+          "reserveQty": "1362",
+          "reserveMgc": "59600000"
+        },
+        "newReserves": {
+          "reserveQty": "1331",
+          "reserveMgc": "61000000"
+        }
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "3",
+      "sequence": "51",
+      "type": "ACTION_ACCEPTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "2"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "3",
+      "sequence": "52",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "FEE"
+        },
+        "amountMgc": "68600",
+        "reason": "MANDATORY_CHARGES"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "3",
+      "sequence": "53",
+      "type": "CHARGES_APPLIED",
+      "payload": {
+        "seat": "0",
+        "upkeepMgc": "5000",
+        "holdingMgc": "63600"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "4",
+      "sequence": "54",
+      "type": "JOB_COMPLETED",
+      "payload": {
+        "job": {
+          "id": "1",
+          "owner": "0",
+          "role": "Trader",
+          "quantity": "5",
+          "inputsConsumed": {
+            "RAW": "0",
+            "PART": "10"
+          },
+          "gcSpentMgc": "75000",
+          "startTurn": "2",
+          "completionTurn": "4"
+        }
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "4",
+      "sequence": "55",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "4",
+      "sequence": "56",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "4",
+      "sequence": "57",
+      "type": "INTENT_COLLECTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "0",
+        "intent": {
+          "type": "swap",
+          "pool": "PART",
+          "direction": "buy",
+          "amountIn": "1400000",
+          "minOut": "29"
+        },
+        "attemptsUsed": "9",
+        "attemptsRemaining": "41"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "4",
+      "sequence": "58",
+      "type": "INTENT_COLLECTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "1",
+        "intent": {
+          "type": "offer_goods",
+          "qty": "5",
+          "askMgc": "70000"
+        },
+        "attemptsUsed": "10",
+        "attemptsRemaining": "40"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "4",
+      "sequence": "59",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "FEE"
+        },
+        "amountMgc": "1000",
+        "reason": "ACTION_FEE"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "4",
+      "sequence": "60",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "POOL",
+          "pool": "PART"
+        },
+        "amountMgc": "1400000",
+        "reason": "SWAP"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "4",
+      "sequence": "61",
+      "type": "SWAP_EXECUTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "0",
+        "pool": "PART",
+        "direction": "buy",
+        "amountIn": "1400000",
+        "amountOut": "29",
+        "previousReserves": {
+          "reserveQty": "1331",
+          "reserveMgc": "61000000"
+        },
+        "newReserves": {
+          "reserveQty": "1302",
+          "reserveMgc": "62400000"
+        }
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "4",
+      "sequence": "62",
+      "type": "ACTION_ACCEPTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "0"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "4",
+      "sequence": "63",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "FEE"
+        },
+        "amountMgc": "1000",
+        "reason": "ACTION_FEE"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "4",
+      "sequence": "64",
+      "type": "OFFER_RESERVED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "1",
+        "qty": "5",
+        "askMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "4",
+      "sequence": "65",
+      "type": "ACTION_ACCEPTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "1"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "4",
+      "sequence": "66",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "NPC"
+        },
+        "to": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "amountMgc": "210000",
+        "reason": "GOODS_FILL"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "4",
+      "sequence": "67",
+      "type": "GOODS_FILLED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "1",
+        "qty": "3",
+        "askMgc": "70000",
+        "paidMgc": "210000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "4",
+      "sequence": "68",
+      "type": "RESERVATION_RELEASED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "1",
+        "qty": "2"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "4",
+      "sequence": "69",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "FEE"
+        },
+        "amountMgc": "82000",
+        "reason": "MANDATORY_CHARGES"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "4",
+      "sequence": "70",
+      "type": "CHARGES_APPLIED",
+      "payload": {
+        "seat": "0",
+        "upkeepMgc": "5000",
+        "holdingMgc": "77000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "5",
+      "sequence": "71",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "5",
+      "sequence": "72",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "5",
+      "sequence": "73",
+      "type": "INTENT_COLLECTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "0",
+        "intent": {
+          "type": "swap",
+          "pool": "PART",
+          "direction": "buy",
+          "amountIn": "1028799",
+          "minOut": "21"
+        },
+        "attemptsUsed": "11",
+        "attemptsRemaining": "39"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "5",
+      "sequence": "74",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "FEE"
+        },
+        "amountMgc": "1000",
+        "reason": "ACTION_FEE"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "5",
+      "sequence": "75",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "POOL",
+          "pool": "PART"
+        },
+        "amountMgc": "1028799",
+        "reason": "SWAP"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "5",
+      "sequence": "76",
+      "type": "SWAP_EXECUTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "0",
+        "pool": "PART",
+        "direction": "buy",
+        "amountIn": "1028799",
+        "amountOut": "21",
+        "previousReserves": {
+          "reserveQty": "1302",
+          "reserveMgc": "62400000"
+        },
+        "newReserves": {
+          "reserveQty": "1281",
+          "reserveMgc": "63428799"
+        }
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "5",
+      "sequence": "77",
+      "type": "ACTION_ACCEPTED",
+      "payload": {
+        "seat": "0",
+        "intentIndex": "0"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "5",
+      "sequence": "78",
+      "type": "LEDGER_TRANSFER",
+      "payload": {
+        "from": {
+          "kind": "AGENT",
+          "seat": "0"
+        },
+        "to": {
+          "kind": "SEIZURE"
+        },
+        "amountMgc": "1",
+        "reason": "BANKRUPTCY_SEIZURE"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "5",
+      "sequence": "79",
+      "type": "BANKRUPTCY",
+      "payload": {
+        "seat": "0",
+        "seizedMgc": "1"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "5",
+      "sequence": "80",
+      "type": "RESOURCE_DESTROYED",
+      "payload": {
+        "seat": "0",
+        "resource": "PART",
+        "qty": "209",
+        "reason": "BANKRUPTCY_INVENTORY"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "5",
+      "sequence": "81",
+      "type": "RESOURCE_DESTROYED",
+      "payload": {
+        "seat": "0",
+        "resource": "GOODS",
+        "qty": "2",
+        "reason": "BANKRUPTCY_INVENTORY"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "6",
+      "sequence": "82",
+      "type": "SHOCK_APPLIED",
+      "payload": {
+        "direction": "DRAIN",
+        "requestedQty": "360",
+        "realizedQty": "360",
+        "previousReserveQty": "3600",
+        "newReserveQty": "3240"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "6",
+      "sequence": "83",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "6",
+      "sequence": "84",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "7",
+      "sequence": "85",
+      "type": "SHOCK_APPLIED",
+      "payload": {
+        "direction": "DRAIN",
+        "requestedQty": "324",
+        "realizedQty": "324",
+        "previousReserveQty": "3240",
+        "newReserveQty": "2916"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "7",
+      "sequence": "86",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "7",
+      "sequence": "87",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "8",
+      "sequence": "88",
+      "type": "SHOCK_APPLIED",
+      "payload": {
+        "direction": "DRAIN",
+        "requestedQty": "291",
+        "realizedQty": "291",
+        "previousReserveQty": "2916",
+        "newReserveQty": "2625"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "8",
+      "sequence": "89",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "8",
+      "sequence": "90",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "9",
+      "sequence": "91",
+      "type": "SHOCK_APPLIED",
+      "payload": {
+        "direction": "DRAIN",
+        "requestedQty": "262",
+        "realizedQty": "262",
+        "previousReserveQty": "2625",
+        "newReserveQty": "2363"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "9",
+      "sequence": "92",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "9",
+      "sequence": "93",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "10",
+      "sequence": "94",
+      "type": "SHOCK_APPLIED",
+      "payload": {
+        "direction": "DRAIN",
+        "requestedQty": "236",
+        "realizedQty": "236",
+        "previousReserveQty": "2363",
+        "newReserveQty": "2127"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "10",
+      "sequence": "95",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "10",
+      "sequence": "96",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "11",
+      "sequence": "97",
+      "type": "SHOCK_APPLIED",
+      "payload": {
+        "direction": "DRAIN",
+        "requestedQty": "212",
+        "realizedQty": "127",
+        "previousReserveQty": "2127",
+        "newReserveQty": "2000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "11",
+      "sequence": "98",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "11",
+      "sequence": "99",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "12",
+      "sequence": "100",
+      "type": "SHOCK_APPLIED",
+      "payload": {
+        "direction": "INJECT",
+        "requestedQty": "200",
+        "realizedQty": "200",
+        "previousReserveQty": "2000",
+        "newReserveQty": "2200"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "12",
+      "sequence": "101",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "12",
+      "sequence": "102",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "13",
+      "sequence": "103",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "13",
+      "sequence": "104",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "14",
+      "sequence": "105",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "14",
+      "sequence": "106",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "15",
+      "sequence": "107",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "15",
+      "sequence": "108",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "16",
+      "sequence": "109",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "16",
+      "sequence": "110",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "17",
+      "sequence": "111",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "17",
+      "sequence": "112",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "18",
+      "sequence": "113",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "18",
+      "sequence": "114",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "19",
+      "sequence": "115",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "19",
+      "sequence": "116",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "20",
+      "sequence": "117",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "20",
+      "sequence": "118",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "21",
+      "sequence": "119",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "21",
+      "sequence": "120",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "22",
+      "sequence": "121",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "22",
+      "sequence": "122",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "23",
+      "sequence": "123",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "23",
+      "sequence": "124",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "24",
+      "sequence": "125",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "24",
+      "sequence": "126",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "25",
+      "sequence": "127",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "25",
+      "sequence": "128",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "26",
+      "sequence": "129",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "26",
+      "sequence": "130",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "27",
+      "sequence": "131",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "27",
+      "sequence": "132",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "28",
+      "sequence": "133",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "28",
+      "sequence": "134",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "29",
+      "sequence": "135",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "29",
+      "sequence": "136",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "30",
+      "sequence": "137",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "30",
+      "sequence": "138",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "31",
+      "sequence": "139",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "31",
+      "sequence": "140",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "32",
+      "sequence": "141",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "32",
+      "sequence": "142",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "33",
+      "sequence": "143",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "33",
+      "sequence": "144",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "34",
+      "sequence": "145",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "34",
+      "sequence": "146",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "35",
+      "sequence": "147",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "35",
+      "sequence": "148",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "36",
+      "sequence": "149",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "36",
+      "sequence": "150",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "37",
+      "sequence": "151",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "37",
+      "sequence": "152",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "38",
+      "sequence": "153",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "38",
+      "sequence": "154",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "39",
+      "sequence": "155",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "39",
+      "sequence": "156",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "40",
+      "sequence": "157",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "40",
+      "sequence": "158",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "41",
+      "sequence": "159",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "41",
+      "sequence": "160",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "42",
+      "sequence": "161",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "42",
+      "sequence": "162",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "43",
+      "sequence": "163",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "43",
+      "sequence": "164",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "44",
+      "sequence": "165",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "44",
+      "sequence": "166",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "45",
+      "sequence": "167",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "45",
+      "sequence": "168",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "46",
+      "sequence": "169",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "46",
+      "sequence": "170",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "47",
+      "sequence": "171",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "47",
+      "sequence": "172",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "48",
+      "sequence": "173",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "48",
+      "sequence": "174",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "49",
+      "sequence": "175",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "49",
+      "sequence": "176",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "50",
+      "sequence": "177",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "50",
+      "sequence": "178",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "51",
+      "sequence": "179",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "51",
+      "sequence": "180",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "52",
+      "sequence": "181",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "52",
+      "sequence": "182",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "53",
+      "sequence": "183",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "53",
+      "sequence": "184",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "54",
+      "sequence": "185",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "54",
+      "sequence": "186",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "55",
+      "sequence": "187",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "55",
+      "sequence": "188",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "56",
+      "sequence": "189",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "56",
+      "sequence": "190",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "57",
+      "sequence": "191",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "57",
+      "sequence": "192",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "58",
+      "sequence": "193",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "58",
+      "sequence": "194",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "59",
+      "sequence": "195",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "59",
+      "sequence": "196",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "60",
+      "sequence": "197",
+      "type": "REGIME_UPDATED",
+      "payload": {
+        "regime": "LOW"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "60",
+      "sequence": "198",
+      "type": "DEMAND_DRAWN",
+      "payload": {
+        "qty": "3",
+        "capMgc": "70000"
+      }
+    },
+    {
+      "schemaVersion": "0.8",
+      "turn": "60",
+      "sequence": "199",
+      "type": "MATCH_END",
+      "payload": {
+        "finalMarks": [
+          {
+            "seat": "0",
+            "cashMgc": "0",
+            "salvageMgc": "0",
+            "finalMarkMgc": "0",
+            "profitMgc": "-10000000"
+          },
+          {
+            "seat": "1",
+            "cashMgc": "10000000",
+            "salvageMgc": "0",
+            "finalMarkMgc": "10000000",
+            "profitMgc": "0"
+          },
+          {
+            "seat": "2",
+            "cashMgc": "10000000",
+            "salvageMgc": "0",
+            "finalMarkMgc": "10000000",
+            "profitMgc": "0"
+          },
+          {
+            "seat": "3",
+            "cashMgc": "10000000",
+            "salvageMgc": "0",
+            "finalMarkMgc": "10000000",
+            "profitMgc": "0"
+          },
+          {
+            "seat": "4",
+            "cashMgc": "10000000",
+            "salvageMgc": "0",
+            "finalMarkMgc": "10000000",
+            "profitMgc": "0"
+          },
+          {
+            "seat": "5",
+            "cashMgc": "10000000",
+            "salvageMgc": "0",
+            "finalMarkMgc": "10000000",
+            "profitMgc": "0"
+          }
+        ]
+      }
+    }
+  ],
+  "seatOwnership": [
+    {
+      "kind": "0",
+      "seatId": "0",
+      "participantId": "1",
+      "slot": "0",
+      "submissionSeq": "1",
+      "artifactSha256": "aa16ac3f83fc5231eee3fb132423693b42a100c64849d7bff6cc042ee3c39157",
+      "agentSeed": "46c69cedd1b2b94d320493b5224ebdcbe242104db4b5a9456edd2c7ac3b4c581"
+    },
+    {
+      "kind": "1",
+      "seatId": "1",
+      "participantId": "0",
+      "slot": "0",
+      "baselineId": "Producer",
+      "artifactSha256": "ae187f516cc2fe626532bf75709ec3da706e9436ad44726707e489469605b8c6",
+      "agentSeed": "d7d49e5a6d69b450f789ea69686a04c4cff64302b3dec12f5a2310da7b912463",
+      "baselineSeed": "2a65bcf7c966669382978cda670c6f8f4d8b13471ca1ef6f689cba480afd8dd4"
+    },
+    {
+      "kind": "1",
+      "seatId": "2",
+      "participantId": "0",
+      "slot": "0",
+      "baselineId": "Manufacturer",
+      "artifactSha256": "1f9df512d385d2de00000b1bb97f6c838c05f48fed4687cae25932d4141d4c3b",
+      "agentSeed": "7b09fc73feefb27501b381baf6bc712918dc005d3fa35ec05d1c4d4a721ff7bf",
+      "baselineSeed": "9ad2aba465af226ff0d2a2a892eaf286a69a9e413dadc83348638893e54d5c4a"
+    },
+    {
+      "kind": "1",
+      "seatId": "3",
+      "participantId": "0",
+      "slot": "0",
+      "baselineId": "Trader",
+      "artifactSha256": "4f331594a18e202c0e1be6432cf0e7901d2c5b240a85aca45a66593ffeeeaf55",
+      "agentSeed": "04675313fa1293299ead4aecea0d3ffcc99f2c71b1b7d91a6f8157bda5b88275",
+      "baselineSeed": "5bc3bb4eb9270bdc0d7b25d147795aa93eeb2783da2d084efa18cc066585b29e"
+    },
+    {
+      "kind": "1",
+      "seatId": "4",
+      "participantId": "0",
+      "slot": "0",
+      "baselineId": "Adaptive",
+      "artifactSha256": "05eca3032c92258a905254ae406e567ee860b08334db21cd64f49088d22a3633",
+      "agentSeed": "4f35a3bdd556483cd4f94e7afbfd0c6548a6d83e2995a605f9730a85d206036e",
+      "baselineSeed": "12422b0f33b446ca48c17161d8b8d66c2896e73a421adc628ad552a168bf5ec3"
+    },
+    {
+      "kind": "1",
+      "seatId": "5",
+      "participantId": "0",
+      "slot": "0",
+      "baselineId": "BuyAndHold",
+      "artifactSha256": "8df7e9ca1494f556cff2ff346cd1e51ac6aba072c9f713c15cc19aa46195fedc",
+      "agentSeed": "636b21dce2844fb2ed844a9a000996d26cf29ff42c4391d63cbe1b1a02274fa4",
+      "baselineSeed": "750138c16715fdafd29135ad71abed53fe3d1dffc026e2e2fc4c20110ab4232c"
+    }
+  ],
+  "financialUpdates": [
+    {
+      "sequence": "5",
+      "seat": "0",
+      "cashMgc": "10000000",
+      "attemptsUsed": "1"
+    },
+    {
+      "sequence": "6",
+      "seat": "0",
+      "cashMgc": "10000000",
+      "attemptsUsed": "2"
+    },
+    {
+      "sequence": "7",
+      "seat": "0",
+      "cashMgc": "10000000",
+      "attemptsUsed": "3"
+    },
+    {
+      "sequence": "8",
+      "seat": "0",
+      "cashMgc": "9999000",
+      "attemptsUsed": "3"
+    },
+    {
+      "sequence": "10",
+      "seat": "0",
+      "cashMgc": "9998000",
+      "attemptsUsed": "3"
+    },
+    {
+      "sequence": "11",
+      "seat": "0",
+      "cashMgc": "9498000",
+      "attemptsUsed": "3"
+    },
+    {
+      "sequence": "14",
+      "seat": "0",
+      "cashMgc": "9497000",
+      "attemptsUsed": "3"
+    },
+    {
+      "sequence": "15",
+      "seat": "0",
+      "cashMgc": "8097000",
+      "attemptsUsed": "3"
+    },
+    {
+      "sequence": "18",
+      "seat": "0",
+      "cashMgc": "8082200",
+      "attemptsUsed": "3"
+    },
+    {
+      "sequence": "23",
+      "seat": "0",
+      "cashMgc": "8082200",
+      "attemptsUsed": "4"
+    },
+    {
+      "sequence": "24",
+      "seat": "0",
+      "cashMgc": "8082200",
+      "attemptsUsed": "5"
+    },
+    {
+      "sequence": "25",
+      "seat": "0",
+      "cashMgc": "8081200",
+      "attemptsUsed": "5"
+    },
+    {
+      "sequence": "26",
+      "seat": "0",
+      "cashMgc": "8006200",
+      "attemptsUsed": "5"
+    },
+    {
+      "sequence": "29",
+      "seat": "0",
+      "cashMgc": "8005200",
+      "attemptsUsed": "5"
+    },
+    {
+      "sequence": "30",
+      "seat": "0",
+      "cashMgc": "6605200",
+      "attemptsUsed": "5"
+    },
+    {
+      "sequence": "33",
+      "seat": "0",
+      "cashMgc": "6575400",
+      "attemptsUsed": "5"
+    },
+    {
+      "sequence": "37",
+      "seat": "0",
+      "cashMgc": "6575400",
+      "attemptsUsed": "6"
+    },
+    {
+      "sequence": "38",
+      "seat": "0",
+      "cashMgc": "6575400",
+      "attemptsUsed": "7"
+    },
+    {
+      "sequence": "39",
+      "seat": "0",
+      "cashMgc": "6575400",
+      "attemptsUsed": "8"
+    },
+    {
+      "sequence": "40",
+      "seat": "0",
+      "cashMgc": "6574400",
+      "attemptsUsed": "8"
+    },
+    {
+      "sequence": "41",
+      "seat": "0",
+      "cashMgc": "5174400",
+      "attemptsUsed": "8"
+    },
+    {
+      "sequence": "44",
+      "seat": "0",
+      "cashMgc": "5173400",
+      "attemptsUsed": "8"
+    },
+    {
+      "sequence": "45",
+      "seat": "0",
+      "cashMgc": "3773400",
+      "attemptsUsed": "8"
+    },
+    {
+      "sequence": "48",
+      "seat": "0",
+      "cashMgc": "3772400",
+      "attemptsUsed": "8"
+    },
+    {
+      "sequence": "49",
+      "seat": "0",
+      "cashMgc": "2372400",
+      "attemptsUsed": "8"
+    },
+    {
+      "sequence": "52",
+      "seat": "0",
+      "cashMgc": "2303800",
+      "attemptsUsed": "8"
+    },
+    {
+      "sequence": "57",
+      "seat": "0",
+      "cashMgc": "2303800",
+      "attemptsUsed": "9"
+    },
+    {
+      "sequence": "58",
+      "seat": "0",
+      "cashMgc": "2303800",
+      "attemptsUsed": "10"
+    },
+    {
+      "sequence": "59",
+      "seat": "0",
+      "cashMgc": "2302800",
+      "attemptsUsed": "10"
+    },
+    {
+      "sequence": "60",
+      "seat": "0",
+      "cashMgc": "902800",
+      "attemptsUsed": "10"
+    },
+    {
+      "sequence": "63",
+      "seat": "0",
+      "cashMgc": "901800",
+      "attemptsUsed": "10"
+    },
+    {
+      "sequence": "66",
+      "seat": "0",
+      "cashMgc": "1111800",
+      "attemptsUsed": "10"
+    },
+    {
+      "sequence": "69",
+      "seat": "0",
+      "cashMgc": "1029800",
+      "attemptsUsed": "10"
+    },
+    {
+      "sequence": "73",
+      "seat": "0",
+      "cashMgc": "1029800",
+      "attemptsUsed": "11"
+    },
+    {
+      "sequence": "74",
+      "seat": "0",
+      "cashMgc": "1028800",
+      "attemptsUsed": "11"
+    },
+    {
+      "sequence": "75",
+      "seat": "0",
+      "cashMgc": "1",
+      "attemptsUsed": "11"
+    },
+    {
+      "sequence": "78",
+      "seat": "0",
+      "cashMgc": "0",
+      "attemptsUsed": "11"
+    }
+  ],
+  "calibrationReportSha256": "1c49ae85d074d13479a98c2ef6bb32d113ecf68f1aeff2753e86bffd66cf3f30",
+  "verification": {
+    "schemaVersion": "0.8",
+    "ruleset": "CALIBRATION_INCOMPLETE",
+    "mode": "EXHIBITION",
+    "evidence": "INCOMPLETE",
+    "commitment": "COMMITMENT_UNVERIFIED",
+    "transitions": "VERIFICATION_FAILED",
+    "execution": "EXECUTION_NOT_VERIFIED",
+    "validity": "NOT_INVALIDATED",
+    "failedChecks": [
+      "Synthetic playback omits observations, Turn state digests and chain evidence."
+    ],
+    "trustedFacts": [
+      "Event stream and identifiers authored for the playback fixture."
+    ]
+  }
+}

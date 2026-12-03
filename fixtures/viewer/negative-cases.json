@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "0.8",
+  "rulesetVersion": "0.8",
+  "cases": [
+    {
+      "sequence": "12",
+      "payload": {
+        "seat": "6"
+      },
+      "expectedCode": "UNKNOWN_SEAT"
+    },
+    {
+      "sequence": "21",
+      "turn": "1",
+      "expectedCode": "NON_MONOTONIC_TURN"
+    }
+  ]
+}

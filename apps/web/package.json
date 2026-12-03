@@ -1,0 +1,23 @@
+{
+  "name": "@agentcapital/web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "esbuild src/app/main.tsx --bundle --outfile=out/app.js --format=esm"
+  },
+  "dependencies": {
+    "ajv": "8.17.1",
+    "pixi.js": "^8.23.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "esbuild": "^0.28.2",
+    "playwright": "1.65.1",
+    "typescript": "^7.0.2"
+  }
+}
