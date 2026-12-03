@@ -1,0 +1,854 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/retail/ruleset.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/retailVersion"
+    },
+    "match": {
+      "type": "object",
+      "properties": {
+        "seats": {
+          "type": "string",
+          "const": "6"
+        },
+        "turns": {
+          "type": "string",
+          "const": "60"
+        },
+        "startingCashMgc": {
+          "$ref": "../common.schema.json#/$defs/balanceMgc"
+        }
+      },
+      "required": [
+        "seats",
+        "turns",
+        "startingCashMgc"
+      ],
+      "additionalProperties": false
+    },
+    "genesis": {
+      "type": "object",
+      "properties": {
+        "npcTreasuryMgc": {
+          "$ref": "../common.schema.json#/$defs/balanceMgc"
+        },
+        "pools": {
+          "$ref": "../common.schema.json#/$defs/pools"
+        },
+        "sinks": {
+          "type": "object",
+          "properties": {
+            "GENESIS_PART": {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            }
+          },
+          "required": [
+            "GENESIS_PART"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "npcTreasuryMgc",
+        "pools",
+        "sinks"
+      ],
+      "additionalProperties": false
+    },
+    "production": {
+      "type": "object",
+      "properties": {
+        "Producer": {
+          "type": "object",
+          "properties": {
+            "inputsPerUnit": {
+              "type": "object",
+              "properties": {
+                "RAW": {
+                  "type": "string",
+                  "const": "0"
+                },
+                "PART": {
+                  "type": "string",
+                  "const": "0"
+                }
+              },
+              "required": [
+                "RAW",
+                "PART"
+              ],
+              "additionalProperties": false
+            },
+            "feePerUnitMgc": {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            },
+            "durationTurns": {
+              "type": "string",
+              "const": "1"
+            },
+            "capacityPerTurn": {
+              "$ref": "../common.schema.json#/$defs/u128"
+            },
+            "maxInFlight": {
+              "$ref": "../common.schema.json#/$defs/u128"
+            },
+            "maxFacilities": {
+              "type": "string",
+              "const": "3"
+            },
+            "facilityCostMgc": {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            },
+            "upkeepMgc": {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            }
+          },
+          "required": [
+            "inputsPerUnit",
+            "feePerUnitMgc",
+            "durationTurns",
+            "capacityPerTurn",
+            "maxInFlight",
+            "maxFacilities",
+            "facilityCostMgc",
+            "upkeepMgc"
+          ],
+          "additionalProperties": false
+        },
+        "Manufacturer": {
+          "type": "object",
+          "properties": {
+            "inputsPerUnit": {
+              "type": "object",
+              "properties": {
+                "RAW": {
+                  "type": "string",
+                  "const": "2"
+                },
+                "PART": {
+                  "type": "string",
+                  "const": "0"
+                }
+              },
+              "required": [
+                "RAW",
+                "PART"
+              ],
+              "additionalProperties": false
+            },
+            "feePerUnitMgc": {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            },
+            "durationTurns": {
+              "type": "string",
+              "const": "2"
+            },
+            "capacityPerTurn": {
+              "$ref": "../common.schema.json#/$defs/u128"
+            },
+            "maxInFlight": {
+              "$ref": "../common.schema.json#/$defs/u128"
+            },
+            "maxFacilities": {
+              "type": "string",
+              "const": "3"
+            },
+            "facilityCostMgc": {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            },
+            "upkeepMgc": {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            }
+          },
+          "required": [
+            "inputsPerUnit",
+            "feePerUnitMgc",
+            "durationTurns",
+            "capacityPerTurn",
+            "maxInFlight",
+            "maxFacilities",
+            "facilityCostMgc",
+            "upkeepMgc"
+          ],
+          "additionalProperties": false
+        },
+        "Trader": {
+          "type": "object",
+          "properties": {
+            "inputsPerUnit": {
+              "type": "object",
+              "properties": {
+                "RAW": {
+                  "type": "string",
+                  "const": "0"
+                },
+                "PART": {
+                  "type": "string",
+                  "const": "2"
+                }
+              },
+              "required": [
+                "RAW",
+                "PART"
+              ],
+              "additionalProperties": false
+            },
+            "feePerUnitMgc": {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            },
+            "durationTurns": {
+              "type": "string",
+              "const": "2"
+            },
+            "capacityPerTurn": {
+              "$ref": "../common.schema.json#/$defs/u128"
+            },
+            "maxInFlight": {
+              "$ref": "../common.schema.json#/$defs/u128"
+            },
+            "maxFacilities": {
+              "type": "string",
+              "const": "3"
+            },
+            "facilityCostMgc": {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            },
+            "upkeepMgc": {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            }
+          },
+          "required": [
+            "inputsPerUnit",
+            "feePerUnitMgc",
+            "durationTurns",
+            "capacityPerTurn",
+            "maxInFlight",
+            "maxFacilities",
+            "facilityCostMgc",
+            "upkeepMgc"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "Producer",
+        "Manufacturer",
+        "Trader"
+      ],
+      "additionalProperties": false
+    },
+    "holdingMgc": {
+      "type": "object",
+      "properties": {
+        "RAW": {
+          "$ref": "../common.schema.json#/$defs/balanceMgc"
+        },
+        "PART": {
+          "$ref": "../common.schema.json#/$defs/balanceMgc"
+        },
+        "GOODS": {
+          "$ref": "../common.schema.json#/$defs/balanceMgc"
+        }
+      },
+      "required": [
+        "RAW",
+        "PART",
+        "GOODS"
+      ],
+      "additionalProperties": false
+    },
+    "salvageMgc": {
+      "type": "object",
+      "properties": {
+        "RAW": {
+          "$ref": "../common.schema.json#/$defs/balanceMgc"
+        },
+        "PART": {
+          "$ref": "../common.schema.json#/$defs/balanceMgc"
+        },
+        "GOODS": {
+          "$ref": "../common.schema.json#/$defs/balanceMgc"
+        }
+      },
+      "required": [
+        "RAW",
+        "PART",
+        "GOODS"
+      ],
+      "additionalProperties": false
+    },
+    "amm": {
+      "type": "object",
+      "properties": {
+        "feeMultiplier": {
+          "type": "string",
+          "const": "997"
+        },
+        "feeDenominator": {
+          "type": "string",
+          "const": "1000"
+        },
+        "genesisImpactLimitBps": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,3}|10000)(?![\\s\\S])"
+        },
+        "pools": {
+          "type": "object",
+          "properties": {
+            "RAW": {
+              "type": "object",
+              "properties": {
+                "swapQtyCap": {
+                  "$ref": "../common.schema.json#/$defs/u128"
+                },
+                "maxBuyInputMgc": {
+                  "$ref": "../common.schema.json#/$defs/balanceMgc"
+                },
+                "minReserveQty": {
+                  "$ref": "../common.schema.json#/$defs/u128"
+                },
+                "maxReserveQty": {
+                  "$ref": "../common.schema.json#/$defs/u128"
+                },
+                "minReserveMgc": {
+                  "$ref": "../common.schema.json#/$defs/balanceMgc"
+                },
+                "maxReserveMgc": {
+                  "$ref": "../common.schema.json#/$defs/balanceMgc"
+                }
+              },
+              "required": [
+                "swapQtyCap",
+                "maxBuyInputMgc",
+                "minReserveQty",
+                "maxReserveQty",
+                "minReserveMgc",
+                "maxReserveMgc"
+              ],
+              "additionalProperties": false
+            },
+            "PART": {
+              "type": "object",
+              "properties": {
+                "swapQtyCap": {
+                  "$ref": "../common.schema.json#/$defs/u128"
+                },
+                "maxBuyInputMgc": {
+                  "$ref": "../common.schema.json#/$defs/balanceMgc"
+                },
+                "minReserveQty": {
+                  "$ref": "../common.schema.json#/$defs/u128"
+                },
+                "maxReserveQty": {
+                  "$ref": "../common.schema.json#/$defs/u128"
+                },
+                "minReserveMgc": {
+                  "$ref": "../common.schema.json#/$defs/balanceMgc"
+                },
+                "maxReserveMgc": {
+                  "$ref": "../common.schema.json#/$defs/balanceMgc"
+                }
+              },
+              "required": [
+                "swapQtyCap",
+                "maxBuyInputMgc",
+                "minReserveQty",
+                "maxReserveQty",
+                "minReserveMgc",
+                "maxReserveMgc"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "RAW",
+            "PART"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "feeMultiplier",
+        "feeDenominator",
+        "genesisImpactLimitBps",
+        "pools"
+      ],
+      "additionalProperties": false
+    },
+    "npc": {
+      "type": "object",
+      "properties": {
+        "initialRegimeWeights": {
+          "$ref": "../common.schema.json#/$defs/percentagesByRegime"
+        },
+        "transitionWeights": {
+          "type": "object",
+          "properties": {
+            "LOW": {
+              "$ref": "../common.schema.json#/$defs/percentagesByRegime"
+            },
+            "NORMAL": {
+              "$ref": "../common.schema.json#/$defs/percentagesByRegime"
+            },
+            "HIGH": {
+              "$ref": "../common.schema.json#/$defs/percentagesByRegime"
+            }
+          },
+          "required": [
+            "LOW",
+            "NORMAL",
+            "HIGH"
+          ],
+          "additionalProperties": false
+        },
+        "demand": {
+          "type": "object",
+          "properties": {
+            "LOW": {
+              "type": "object",
+              "properties": {
+                "minQty": {
+                  "$ref": "../common.schema.json#/$defs/u128"
+                },
+                "maxQty": {
+                  "$ref": "../common.schema.json#/$defs/u128"
+                }
+              },
+              "required": [
+                "minQty",
+                "maxQty"
+              ],
+              "additionalProperties": false
+            },
+            "NORMAL": {
+              "type": "object",
+              "properties": {
+                "minQty": {
+                  "$ref": "../common.schema.json#/$defs/u128"
+                },
+                "maxQty": {
+                  "$ref": "../common.schema.json#/$defs/u128"
+                }
+              },
+              "required": [
+                "minQty",
+                "maxQty"
+              ],
+              "additionalProperties": false
+            },
+            "HIGH": {
+              "type": "object",
+              "properties": {
+                "minQty": {
+                  "$ref": "../common.schema.json#/$defs/u128"
+                },
+                "maxQty": {
+                  "$ref": "../common.schema.json#/$defs/u128"
+                }
+              },
+              "required": [
+                "minQty",
+                "maxQty"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "LOW",
+            "NORMAL",
+            "HIGH"
+          ],
+          "additionalProperties": false
+        },
+        "retail": {
+          "type": "object",
+          "properties": {
+            "listing": {
+              "type": "object",
+              "properties": {
+                "STORE": {
+                  "$ref": "common.schema.json#/$defs/listing"
+                },
+                "ONLINE": {
+                  "$ref": "common.schema.json#/$defs/listing"
+                }
+              },
+              "required": [
+                "STORE",
+                "ONLINE"
+              ],
+              "additionalProperties": false
+            },
+            "storeLimitPerSeat": {
+              "$ref": "../common.schema.json#/$defs/positiveU32"
+            },
+            "storeConstructionMgc": {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            },
+            "storeUpkeepMgc": {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            },
+            "onlineSetupMgc": {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            },
+            "onlineFulfilmentMgc": {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            },
+            "physicalTravelLimit": {
+              "$ref": "../common.schema.json#/$defs/u32"
+            },
+            "town": {
+              "$ref": "common.schema.json#/$defs/townCandidates"
+            },
+            "customers": {
+              "type": "object",
+              "properties": {
+                "count": {
+                  "$ref": "../common.schema.json#/$defs/positiveU32"
+                },
+                "budgetWeight": {
+                  "type": "object",
+                  "properties": {
+                    "min": {
+                      "$ref": "../common.schema.json#/$defs/positiveU128"
+                    },
+                    "max": {
+                      "$ref": "../common.schema.json#/$defs/positiveU128"
+                    }
+                  },
+                  "required": [
+                    "min",
+                    "max"
+                  ],
+                  "additionalProperties": false
+                },
+                "baseWtpMgc": {
+                  "type": "object",
+                  "properties": {
+                    "min": {
+                      "$ref": "../common.schema.json#/$defs/balanceMgc"
+                    },
+                    "max": {
+                      "$ref": "../common.schema.json#/$defs/balanceMgc"
+                    }
+                  },
+                  "required": [
+                    "min",
+                    "max"
+                  ],
+                  "additionalProperties": false
+                },
+                "priceSensitivity": {
+                  "type": "object",
+                  "properties": {
+                    "min": {
+                      "$ref": "../common.schema.json#/$defs/positiveU128"
+                    },
+                    "max": {
+                      "$ref": "../common.schema.json#/$defs/positiveU128"
+                    }
+                  },
+                  "required": [
+                    "min",
+                    "max"
+                  ],
+                  "additionalProperties": false
+                },
+                "convenienceSensitivity": {
+                  "type": "object",
+                  "properties": {
+                    "min": {
+                      "$ref": "../common.schema.json#/$defs/positiveU128"
+                    },
+                    "max": {
+                      "$ref": "../common.schema.json#/$defs/positiveU128"
+                    }
+                  },
+                  "required": [
+                    "min",
+                    "max"
+                  ],
+                  "additionalProperties": false
+                },
+                "channelPreferenceWeights": {
+                  "type": "object",
+                  "properties": {
+                    "NEUTRAL": {
+                      "$ref": "../common.schema.json#/$defs/u128"
+                    },
+                    "STORE": {
+                      "$ref": "../common.schema.json#/$defs/u128"
+                    },
+                    "ONLINE": {
+                      "$ref": "../common.schema.json#/$defs/u128"
+                    }
+                  },
+                  "required": [
+                    "NEUTRAL",
+                    "STORE",
+                    "ONLINE"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "count",
+                "budgetWeight",
+                "baseWtpMgc",
+                "priceSensitivity",
+                "convenienceSensitivity",
+                "channelPreferenceWeights"
+              ],
+              "additionalProperties": false
+            },
+            "wtpDeltaMgc": {
+              "type": "object",
+              "properties": {
+                "LOW": {
+                  "$ref": "../common.schema.json#/$defs/i128"
+                },
+                "NORMAL": {
+                  "$ref": "../common.schema.json#/$defs/i128"
+                },
+                "HIGH": {
+                  "$ref": "../common.schema.json#/$defs/i128"
+                }
+              },
+              "required": [
+                "LOW",
+                "NORMAL",
+                "HIGH"
+              ],
+              "additionalProperties": false
+            },
+            "preferenceWeight": {
+              "$ref": "../common.schema.json#/$defs/u128"
+            },
+            "onlineInconvenience": {
+              "$ref": "../common.schema.json#/$defs/u32"
+            },
+            "acceptance": {
+              "type": "object",
+              "properties": {
+                "minStoreSoldShareBps": {
+                  "type": "string",
+                  "pattern": "^(?:0|[1-9][0-9]{0,3}|10000)(?![\\s\\S])"
+                },
+                "minOnlineSoldShareBps": {
+                  "type": "string",
+                  "pattern": "^(?:0|[1-9][0-9]{0,3}|10000)(?![\\s\\S])"
+                },
+                "minReachableResidentShareBps": {
+                  "type": "string",
+                  "pattern": "^(?:0|[1-9][0-9]{0,3}|10000)(?![\\s\\S])"
+                },
+                "maxTopSiteStoreShareBps": {
+                  "type": "string",
+                  "pattern": "^(?:0|[1-9][0-9]{0,3}|10000)(?![\\s\\S])"
+                },
+                "maxWalletBlockedDemandShareBps": {
+                  "type": "string",
+                  "pattern": "^(?:0|[1-9][0-9]{0,3}|10000)(?![\\s\\S])"
+                },
+                "minFillRateBps": {
+                  "type": "string",
+                  "pattern": "^(?:0|[1-9][0-9]{0,3}|10000)(?![\\s\\S])"
+                },
+                "minStoreContributionMgc": {
+                  "$ref": "../common.schema.json#/$defs/i128"
+                },
+                "minOnlineContributionMgc": {
+                  "$ref": "../common.schema.json#/$defs/i128"
+                }
+              },
+              "required": [
+                "minStoreSoldShareBps",
+                "minOnlineSoldShareBps",
+                "minReachableResidentShareBps",
+                "maxTopSiteStoreShareBps",
+                "maxWalletBlockedDemandShareBps",
+                "minFillRateBps",
+                "minStoreContributionMgc",
+                "minOnlineContributionMgc"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "listing",
+            "storeLimitPerSeat",
+            "storeConstructionMgc",
+            "storeUpkeepMgc",
+            "onlineSetupMgc",
+            "onlineFulfilmentMgc",
+            "physicalTravelLimit",
+            "town",
+            "customers",
+            "wtpDeltaMgc",
+            "preferenceWeight",
+            "onlineInconvenience"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "initialRegimeWeights",
+        "transitionWeights",
+        "demand",
+        "retail"
+      ],
+      "additionalProperties": false
+    },
+    "shock": {
+      "type": "object",
+      "properties": {
+        "occurrencePct": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,1}|100)(?![\\s\\S])"
+        },
+        "drainPct": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,1}|100)(?![\\s\\S])"
+        },
+        "minMagnitudePct": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,1}|100)(?![\\s\\S])"
+        },
+        "maxMagnitudePct": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,1}|100)(?![\\s\\S])"
+        },
+        "minDrainReserveQty": {
+          "$ref": "../common.schema.json#/$defs/u128"
+        }
+      },
+      "required": [
+        "occurrencePct",
+        "drainPct",
+        "minMagnitudePct",
+        "maxMagnitudePct",
+        "minDrainReserveQty"
+      ],
+      "additionalProperties": false
+    },
+    "forecastEnabled": {
+      "type": "boolean"
+    },
+    "forecast": {
+      "type": "object",
+      "properties": {
+        "feeMgc": {
+          "$ref": "../common.schema.json#/$defs/balanceMgc"
+        },
+        "accuracyPct": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,1}|100)(?![\\s\\S])"
+        },
+        "projectionTurns": {
+          "type": "string",
+          "const": "3"
+        }
+      },
+      "required": [
+        "feeMgc",
+        "accuracyPct",
+        "projectionTurns"
+      ],
+      "additionalProperties": false
+    },
+    "actionFeeMgc": {
+      "type": "string",
+      "const": "1000"
+    },
+    "attemptBudgets": {
+      "type": "object",
+      "properties": {
+        "Constrained": {
+          "$ref": "../common.schema.json#/$defs/positiveU128"
+        },
+        "Standard": {
+          "$ref": "../common.schema.json#/$defs/positiveU128"
+        },
+        "Expanded": {
+          "$ref": "../common.schema.json#/$defs/positiveU128"
+        }
+      },
+      "required": [
+        "Constrained",
+        "Standard",
+        "Expanded"
+      ],
+      "additionalProperties": false
+    },
+    "turnCaps": {
+      "$ref": "../common.schema.json#/$defs/turnCaps"
+    },
+    "runtime": {
+      "$ref": "runtime-configuration.schema.json"
+    },
+    "tournament": {
+      "type": "object",
+      "properties": {
+        "exhibitionMinParticipants": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]|429496729[0-4]|4294967295)(?![\\s\\S])"
+        },
+        "confirmDepth": {
+          "$ref": "../common.schema.json#/$defs/blockCount"
+        },
+        "challengeWindow": {
+          "$ref": "../common.schema.json#/$defs/durationSeconds"
+        }
+      },
+      "required": [
+        "exhibitionMinParticipants"
+      ],
+      "additionalProperties": false
+    },
+    "priority": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "const": "SCENARIO_SEEDED_V1"
+        },
+        "streamId": {
+          "type": "string",
+          "const": "19"
+        },
+        "turn": {
+          "type": "string",
+          "const": "0"
+        }
+      },
+      "required": [
+        "rule",
+        "streamId",
+        "turn"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "match",
+    "genesis",
+    "production",
+    "holdingMgc",
+    "salvageMgc",
+    "amm",
+    "npc",
+    "shock",
+    "forecastEnabled",
+    "forecast",
+    "actionFeeMgc",
+    "attemptBudgets",
+    "turnCaps",
+    "runtime",
+    "tournament",
+    "priority"
+  ],
+  "additionalProperties": false
+}

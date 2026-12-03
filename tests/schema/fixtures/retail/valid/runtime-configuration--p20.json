@@ -1,0 +1,1 @@
+{"byteLimits":{"maxMatchBytes":"1048576","maxMessageBytes":"4678","maxTurnBytes":"16384"},"initTimeoutMs":"10000","matchCpuMs":"120000","memoryBytes":"268435456","messageTimeoutMs":"1000","schemaVersion":"0.9","turnTimeoutMs":"2000"}

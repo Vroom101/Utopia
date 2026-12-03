@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/retail/evidence-manifest.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/retailVersion"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "$ref": "../common.schema.json#/$defs/bundlePath"
+          },
+          "sha256": {
+            "$ref": "../common.schema.json#/$defs/digest"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "$comment": "Register every native-build-provenance.json sidecar here using its bundle-relative path and raw SHA-256. Multiple builds can use separate directories. Resolve and validate those entries against native-build-provenance.schema.json. See docs/adr/0002-native-runtime-trace-verification.md."
+    },
+    "externalReferences": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.schema.json#/$defs/externalEvidenceReference"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "files"
+  ],
+  "additionalProperties": false
+}

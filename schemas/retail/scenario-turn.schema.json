@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/retail/scenario-turn.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/retailVersion"
+    },
+    "scenarioSeed": {
+      "$ref": "../common.schema.json#/$defs/digest"
+    },
+    "rulesetSha256": {
+      "$ref": "../common.schema.json#/$defs/digest"
+    },
+    "turn": {
+      "$ref": "../common.schema.json#/$defs/turn"
+    },
+    "regime": {
+      "$ref": "../common.schema.json#/$defs/regime"
+    },
+    "retailDemandQty": {
+      "$ref": "../common.schema.json#/$defs/u128"
+    },
+    "allocations": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/demandAllocation"
+      },
+      "minItems": 1
+    },
+    "rawShock": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "direction": {
+              "$ref": "../common.schema.json#/$defs/shockDirection"
+            },
+            "magnitudePercent": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])(?![\\s\\S])"
+            }
+          },
+          "required": [
+            "direction",
+            "magnitudePercent"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "forecastSignal": {
+      "$ref": "../common.schema.json#/$defs/regime"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "scenarioSeed",
+    "rulesetSha256",
+    "turn",
+    "regime",
+    "retailDemandQty",
+    "allocations",
+    "rawShock",
+    "forecastSignal"
+  ],
+  "additionalProperties": false
+}

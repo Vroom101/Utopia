@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/retail/scenario-genesis.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/retailVersion"
+    },
+    "scenarioSeed": {
+      "$ref": "../common.schema.json#/$defs/digest"
+    },
+    "rulesetSha256": {
+      "$ref": "../common.schema.json#/$defs/digest"
+    },
+    "priorityBaseSeat": {
+      "$ref": "../common.schema.json#/$defs/seat"
+    },
+    "town": {
+      "$ref": "common.schema.json#/$defs/town"
+    },
+    "customers": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/customer"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "scenarioSeed",
+    "rulesetSha256",
+    "priorityBaseSeat",
+    "town",
+    "customers"
+  ],
+  "additionalProperties": false
+}

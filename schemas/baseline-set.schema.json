@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/baseline-set.schema.json",
+  "$comment": "The verifier checks Baseline IDs and Artifact digests for uniqueness and ordering against RULESET.md section 13. baselineSetSha256 uses AGENTCAPITAL_BASELINE_SET_V1, one zero byte, then RFC 8785 bytes of the entire object. The five ranked-stage Baselines must have distinct artifactSha256 values. The codec and verifier reject duplicate Artifact digests with DUPLICATE_BASELINE_ARTIFACT.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "baselines": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/baselineEntrant"
+      },
+      "minItems": 1,
+      "maxItems": 5,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "baselines"
+  ],
+  "additionalProperties": false
+}

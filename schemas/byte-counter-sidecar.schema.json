@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/byte-counter-sidecar.schema.json",
+  "$comment": "SPEC-GAP: One row per Agent frame in Match collection order, including malformed and over-limit frames. beforeInput is a cursor into agent-inputs.json. rawPayloadHex represents raw bytes without framing. Valid frames increment counters even if later rejected by the engine. Fatal frame gate failures leave accepted counters unchanged. Check lengths, order, cursors, arithmetic, precedence and message correspondence during verification.",
+  "$defs": {
+    "counters": {
+      "type": "object",
+      "properties": {
+        "turnMessages": {
+          "$ref": "common.schema.json#/$defs/u32"
+        },
+        "turnBytes": {
+          "$ref": "common.schema.json#/$defs/u32"
+        },
+        "matchBytes": {
+          "$ref": "common.schema.json#/$defs/u32"
+        }
+      },
+      "required": [
+        "turnMessages",
+        "turnBytes",
+        "matchBytes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "turn": {
+            "$ref": "common.schema.json#/$defs/turn"
+          },
+          "seatId": {
+            "$ref": "common.schema.json#/$defs/seat"
+          },
+          "beforeInput": {
+            "$ref": "common.schema.json#/$defs/u32"
+          },
+          "rawPayloadHex": {
+            "type": "string",
+            "pattern": "^(?:[0-9a-f]{2})*(?![\\s\\S])"
+          },
+          "countersBefore": {
+            "$ref": "#/$defs/counters"
+          },
+          "countersAfter": {
+            "$ref": "#/$defs/counters"
+          },
+          "failure": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "MESSAGE_LIMIT",
+                  "BYTE_LIMIT",
+                  "MALFORMED"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "turn",
+          "seatId",
+          "beforeInput",
+          "rawPayloadHex",
+          "countersBefore",
+          "countersAfter",
+          "failure"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "frames"
+  ],
+  "additionalProperties": false
+}

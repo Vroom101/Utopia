@@ -1,0 +1,320 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/game-state.schema.json",
+  "$comment": "SPEC-GAP: VERIFICATION_MODEL.md §5 defines committed state categories. Seat order is implicit by array index. Pending facilities are counts activated at the next START; reservations and in-progress turn inputs are explicit. Transition, supply, and cross-field checks belong to engine and verifier.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "turn": {
+      "$ref": "common.schema.json#/$defs/stateTurn"
+    },
+    "tierId": {
+      "$ref": "common.schema.json#/$defs/tier"
+    },
+    "priorityBaseSeat": {
+      "$ref": "common.schema.json#/$defs/seat"
+    },
+    "expectedSupplyMgc": {
+      "$ref": "common.schema.json#/$defs/u128"
+    },
+    "pools": {
+      "$ref": "common.schema.json#/$defs/pools"
+    },
+    "npcTreasuryMgc": {
+      "$ref": "common.schema.json#/$defs/balanceMgc"
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "GENESIS",
+        "START",
+        "SNAPSHOT",
+        "INFORMATION",
+        "ACTION_COLLECTION",
+        "ACTION_RESOLUTION",
+        "GOODS_CLEARING",
+        "MANDATORY_CHARGES",
+        "RECORD"
+      ]
+    },
+    "seats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "common.schema.json#/$defs/status"
+          },
+          "cashMgc": {
+            "$ref": "common.schema.json#/$defs/balanceMgc"
+          },
+          "inventory": {
+            "$ref": "common.schema.json#/$defs/inventories"
+          },
+          "activeFacilities": {
+            "$ref": "common.schema.json#/$defs/facilityCounts"
+          },
+          "pendingFacilities": {
+            "$ref": "common.schema.json#/$defs/facilityCounts"
+          },
+          "jobs": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/job"
+            }
+          },
+          "attemptsUsed": {
+            "$ref": "common.schema.json#/$defs/u128"
+          },
+          "protocolViolations": {
+            "type": "string",
+            "pattern": "^(?:0|[1-2]|3)(?![\\s\\S])"
+          },
+          "turnCounters": {
+            "type": "object",
+            "properties": {
+              "capacityUsed": {
+                "$ref": "common.schema.json#/$defs/roleQuantities"
+              },
+              "economicIntents": {
+                "type": "string",
+                "pattern": "^(?:0|[1-2]|3)(?![\\s\\S])"
+              },
+              "infoRequests": {
+                "type": "string",
+                "pattern": "^(?:0|1)(?![\\s\\S])"
+              },
+              "agentMessages": {
+                "type": "string",
+                "pattern": "^(?:0|[1-7]|8)(?![\\s\\S])"
+              },
+              "agentBytes": {
+                "$ref": "common.schema.json#/$defs/u32"
+              }
+            },
+            "required": [
+              "capacityUsed",
+              "economicIntents",
+              "infoRequests",
+              "agentMessages",
+              "agentBytes"
+            ],
+            "additionalProperties": false
+          },
+          "matchAgentBytes": {
+            "$ref": "common.schema.json#/$defs/u32"
+          },
+          "pendingIntents": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/intent"
+            },
+            "minItems": 0,
+            "maxItems": 3
+          },
+          "waitReceived": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "cashMgc",
+          "inventory",
+          "activeFacilities",
+          "pendingFacilities",
+          "jobs",
+          "attemptsUsed",
+          "protocolViolations",
+          "turnCounters",
+          "matchAgentBytes",
+          "pendingIntents",
+          "waitReceived"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "sinks": {
+      "type": "object",
+      "properties": {
+        "FEE": {
+          "$ref": "common.schema.json#/$defs/balanceMgc"
+        },
+        "FACILITY": {
+          "$ref": "common.schema.json#/$defs/balanceMgc"
+        },
+        "RECIPE": {
+          "$ref": "common.schema.json#/$defs/balanceMgc"
+        },
+        "SEIZURE": {
+          "$ref": "common.schema.json#/$defs/balanceMgc"
+        }
+      },
+      "required": [
+        "FEE",
+        "FACILITY",
+        "RECIPE",
+        "SEIZURE"
+      ],
+      "additionalProperties": false
+    },
+    "regime": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/regime"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "demand": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "qty": {
+              "$ref": "common.schema.json#/$defs/u128"
+            },
+            "capMgc": {
+              "$ref": "common.schema.json#/$defs/balanceMgc"
+            }
+          },
+          "required": [
+            "qty",
+            "capMgc"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reservations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "seat": {
+            "$ref": "common.schema.json#/$defs/seat"
+          },
+          "intentIndex": {
+            "$ref": "common.schema.json#/$defs/u32"
+          },
+          "qty": {
+            "$ref": "common.schema.json#/$defs/inventoryQty"
+          },
+          "askMgc": {
+            "$ref": "common.schema.json#/$defs/balanceMgc"
+          }
+        },
+        "required": [
+          "seat",
+          "intentIndex",
+          "qty",
+          "askMgc"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "shockNotices": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/notice"
+      },
+      "minItems": 0,
+      "maxItems": 1
+    },
+    "previousNpcResult": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/npcPublicResult"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nextJobId": {
+      "$comment": "Match-wide next job ID, initialized to 1 and committed by the full-state digest. Assign IDs during Action resolution in cyclic Seat priority, then Action submission order. Only successfully created jobs consume IDs. Never reuse an ID or reset the counter within a Match. Complete jobs in ascending Seat order, then ascending job ID.",
+      "$ref": "common.schema.json#/$defs/u64",
+      "not": {
+        "const": "0"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "turn",
+    "tierId",
+    "priorityBaseSeat",
+    "expectedSupplyMgc",
+    "pools",
+    "npcTreasuryMgc",
+    "phase",
+    "seats",
+    "sinks",
+    "regime",
+    "demand",
+    "reservations",
+    "shockNotices",
+    "previousNpcResult",
+    "nextJobId"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "turn": {
+            "type": "string",
+            "const": "0"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "phase": {
+            "type": "string",
+            "const": "GENESIS"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "phase": {
+            "type": "string",
+            "enum": [
+              "START",
+              "SNAPSHOT",
+              "INFORMATION",
+              "ACTION_COLLECTION",
+              "ACTION_RESOLUTION",
+              "GOODS_CLEARING",
+              "MANDATORY_CHARGES",
+              "RECORD"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "if": {
+    "properties": {
+      "phase": {
+        "const": "GENESIS"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "nextJobId": {
+        "const": "1"
+      }
+    }
+  }
+}

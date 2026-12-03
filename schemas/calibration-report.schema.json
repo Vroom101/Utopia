@@ -1,0 +1,759 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/calibration-report.schema.json",
+  "$comment": "SPEC-GAP: CALIBRATION_SPECIFICATION.md §§2,9 list report contents. Use ABI identifiers for suites and tiers, exact ratios for returns and rates, and typed observations. Empty measurements and absent seed-set digests can represent an incomplete run. SPEC-GAP: Treat CALIBRATION_PASSED and CALIBRATION_FAILED as completed reports. Use the existing suite stage IDs 2 (development) and 3 (held-out) as calibrationSuiteId, and the literal gate name \"forecast value\" for the paired test. An INCOMPLETE, PASSED or FAILED forecast value gate denotes a started test. The verifier checks that named suite epochs and seed-set digests agree with the corresponding legacy fields when present, and that the referenced files cover the reported indices.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "rulesetSha256": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "devEpoch": {
+      "$ref": "common.schema.json#/$defs/u32"
+    },
+    "heldoutEpoch": {
+      "$ref": "common.schema.json#/$defs/u32"
+    },
+    "devSeedSetSha256": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "heldoutSeedSetSha256": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "parameterChanges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "parameter": {
+            "type": "string",
+            "minLength": 1
+          },
+          "before": {
+            "oneOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "$ref": "common.schema.json#/$defs/i128"
+              }
+            ]
+          },
+          "after": {
+            "oneOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "$ref": "common.schema.json#/$defs/i128"
+              }
+            ]
+          }
+        },
+        "required": [
+          "parameter",
+          "before",
+          "after"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "baselineArtifactSha256": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/digest"
+      },
+      "uniqueItems": true
+    },
+    "runtimeConfiguration": {
+      "$ref": "common.schema.json#/$defs/runtimeConfiguration"
+    },
+    "suites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "string",
+            "enum": [
+              "2",
+              "3"
+            ]
+          },
+          "scenarioIndices": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/u32"
+            },
+            "uniqueItems": true
+          },
+          "tierIds": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/tier"
+            },
+            "minItems": 0,
+            "maxItems": 3,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "stage",
+          "scenarioIndices",
+          "tierIds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "perMatchReturns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "string",
+            "enum": [
+              "2",
+              "3"
+            ]
+          },
+          "tierId": {
+            "$ref": "common.schema.json#/$defs/tier"
+          },
+          "artifactSha256": {
+            "$ref": "common.schema.json#/$defs/digest"
+          },
+          "scenarioIndex": {
+            "$ref": "common.schema.json#/$defs/u32"
+          },
+          "matchIndex": {
+            "$ref": "common.schema.json#/$defs/u32"
+          },
+          "seat": {
+            "$ref": "common.schema.json#/$defs/seat"
+          },
+          "profitMgc": {
+            "$ref": "common.schema.json#/$defs/i128"
+          },
+          "return": {
+            "type": "object",
+            "properties": {
+              "numerator": {
+                "$ref": "common.schema.json#/$defs/i128"
+              },
+              "denominator": {
+                "$ref": "common.schema.json#/$defs/positiveU128"
+              }
+            },
+            "required": [
+              "numerator",
+              "denominator"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "stage",
+          "tierId",
+          "artifactSha256",
+          "scenarioIndex",
+          "matchIndex",
+          "seat",
+          "profitMgc",
+          "return"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "meanReturnByTier": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "string",
+            "enum": [
+              "2",
+              "3"
+            ]
+          },
+          "tierId": {
+            "$ref": "common.schema.json#/$defs/tier"
+          },
+          "artifactSha256": {
+            "$ref": "common.schema.json#/$defs/digest"
+          },
+          "meanReturn": {
+            "type": "object",
+            "properties": {
+              "numerator": {
+                "$ref": "common.schema.json#/$defs/i128"
+              },
+              "denominator": {
+                "$ref": "common.schema.json#/$defs/positiveU128"
+              }
+            },
+            "required": [
+              "numerator",
+              "denominator"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "stage",
+          "tierId",
+          "artifactSha256",
+          "meanReturn"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "firstPlaceCredit": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "string",
+            "enum": [
+              "2",
+              "3"
+            ]
+          },
+          "tierId": {
+            "$ref": "common.schema.json#/$defs/tier"
+          },
+          "artifactSha256": {
+            "$ref": "common.schema.json#/$defs/digest"
+          },
+          "credit": {
+            "$ref": "common.schema.json#/$defs/u128"
+          },
+          "matchCount": {
+            "$ref": "common.schema.json#/$defs/u32"
+          }
+        },
+        "required": [
+          "stage",
+          "tierId",
+          "artifactSha256",
+          "credit",
+          "matchCount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "bankruptcyRate": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "string",
+            "enum": [
+              "2",
+              "3"
+            ]
+          },
+          "tierId": {
+            "$ref": "common.schema.json#/$defs/tier"
+          },
+          "artifactSha256": {
+            "$ref": "common.schema.json#/$defs/digest"
+          },
+          "rate": {
+            "type": "object",
+            "properties": {
+              "numerator": {
+                "$ref": "common.schema.json#/$defs/i128"
+              },
+              "denominator": {
+                "$ref": "common.schema.json#/$defs/positiveU128"
+              }
+            },
+            "required": [
+              "numerator",
+              "denominator"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "stage",
+          "tierId",
+          "artifactSha256",
+          "rate"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "toolUsage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "string",
+            "enum": [
+              "2",
+              "3"
+            ]
+          },
+          "tierId": {
+            "$ref": "common.schema.json#/$defs/tier"
+          },
+          "artifactSha256": {
+            "$ref": "common.schema.json#/$defs/digest"
+          },
+          "attempts": {
+            "$ref": "common.schema.json#/$defs/u128"
+          },
+          "matchCount": {
+            "$ref": "common.schema.json#/$defs/u32"
+          }
+        },
+        "required": [
+          "stage",
+          "tierId",
+          "artifactSha256",
+          "attempts",
+          "matchCount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "seatBiasMeasurements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "string",
+            "enum": [
+              "2",
+              "3"
+            ]
+          },
+          "tierId": {
+            "$ref": "common.schema.json#/$defs/tier"
+          },
+          "artifactSha256": {
+            "$ref": "common.schema.json#/$defs/digest"
+          },
+          "seat": {
+            "$ref": "common.schema.json#/$defs/seat"
+          },
+          "deviationMgc": {
+            "type": "object",
+            "properties": {
+              "numerator": {
+                "$ref": "common.schema.json#/$defs/i128"
+              },
+              "denominator": {
+                "$ref": "common.schema.json#/$defs/positiveU128"
+              }
+            },
+            "required": [
+              "numerator",
+              "denominator"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "stage",
+          "tierId",
+          "artifactSha256",
+          "seat",
+          "deviationMgc"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "treasuryDepletion": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "string",
+            "enum": [
+              "2",
+              "3"
+            ]
+          },
+          "scenarioIndex": {
+            "$ref": "common.schema.json#/$defs/u32"
+          },
+          "tierId": {
+            "$ref": "common.schema.json#/$defs/tier"
+          },
+          "matchIndex": {
+            "$ref": "common.schema.json#/$defs/u32"
+          },
+          "terminalTreasuryMgc": {
+            "$ref": "common.schema.json#/$defs/balanceMgc"
+          },
+          "depletedOnTurn": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/turn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "stage",
+          "scenarioIndex",
+          "tierId",
+          "matchIndex",
+          "terminalTreasuryMgc",
+          "depletedOnTurn"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "invariantViolations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "string",
+            "enum": [
+              "2",
+              "3"
+            ]
+          },
+          "matchIndex": {
+            "$ref": "common.schema.json#/$defs/u32"
+          },
+          "turn": {
+            "$ref": "common.schema.json#/$defs/stateTurn"
+          },
+          "check": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "stage",
+          "matchIndex",
+          "turn",
+          "check"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "tuningHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "iteration": {
+            "type": "string",
+            "pattern": "^(?:[1-5]|6)(?![\\s\\S])"
+          },
+          "rulesetSha256": {
+            "$ref": "common.schema.json#/$defs/digest"
+          },
+          "justification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "iteration",
+          "rulesetSha256",
+          "justification"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 6
+    },
+    "heldoutRunCount": {
+      "$ref": "common.schema.json#/$defs/u32"
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASSED",
+              "FAILED",
+              "INCOMPLETE",
+              "NOT_RUN"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "overallResult": {
+      "type": "string",
+      "enum": [
+        "CALIBRATION_PASSED",
+        "CALIBRATION_FAILED",
+        "CALIBRATION_INCOMPLETE",
+        "NOT_CALIBRATED"
+      ]
+    },
+    "seedSetSha256": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "calibrationSuiteId": {
+            "type": "string",
+            "enum": [
+              "2",
+              "3"
+            ]
+          },
+          "calibrationEpoch": {
+            "$ref": "common.schema.json#/$defs/u32"
+          },
+          "seedSetSha256": {
+            "$ref": "common.schema.json#/$defs/digest"
+          }
+        },
+        "required": [
+          "calibrationSuiteId",
+          "calibrationEpoch",
+          "seedSetSha256"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 2,
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "calibrationSuiteId": {
+                "const": "2"
+              }
+            },
+            "required": [
+              "calibrationSuiteId"
+            ]
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "calibrationSuiteId": {
+                "const": "3"
+              }
+            },
+            "required": [
+              "calibrationSuiteId"
+            ]
+          },
+          "minContains": 0,
+          "maxContains": 1
+        }
+      ]
+    },
+    "calibrationBaselines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "baselineId": {
+            "type": "string",
+            "enum": [
+              "IDLE",
+              "ADAPTIVE_F"
+            ]
+          },
+          "artifactSha256": {
+            "$ref": "common.schema.json#/$defs/digest"
+          }
+        },
+        "required": [
+          "baselineId",
+          "artifactSha256"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 2,
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "baselineId": {
+                "const": "IDLE"
+              }
+            },
+            "required": [
+              "baselineId"
+            ]
+          },
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "baselineId": {
+                "const": "ADAPTIVE_F"
+              }
+            },
+            "required": [
+              "baselineId"
+            ]
+          },
+          "minContains": 0,
+          "maxContains": 1
+        }
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "rulesetSha256",
+    "devEpoch",
+    "heldoutEpoch",
+    "parameterChanges",
+    "baselineArtifactSha256",
+    "runtimeConfiguration",
+    "suites",
+    "perMatchReturns",
+    "meanReturnByTier",
+    "firstPlaceCredit",
+    "bankruptcyRate",
+    "toolUsage",
+    "seatBiasMeasurements",
+    "treasuryDepletion",
+    "invariantViolations",
+    "tuningHistory",
+    "heldoutRunCount",
+    "gates",
+    "overallResult",
+    "calibrationBaselines"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "overallResult": {
+            "enum": [
+              "CALIBRATION_PASSED",
+              "CALIBRATION_FAILED"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "seedSetSha256"
+        ],
+        "properties": {
+          "seedSetSha256": {
+            "type": "array",
+            "allOf": [
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "calibrationSuiteId": {
+                      "const": "2"
+                    }
+                  },
+                  "required": [
+                    "calibrationSuiteId"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "calibrationSuiteId": {
+                      "const": "3"
+                    }
+                  },
+                  "required": [
+                    "calibrationSuiteId"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "gates": {
+            "type": "array",
+            "contains": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "const": "forecast value"
+                },
+                "status": {
+                  "enum": [
+                    "INCOMPLETE",
+                    "PASSED",
+                    "FAILED"
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "status"
+              ]
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "calibrationBaselines": {
+            "type": "array",
+            "contains": {
+              "type": "object",
+              "properties": {
+                "baselineId": {
+                  "const": "ADAPTIVE_F"
+                }
+              },
+              "required": [
+                "baselineId"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/retail/agent-inputs.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/retailVersion"
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "seatId": {
+            "$ref": "../common.schema.json#/$defs/seat"
+          },
+          "message": {
+            "$ref": "runtime-message.schema.json#/$defs/agentMessage"
+          }
+        },
+        "required": [
+          "seatId",
+          "message"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "inputs"
+  ],
+  "additionalProperties": false
+}

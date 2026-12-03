@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/native-build-provenance.schema.json",
+  "$comment": "See docs/adr/0002-native-runtime-trace-verification.md. sourceArtifactSha256 hashes the canonical Artifact archive, executableSha256 hashes executable bytes for SUCCEEDED builds, and cargoLockSha256 hashes exact Cargo.lock bytes. These are raw SHA-256 digests. sourceManifestSha256 is an opaque external reference with the SOURCE_MANIFEST semantics in common.schema.json. runtimeConfigurationSha256 uses the Runtime Configuration domain. The Evidence Manifest lists this sidecar as native-build-provenance.json. Record relevant flags and only declared non-secret environment variables, with no absolute machine paths. A FAILED build cannot qualify as a runnable approved Submission. The Wave 1 verifier must reject every Submission whose provenance is FAILED with FAILED_BUILD_SUBMISSION. Provenance records build facts without establishing that the executable produced the recorded Actions, that compilation is reproducible, or that isolation or execution verification held.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "sourceArtifactSha256": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "sourceManifestSha256": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "executableSha256": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "cargoLockSha256": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "compilerVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "compilationTarget": {
+      "type": "string",
+      "minLength": 1
+    },
+    "buildProfile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "compilerFlags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "runtimeConfigurationSha256": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "entrypoint": {
+      "$ref": "common.schema.json#/$defs/bundlePath"
+    },
+    "buildOutcome": {
+      "type": "string",
+      "enum": [
+        "SUCCEEDED",
+        "FAILED"
+      ]
+    },
+    "failureReason": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "COMPILE_ERROR",
+            "DEPENDENCY_RESOLUTION_ERROR",
+            "TIMEOUT",
+            "RESOURCE_LIMIT",
+            "ENTRYPOINT_MISSING",
+            "OTHER"
+          ]
+        },
+        "detail": {
+          "$comment": "SPEC-GAP: Interpret short as at most 256 characters. Use a redacted summary with no absolute paths or secrets. The pattern screens conventional absolute path syntax. Secret removal requires checking the content.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^(?![\\s\\S]*(?:[A-Za-z]:[/\\\\]|(?:^|[\\s=:,;'\"(])[/\\\\]))[^\\u0000]*(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "code",
+        "detail"
+      ],
+      "additionalProperties": false
+    },
+    "buildLogSha256": {
+      "$ref": "common.schema.json#/$defs/digest",
+      "$comment": "Raw SHA-256 of the exact build log bytes."
+    },
+    "declaredBuildEnvironment": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^(?![\\s\\S]*(?:[sS][eE][cC][rR][eE][tT]|[tT][oO][kK][eE][nN]|[pP][aA][sS][sS][wW][oO][rR][dD]|[pP][aA][sS][sS][wW][dD]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[aA][pP][iI]_?[kK][eE][yY]|[pP][rR][iI][vV][aA][tT][eE]_?[kK][eE][yY]|[aA][cC][cC][eE][sS][sS]_?[kK][eE][yY]|[aA][uU][tT][hH]_?[kK][eE][yY]))[A-Za-z_][A-Za-z0-9_]*(?![\\s\\S])"
+          },
+          "value": {
+            "type": "string",
+            "pattern": "^(?![\\s\\S]*(?:[A-Za-z]:[/\\\\]|(?:^|[\\s=:,;'\"(])[/\\\\]))[^\\u0000]*(?![\\s\\S])"
+          }
+        },
+        "required": [
+          "name",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "sourceArtifactSha256",
+    "sourceManifestSha256",
+    "cargoLockSha256",
+    "compilerVersion",
+    "compilationTarget",
+    "buildProfile",
+    "compilerFlags",
+    "runtimeConfigurationSha256",
+    "entrypoint",
+    "buildOutcome",
+    "declaredBuildEnvironment"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "buildOutcome": {
+        "const": "SUCCEEDED"
+      }
+    },
+    "required": [
+      "buildOutcome"
+    ]
+  },
+  "then": {
+    "properties": {
+      "executableSha256": true
+    },
+    "required": [
+      "executableSha256"
+    ]
+  },
+  "else": {
+    "properties": {
+      "failureReason": true
+    },
+    "required": [
+      "failureReason"
+    ],
+    "not": {
+      "properties": {
+        "executableSha256": true
+      },
+      "required": [
+        "executableSha256"
+      ]
+    }
+  }
+}

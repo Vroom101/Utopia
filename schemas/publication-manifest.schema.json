@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/publication-manifest.schema.json",
+  "$comment": "SPEC-GAP: External publication data records independently supplied commitments. Store outside the evidence it anchors. Qualification evidence is committed as a separate snapshot.",
+  "$defs": {
+    "qualificationCommitment": {
+      "type": "object",
+      "properties": {
+        "qualificationResultSha256": {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        "finalRosterKeccak256": {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        "finalMatrixSha256": {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        "evidenceManifestSha256": {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        "blockNumber": {
+          "$ref": "common.schema.json#/$defs/blockHeight"
+        },
+        "committedAt": {
+          "$ref": "common.schema.json#/$defs/unixSeconds"
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "qualificationResultSha256",
+        "finalRosterKeccak256",
+        "finalMatrixSha256",
+        "evidenceManifestSha256",
+        "blockNumber",
+        "committedAt",
+        "uri"
+      ],
+      "additionalProperties": false
+    },
+    "resultsCommitment": {
+      "type": "object",
+      "properties": {
+        "resultManifestSha256": {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        "evidenceManifestSha256": {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        "blockNumber": {
+          "$ref": "common.schema.json#/$defs/blockHeight"
+        },
+        "committedAt": {
+          "$ref": "common.schema.json#/$defs/unixSeconds"
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "resultManifestSha256",
+        "evidenceManifestSha256",
+        "blockNumber",
+        "committedAt",
+        "uri"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "seasonId": {
+      "$ref": "common.schema.json#/$defs/u64"
+    },
+    "qualificationCommitment": {
+      "anyOf": [
+        {
+          "$ref": "publication-manifest.schema.json#/$defs/qualificationCommitment"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "resultsCommitment": {
+      "anyOf": [
+        {
+          "$ref": "publication-manifest.schema.json#/$defs/resultsCommitment"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "seasonId",
+    "qualificationCommitment",
+    "resultsCommitment"
+  ],
+  "additionalProperties": false
+}

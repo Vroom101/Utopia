@@ -1,0 +1,1453 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/event.schema.json",
+  "$comment": "SPEC-GAP: §7 lists event names and selected payload fields. Use sequence starting at 1, numbered Turns, and a closed payload for each catalogue entry; unlisted payloads follow the associated transition in RULESET.md. Event chain hashes are separate from the hashed event.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "MATCH_START"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "type": "string",
+          "const": "1"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "genesisStateSha256": {
+              "$ref": "common.schema.json#/$defs/digest"
+            }
+          },
+          "required": [
+            "genesisStateSha256"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "FACILITY_ACTIVATED"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "seat": {
+              "$ref": "common.schema.json#/$defs/seat"
+            },
+            "role": {
+              "$ref": "common.schema.json#/$defs/role"
+            }
+          },
+          "required": [
+            "seat",
+            "role"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "JOB_COMPLETED"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "job": {
+              "$ref": "common.schema.json#/$defs/job"
+            }
+          },
+          "required": [
+            "job"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "SHOCK_APPLIED"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "direction": {
+              "type": "string",
+              "enum": [
+                "DRAIN",
+                "INJECT"
+              ]
+            },
+            "requestedQty": {
+              "$ref": "common.schema.json#/$defs/u128"
+            },
+            "realizedQty": {
+              "$ref": "common.schema.json#/$defs/u128"
+            },
+            "previousReserveQty": {
+              "$ref": "common.schema.json#/$defs/u128"
+            },
+            "newReserveQty": {
+              "$ref": "common.schema.json#/$defs/u128"
+            }
+          },
+          "required": [
+            "direction",
+            "requestedQty",
+            "realizedQty",
+            "previousReserveQty",
+            "newReserveQty"
+          ],
+          "additionalProperties": false,
+          "$comment": "Draw direction with bounded uniform n = 2 (0 = DRAIN, 1 = INJECT). Record the requested quantity separately from the realized change in RAW reserves. Resource shocks create or destroy no GC. The event uses uppercase direction tokens. Runtime observation notices retain their existing lowercase wire tokens."
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "REGIME_UPDATED"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "regime": {
+              "$ref": "common.schema.json#/$defs/regime"
+            }
+          },
+          "required": [
+            "regime"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "DEMAND_DRAWN"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "qty": {
+              "$ref": "common.schema.json#/$defs/u128"
+            },
+            "capMgc": {
+              "$ref": "common.schema.json#/$defs/balanceMgc"
+            }
+          },
+          "required": [
+            "qty",
+            "capMgc"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "OBSERVATION_ISSUED"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "seat": {
+              "$ref": "common.schema.json#/$defs/seat"
+            },
+            "observationSha256": {
+              "$ref": "common.schema.json#/$defs/digest"
+            }
+          },
+          "required": [
+            "seat",
+            "observationSha256"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "INFO_REQUESTED"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "seat": {
+              "$ref": "common.schema.json#/$defs/seat"
+            },
+            "tool": {
+              "type": "string",
+              "const": "forecast"
+            }
+          },
+          "required": [
+            "seat",
+            "tool"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "INFO_RESPONDED"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "seat": {
+              "$ref": "common.schema.json#/$defs/seat"
+            },
+            "tool": {
+              "type": "string",
+              "const": "forecast"
+            },
+            "result": {
+              "$ref": "runtime-message.schema.json#/$defs/forecastResult"
+            },
+            "attemptsUsed": {
+              "$ref": "common.schema.json#/$defs/u128"
+            },
+            "attemptsRemaining": {
+              "$ref": "common.schema.json#/$defs/u128"
+            }
+          },
+          "required": [
+            "seat",
+            "tool",
+            "result",
+            "attemptsUsed",
+            "attemptsRemaining"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "INTENT_COLLECTED"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "seat": {
+              "$ref": "common.schema.json#/$defs/seat"
+            },
+            "intentIndex": {
+              "$ref": "common.schema.json#/$defs/u32"
+            },
+            "intent": {
+              "$ref": "common.schema.json#/$defs/intent"
+            },
+            "attemptsUsed": {
+              "$ref": "common.schema.json#/$defs/u128"
+            },
+            "attemptsRemaining": {
+              "$ref": "common.schema.json#/$defs/u128"
+            }
+          },
+          "required": [
+            "seat",
+            "intentIndex",
+            "intent",
+            "attemptsUsed",
+            "attemptsRemaining"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "WAIT_RECEIVED"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "seat": {
+              "$ref": "common.schema.json#/$defs/seat"
+            }
+          },
+          "required": [
+            "seat"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "INTENT_DISCARDED"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "seat": {
+              "$ref": "common.schema.json#/$defs/seat"
+            },
+            "intentIndex": {
+              "$ref": "common.schema.json#/$defs/u32"
+            },
+            "reason": {
+              "$ref": "common.schema.json#/$defs/runtimeFailureCode"
+            }
+          },
+          "required": [
+            "seat",
+            "intentIndex",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "ACTION_ACCEPTED"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "seat": {
+              "$ref": "common.schema.json#/$defs/seat"
+            },
+            "intentIndex": {
+              "$ref": "common.schema.json#/$defs/u32"
+            }
+          },
+          "required": [
+            "seat",
+            "intentIndex"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "ACTION_REJECTED"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "seat": {
+              "$ref": "common.schema.json#/$defs/seat"
+            },
+            "intentIndex": {
+              "$ref": "common.schema.json#/$defs/u32"
+            },
+            "code": {
+              "$ref": "common.schema.json#/$defs/actionCode"
+            }
+          },
+          "required": [
+            "seat",
+            "intentIndex",
+            "code"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "LEDGER_TRANSFER"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "AGENT"
+                    },
+                    "seat": {
+                      "$ref": "common.schema.json#/$defs/seat"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "seat"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "POOL"
+                    },
+                    "pool": {
+                      "$ref": "common.schema.json#/$defs/pool"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "pool"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "NPC",
+                        "FEE",
+                        "FACILITY",
+                        "RECIPE",
+                        "SEIZURE"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "to": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "AGENT"
+                    },
+                    "seat": {
+                      "$ref": "common.schema.json#/$defs/seat"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "seat"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "POOL"
+                    },
+                    "pool": {
+                      "$ref": "common.schema.json#/$defs/pool"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "pool"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "NPC",
+                        "FEE",
+                        "FACILITY",
+                        "RECIPE",
+                        "SEIZURE"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "amountMgc": {
+              "$ref": "common.schema.json#/$defs/balanceMgc"
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "ACTION_FEE",
+                "FORECAST_FEE",
+                "FACILITY_COST",
+                "RECIPE_FEE",
+                "SWAP",
+                "GOODS_FILL",
+                "MANDATORY_CHARGES",
+                "BANKRUPTCY_SEIZURE"
+              ]
+            }
+          },
+          "required": [
+            "from",
+            "to",
+            "amountMgc",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "SWAP_EXECUTED"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "seat": {
+              "$ref": "common.schema.json#/$defs/seat"
+            },
+            "intentIndex": {
+              "$ref": "common.schema.json#/$defs/u32"
+            },
+            "pool": {
+              "$ref": "common.schema.json#/$defs/pool"
+            },
+            "direction": {
+              "$ref": "common.schema.json#/$defs/swapDirection"
+            },
+            "amountIn": {
+              "$ref": "common.schema.json#/$defs/u128"
+            },
+            "amountOut": {
+              "$ref": "common.schema.json#/$defs/u128"
+            },
+            "previousReserves": {
+              "$ref": "common.schema.json#/$defs/reserves"
+            },
+            "newReserves": {
+              "$ref": "common.schema.json#/$defs/reserves"
+            }
+          },
+          "required": [
+            "seat",
+            "intentIndex",
+            "pool",
+            "direction",
+            "amountIn",
+            "amountOut",
+            "previousReserves",
+            "newReserves"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "FACILITY_BUILT"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "seat": {
+              "$ref": "common.schema.json#/$defs/seat"
+            },
+            "intentIndex": {
+              "$ref": "common.schema.json#/$defs/u32"
+            },
+            "role": {
+              "$ref": "common.schema.json#/$defs/role"
+            }
+          },
+          "required": [
+            "seat",
+            "intentIndex",
+            "role"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "JOB_STARTED"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "seat": {
+              "$ref": "common.schema.json#/$defs/seat"
+            },
+            "intentIndex": {
+              "$ref": "common.schema.json#/$defs/u32"
+            },
+            "job": {
+              "$ref": "common.schema.json#/$defs/job"
+            }
+          },
+          "required": [
+            "seat",
+            "intentIndex",
+            "job"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "OFFER_RESERVED"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "seat": {
+              "$ref": "common.schema.json#/$defs/seat"
+            },
+            "intentIndex": {
+              "$ref": "common.schema.json#/$defs/u32"
+            },
+            "qty": {
+              "$ref": "common.schema.json#/$defs/u128"
+            },
+            "askMgc": {
+              "$ref": "common.schema.json#/$defs/balanceMgc"
+            }
+          },
+          "required": [
+            "seat",
+            "intentIndex",
+            "qty",
+            "askMgc"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "GOODS_FILLED"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "seat": {
+              "$ref": "common.schema.json#/$defs/seat"
+            },
+            "intentIndex": {
+              "$ref": "common.schema.json#/$defs/u32"
+            },
+            "qty": {
+              "$ref": "common.schema.json#/$defs/u128"
+            },
+            "askMgc": {
+              "$ref": "common.schema.json#/$defs/balanceMgc"
+            },
+            "paidMgc": {
+              "$ref": "common.schema.json#/$defs/balanceMgc"
+            }
+          },
+          "required": [
+            "seat",
+            "intentIndex",
+            "qty",
+            "askMgc",
+            "paidMgc"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "RESERVATION_RELEASED"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "seat": {
+              "$ref": "common.schema.json#/$defs/seat"
+            },
+            "intentIndex": {
+              "$ref": "common.schema.json#/$defs/u32"
+            },
+            "qty": {
+              "$ref": "common.schema.json#/$defs/u128"
+            }
+          },
+          "required": [
+            "seat",
+            "intentIndex",
+            "qty"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "CHARGES_APPLIED"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "seat": {
+              "$ref": "common.schema.json#/$defs/seat"
+            },
+            "upkeepMgc": {
+              "$ref": "common.schema.json#/$defs/balanceMgc"
+            },
+            "holdingMgc": {
+              "$ref": "common.schema.json#/$defs/balanceMgc"
+            }
+          },
+          "required": [
+            "seat",
+            "upkeepMgc",
+            "holdingMgc"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "BANKRUPTCY"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "seat": {
+              "$ref": "common.schema.json#/$defs/seat"
+            },
+            "seizedMgc": {
+              "$ref": "common.schema.json#/$defs/balanceMgc"
+            }
+          },
+          "required": [
+            "seat",
+            "seizedMgc"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "RESOURCE_DESTROYED"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "seat": {
+              "$ref": "common.schema.json#/$defs/seat"
+            },
+            "qty": {
+              "$ref": "common.schema.json#/$defs/u128"
+            },
+            "resource": {
+              "$ref": "common.schema.json#/$defs/resource"
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "BANKRUPTCY_INVENTORY",
+                "BANKRUPTCY_WORK_IN_PROGRESS",
+                "MATCH_END_WORK_IN_PROGRESS"
+              ]
+            }
+          },
+          "required": [
+            "seat",
+            "qty",
+            "resource",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "PROTOCOL_VIOLATION"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "seat": {
+              "$ref": "common.schema.json#/$defs/seat"
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "PHASE",
+                "TURN_CAP"
+              ]
+            },
+            "violations": {
+              "type": "string",
+              "pattern": "^(?:[1-2]|3)(?![\\s\\S])"
+            }
+          },
+          "required": [
+            "seat",
+            "reason",
+            "violations"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "RUNTIME_FAILURE"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "seat": {
+              "$ref": "common.schema.json#/$defs/seat"
+            },
+            "reason": {
+              "$ref": "common.schema.json#/$defs/runtimeFailureCode"
+            }
+          },
+          "required": [
+            "seat",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "TURN_STATE_DIGEST"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "stateSha256": {
+              "$ref": "common.schema.json#/$defs/digest"
+            }
+          },
+          "required": [
+            "stateSha256"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "MATCH_END"
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^(?:[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+        },
+        "turn": {
+          "type": "string",
+          "const": "60"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "finalMarks": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/finalMark"
+              },
+              "minItems": 6,
+              "maxItems": 6
+            }
+          },
+          "required": [
+            "finalMarks"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "sequence",
+        "turn",
+        "payload"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

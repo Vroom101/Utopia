@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/schedule-policy.schema.json",
+  "$comment": "SPEC-GAP: Use the Exhibition corpus field names for the committed schedule policy. The verifier cross-checks Seat-cycle length and Scenario counts. schedulePolicySha256 uses AGENTCAPITAL_SCHEDULE_POLICY_V1, one zero byte, then RFC 8785 bytes of the entire object.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "qualificationScenarios": {
+      "$ref": "common.schema.json#/$defs/positiveU32"
+    },
+    "qualificationEvaluatedSeats": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/seat"
+      },
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true
+    },
+    "finalScenarios": {
+      "$ref": "common.schema.json#/$defs/positiveU32"
+    },
+    "tiers": {
+      "type": "array",
+      "const": [
+        "0",
+        "1",
+        "2"
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "qualificationScenarios",
+    "qualificationEvaluatedSeats",
+    "finalScenarios",
+    "tiers"
+  ],
+  "additionalProperties": false
+}

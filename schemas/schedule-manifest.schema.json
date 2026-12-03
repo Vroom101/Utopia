@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/schedule-manifest.schema.json",
+  "$comment": "SPEC-GAP: Match entries reuse the planned Match shape. The verifier checks uniqueness by (seasonId, stage, matchIndex), completeness, and policy digest against the Season commitment. The policy digest is SHA-256 of UTF-8 schedulePolicyHashDomain, one zero byte, then RFC 8785 SchedulePolicy bytes.",
+  "$defs": {
+    "plannedMatch": {
+      "type": "object",
+      "properties": {
+        "stage": {
+          "$ref": "common.schema.json#/$defs/stage"
+        },
+        "scenarioIndex": {
+          "$ref": "common.schema.json#/$defs/u32"
+        },
+        "tierId": {
+          "$ref": "common.schema.json#/$defs/tier"
+        },
+        "matchIndex": {
+          "$ref": "common.schema.json#/$defs/u32"
+        },
+        "priorityBaseSeat": {
+          "$ref": "common.schema.json#/$defs/seat"
+        },
+        "scenarioSeed": {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        "matchSeed": {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        "seats": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/seatMapping"
+          },
+          "minItems": 6,
+          "maxItems": 6
+        }
+      },
+      "required": [
+        "stage",
+        "scenarioIndex",
+        "tierId",
+        "matchIndex",
+        "priorityBaseSeat",
+        "scenarioSeed",
+        "matchSeed",
+        "seats"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "seasonId": {
+      "$ref": "common.schema.json#/$defs/u64"
+    },
+    "schedulePolicySha256": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "matches": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/plannedMatch"
+      },
+      "minItems": 1
+    },
+    "schedulePolicyHashDomain": {
+      "type": "string",
+      "const": "AGENTCAPITAL_SCHEDULE_POLICY_V1"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "seasonId",
+    "schedulePolicySha256",
+    "matches",
+    "schedulePolicyHashDomain"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/roster.schema.json",
+  "$comment": "Approved Submissions in ascending numeric participantId then slot order.",
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "properties": {
+        "participantId": {
+          "$ref": "common.schema.json#/$defs/participantId"
+        },
+        "slot": {
+          "$ref": "common.schema.json#/$defs/slot"
+        },
+        "submissionSeq": {
+          "$ref": "common.schema.json#/$defs/submissionSeq"
+        },
+        "artifactSha256": {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        "sourceManifestSha256": {
+          "$ref": "common.schema.json#/$defs/digest"
+        }
+      },
+      "required": [
+        "participantId",
+        "slot",
+        "submissionSeq",
+        "artifactSha256",
+        "sourceManifestSha256"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "entries"
+  ],
+  "additionalProperties": false
+}

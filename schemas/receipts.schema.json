@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/receipts.schema.json",
+  "$comment": "SPEC-GAP: This pre-publication file joins independently supplied chain data by Season. It omits commitments to evidence files that list its digest. Registration and submission timestamps come from their blocks.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "season": {
+      "$ref": "season-manifest.schema.json"
+    },
+    "roster": {
+      "type": "array",
+      "items": {
+        "$ref": "roster.schema.json#/$defs/entry"
+      },
+      "minItems": 1
+    },
+    "frozenBlock": {
+      "$ref": "common.schema.json#/$defs/blockHeight"
+    },
+    "seedFinalizedBlock": {
+      "$ref": "common.schema.json#/$defs/blockHeight"
+    },
+    "qualificationStartedBlock": {
+      "$ref": "common.schema.json#/$defs/blockHeight"
+    },
+    "qualificationStartedAt": {
+      "$ref": "common.schema.json#/$defs/unixSeconds"
+    },
+    "registrations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "participantId": {
+            "$ref": "common.schema.json#/$defs/participantId"
+          },
+          "blockNumber": {
+            "$ref": "common.schema.json#/$defs/blockHeight"
+          },
+          "timestamp": {
+            "$ref": "common.schema.json#/$defs/unixSeconds"
+          }
+        },
+        "required": [
+          "participantId",
+          "blockNumber",
+          "timestamp"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "submissions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "participantId": {
+            "$ref": "common.schema.json#/$defs/participantId"
+          },
+          "slot": {
+            "$ref": "common.schema.json#/$defs/slot"
+          },
+          "blockNumber": {
+            "$ref": "common.schema.json#/$defs/blockHeight"
+          },
+          "timestamp": {
+            "$ref": "common.schema.json#/$defs/unixSeconds"
+          }
+        },
+        "required": [
+          "participantId",
+          "slot",
+          "blockNumber",
+          "timestamp"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "season",
+    "roster",
+    "frozenBlock",
+    "seedFinalizedBlock",
+    "qualificationStartedBlock",
+    "qualificationStartedAt",
+    "registrations",
+    "submissions"
+  ],
+  "additionalProperties": false
+}

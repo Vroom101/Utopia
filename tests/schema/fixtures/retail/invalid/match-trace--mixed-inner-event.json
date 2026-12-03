@@ -1,0 +1,1 @@
+{"event":{"payload":{"genesisStateSha256":"abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd"},"schemaVersion":"0.8","sequence":"1","turn":"1","type":"MATCH_START"},"eventSha256":"d90f502e561063952b7624684f7f0bb4553ceabc8a47b3c864810d6c6f98e461","schemaVersion":"0.9","type":"EVENT"}

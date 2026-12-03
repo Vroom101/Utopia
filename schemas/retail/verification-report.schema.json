@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/retail/verification-report.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/retailVersion"
+    },
+    "ruleset": {
+      "type": "string",
+      "enum": [
+        "CALIBRATION_PASSED",
+        "CALIBRATION_FAILED",
+        "CALIBRATION_INCOMPLETE",
+        "NOT_CALIBRATED"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "RANKED",
+        "EXHIBITION"
+      ]
+    },
+    "evidence": {
+      "type": "string",
+      "enum": [
+        "COMPLETE",
+        "INCOMPLETE"
+      ]
+    },
+    "commitment": {
+      "type": "string",
+      "enum": [
+        "COMMITMENT_VERIFIED",
+        "COMMITMENT_UNVERIFIED",
+        "COMMITMENT_FAILED"
+      ]
+    },
+    "transitions": {
+      "type": "string",
+      "enum": [
+        "TRACE_VERIFIED",
+        "TRACE_VERIFIED_SHARED_CORE",
+        "VERIFICATION_FAILED"
+      ]
+    },
+    "execution": {
+      "type": "string",
+      "const": "EXECUTION_NOT_VERIFIED"
+    },
+    "validity": {
+      "type": "string",
+      "enum": [
+        "NOT_INVALIDATED",
+        "INVALIDATED_ON_CHAIN"
+      ]
+    },
+    "failedChecks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "trustedFacts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "externalReferences": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.schema.json#/$defs/externalEvidenceReference"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "ruleset",
+    "mode",
+    "evidence",
+    "commitment",
+    "transitions",
+    "execution",
+    "validity",
+    "failedChecks",
+    "trustedFacts"
+  ],
+  "additionalProperties": false
+}

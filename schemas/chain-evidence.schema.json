@@ -1,0 +1,568 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/chain-evidence.schema.json",
+  "$comment": "SPEC-GAP: Independently supplied seeded lifecycle evidence follows the verifier interface freeze. Compare eligibility, stage, challenge and timeout boundaries in seconds and seed/confirmation boundaries in heights. The verifier checks relations among fields. The submission time gate is block.timestamp < submissionDeadline. The verifier requires blockTimestamp >= submissionDeadline for every close, with no administrator exception, and returns SUBMISSION_CLOSE_EARLY for any close before the deadline. Verify submissionClose against independent chain facts for historical caller authority, frozen Season configuration, a successful receipt, the inclusion block and the registry's matching SubmissionsClosed event. The event indexes seasonId and caller and records previousState and resultingState. Use its receipt log index for receiptReference.logIndex.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "season": {
+      "$ref": "season-manifest.schema.json"
+    },
+    "roster": {
+      "type": "array",
+      "items": {
+        "$ref": "roster.schema.json#/$defs/entry"
+      },
+      "minItems": 1
+    },
+    "frozenBlock": {
+      "$ref": "common.schema.json#/$defs/blockHeight"
+    },
+    "seedFinalizedBlock": {
+      "$ref": "common.schema.json#/$defs/blockHeight"
+    },
+    "qualificationStartedBlock": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/blockHeight"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "qualificationStartedAt": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/unixSeconds"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "registrations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "participantId": {
+            "$ref": "common.schema.json#/$defs/participantId"
+          },
+          "blockNumber": {
+            "$ref": "common.schema.json#/$defs/blockHeight"
+          },
+          "timestamp": {
+            "$ref": "common.schema.json#/$defs/unixSeconds"
+          }
+        },
+        "required": [
+          "participantId",
+          "blockNumber",
+          "timestamp"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "submissions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "participantId": {
+            "$ref": "common.schema.json#/$defs/participantId"
+          },
+          "slot": {
+            "$ref": "common.schema.json#/$defs/slot"
+          },
+          "blockNumber": {
+            "$ref": "common.schema.json#/$defs/blockHeight"
+          },
+          "timestamp": {
+            "$ref": "common.schema.json#/$defs/unixSeconds"
+          }
+        },
+        "required": [
+          "participantId",
+          "slot",
+          "blockNumber",
+          "timestamp"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "lifecycleState": {
+      "type": "string",
+      "enum": [
+        "SEEDED",
+        "QUALIFICATION",
+        "QUALIFICATION_COMMITTED",
+        "FINAL",
+        "RESULTS_COMMITTED",
+        "FINALIZED",
+        "CANCELLED"
+      ]
+    },
+    "qualificationCommitment": {
+      "anyOf": [
+        {
+          "$ref": "publication-manifest.schema.json#/$defs/qualificationCommitment"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "resultsCommitment": {
+      "anyOf": [
+        {
+          "$ref": "publication-manifest.schema.json#/$defs/resultsCommitment"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "finalStartedBlock": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/blockHeight"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "finalStartedAt": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/unixSeconds"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "finalizedBlock": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/blockHeight"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "finalizedAt": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/unixSeconds"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "invalidityEvents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "seasonId": {
+            "$ref": "common.schema.json#/$defs/u64"
+          },
+          "resultManifestSha256": {
+            "$ref": "common.schema.json#/$defs/digest"
+          },
+          "evidenceSha256": {
+            "$ref": "common.schema.json#/$defs/digest"
+          },
+          "blockNumber": {
+            "$ref": "common.schema.json#/$defs/blockHeight"
+          },
+          "timestamp": {
+            "$ref": "common.schema.json#/$defs/unixSeconds"
+          }
+        },
+        "required": [
+          "seasonId",
+          "resultManifestSha256",
+          "evidenceSha256",
+          "blockNumber",
+          "timestamp"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cancellation": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "type": "string",
+              "enum": [
+                "ORGANIZER_ABORT_PRE_FREEZE",
+                "MIN_PARTICIPANTS_NOT_MET",
+                "SEED_WINDOW_MISSED",
+                "STAGE_TIMEOUT",
+                "ARTIFACT_UNAVAILABLE",
+                "INFRA_RETRY_EXHAUSTED",
+                "RULESET_DEFECT",
+                "RESULT_INVALIDATED"
+              ]
+            },
+            "evidenceSha256": {
+              "$ref": "common.schema.json#/$defs/digest"
+            },
+            "caller": {
+              "$ref": "common.schema.json#/$defs/address"
+            },
+            "previousState": {
+              "type": "string",
+              "enum": [
+                "CREATED",
+                "REGISTRATION_OPEN",
+                "SUBMISSIONS_CLOSED",
+                "FROZEN",
+                "SEEDED",
+                "QUALIFICATION",
+                "QUALIFICATION_COMMITTED",
+                "FINAL",
+                "RESULTS_COMMITTED",
+                "FINALIZED",
+                "CANCELLED"
+              ]
+            },
+            "blockNumber": {
+              "$ref": "common.schema.json#/$defs/blockHeight"
+            },
+            "timestamp": {
+              "$ref": "common.schema.json#/$defs/unixSeconds"
+            }
+          },
+          "required": [
+            "reason",
+            "evidenceSha256",
+            "caller",
+            "previousState",
+            "blockNumber",
+            "timestamp"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "submissionClose": {
+      "description": "The registry's SubmissionsClosed event records the transition from REGISTRATION_OPEN to SUBMISSIONS_CLOSED. Permissionless closure is allowed at or after submissionDeadline. The verifier resolves the event in the referenced successful receipt and checks the caller, deadline and blockTimestamp against independent chain facts.",
+      "type": "object",
+      "properties": {
+        "seasonId": {
+          "$ref": "common.schema.json#/$defs/u64"
+        },
+        "callerAddress": {
+          "$ref": "common.schema.json#/$defs/address"
+        },
+        "transactionHash": {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        "blockHeight": {
+          "$ref": "common.schema.json#/$defs/blockHeight"
+        },
+        "blockHash": {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        "blockTimestamp": {
+          "$ref": "common.schema.json#/$defs/unixSeconds"
+        },
+        "submissionDeadline": {
+          "$ref": "common.schema.json#/$defs/unixSeconds"
+        },
+        "previousState": {
+          "type": "string",
+          "const": "REGISTRATION_OPEN"
+        },
+        "resultingState": {
+          "type": "string",
+          "const": "SUBMISSIONS_CLOSED"
+        },
+        "receiptReference": {
+          "type": "object",
+          "properties": {
+            "transactionHash": {
+              "$ref": "common.schema.json#/$defs/digest"
+            },
+            "logIndex": {
+              "$ref": "common.schema.json#/$defs/u64"
+            }
+          },
+          "required": [
+            "transactionHash",
+            "logIndex"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "seasonId",
+        "callerAddress",
+        "transactionHash",
+        "blockHeight",
+        "blockHash",
+        "blockTimestamp",
+        "submissionDeadline",
+        "previousState",
+        "resultingState",
+        "receiptReference"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "season",
+    "roster",
+    "frozenBlock",
+    "seedFinalizedBlock",
+    "qualificationStartedBlock",
+    "qualificationStartedAt",
+    "registrations",
+    "submissions",
+    "lifecycleState",
+    "qualificationCommitment",
+    "resultsCommitment",
+    "finalStartedBlock",
+    "finalStartedAt",
+    "finalizedBlock",
+    "finalizedAt",
+    "invalidityEvents",
+    "cancellation"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "lifecycleState": {
+            "type": "string",
+            "const": "FINALIZED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "finalizedBlock": {
+            "$ref": "common.schema.json#/$defs/blockHeight"
+          },
+          "finalizedAt": {
+            "$ref": "common.schema.json#/$defs/unixSeconds"
+          },
+          "resultsCommitment": {
+            "$ref": "publication-manifest.schema.json#/$defs/resultsCommitment"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lifecycleState": {
+            "type": "string",
+            "const": "CANCELLED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "cancellation": {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "ORGANIZER_ABORT_PRE_FREEZE",
+                  "MIN_PARTICIPANTS_NOT_MET",
+                  "SEED_WINDOW_MISSED",
+                  "STAGE_TIMEOUT",
+                  "ARTIFACT_UNAVAILABLE",
+                  "INFRA_RETRY_EXHAUSTED",
+                  "RULESET_DEFECT",
+                  "RESULT_INVALIDATED"
+                ]
+              },
+              "evidenceSha256": {
+                "$ref": "common.schema.json#/$defs/digest"
+              },
+              "caller": {
+                "$ref": "common.schema.json#/$defs/address"
+              },
+              "previousState": {
+                "type": "string",
+                "enum": [
+                  "CREATED",
+                  "REGISTRATION_OPEN",
+                  "SUBMISSIONS_CLOSED",
+                  "FROZEN",
+                  "SEEDED",
+                  "QUALIFICATION",
+                  "QUALIFICATION_COMMITTED",
+                  "FINAL",
+                  "RESULTS_COMMITTED",
+                  "FINALIZED",
+                  "CANCELLED"
+                ]
+              },
+              "blockNumber": {
+                "$ref": "common.schema.json#/$defs/blockHeight"
+              },
+              "timestamp": {
+                "$ref": "common.schema.json#/$defs/unixSeconds"
+              }
+            },
+            "required": [
+              "reason",
+              "evidenceSha256",
+              "caller",
+              "previousState",
+              "blockNumber",
+              "timestamp"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "qualificationStartedBlock": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "qualificationStartedAt": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "qualificationStartedAt": {
+            "$ref": "common.schema.json#/$defs/unixSeconds"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "finalStartedBlock": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "finalStartedAt": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "finalStartedAt": {
+            "$ref": "common.schema.json#/$defs/unixSeconds"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "finalizedBlock": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "finalizedAt": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "finalizedAt": {
+            "$ref": "common.schema.json#/$defs/unixSeconds"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "lifecycleState": {
+                "enum": [
+                  "QUALIFICATION",
+                  "QUALIFICATION_COMMITTED",
+                  "FINAL",
+                  "RESULTS_COMMITTED",
+                  "FINALIZED"
+                ]
+              }
+            }
+          },
+          {
+            "properties": {
+              "qualificationStartedBlock": {
+                "$ref": "common.schema.json#/$defs/blockHeight"
+              }
+            }
+          },
+          {
+            "properties": {
+              "lifecycleState": {
+                "const": "CANCELLED"
+              },
+              "cancellation": {
+                "type": "object",
+                "properties": {
+                  "previousState": {
+                    "enum": [
+                      "QUALIFICATION",
+                      "QUALIFICATION_COMMITTED",
+                      "FINAL",
+                      "RESULTS_COMMITTED",
+                      "FINALIZED"
+                    ]
+                  }
+                },
+                "required": [
+                  "previousState"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "submissionClose"
+        ],
+        "properties": {
+          "submissionClose": true
+        }
+      }
+    }
+  ]
+}

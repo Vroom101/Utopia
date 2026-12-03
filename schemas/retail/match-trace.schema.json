@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/retail/match-trace.schema.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/retailVersion"
+        },
+        "type": {
+          "type": "string",
+          "const": "TRACE_HEADER"
+        },
+        "matchManifestSha256": {
+          "$ref": "../common.schema.json#/$defs/digest"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "matchManifestSha256"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/retailVersion"
+        },
+        "type": {
+          "type": "string",
+          "const": "EVENT"
+        },
+        "event": {
+          "$ref": "event.schema.json"
+        },
+        "eventSha256": {
+          "$ref": "../common.schema.json#/$defs/digest"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "event",
+        "eventSha256"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/retailVersion"
+        },
+        "type": {
+          "type": "string",
+          "const": "TRACE_END"
+        },
+        "status": {
+          "type": "string",
+          "const": "COMPLETED"
+        },
+        "terminalBalances": {
+          "type": "object",
+          "properties": {
+            "agents": {
+              "type": "array",
+              "items": {
+                "$ref": "../common.schema.json#/$defs/balanceMgc"
+              },
+              "minItems": 6,
+              "maxItems": 6
+            },
+            "rawPoolMgc": {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            },
+            "partPoolMgc": {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            },
+            "FEE": {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            },
+            "FACILITY": {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            },
+            "RECIPE": {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            },
+            "SEIZURE": {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            },
+            "npcWallets": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/npcWallet"
+              },
+              "minItems": 1
+            },
+            "GENESIS_PART": {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            }
+          },
+          "required": [
+            "agents",
+            "rawPoolMgc",
+            "partPoolMgc",
+            "FEE",
+            "FACILITY",
+            "RECIPE",
+            "SEIZURE",
+            "npcWallets",
+            "GENESIS_PART"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "status",
+        "terminalBalances"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/retailVersion"
+        },
+        "type": {
+          "type": "string",
+          "const": "TRACE_END"
+        },
+        "status": {
+          "type": "string",
+          "const": "VOIDED"
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "HOST_CRASH",
+            "SHARED_WORKER_FAILURE",
+            "CORRUPTED_ENGINE_STATE",
+            "HOST_RESOURCE_EXHAUSTION",
+            "EVIDENCE_STORAGE_FAILURE"
+          ]
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "status",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

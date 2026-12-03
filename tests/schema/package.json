@@ -1,0 +1,12 @@
+{
+  "name": "agentcapital-schema-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test schema.test.mjs"
+  },
+  "dependencies": {
+    "ajv": "8.17.1",
+    "jsonc-parser": "3.3.1"
+  }
+}

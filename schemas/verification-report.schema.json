@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/verification-report.schema.json",
+  "$comment": "SPEC-GAP: VERIFICATION_MODEL.md §§2,6–7 require separate status dimensions, failed checks and trusted facts. Record the latter two as arrays of descriptions. An absent externalReferences array makes no claim about external evidence. Resolved externalReferences[].path entries may not name evidence-manifest.json or publication-manifest.json. The verifier must reject them with EXTERNAL_PATH_PREDECESSOR and Wave 1 must include a verifier negative test for this rule.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "ruleset": {
+      "type": "string",
+      "enum": [
+        "CALIBRATION_PASSED",
+        "CALIBRATION_FAILED",
+        "CALIBRATION_INCOMPLETE",
+        "NOT_CALIBRATED"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "RANKED",
+        "EXHIBITION"
+      ]
+    },
+    "evidence": {
+      "type": "string",
+      "enum": [
+        "COMPLETE",
+        "INCOMPLETE"
+      ]
+    },
+    "commitment": {
+      "type": "string",
+      "enum": [
+        "COMMITMENT_VERIFIED",
+        "COMMITMENT_UNVERIFIED",
+        "COMMITMENT_FAILED"
+      ]
+    },
+    "transitions": {
+      "type": "string",
+      "enum": [
+        "TRACE_VERIFIED",
+        "TRACE_VERIFIED_SHARED_CORE",
+        "VERIFICATION_FAILED"
+      ]
+    },
+    "execution": {
+      "type": "string",
+      "enum": [
+        "EXECUTION_NOT_VERIFIED",
+        "NATIVE_REPLAY_MATCHED",
+        "EXECUTION_VERIFIED"
+      ]
+    },
+    "validity": {
+      "type": "string",
+      "enum": [
+        "NOT_INVALIDATED",
+        "INVALIDATED_ON_CHAIN"
+      ]
+    },
+    "failedChecks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "trustedFacts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "externalReferences": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/externalEvidenceReference"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "ruleset",
+    "mode",
+    "evidence",
+    "commitment",
+    "transitions",
+    "execution",
+    "validity",
+    "failedChecks",
+    "trustedFacts"
+  ],
+  "additionalProperties": false
+}

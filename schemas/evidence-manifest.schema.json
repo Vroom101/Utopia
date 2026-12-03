@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/evidence-manifest.schema.json",
+  "$comment": "VERIFICATION_MODEL.md section 3. Hash each file's exact bytes with raw SHA-256. Order entries by UTF-8 path bytes. The typed commitment hashes AGENTCAPITAL_EVIDENCE_MANIFEST_V1, one zero byte, then RFC 8785 bytes of the entire manifest. The verifier checks completeness, ordering, path uniqueness, and acyclic dependencies. Resolved externalReferences[].path entries may not name evidence-manifest.json or publication-manifest.json. The verifier must reject them with EXTERNAL_PATH_PREDECESSOR and Wave 1 must include a verifier negative test for this rule.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "$ref": "common.schema.json#/$defs/bundlePath"
+          },
+          "sha256": {
+            "$ref": "common.schema.json#/$defs/digest"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "$comment": "Register every native-build-provenance.json sidecar here using its bundle-relative path and raw SHA-256. Multiple builds can use separate directories. Resolve and validate those entries against native-build-provenance.schema.json. See docs/adr/0002-native-runtime-trace-verification.md."
+    },
+    "externalReferences": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/externalEvidenceReference"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "files"
+  ],
+  "additionalProperties": false
+}

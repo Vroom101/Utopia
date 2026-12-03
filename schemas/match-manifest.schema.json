@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/match-manifest.schema.json",
+  "$comment": "SPEC-GAP: VERIFICATION_MODEL.md §4 gives manifest categories. Use the ABI indices as ids, one-based attempts, and an explicit priority base Seat.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "seasonId": {
+      "$ref": "common.schema.json#/$defs/u64"
+    },
+    "stage": {
+      "$ref": "common.schema.json#/$defs/stage"
+    },
+    "scenarioIndex": {
+      "$ref": "common.schema.json#/$defs/u32"
+    },
+    "tierId": {
+      "$ref": "common.schema.json#/$defs/tier"
+    },
+    "matchIndex": {
+      "$ref": "common.schema.json#/$defs/u32"
+    },
+    "priorityBaseSeat": {
+      "$ref": "common.schema.json#/$defs/seat"
+    },
+    "scenarioSeed": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "matchSeed": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "attempt": {
+      "type": "string",
+      "enum": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "seats": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/seatMapping"
+      },
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "rulesetSha256": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "runtimeConfigurationSha256": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "genesisStateSha256": {
+      "$ref": "common.schema.json#/$defs/digest"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "seasonId",
+    "stage",
+    "scenarioIndex",
+    "tierId",
+    "matchIndex",
+    "priorityBaseSeat",
+    "scenarioSeed",
+    "matchSeed",
+    "attempt",
+    "seats",
+    "rulesetSha256",
+    "runtimeConfigurationSha256",
+    "genesisStateSha256"
+  ],
+  "additionalProperties": false
+}

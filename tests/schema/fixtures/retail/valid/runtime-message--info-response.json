@@ -1,0 +1,1 @@
+{"id":"3","replyTo":"3","result":{"projections":[{"HIGH":"5","LOW":"70","NORMAL":"25","denominator":"100"},{"HIGH":"43","LOW":"212","NORMAL":"145","denominator":"400"},{"HIGH":"1249","LOW":"3446","NORMAL":"3305","denominator":"8000"}],"signal":"LOW","status":"ACCEPTED"},"schemaVersion":"0.9","tool":"forecast","turn":"1","type":"INFO_RESPONSE"}

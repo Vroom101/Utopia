@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/runtime-configuration.schema.json",
+  "$comment": "runtimeConfigurationSha256 uses AGENTCAPITAL_RUNTIME_CONFIGURATION_V1, one zero byte, then RFC 8785 bytes of the entire versioned object. See the schema changelog.",
+  "$ref": "common.schema.json#/$defs/runtimeConfiguration"
+}

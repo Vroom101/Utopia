@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/calibration-seed-set.schema.json",
+  "$comment": "The codec and verifier reject non-increasing scenarioIndex values, including duplicates, with SEED_SET_ORDER. Compare indices numerically. seedSetSha256 is SHA-256 of UTF-8 AGENTCAPITAL_CALIBRATION_SEED_SET_V1, one 0x00 byte, then UTF-8 RFC 8785 of the entire versioned seed set. Include schemaVersion, calibrationSuiteId, calibrationEpoch and scenarios in RFC 8785 object key order. Preserve scenarios array order. The epoch and index are uint32 decimal JSON strings and seeds are lowercase hex JSON strings. See the golden vectors in tests/schema/fixtures/schema-hash-vectors.json.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "calibrationSuiteId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "calibrationEpoch": {
+      "$ref": "common.schema.json#/$defs/u32"
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scenarioIndex": {
+            "$ref": "common.schema.json#/$defs/u32"
+          },
+          "seed": {
+            "$ref": "common.schema.json#/$defs/digest"
+          }
+        },
+        "required": [
+          "scenarioIndex",
+          "seed"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "calibrationSuiteId",
+    "calibrationEpoch",
+    "scenarios"
+  ],
+  "additionalProperties": false
+}

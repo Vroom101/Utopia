@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/observation-sidecar.schema.json",
+  "$comment": "Entries are in OBSERVATION_ISSUED event order. Seat-visible observation: The standalone digest commits the entire observation payload delivered to that Seat, including market data, own cash, inventory, facilities, jobs, remaining attempts and caps. The OBSERVATION_ISSUED event and the event chain bind Match, Turn and Seat. waitReceived is internal state outside the observation.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "turn": {
+            "$ref": "common.schema.json#/$defs/turn"
+          },
+          "seatId": {
+            "$ref": "common.schema.json#/$defs/seat"
+          },
+          "observation": {
+            "$ref": "runtime-message.schema.json#/$defs/observation"
+          }
+        },
+        "required": [
+          "turn",
+          "seatId",
+          "observation"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "observations"
+  ],
+  "additionalProperties": false
+}

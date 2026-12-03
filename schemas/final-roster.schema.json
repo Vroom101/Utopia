@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/final-roster.schema.json",
+  "$comment": "Season identity is required. The verifier checks ordering, participant uniqueness and each Baseline identifier/Artifact pair against the frozen Baseline set before computing the FINAL_ROSTER ABI commitment.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "seasonId": {
+      "$ref": "common.schema.json#/$defs/u64"
+    },
+    "entrants": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "0"
+              },
+              "participantId": {
+                "$ref": "common.schema.json#/$defs/participantId"
+              },
+              "slot": {
+                "$ref": "common.schema.json#/$defs/slot"
+              },
+              "artifactSha256": {
+                "$ref": "common.schema.json#/$defs/digest"
+              }
+            },
+            "required": [
+              "kind",
+              "participantId",
+              "slot",
+              "artifactSha256"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "$ref": "common.schema.json#/$defs/baselineEntrant"
+          }
+        ]
+      },
+      "minItems": 6,
+      "maxItems": 6
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "seasonId",
+    "entrants"
+  ],
+  "additionalProperties": false
+}

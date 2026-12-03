@@ -1,0 +1,975 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/retail/common.schema.json",
+  "$defs": {
+    "retailVersion": {
+      "type": "string",
+      "const": "0.9"
+    },
+    "retailRuntimeConfiguration": {
+      "type": "object",
+      "properties": {
+        "byteLimits": {
+          "$ref": "../common.schema.json#/$defs/runtimeByteLimits"
+        },
+        "initTimeoutMs": {
+          "$ref": "../common.schema.json#/$defs/positiveU128"
+        },
+        "messageTimeoutMs": {
+          "$ref": "../common.schema.json#/$defs/positiveU128"
+        },
+        "turnTimeoutMs": {
+          "$ref": "../common.schema.json#/$defs/positiveU128"
+        },
+        "matchCpuMs": {
+          "$ref": "../common.schema.json#/$defs/positiveU128"
+        },
+        "memoryBytes": {
+          "$ref": "../common.schema.json#/$defs/positiveU128"
+        },
+        "schemaVersion": {
+          "$ref": "#/$defs/retailVersion"
+        }
+      },
+      "required": [
+        "byteLimits",
+        "initTimeoutMs",
+        "messageTimeoutMs",
+        "turnTimeoutMs",
+        "matchCpuMs",
+        "memoryBytes",
+        "schemaVersion"
+      ],
+      "additionalProperties": false
+    },
+    "cell": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "$ref": "../common.schema.json#/$defs/u32"
+        },
+        "y": {
+          "$ref": "../common.schema.json#/$defs/u32"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    "neighbourhood": {
+      "type": "object",
+      "properties": {
+        "neighbourhoodId": {
+          "$ref": "../common.schema.json#/$defs/u32"
+        },
+        "xMin": {
+          "$ref": "../common.schema.json#/$defs/u32"
+        },
+        "yMin": {
+          "$ref": "../common.schema.json#/$defs/u32"
+        },
+        "xMaxExclusive": {
+          "$ref": "../common.schema.json#/$defs/positiveU32"
+        },
+        "yMaxExclusive": {
+          "$ref": "../common.schema.json#/$defs/positiveU32"
+        }
+      },
+      "required": [
+        "neighbourhoodId",
+        "xMin",
+        "yMin",
+        "xMaxExclusive",
+        "yMaxExclusive"
+      ],
+      "additionalProperties": false
+    },
+    "neighbourhoodCandidates": {
+      "type": "object",
+      "properties": {
+        "neighbourhoodId": {
+          "$ref": "../common.schema.json#/$defs/u32"
+        },
+        "xMin": {
+          "$ref": "../common.schema.json#/$defs/u32"
+        },
+        "yMin": {
+          "$ref": "../common.schema.json#/$defs/u32"
+        },
+        "xMaxExclusive": {
+          "$ref": "../common.schema.json#/$defs/positiveU32"
+        },
+        "yMaxExclusive": {
+          "$ref": "../common.schema.json#/$defs/positiveU32"
+        },
+        "homeCandidateCells": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cell"
+          },
+          "minItems": 1
+        },
+        "homeCount": {
+          "$ref": "../common.schema.json#/$defs/positiveU32"
+        },
+        "siteCandidateCells": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cell"
+          },
+          "minItems": 1
+        },
+        "siteCount": {
+          "$ref": "../common.schema.json#/$defs/positiveU32"
+        },
+        "residentWeight": {
+          "$ref": "../common.schema.json#/$defs/positiveU128"
+        }
+      },
+      "required": [
+        "neighbourhoodId",
+        "xMin",
+        "yMin",
+        "xMaxExclusive",
+        "yMaxExclusive",
+        "homeCandidateCells",
+        "homeCount",
+        "siteCandidateCells",
+        "siteCount",
+        "residentWeight"
+      ],
+      "additionalProperties": false
+    },
+    "townCandidates": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "$ref": "../common.schema.json#/$defs/positiveU32"
+        },
+        "height": {
+          "$ref": "../common.schema.json#/$defs/positiveU32"
+        },
+        "neighbourhoods": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/neighbourhoodCandidates"
+          },
+          "minItems": 1
+        },
+        "hubCandidateCells": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cell"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "neighbourhoods",
+        "hubCandidateCells"
+      ],
+      "additionalProperties": false
+    },
+    "listing": {
+      "type": "object",
+      "properties": {
+        "minAskMgc": {
+          "allOf": [
+            {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            },
+            {
+              "$ref": "../common.schema.json#/$defs/positiveU128"
+            }
+          ]
+        },
+        "maxAskMgc": {
+          "allOf": [
+            {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            },
+            {
+              "$ref": "../common.schema.json#/$defs/positiveU128"
+            }
+          ]
+        },
+        "askTickMgc": {
+          "allOf": [
+            {
+              "$ref": "../common.schema.json#/$defs/balanceMgc"
+            },
+            {
+              "$ref": "../common.schema.json#/$defs/positiveU128"
+            }
+          ]
+        },
+        "maxStockTargetQty": {
+          "$ref": "../common.schema.json#/$defs/inventoryQty"
+        }
+      },
+      "required": [
+        "minAskMgc",
+        "maxAskMgc",
+        "askTickMgc",
+        "maxStockTargetQty"
+      ],
+      "additionalProperties": false
+    },
+    "retailRules": {
+      "type": "object",
+      "properties": {
+        "listing": {
+          "type": "object",
+          "properties": {
+            "STORE": {
+              "$ref": "#/$defs/listing"
+            },
+            "ONLINE": {
+              "$ref": "#/$defs/listing"
+            }
+          },
+          "required": [
+            "STORE",
+            "ONLINE"
+          ],
+          "additionalProperties": false
+        },
+        "storeLimitPerSeat": {
+          "$ref": "../common.schema.json#/$defs/positiveU32"
+        },
+        "storeConstructionMgc": {
+          "$ref": "../common.schema.json#/$defs/balanceMgc"
+        },
+        "storeUpkeepMgc": {
+          "$ref": "../common.schema.json#/$defs/balanceMgc"
+        },
+        "onlineSetupMgc": {
+          "$ref": "../common.schema.json#/$defs/balanceMgc"
+        },
+        "onlineFulfilmentMgc": {
+          "$ref": "../common.schema.json#/$defs/balanceMgc"
+        },
+        "physicalTravelLimit": {
+          "$ref": "../common.schema.json#/$defs/u32"
+        }
+      },
+      "required": [
+        "listing",
+        "storeLimitPerSeat",
+        "storeConstructionMgc",
+        "storeUpkeepMgc",
+        "onlineSetupMgc",
+        "onlineFulfilmentMgc",
+        "physicalTravelLimit"
+      ],
+      "additionalProperties": false
+    },
+    "outletKey": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "channel": {
+              "type": "string",
+              "const": "STORE"
+            },
+            "siteId": {
+              "$ref": "../common.schema.json#/$defs/u32"
+            }
+          },
+          "required": [
+            "channel",
+            "siteId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "channel": {
+              "type": "string",
+              "const": "ONLINE"
+            }
+          },
+          "required": [
+            "channel"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "retailIntent": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "build"
+            },
+            "role": {
+              "$ref": "../common.schema.json#/$defs/role"
+            }
+          },
+          "required": [
+            "type",
+            "role"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "produce"
+            },
+            "role": {
+              "$ref": "../common.schema.json#/$defs/role"
+            },
+            "qty": {
+              "$ref": "../common.schema.json#/$defs/u128"
+            }
+          },
+          "required": [
+            "type",
+            "role",
+            "qty"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "swap"
+            },
+            "pool": {
+              "$ref": "../common.schema.json#/$defs/pool"
+            },
+            "direction": {
+              "$ref": "../common.schema.json#/$defs/swapDirection"
+            },
+            "amountIn": {
+              "$ref": "../common.schema.json#/$defs/u128"
+            },
+            "minOut": {
+              "$ref": "../common.schema.json#/$defs/u128"
+            }
+          },
+          "required": [
+            "type",
+            "pool",
+            "direction",
+            "amountIn",
+            "minOut"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "open_retail_store"
+            },
+            "siteId": {
+              "$ref": "../common.schema.json#/$defs/u32"
+            },
+            "askMgc": {
+              "$ref": "../common.schema.json#/$defs/u128"
+            },
+            "stockTargetQty": {
+              "$ref": "../common.schema.json#/$defs/u128"
+            }
+          },
+          "required": [
+            "type",
+            "siteId",
+            "askMgc",
+            "stockTargetQty"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "configure_sales"
+            },
+            "outlet": {
+              "$ref": "#/$defs/outletKey"
+            },
+            "askMgc": {
+              "$ref": "../common.schema.json#/$defs/u128"
+            },
+            "stockTargetQty": {
+              "$ref": "../common.schema.json#/$defs/u128"
+            }
+          },
+          "required": [
+            "type",
+            "outlet",
+            "askMgc",
+            "stockTargetQty"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "retailActionCode": {
+      "type": "string",
+      "enum": [
+        "NO_FEE_CASH",
+        "PARAMS",
+        "LIMIT_REACHED",
+        "INSUFFICIENT_CASH",
+        "NO_FACILITY",
+        "CAPACITY",
+        "INFLIGHT_LIMIT",
+        "INSUFFICIENT_INPUT",
+        "QTY_CAP",
+        "INPUT_CAP",
+        "INSUFFICIENT_BALANCE",
+        "ZERO_OUTPUT",
+        "OUTPUT_QTY_CAP",
+        "RESERVE_BOUND",
+        "SLIPPAGE"
+      ]
+    },
+    "channelSales": {
+      "type": "object",
+      "properties": {
+        "STORE": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "filledQty": {
+                  "type": "string",
+                  "const": "0"
+                },
+                "lowestAcceptedAskMgc": {
+                  "type": "null"
+                },
+                "highestAcceptedAskMgc": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "filledQty",
+                "lowestAcceptedAskMgc",
+                "highestAcceptedAskMgc"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "filledQty": {
+                  "$ref": "../common.schema.json#/$defs/positiveU128"
+                },
+                "lowestAcceptedAskMgc": {
+                  "$ref": "../common.schema.json#/$defs/balanceMgc"
+                },
+                "highestAcceptedAskMgc": {
+                  "$ref": "../common.schema.json#/$defs/balanceMgc"
+                }
+              },
+              "required": [
+                "filledQty",
+                "lowestAcceptedAskMgc",
+                "highestAcceptedAskMgc"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "ONLINE": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "filledQty": {
+                  "type": "string",
+                  "const": "0"
+                },
+                "lowestAcceptedAskMgc": {
+                  "type": "null"
+                },
+                "highestAcceptedAskMgc": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "filledQty",
+                "lowestAcceptedAskMgc",
+                "highestAcceptedAskMgc"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "filledQty": {
+                  "$ref": "../common.schema.json#/$defs/positiveU128"
+                },
+                "lowestAcceptedAskMgc": {
+                  "$ref": "../common.schema.json#/$defs/balanceMgc"
+                },
+                "highestAcceptedAskMgc": {
+                  "$ref": "../common.schema.json#/$defs/balanceMgc"
+                }
+              },
+              "required": [
+                "filledQty",
+                "lowestAcceptedAskMgc",
+                "highestAcceptedAskMgc"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "STORE",
+        "ONLINE"
+      ],
+      "additionalProperties": false
+    },
+    "town": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "$ref": "../common.schema.json#/$defs/positiveU32"
+        },
+        "height": {
+          "$ref": "../common.schema.json#/$defs/positiveU32"
+        },
+        "neighbourhoods": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/neighbourhood"
+          },
+          "minItems": 1
+        },
+        "homes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "homeId": {
+                "$ref": "../common.schema.json#/$defs/u32"
+              },
+              "neighbourhoodId": {
+                "$ref": "../common.schema.json#/$defs/u32"
+              },
+              "x": {
+                "$ref": "../common.schema.json#/$defs/u32"
+              },
+              "y": {
+                "$ref": "../common.schema.json#/$defs/u32"
+              }
+            },
+            "required": [
+              "homeId",
+              "neighbourhoodId",
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "retailSites": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "siteId": {
+                "$ref": "../common.schema.json#/$defs/u32"
+              },
+              "x": {
+                "$ref": "../common.schema.json#/$defs/u32"
+              },
+              "y": {
+                "$ref": "../common.schema.json#/$defs/u32"
+              }
+            },
+            "required": [
+              "siteId",
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "onlineHub": {
+          "$ref": "common.schema.json#/$defs/cell"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "neighbourhoods",
+        "homes",
+        "retailSites",
+        "onlineHub"
+      ],
+      "additionalProperties": false
+    },
+    "customerHome": {
+      "type": "object",
+      "properties": {
+        "customerId": {
+          "$ref": "../common.schema.json#/$defs/u32"
+        },
+        "homeId": {
+          "$ref": "../common.schema.json#/$defs/u32"
+        }
+      },
+      "required": [
+        "customerId",
+        "homeId"
+      ],
+      "additionalProperties": false
+    },
+    "demandAllocation": {
+      "type": "object",
+      "properties": {
+        "customerId": {
+          "$ref": "../common.schema.json#/$defs/u32"
+        },
+        "assignedQty": {
+          "$ref": "../common.schema.json#/$defs/u128"
+        }
+      },
+      "required": [
+        "customerId",
+        "assignedQty"
+      ],
+      "additionalProperties": false
+    },
+    "npcWallet": {
+      "type": "object",
+      "properties": {
+        "customerId": {
+          "$ref": "../common.schema.json#/$defs/u32"
+        },
+        "walletMgc": {
+          "$ref": "../common.schema.json#/$defs/balanceMgc"
+        }
+      },
+      "required": [
+        "customerId",
+        "walletMgc"
+      ],
+      "additionalProperties": false
+    },
+    "channelPreference": {
+      "type": "string",
+      "enum": [
+        "NEUTRAL",
+        "STORE",
+        "ONLINE"
+      ]
+    },
+    "customer": {
+      "type": "object",
+      "properties": {
+        "customerId": {
+          "$ref": "../common.schema.json#/$defs/u32"
+        },
+        "homeId": {
+          "$ref": "../common.schema.json#/$defs/u32"
+        },
+        "walletMgc": {
+          "$ref": "../common.schema.json#/$defs/balanceMgc"
+        },
+        "baseWtpMgc": {
+          "$ref": "../common.schema.json#/$defs/balanceMgc"
+        },
+        "priceSensitivity": {
+          "$ref": "../common.schema.json#/$defs/positiveU128"
+        },
+        "convenienceSensitivity": {
+          "$ref": "../common.schema.json#/$defs/positiveU128"
+        },
+        "channelPreference": {
+          "$ref": "common.schema.json#/$defs/channelPreference"
+        }
+      },
+      "required": [
+        "customerId",
+        "homeId",
+        "walletMgc",
+        "baseWtpMgc",
+        "priceSensitivity",
+        "convenienceSensitivity",
+        "channelPreference"
+      ],
+      "additionalProperties": false
+    },
+    "retailNonWalletLedgerAccount": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "AGENT"
+            },
+            "seat": {
+              "$ref": "../common.schema.json#/$defs/seat"
+            }
+          },
+          "required": [
+            "kind",
+            "seat"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "POOL"
+            },
+            "pool": {
+              "$ref": "../common.schema.json#/$defs/pool"
+            }
+          },
+          "required": [
+            "kind",
+            "pool"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "NPC",
+                "FEE",
+                "FACILITY",
+                "RECIPE",
+                "SEIZURE"
+              ]
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "retailAgentAccount": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "AGENT"
+        },
+        "seat": {
+          "$ref": "../common.schema.json#/$defs/seat"
+        }
+      },
+      "required": [
+        "kind",
+        "seat"
+      ],
+      "additionalProperties": false
+    },
+    "retailWalletAccount": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "NPC_WALLET"
+        },
+        "customerId": {
+          "$ref": "../common.schema.json#/$defs/u32"
+        }
+      },
+      "required": [
+        "kind",
+        "customerId"
+      ],
+      "additionalProperties": false
+    },
+    "retailLedgerTransfer": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "from": {
+              "$ref": "#/$defs/retailNonWalletLedgerAccount"
+            },
+            "to": {
+              "$ref": "#/$defs/retailNonWalletLedgerAccount"
+            },
+            "amountMgc": {
+              "allOf": [
+                {
+                  "$ref": "../common.schema.json#/$defs/balanceMgc"
+                },
+                {
+                  "$ref": "../common.schema.json#/$defs/positiveU128"
+                }
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "ACTION_FEE",
+                "FORECAST_FEE",
+                "FACILITY_COST",
+                "RECIPE_FEE",
+                "SWAP",
+                "MANDATORY_CHARGES",
+                "BANKRUPTCY_SEIZURE"
+              ]
+            }
+          },
+          "required": [
+            "from",
+            "to",
+            "amountMgc",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from": {
+              "$ref": "#/$defs/retailWalletAccount"
+            },
+            "to": {
+              "$ref": "#/$defs/retailAgentAccount"
+            },
+            "amountMgc": {
+              "allOf": [
+                {
+                  "$ref": "../common.schema.json#/$defs/balanceMgc"
+                },
+                {
+                  "$ref": "../common.schema.json#/$defs/positiveU128"
+                }
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "const": "NPC_PURCHASE"
+            }
+          },
+          "required": [
+            "from",
+            "to",
+            "amountMgc",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from": {
+              "$ref": "#/$defs/retailAgentAccount"
+            },
+            "to": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "FACILITY"
+                }
+              },
+              "required": [
+                "kind"
+              ],
+              "additionalProperties": false
+            },
+            "amountMgc": {
+              "allOf": [
+                {
+                  "$ref": "../common.schema.json#/$defs/balanceMgc"
+                },
+                {
+                  "$ref": "../common.schema.json#/$defs/positiveU128"
+                }
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "RETAIL_CONSTRUCTION",
+                "ONLINE_SETUP"
+              ]
+            }
+          },
+          "required": [
+            "from",
+            "to",
+            "amountMgc",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from": {
+              "$ref": "#/$defs/retailAgentAccount"
+            },
+            "to": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "FEE"
+                }
+              },
+              "required": [
+                "kind"
+              ],
+              "additionalProperties": false
+            },
+            "amountMgc": {
+              "allOf": [
+                {
+                  "$ref": "../common.schema.json#/$defs/balanceMgc"
+                },
+                {
+                  "$ref": "../common.schema.json#/$defs/positiveU128"
+                }
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "const": "ONLINE_FULFILMENT"
+            }
+          },
+          "required": [
+            "from",
+            "to",
+            "amountMgc",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

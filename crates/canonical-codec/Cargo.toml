@@ -1,0 +1,14 @@
+[package]
+name = "canonical-codec"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+alloy-primitives = { version = "=1.7.3", default-features = false, features = ["std"] }
+alloy-sol-types = { version = "=1.7.3", default-features = false, features = ["std"] }
+hex = "=0.4.3"
+regex-syntax = "=0.8.12"
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = { version = "=1.0.154", features = ["float_roundtrip"] }
+sha2 = "=0.10.9"
+zmij = "=1.0.23"

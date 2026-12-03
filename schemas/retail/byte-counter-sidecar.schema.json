@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/retail/byte-counter-sidecar.schema.json",
+  "$defs": {
+    "counters": {
+      "type": "object",
+      "properties": {
+        "turnMessages": {
+          "$ref": "../common.schema.json#/$defs/u32"
+        },
+        "turnBytes": {
+          "$ref": "../common.schema.json#/$defs/u32"
+        },
+        "matchBytes": {
+          "$ref": "../common.schema.json#/$defs/u32"
+        }
+      },
+      "required": [
+        "turnMessages",
+        "turnBytes",
+        "matchBytes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/retailVersion"
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "turn": {
+            "$ref": "../common.schema.json#/$defs/turn"
+          },
+          "seatId": {
+            "$ref": "../common.schema.json#/$defs/seat"
+          },
+          "beforeInput": {
+            "$ref": "../common.schema.json#/$defs/u32"
+          },
+          "rawPayloadHex": {
+            "type": "string",
+            "pattern": "^(?:[0-9a-f]{2})*(?![\\s\\S])"
+          },
+          "countersBefore": {
+            "$ref": "#/$defs/counters"
+          },
+          "countersAfter": {
+            "$ref": "#/$defs/counters"
+          },
+          "failure": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "MESSAGE_LIMIT",
+                  "BYTE_LIMIT",
+                  "MALFORMED"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "turn",
+          "seatId",
+          "beforeInput",
+          "rawPayloadHex",
+          "countersBefore",
+          "countersAfter",
+          "failure"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "frames"
+  ],
+  "additionalProperties": false
+}

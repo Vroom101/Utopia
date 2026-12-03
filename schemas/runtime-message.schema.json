@@ -1,0 +1,526 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/runtime-message.schema.json",
+  "$comment": "SPEC-GAP: Replies echo the request id and require replyTo. In each Seat channel, INIT, OBSERVATION and SHUTDOWN use id = 4 * turn + typeCode (0, 1, 2), as canonical decimal. INIT is Turn 1. The protocol validator checks the Turn-derived id, replyTo equality, and the outstanding request type and Turn.",
+  "$defs": {
+    "forecastResult": {
+      "$comment": "SPEC-GAP: Forecast projections use exact rational probabilities because the three matrix steps can produce fractional percentages.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "ACCEPTED"
+            },
+            "signal": {
+              "$ref": "common.schema.json#/$defs/regime"
+            },
+            "projections": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/projection"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "status",
+            "signal",
+            "projections"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "REJECTED"
+            },
+            "code": {
+              "type": "string",
+              "enum": [
+                "NO_FEE_CASH",
+                "PROTOCOL_VIOLATION",
+                "BUDGET_EXHAUSTED"
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "code"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "projection": {
+      "type": "object",
+      "properties": {
+        "LOW": {
+          "$ref": "common.schema.json#/$defs/u128"
+        },
+        "NORMAL": {
+          "$ref": "common.schema.json#/$defs/u128"
+        },
+        "HIGH": {
+          "$ref": "common.schema.json#/$defs/u128"
+        },
+        "denominator": {
+          "$ref": "common.schema.json#/$defs/positiveU128"
+        }
+      },
+      "required": [
+        "LOW",
+        "NORMAL",
+        "HIGH",
+        "denominator"
+      ],
+      "additionalProperties": false
+    },
+    "observation": {
+      "type": "object",
+      "properties": {
+        "cashMgc": {
+          "$ref": "common.schema.json#/$defs/balanceMgc"
+        },
+        "inventory": {
+          "$ref": "common.schema.json#/$defs/inventories"
+        },
+        "activeFacilities": {
+          "$ref": "common.schema.json#/$defs/facilityCounts"
+        },
+        "pendingFacilities": {
+          "$ref": "common.schema.json#/$defs/facilityCounts"
+        },
+        "remainingCapacity": {
+          "$ref": "common.schema.json#/$defs/roleQuantities"
+        },
+        "remainingAttempts": {
+          "$ref": "common.schema.json#/$defs/u128"
+        },
+        "turnCaps": {
+          "$ref": "common.schema.json#/$defs/turnCaps"
+        },
+        "pools": {
+          "$ref": "common.schema.json#/$defs/pools"
+        },
+        "jobs": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/job"
+          }
+        },
+        "seatStatuses": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/status"
+          },
+          "minItems": 6,
+          "maxItems": 6
+        },
+        "shockNotices": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/notice"
+          },
+          "minItems": 0,
+          "maxItems": 1
+        },
+        "previousNpcResult": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/npcPublicResult"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "cashMgc",
+        "inventory",
+        "activeFacilities",
+        "pendingFacilities",
+        "remainingCapacity",
+        "remainingAttempts",
+        "turnCaps",
+        "pools",
+        "jobs",
+        "seatStatuses",
+        "shockNotices",
+        "previousNpcResult"
+      ],
+      "additionalProperties": false,
+      "$comment": "Seat-visible observation: The standalone digest commits the entire observation payload delivered to that Seat, including market data, own cash, inventory, facilities, jobs, remaining attempts and caps. The OBSERVATION_ISSUED event and the event chain bind Match, Turn and Seat. waitReceived is internal state outside the observation."
+    },
+    "agentMessage": {
+      "allOf": [
+        {
+          "$ref": "runtime-message.schema.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "INFO_REQUEST",
+                "INTENT",
+                "WAIT",
+                "ERROR"
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ]
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "INIT"
+        },
+        "id": {
+          "type": "string",
+          "const": "4"
+        },
+        "turn": {
+          "type": "string",
+          "const": "1"
+        },
+        "matchIndex": {
+          "$ref": "common.schema.json#/$defs/u32"
+        },
+        "seatId": {
+          "$ref": "common.schema.json#/$defs/seat"
+        },
+        "tierId": {
+          "$ref": "common.schema.json#/$defs/tier"
+        },
+        "agentSeed": {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        "forecastEnabled": {
+          "type": "boolean"
+        },
+        "limits": {
+          "type": "object",
+          "properties": {
+            "attempts": {
+              "$ref": "common.schema.json#/$defs/u128"
+            },
+            "turnCaps": {
+              "$ref": "common.schema.json#/$defs/turnCaps"
+            },
+            "byteLimits": {
+              "$ref": "common.schema.json#/$defs/runtimeByteLimits"
+            }
+          },
+          "required": [
+            "attempts",
+            "turnCaps",
+            "byteLimits"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "id",
+        "turn",
+        "matchIndex",
+        "seatId",
+        "tierId",
+        "agentSeed",
+        "forecastEnabled",
+        "limits"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "OBSERVATION"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/u64",
+          "description": "Canonical decimal 4 * turn + 1. Checked by protocol validation."
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "observation": {
+          "$ref": "#/$defs/observation"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "id",
+        "turn",
+        "observation"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "INFO_REQUEST"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/u64"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "tool": {
+          "type": "string",
+          "const": "forecast"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "id",
+        "turn",
+        "tool"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "INFO_RESPONSE"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/u64"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "tool": {
+          "type": "string",
+          "const": "forecast"
+        },
+        "result": {
+          "$ref": "#/$defs/forecastResult"
+        },
+        "replyTo": {
+          "$ref": "common.schema.json#/$defs/u64"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "id",
+        "turn",
+        "tool",
+        "result",
+        "replyTo"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "INTENT"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/u64"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "intent": {
+          "$ref": "common.schema.json#/$defs/intent"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "id",
+        "turn",
+        "intent"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "INTENT_ACK"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/u64"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "const": "ACCEPTED"
+                }
+              },
+              "required": [
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "const": "REJECTED"
+                },
+                "code": {
+                  "$ref": "common.schema.json#/$defs/collectionCode"
+                }
+              },
+              "required": [
+                "status",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "replyTo": {
+          "$ref": "common.schema.json#/$defs/u64"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "id",
+        "turn",
+        "result",
+        "replyTo"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "WAIT"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/u64"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "id",
+        "turn"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "SHUTDOWN"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/u64",
+          "description": "Canonical decimal 4 * turn + 2. Checked by protocol validation."
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "id",
+        "turn"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "type": {
+          "type": "string",
+          "const": "ERROR"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/u64"
+        },
+        "turn": {
+          "$ref": "common.schema.json#/$defs/turn"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "type",
+        "id",
+        "turn",
+        "message"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

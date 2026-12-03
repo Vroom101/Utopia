@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/result-manifest.schema.json",
+  "$comment": "SPEC-GAP: Use digest references for the qualification result, final roster, final matrix and final StageResult. EvidenceManifest lists ResultManifest, so the evidence digest is held by the chain commitment.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "seasonId": {
+      "$ref": "common.schema.json#/$defs/u64"
+    },
+    "qualificationResultSha256": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "finalRosterKeccak256": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "finalMatrixSha256": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "finalResultSha256": {
+      "$ref": "common.schema.json#/$defs/digest"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "seasonId",
+    "qualificationResultSha256",
+    "finalRosterKeccak256",
+    "finalMatrixSha256",
+    "finalResultSha256"
+  ],
+  "additionalProperties": false
+}

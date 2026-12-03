@@ -1,0 +1,509 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/retail/game-state.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/retailVersion"
+    },
+    "turn": {
+      "$ref": "../common.schema.json#/$defs/stateTurn"
+    },
+    "tierId": {
+      "$ref": "../common.schema.json#/$defs/tier"
+    },
+    "priorityBaseSeat": {
+      "$ref": "../common.schema.json#/$defs/seat"
+    },
+    "expectedSupplyMgc": {
+      "$ref": "../common.schema.json#/$defs/u128"
+    },
+    "pools": {
+      "$ref": "../common.schema.json#/$defs/pools"
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "GENESIS",
+        "START",
+        "SNAPSHOT",
+        "INFORMATION",
+        "ACTION_COLLECTION",
+        "ACTION_RESOLUTION",
+        "GOODS_CLEARING",
+        "MANDATORY_CHARGES",
+        "RECORD"
+      ]
+    },
+    "seats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "../common.schema.json#/$defs/status"
+          },
+          "cashMgc": {
+            "$ref": "../common.schema.json#/$defs/balanceMgc"
+          },
+          "inventory": {
+            "$ref": "../common.schema.json#/$defs/inventories"
+          },
+          "activeFacilities": {
+            "$ref": "../common.schema.json#/$defs/facilityCounts"
+          },
+          "pendingFacilities": {
+            "$ref": "../common.schema.json#/$defs/facilityCounts"
+          },
+          "jobs": {
+            "type": "array",
+            "items": {
+              "$ref": "../common.schema.json#/$defs/job"
+            }
+          },
+          "attemptsUsed": {
+            "$ref": "../common.schema.json#/$defs/u128"
+          },
+          "protocolViolations": {
+            "type": "string",
+            "pattern": "^(?:0|[1-2]|3)(?![\\s\\S])"
+          },
+          "turnCounters": {
+            "type": "object",
+            "properties": {
+              "capacityUsed": {
+                "$ref": "../common.schema.json#/$defs/roleQuantities"
+              },
+              "economicIntents": {
+                "type": "string",
+                "pattern": "^(?:0|[1-2]|3)(?![\\s\\S])"
+              },
+              "infoRequests": {
+                "type": "string",
+                "pattern": "^(?:0|1)(?![\\s\\S])"
+              },
+              "agentMessages": {
+                "type": "string",
+                "pattern": "^(?:0|[1-7]|8)(?![\\s\\S])"
+              },
+              "agentBytes": {
+                "$ref": "../common.schema.json#/$defs/u32"
+              }
+            },
+            "required": [
+              "capacityUsed",
+              "economicIntents",
+              "infoRequests",
+              "agentMessages",
+              "agentBytes"
+            ],
+            "additionalProperties": false
+          },
+          "matchAgentBytes": {
+            "$ref": "../common.schema.json#/$defs/u32"
+          },
+          "pendingIntents": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/retailIntent"
+            },
+            "minItems": 0,
+            "maxItems": 3
+          },
+          "waitReceived": {
+            "type": "boolean"
+          },
+          "warehouseGoodsQty": {
+            "$ref": "../common.schema.json#/$defs/inventoryQty"
+          },
+          "outlets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "outlet": {
+                  "$ref": "common.schema.json#/$defs/outletKey"
+                },
+                "activationTurn": {
+                  "$ref": "../common.schema.json#/$defs/positiveU32"
+                },
+                "askMgc": {
+                  "$ref": "../common.schema.json#/$defs/balanceMgc"
+                },
+                "stockTargetQty": {
+                  "$ref": "../common.schema.json#/$defs/inventoryQty"
+                },
+                "stockQty": {
+                  "$ref": "../common.schema.json#/$defs/inventoryQty"
+                }
+              },
+              "required": [
+                "outlet",
+                "activationTurn",
+                "askMgc",
+                "stockTargetQty",
+                "stockQty"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "cashMgc",
+          "inventory",
+          "activeFacilities",
+          "pendingFacilities",
+          "jobs",
+          "attemptsUsed",
+          "protocolViolations",
+          "turnCounters",
+          "matchAgentBytes",
+          "pendingIntents",
+          "waitReceived",
+          "warehouseGoodsQty",
+          "outlets"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "sinks": {
+      "type": "object",
+      "properties": {
+        "FEE": {
+          "$ref": "../common.schema.json#/$defs/balanceMgc"
+        },
+        "FACILITY": {
+          "$ref": "../common.schema.json#/$defs/balanceMgc"
+        },
+        "RECIPE": {
+          "$ref": "../common.schema.json#/$defs/balanceMgc"
+        },
+        "SEIZURE": {
+          "$ref": "../common.schema.json#/$defs/balanceMgc"
+        },
+        "GENESIS_PART": {
+          "$ref": "../common.schema.json#/$defs/balanceMgc"
+        }
+      },
+      "required": [
+        "FEE",
+        "FACILITY",
+        "RECIPE",
+        "SEIZURE",
+        "GENESIS_PART"
+      ],
+      "additionalProperties": false
+    },
+    "regime": {
+      "anyOf": [
+        {
+          "$ref": "../common.schema.json#/$defs/regime"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "shockNotices": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.schema.json#/$defs/notice"
+      },
+      "minItems": 0,
+      "maxItems": 1
+    },
+    "nextJobId": {
+      "$comment": "Match-wide next job ID, initialized to 1 and committed by the full-state digest. Assign IDs during Action resolution in cyclic Seat priority, then Action submission order. Only successfully created jobs consume IDs. Never reuse an ID or reset the counter within a Match. Complete jobs in ascending Seat order, then ascending job ID.",
+      "$ref": "../common.schema.json#/$defs/u64",
+      "not": {
+        "const": "0"
+      }
+    },
+    "scenarioSeed": {
+      "$ref": "../common.schema.json#/$defs/digest"
+    },
+    "rulesetSha256": {
+      "$ref": "../common.schema.json#/$defs/digest"
+    },
+    "town": {
+      "$ref": "common.schema.json#/$defs/town"
+    },
+    "customers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "$ref": "../common.schema.json#/$defs/u32"
+          },
+          "homeId": {
+            "$ref": "../common.schema.json#/$defs/u32"
+          },
+          "walletMgc": {
+            "$ref": "../common.schema.json#/$defs/balanceMgc"
+          },
+          "baseWtpMgc": {
+            "$ref": "../common.schema.json#/$defs/balanceMgc"
+          },
+          "priceSensitivity": {
+            "$ref": "../common.schema.json#/$defs/positiveU128"
+          },
+          "convenienceSensitivity": {
+            "$ref": "../common.schema.json#/$defs/positiveU128"
+          },
+          "channelPreference": {
+            "$ref": "common.schema.json#/$defs/channelPreference"
+          },
+          "turnDemand": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "assignedQty": {
+                    "$ref": "../common.schema.json#/$defs/u128"
+                  },
+                  "remainingQty": {
+                    "$ref": "../common.schema.json#/$defs/u128"
+                  },
+                  "wtpMgc": {
+                    "$ref": "../common.schema.json#/$defs/balanceMgc"
+                  }
+                },
+                "required": [
+                  "assignedQty",
+                  "remainingQty",
+                  "wtpMgc"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "purchaseSequences": {
+            "type": "array",
+            "items": {
+              "$ref": "../common.schema.json#/$defs/eventSequence"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "customerId",
+          "homeId",
+          "walletMgc",
+          "baseWtpMgc",
+          "priceSensitivity",
+          "convenienceSensitivity",
+          "channelPreference",
+          "turnDemand",
+          "purchaseSequences"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "retailDemandQty": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "../common.schema.json#/$defs/u128"
+        }
+      ]
+    },
+    "outletReservations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "seat": {
+            "$ref": "../common.schema.json#/$defs/seat"
+          },
+          "outlet": {
+            "$ref": "common.schema.json#/$defs/outletKey"
+          },
+          "qty": {
+            "allOf": [
+              {
+                "$ref": "../common.schema.json#/$defs/inventoryQty"
+              },
+              {
+                "$ref": "../common.schema.json#/$defs/positiveU128"
+              }
+            ]
+          },
+          "askMgc": {
+            "$ref": "../common.schema.json#/$defs/balanceMgc"
+          }
+        },
+        "required": [
+          "seat",
+          "outlet",
+          "qty",
+          "askMgc"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "previousChannelSales": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/channelSales"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "turn",
+    "tierId",
+    "priorityBaseSeat",
+    "expectedSupplyMgc",
+    "pools",
+    "phase",
+    "seats",
+    "sinks",
+    "regime",
+    "shockNotices",
+    "nextJobId",
+    "scenarioSeed",
+    "rulesetSha256",
+    "town",
+    "customers",
+    "retailDemandQty",
+    "outletReservations",
+    "previousChannelSales"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "type": "object",
+        "properties": {
+          "phase": {
+            "type": "string",
+            "enum": [
+              "RECORD",
+              "GENESIS"
+            ]
+          }
+        },
+        "required": [
+          "phase"
+        ]
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "outletReservations": {
+            "type": "array",
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "properties": {
+          "phase": {
+            "type": "string",
+            "const": "GENESIS"
+          }
+        },
+        "required": [
+          "phase"
+        ]
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "turn": {
+            "type": "string",
+            "const": "0"
+          },
+          "retailDemandQty": {
+            "type": "null"
+          },
+          "previousChannelSales": {
+            "type": "null"
+          },
+          "customers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "turnDemand": {
+                  "type": "null"
+                },
+                "purchaseSequences": {
+                  "type": "array",
+                  "maxItems": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "properties": {
+          "phase": {
+            "type": "string",
+            "const": "RECORD"
+          }
+        },
+        "required": [
+          "phase"
+        ]
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "retailDemandQty": {
+            "$ref": "../common.schema.json#/$defs/u128"
+          },
+          "previousChannelSales": {
+            "$ref": "common.schema.json#/$defs/channelSales"
+          },
+          "customers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "turnDemand": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "if": {
+    "properties": {
+      "phase": {
+        "const": "GENESIS"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "nextJobId": {
+        "const": "1"
+      }
+    }
+  }
+}

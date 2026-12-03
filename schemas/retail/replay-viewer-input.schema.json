@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/retail/replay-viewer-input.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/retailVersion"
+    },
+    "matchManifest": {
+      "$ref": "match-manifest.schema.json"
+    },
+    "initialState": {
+      "$ref": "game-state.schema.json",
+      "type": "object",
+      "properties": {
+        "turn": {
+          "type": "string",
+          "const": "0"
+        },
+        "phase": {
+          "type": "string",
+          "const": "GENESIS"
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "event.schema.json"
+      },
+      "minItems": 1
+    },
+    "seatOwnership": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.schema.json#/$defs/seatMapping"
+      },
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "financialUpdates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sequence": {
+            "$ref": "../common.schema.json#/$defs/eventSequence"
+          },
+          "seat": {
+            "$ref": "../common.schema.json#/$defs/seat"
+          },
+          "cashMgc": {
+            "$ref": "../common.schema.json#/$defs/balanceMgc"
+          },
+          "attemptsUsed": {
+            "$ref": "../common.schema.json#/$defs/u128"
+          }
+        },
+        "required": [
+          "sequence",
+          "seat",
+          "cashMgc",
+          "attemptsUsed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "calibrationReportSha256": {
+      "$ref": "../common.schema.json#/$defs/digest"
+    },
+    "verification": {
+      "$ref": "verification-report.schema.json"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "matchManifest",
+    "initialState",
+    "events",
+    "seatOwnership",
+    "financialUpdates",
+    "calibrationReportSha256",
+    "verification"
+  ],
+  "additionalProperties": false
+}

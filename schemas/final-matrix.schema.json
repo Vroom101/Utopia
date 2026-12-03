@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/final-matrix.schema.json",
+  "$comment": "SPEC-GAP: Planned Matches are restricted to Final stage. finalMatrixSha256 uses AGENTCAPITAL_SCHEDULE_MANIFEST_V1, one zero byte, then RFC 8785 bytes of the entire Final matrix. ScheduleManifest carries the schedule-policy digest.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "seasonId": {
+      "$ref": "common.schema.json#/$defs/u64"
+    },
+    "matches": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "schedule-manifest.schema.json#/$defs/plannedMatch"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "stage": {
+                "type": "string",
+                "const": "1"
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "seasonId",
+    "matches"
+  ],
+  "additionalProperties": false
+}

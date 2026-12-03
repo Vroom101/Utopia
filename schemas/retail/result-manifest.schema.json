@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcapital.invalid/schemas/retail/result-manifest.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "common.schema.json#/$defs/retailVersion"
+    },
+    "seasonId": {
+      "$ref": "../common.schema.json#/$defs/u64"
+    },
+    "qualificationResultSha256": {
+      "$ref": "../common.schema.json#/$defs/digest"
+    },
+    "finalRosterKeccak256": {
+      "$ref": "../common.schema.json#/$defs/digest"
+    },
+    "finalMatrixSha256": {
+      "$ref": "../common.schema.json#/$defs/digest"
+    },
+    "finalResultSha256": {
+      "$ref": "../common.schema.json#/$defs/digest"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "seasonId",
+    "qualificationResultSha256",
+    "finalRosterKeccak256",
+    "finalMatrixSha256",
+    "finalResultSha256"
+  ],
+  "additionalProperties": false
+}

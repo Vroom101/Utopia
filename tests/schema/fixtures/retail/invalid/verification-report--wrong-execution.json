@@ -1,0 +1,1 @@
+{"commitment":"COMMITMENT_UNVERIFIED","evidence":"INCOMPLETE","execution":"NATIVE_REPLAY_MATCHED","failedChecks":["Contract fixture contains no Season replay evidence"],"mode":"EXHIBITION","ruleset":"NOT_CALIBRATED","schemaVersion":"0.9","transitions":"VERIFICATION_FAILED","trustedFacts":["Runtime timeouts and crashes"],"validity":"NOT_INVALIDATED"}
