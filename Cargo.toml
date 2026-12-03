@@ -1,4 +1,3 @@
 [workspace]
-members = ["crates/agent-runtime", "crates/canonical-codec", "crates/economy-engine", "crates/native-agent", "crates/shared-schema", "crates/tournament-runner", "crates/verifier"]
-exclude = ["crates/match-runner"]
+members = ["crates/*"]
 resolver = "3"
