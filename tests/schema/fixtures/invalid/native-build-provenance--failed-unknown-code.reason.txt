@@ -1,0 +1,2 @@
+SCHEMA
+["/failureReason/code", "enum", "/failureReason/code"]

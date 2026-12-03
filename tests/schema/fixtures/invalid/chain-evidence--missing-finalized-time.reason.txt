@@ -1,0 +1,2 @@
+SCHEMA Finalization needs a timestamp.
+["", "required", "finalizedAt"]

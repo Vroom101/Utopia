@@ -1,0 +1,3 @@
+SCHEMA
+["", "not", "executableSha256"]
+["", "if", ""]

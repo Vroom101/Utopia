@@ -1,0 +1,2 @@
+SCHEMA
+["/submissionClose/receiptReference", "required", "logIndex"]

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "0.8",
+  "id": "4",
+  "turn": "1",
+  "type": "INIT",
+  "matchIndex": "7",
+  "seatId": "0",
+  "tierId": "1",
+  "agentSeed": "abc123abc123abc123abc123abc123abc123abc123abc123abc123abc123abcd",
+  "forecastEnabled": true,
+  "limits": {
+    "attempts": "100",
+    "turnCaps": {
+      "economicIntents": "3",
+      "infoRequests": "1",
+      "agentMessages": "8"
+    },
+    "byteLimits": {
+      "maxMessageBytes": "4096",
+      "maxTurnBytes": "16384",
+      "maxMatchBytes": "1048576"
+    }
+  }
+}

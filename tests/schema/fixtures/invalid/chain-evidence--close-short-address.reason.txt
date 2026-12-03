@@ -1,0 +1,2 @@
+SCHEMA
+["/submissionClose/callerAddress", "pattern", "/submissionClose/callerAddress"]

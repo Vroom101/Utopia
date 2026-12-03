@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "0.8",
+  "id": "3",
+  "turn": "1",
+  "type": "INFO_REQUEST",
+  "tool": "forecast"
+}

@@ -1,0 +1,3 @@
+SCHEMA
+["/externalReferences/0", "if", "/externalReferences/0"]
+["/externalReferences/0", "required", "path"]

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "0.8",
+  "id": "0",
+  "type": "WAIT",
+  "turn": "1",
+  "intent": {
+    "type": "produce",
+    "role": "Producer",
+    "qty": "340282366920938463463374607431768211455"
+  }
+}

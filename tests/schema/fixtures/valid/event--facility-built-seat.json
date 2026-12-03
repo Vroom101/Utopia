@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "0.8",
+  "type": "FACILITY_BUILT",
+  "sequence": "1",
+  "turn": "1",
+  "payload": {
+    "seat": "0",
+    "intentIndex": "0",
+    "role": "Producer"
+  }
+}

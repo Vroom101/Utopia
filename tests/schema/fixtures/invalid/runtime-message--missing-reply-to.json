@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "0.8",
+  "id": "3",
+  "turn": "1",
+  "type": "INTENT_ACK",
+  "result": {
+    "status": "REJECTED",
+    "code": "BUDGET_EXHAUSTED"
+  }
+}

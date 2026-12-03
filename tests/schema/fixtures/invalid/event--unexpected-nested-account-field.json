@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "0.8",
+  "sequence": "1",
+  "turn": "1",
+  "type": "LEDGER_TRANSFER",
+  "payload": {
+    "from": {
+      "kind": "NPC",
+      "seat": "2"
+    },
+    "to": {
+      "kind": "AGENT",
+      "seat": "2"
+    },
+    "amountMgc": "81000",
+    "reason": "GOODS_FILL"
+  }
+}

@@ -1,0 +1,2 @@
+SCHEMA Trace verification belongs to the transitions dimension.
+["/execution", "enum", "/execution"]

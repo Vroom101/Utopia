@@ -1,0 +1,2 @@
+SCHEMA
+["/submissionClose/resultingState", "const", "/submissionClose/resultingState"]

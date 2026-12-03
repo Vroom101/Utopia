@@ -1,0 +1,2 @@
+SCHEMA
+["", "additionalProperties", "reproducible"]

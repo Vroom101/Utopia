@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "0.8",
+  "id": "0",
+  "type": "INTENT",
+  "turn": "60",
+  "intent": {
+    "type": "produce",
+    "role": "Producer"
+  }
+}

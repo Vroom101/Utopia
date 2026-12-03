@@ -1,0 +1,2 @@
+SCHEMA
+["/externalReferences/0", "additionalProperties", "verified"]

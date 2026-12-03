@@ -1,0 +1,2 @@
+SCHEMA
+["/failureReason/detail", "pattern", "/failureReason/detail"]

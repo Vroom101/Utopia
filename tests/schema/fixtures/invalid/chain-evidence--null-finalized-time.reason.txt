@@ -1,0 +1,3 @@
+SCHEMA Finalization timestamp is required in FINALIZED.
+["", "if", ""]
+["/finalizedAt", "type", "/finalizedAt"]

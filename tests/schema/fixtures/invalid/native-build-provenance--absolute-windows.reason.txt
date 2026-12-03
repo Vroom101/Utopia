@@ -1,0 +1,2 @@
+SCHEMA
+["/declaredBuildEnvironment/0/value", "pattern", "/declaredBuildEnvironment/0/value"]

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "0.8",
+  "type": "SHOCK_APPLIED",
+  "sequence": "2",
+  "turn": "1",
+  "payload": {
+    "direction": "INJECT",
+    "requestedQty": "5",
+    "realizedQty": "5",
+    "previousReserveQty": "100",
+    "newReserveQty": "105"
+  }
+}

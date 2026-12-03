@@ -1,0 +1,2 @@
+MALFORMED/JSON Canonical JSON strings cannot contain an unpaired surrogate.
+"/message"

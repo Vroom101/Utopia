@@ -1,0 +1,2 @@
+SCHEMA
+["/externalReferences/0/algorithm", "const", "/externalReferences/0/algorithm"]

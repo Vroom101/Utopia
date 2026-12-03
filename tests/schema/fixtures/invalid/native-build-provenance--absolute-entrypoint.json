@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "0.8",
+  "sourceArtifactSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "sourceManifestSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+  "executableSha256": "3333333333333333333333333333333333333333333333333333333333333333",
+  "cargoLockSha256": "4444444444444444444444444444444444444444444444444444444444444444",
+  "compilerVersion": "rustc 1.100.0",
+  "compilationTarget": "x86_64-pc-windows-msvc",
+  "buildProfile": "release",
+  "compilerFlags": [
+    "-Copt-level=3"
+  ],
+  "runtimeConfigurationSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+  "entrypoint": "/bin/agent",
+  "buildOutcome": "SUCCEEDED",
+  "declaredBuildEnvironment": [
+    {
+      "name": "SOURCE_DATE_EPOCH",
+      "value": "0"
+    }
+  ]
+}

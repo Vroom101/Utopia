@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "0.8",
+  "id": "0",
+  "type": "INTENT",
+  "turn": "60",
+  "intent": {
+    "type": "offer_goods",
+    "qty": "31",
+    "askMgc": "201001"
+  }
+}

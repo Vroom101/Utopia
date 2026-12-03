@@ -1,0 +1,2 @@
+SCHEMA
+["/externalReferences/0/path", "pattern", "/externalReferences/0/path"]

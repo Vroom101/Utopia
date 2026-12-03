@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "0.8",
+  "type": "RUNTIME_FAILURE",
+  "sequence": "2",
+  "turn": "1",
+  "payload": {
+    "seat": "0",
+    "reason": "MESSAGE_LIMIT"
+  }
+}

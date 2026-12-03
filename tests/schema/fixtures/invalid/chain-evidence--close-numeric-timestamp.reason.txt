@@ -1,0 +1,2 @@
+SCHEMA
+["/submissionClose/blockTimestamp", "type", "/submissionClose/blockTimestamp"]

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "0.8",
+  "type": "SHOCK_APPLIED",
+  "sequence": "2",
+  "turn": "1",
+  "payload": {
+    "direction": "DRAIN",
+    "requestedQty": "10",
+    "realizedQty": "4",
+    "previousReserveQty": "104"
+  }
+}

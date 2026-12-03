@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "0.8",
+  "id": "0",
+  "type": "INTENT",
+  "turn": "60",
+  "intent": {
+    "type": "produce",
+    "role": "Miner",
+    "qty": "340282366920938463463374607431768211455"
+  }
+}

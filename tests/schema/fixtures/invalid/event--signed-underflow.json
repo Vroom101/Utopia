@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "0.8",
+  "sequence": "14",
+  "turn": "60",
+  "type": "MATCH_END",
+  "payload": {
+    "finalMarks": [
+      {
+        "seat": "0",
+        "cashMgc": "0",
+        "salvageMgc": "0",
+        "finalMarkMgc": "0",
+        "profitMgc": "-170141183460469231731687303715884105729"
+      },
+      {
+        "seat": "1",
+        "cashMgc": "0",
+        "salvageMgc": "0",
+        "finalMarkMgc": "0",
+        "profitMgc": "-10000000"
+      },
+      {
+        "seat": "2",
+        "cashMgc": "0",
+        "salvageMgc": "0",
+        "finalMarkMgc": "0",
+        "profitMgc": "-10000000"
+      },
+      {
+        "seat": "3",
+        "cashMgc": "0",
+        "salvageMgc": "0",
+        "finalMarkMgc": "0",
+        "profitMgc": "-10000000"
+      },
+      {
+        "seat": "4",
+        "cashMgc": "0",
+        "salvageMgc": "0",
+        "finalMarkMgc": "0",
+        "profitMgc": "-10000000"
+      },
+      {
+        "seat": "5",
+        "cashMgc": "0",
+        "salvageMgc": "0",
+        "finalMarkMgc": "0",
+        "profitMgc": "-10000000"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "0.8",
+  "ruleset": "CALIBRATION_INCOMPLETE",
+  "mode": "EXHIBITION",
+  "evidence": "INCOMPLETE",
+  "commitment": "COMMITMENT_UNVERIFIED",
+  "transitions": "VERIFICATION_FAILED",
+  "execution": "EXECUTION_NOT_VERIFIED",
+  "validity": "NOT_INVALIDATED",
+  "failedChecks": [
+    "Schedule missing"
+  ],
+  "trustedFacts": [
+    "Runtime timeouts and crashes"
+  ],
+  "externalReferences": [
+    {
+      "kind": "REVIEW_EVIDENCE",
+      "algorithm": "SHA-256",
+      "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "availability": "NOT_SUPPLIED",
+      "contentVerification": "VERIFIED"
+    }
+  ]
+}

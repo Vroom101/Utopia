@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "0.8",
+  "id": "3",
+  "turn": "1",
+  "type": "INFO_RESPONSE",
+  "tool": "forecast",
+  "result": {
+    "status": "ACCEPTED",
+    "signal": "LOW",
+    "projections": [
+      {
+        "LOW": "70",
+        "NORMAL": "25",
+        "HIGH": "5",
+        "denominator": "100"
+      },
+      {
+        "LOW": "212",
+        "NORMAL": "145",
+        "HIGH": "43",
+        "denominator": "400"
+      },
+      {
+        "LOW": "3446",
+        "NORMAL": "3305",
+        "HIGH": "1249",
+        "denominator": "8000"
+      }
+    ]
+  },
+  "replyTo": "3"
+}
