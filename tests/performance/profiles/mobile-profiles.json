@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "mobile-profiles/1",
+  "status": "PROVISIONAL_DEFINITIONS_PERF2_NOT_RUN",
+  "note": "Device-class and task definitions only. Named physical devices are not yet approved or measured; every profile is NOT_RUN. Targets are provisional (ART-4): p95 frame interval <= 33.3 ms, resident textures <= 32 MiB, DPR cap 2.",
+  "profiles": [
+    { "id": "phone-portrait-class", "device": "mid-range phone class (device to be named at PERF-2 approval)", "viewport": { "w": 390, "h": 844 }, "dpr": 3, "orientations": ["portrait", "landscape"], "browser": "to be named", "tasks": ["import-replay", "pan", "pinch-zoom", "tap-vs-drag", "scrub", "evidence-access", "fullscreen-fallback", "orientation-change", "focus-restoration"], "metrics": ["touch-event-to-visible-update-ms", "frame-interval-p95-ms", "page-horizontal-overflow", "cursor-and-selection-correctness"], "status": "NOT_RUN" },
+    { "id": "tablet-class", "device": "tablet class (device to be named at PERF-2 approval)", "viewport": { "w": 820, "h": 1180 }, "dpr": 2, "orientations": ["portrait", "landscape"], "browser": "to be named", "tasks": ["import-replay", "pan", "pinch-zoom", "tap-vs-drag", "scrub", "evidence-access", "orientation-change"], "metrics": ["touch-event-to-visible-update-ms", "frame-interval-p95-ms", "page-horizontal-overflow", "cursor-and-selection-correctness"], "status": "NOT_RUN" },
+    { "id": "desktop-reference", "device": "desktop class (software WebGL does not stand in for a hardware GPU)", "viewport": { "w": 1280, "h": 720 }, "dpr": 1, "orientations": ["landscape"], "browser": "to be named", "tasks": ["import-replay", "pan", "zoom", "scrub", "evidence-access"], "metrics": ["frame-interval-p95-ms", "seek-latency-ms"], "status": "NOT_RUN" }
+  ]
+}
