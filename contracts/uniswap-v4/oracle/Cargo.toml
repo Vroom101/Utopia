@@ -1,0 +1,11 @@
+[package]
+name = "uniswap-v4-oracle"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+economy-engine = { path = "../../../crates/economy-engine" }
+serde_json = { version = "=1.0.154", features = ["float_roundtrip"] }
