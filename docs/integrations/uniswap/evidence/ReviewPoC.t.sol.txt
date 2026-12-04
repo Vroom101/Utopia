@@ -1,0 +1,210 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.26;
+
+import {MarketFixture} from "./MarketFixture.sol";
+import {AgentCapitalMarketHook} from "../src/AgentCapitalMarketHook.sol";
+import {AgentCapitalSwapRouter} from "../src/AgentCapitalSwapRouter.sol";
+import {ControlledGameToken} from "../src/tokens/ControlledGameToken.sol";
+import {MerkleSchedule} from "./MerkleSchedule.sol";
+import {OperationIdentity} from "../src/OperationIdentity.sol";
+import {IHooks} from "@uniswap/v4-core/src/interfaces/IHooks.sol";
+import {Hooks} from "@uniswap/v4-core/src/libraries/Hooks.sol";
+import {PoolKey} from "@uniswap/v4-core/src/types/PoolKey.sol";
+import {HookMiner} from "@uniswap/v4-periphery/src/utils/HookMiner.sol";
+
+/// Owner questions (1)-(5): same domain/scenario/root on a replacement deployment. Token bootstrap not frozen.
+contract ReviewReplayTest is MarketFixture {
+    function setUp() public {
+        _deployMarket(true, false);
+        gc.mint(PAYER, 10_000_000);
+        _initialize();
+        hook.seed(rawKey, 4_000, 40_000_000);
+        hook.seed(partKey, 1_500, 43_200_000);
+        raw.transfer(RAW_VAULT, 1_000);
+        vm.prank(RAW_VAULT);
+        raw.approve(address(hook), type(uint256).max);
+    }
+
+    // (4)(5) same logical slot settles on hook1 AND on a replacement hook2 with identical domain/scenario/root.
+    function testPoC_SameDomainReplacementHookSettlesSameSlotTwice() public {
+        (AgentCapitalSwapRouter r2, AgentCapitalMarketHook h2, PoolKey memory k2) =
+            _otherMarket(DOMAIN, SCENARIO, hook.shockScheduleRoot());
+        assertEq(h2.matchDomain(), hook.matchDomain());
+        assertEq(h2.shockScheduleRoot(), hook.shockScheduleRoot());
+        assertTrue(address(h2) != address(hook));
+
+        AgentCapitalSwapRouter.OperationSwap memory op1 =
+            _operationAt(rawKey, _order(rawKey, true, false, 100_400, 0), 0, 4, 2);
+        uint256 gcStart = gc.balanceOf(PAYER);
+        AgentCapitalSwapRouter.OperationSwap memory op2 = _rebuild(op1, k2, h2);
+        vm.prank(EXECUTOR);
+        r2.executeSwap(op2); // hook2 first
+        vm.prank(EXECUTOR);
+        router.executeSwap(op1); // then the identical (turn, seat, intentIndex) on hook1
+        // Same entitlement paid on two deployments from one seat account.
+        assertEq(gcStart - gc.balanceOf(PAYER), 2 * 100_400);
+        assertTrue(hook.consumed(op1.logicalKey));
+        assertTrue(h2.consumed(op2.logicalKey));
+        assertTrue(op1.logicalKey != op2.logicalKey);
+        // The same logical slot is open again on a third replacement hook: no state links them.
+    }
+
+    // (4)(5) same scheduled shock (same proof) applies on both deployments.
+    function testPoC_SameProofShockAppliesOnReplacementHook() public {
+        (, AgentCapitalMarketHook h2, PoolKey memory k2) = _otherMarket(DOMAIN, SCENARIO, hook.shockScheduleRoot());
+        vm.prank(RAW_VAULT);
+        raw.approve(address(h2), type(uint256).max); // shared vault funding, owner-granted
+        _shock(1, true, 5);
+        vm.prank(SHOCK_CONTROLLER);
+        h2.applyRawShock(k2, 1, true, 5, _proof(1, true, 5));
+        (uint256 q1,) = hook.reserves(rawKey.toId());
+        (uint256 q2,) = h2.reserves(k2.toId());
+        assertEq(q1, 4_200);
+        assertEq(q2, 4_200);
+        assertEq(raw.balanceOf(RAW_VAULT), 1_000 - 200 - 200);
+    }
+
+    // (3) a replacement hook cannot reach the vault without an owner-granted allowance.
+    function testPoC_ReplacementHookCannotUseVaultWithoutAllowance() public {
+        (, AgentCapitalMarketHook h2, PoolKey memory k2) = _otherMarket(DOMAIN, SCENARIO, hook.shockScheduleRoot());
+        vm.expectRevert(); // ERC20InsufficientAllowance(h2, 0, 200)
+        vm.prank(SHOCK_CONTROLLER);
+        h2.applyRawShock(k2, 1, true, 5, _proof(1, true, 5));
+        assertFalse(h2.consumed(OperationIdentity.logicalShockKey(block.chainid, address(h2), DOMAIN, SCENARIO, 1, k2.toId())));
+        assertEq(raw.balanceOf(RAW_VAULT), 1_000);
+    }
+
+    // old deployment keeps working after a replacement exists: no on-chain fence.
+    function testPoC_OldRouterNotFencedByReplacement() public {
+        _otherMarket(DOMAIN, SCENARIO, hook.shockScheduleRoot());
+        AgentCapitalSwapRouter.OperationSwap memory op =
+            _operationAt(rawKey, _order(rawKey, true, false, 100_400, 0), 0, 9, 9);
+        vm.prank(EXECUTOR);
+        router.executeSwap(op);
+        assertTrue(hook.consumed(op.logicalKey));
+    }
+
+    // main scope: exact-output minOut is not enforced and there is no max-input bound.
+    function testPoC_ExactOutputIgnoresMinOut() public {
+        AgentCapitalSwapRouter.OperationSwap memory op =
+            _operationAt(rawKey, _order(rawKey, true, true, 10, type(uint256).max), 0, 1, 1);
+        vm.prank(EXECUTOR);
+        (uint256 amountIn, uint256 amountOut) = router.executeSwap(op);
+        assertEq(amountOut, 10);
+        assertGt(amountIn, 0);
+    }
+
+    // main scope: seat registry accepts controller/executor/shockController as Seat accounts.
+    function testPoC_SeatMayBeShockControllerExecutorOrController() public {
+        AgentCapitalSwapRouter r = new AgentCapitalSwapRouter(manager, EXECUTOR);
+        AgentCapitalMarketHook h = _deployHookWith(r, keccak256("x"), SCENARIO, hook.shockScheduleRoot());
+        r.bindHook(h);
+        r.registerSeat(0, SHOCK_CONTROLLER);
+        r.registerSeat(1, EXECUTOR);
+        r.registerSeat(2, address(this)); // router controller == hook controller
+        assertEq(r.seatAccount(0), SHOCK_CONTROLLER);
+    }
+
+    // token allow-list is per-address, not per-route: a Seat can move GC to another system address directly.
+    function testPoC_SeatCanTransferGcOutsideRouterRoute() public {
+        uint256 before_ = gc.balanceOf(RECIPIENT);
+        vm.prank(PAYER);
+        gc.transfer(RECIPIENT, 5_000_000);
+        assertEq(gc.balanceOf(RECIPIENT) - before_, 5_000_000);
+    }
+
+    function _rebuild(AgentCapitalSwapRouter.OperationSwap memory op, PoolKey memory k, AgentCapitalMarketHook h)
+        internal
+        view
+        returns (AgentCapitalSwapRouter.OperationSwap memory c)
+    {
+        c = AgentCapitalSwapRouter.OperationSwap(
+            k, op.turn, op.seat, op.intentIndex, 0, 0, op.zeroForOne, op.amountSpecified, op.minOut
+        );
+        c.logicalKey = _logicalKey(c, address(h), DOMAIN, SCENARIO);
+        c.payloadCommitment = _payloadCommitment(c, router.seatAccount(c.seat));
+    }
+}
+
+/// Rogue deployment after token bootstrap is frozen.
+contract ReviewRogueTest is MarketFixture {
+    address internal constant ATTACKER = address(0xBAD);
+    address internal constant ATTACKER2 = address(0xBAD2);
+
+    function setUp() public {
+        _deployMarket(true, true); // freezes all three tokens
+        _initialize();
+        hook.seed(rawKey, 4_000, 40_000_000);
+        raw.transfer(RAW_VAULT, 1_000);
+        vm.prank(RAW_VAULT);
+        raw.approve(address(hook), type(uint256).max);
+    }
+
+    function testPoC_RogueDeploymentAfterFreezeCannotMoveFunds() public {
+        bytes32 root = hook.shockScheduleRoot();
+        vm.startPrank(ATTACKER);
+        AgentCapitalSwapRouter r3 = new AgentCapitalSwapRouter(manager, ATTACKER2);
+        bytes memory args = abi.encode(
+            manager,
+            r3,
+            _currency(gc),
+            _currency(raw),
+            _currency(part),
+            ATTACKER2,
+            RAW_VAULT, // victim vault
+            DOMAIN,
+            SCENARIO,
+            root
+        );
+        (address predicted, bytes32 salt) =
+            HookMiner.find(ATTACKER, HOOK_FLAGS, type(AgentCapitalMarketHook).creationCode, args);
+        AgentCapitalMarketHook h3 = new AgentCapitalMarketHook{salt: salt}(
+            manager, address(r3), _currency(gc), _currency(raw), _currency(part), ATTACKER2, RAW_VAULT, DOMAIN, SCENARIO, root
+        );
+        assertEq(address(h3), predicted);
+        r3.bindHook(h3);
+        r3.registerSeat(0, PAYER); // victim seat account as seat of the rogue registry
+        r3.freezeSeatRegistry();
+        PoolKey memory k3 = rawKey;
+        k3.hooks = IHooks(address(h3));
+        manager.initialize(k3, INITIAL_PRICE);
+        // Seeding needs real tokens through non-allow-listed hook/attacker.
+        vm.expectRevert(); // ERC20InsufficientAllowance (allowance checked before allow-list)
+        h3.seed(k3, 1_000, 10_000_000);
+        vm.stopPrank();
+
+        // Victim cannot grant allowances to the rogue router/hook (allow-list frozen).
+        vm.startPrank(PAYER);
+        vm.expectRevert(ControlledGameToken.RouteDenied.selector);
+        gc.approve(address(r3), 1);
+        vm.stopPrank();
+        vm.prank(RAW_VAULT);
+        vm.expectRevert(ControlledGameToken.RouteDenied.selector);
+        raw.approve(address(h3), 1);
+
+        // Rogue shock path: unseeded so PARAMS; vault allowance to h3 is zero in any case.
+        vm.prank(ATTACKER2);
+        vm.expectRevert(AgentCapitalMarketHook.PARAMS.selector);
+        h3.applyRawShock(k3, 1, true, 5, _proof(1, true, 5));
+
+        // ERC-6909 claims of the real hook cannot be moved by anyone else.
+        vm.prank(ATTACKER);
+        vm.expectRevert();
+        manager.transferFrom(address(hook), ATTACKER, _currency(raw).toId(), 1);
+        _assertCustody();
+    }
+
+    // Seed outside native bounds is accepted and bricks the pool (controller-only, one-shot).
+    function testPoC_SeedOutsideBoundsBricksPool() public {
+        PoolKey memory k = partKey;
+        // part limits: qty 375..6000. Seed 7000 > max.
+        hook.seed(k, 7_000, 43_200_000);
+        AgentCapitalSwapRouter.OperationSwap memory op =
+            _operationAt(k, _order(k, true, false, 1_000_000, 0), 0, 1, 1);
+        vm.prank(EXECUTOR);
+        vm.expectRevert(); // RESERVE_BOUND wrapped
+        router.executeSwap(op);
+        vm.expectRevert(AgentCapitalMarketHook.AlreadySeeded.selector);
+        hook.seed(k, 1_500, 43_200_000);
+    }
+}
