@@ -1,0 +1,81 @@
+{
+    "adversarial_tests":  {
+                              "passed":  54,
+                              "failed":  0
+                          },
+    "threat_categories":  {
+                              "isolation":  {
+                                                "passed":  6,
+                                                "failed":  0
+                                            },
+                              "settlement_atomicity":  {
+                                                           "passed":  5,
+                                                           "failed":  0
+                                                       },
+                              "authorization":  {
+                                                    "passed":  6,
+                                                    "failed":  0
+                                                },
+                              "scenario_shock":  {
+                                                     "passed":  21,
+                                                     "failed":  0
+                                                 },
+                              "reentrancy":  {
+                                                 "passed":  3,
+                                                 "failed":  0
+                                             },
+                              "custody":  {
+                                              "passed":  2,
+                                              "failed":  0
+                                          },
+                              "identity_forgery":  {
+                                                       "passed":  5,
+                                                       "failed":  0
+                                                   },
+                              "replay_identical":  {
+                                                       "passed":  4,
+                                                       "failed":  0
+                                                   },
+                              "replay_modified_payload":  {
+                                                              "passed":  2,
+                                                              "failed":  0
+                                                          }
+                          },
+    "identity_vector_tests":  {
+                                  "passed":  14,
+                                  "failed":  0
+                              },
+    "rust_identity_check":  "identity-rs: cargo test --offline, 12 tests",
+    "external_surface":  {
+                             "hook":  {
+                                          "access_tested_mutators":  13,
+                                          "public_views":  [
+                                                               "consumed",
+                                                               "controller",
+                                                               "gc",
+                                                               "getHookPermissions",
+                                                               "matchDomain",
+                                                               "part",
+                                                               "poolManager",
+                                                               "raw",
+                                                               "reserves",
+                                                               "router",
+                                                               "scenarioId",
+                                                               "shockController",
+                                                               "shockScheduleRoot",
+                                                               "vault"
+                                                           ]
+                                      },
+                             "router":  {
+                                            "access_tested_mutators":  5,
+                                            "public_views":  [
+                                                                 "controller",
+                                                                 "executor",
+                                                                 "hook",
+                                                                 "poolManager",
+                                                                 "registryFrozen",
+                                                                 "seatAccount"
+                                                             ]
+                                        }
+                         }
+}

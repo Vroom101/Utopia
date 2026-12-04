@@ -1,0 +1,17 @@
+{
+    "drain":  221,
+    "inject":  223,
+    "invariant_checks":  1148,
+    "isolated_cases":  244,
+    "realized_positive":  404,
+    "realized_zero":  40,
+    "rejected_shocks":  4,
+    "rejected_swaps":  24,
+    "sequence_shocks":  200,
+    "sequence_swaps":  500,
+    "sequences":  100,
+    "unreachable":  4,
+    "total_shocks":  444,
+    "sequence_steps":  700,
+    "accepted_swaps":  476
+}

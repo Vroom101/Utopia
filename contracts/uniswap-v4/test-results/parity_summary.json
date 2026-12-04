@@ -1,0 +1,40 @@
+{
+    "arithmetic_comparisons":  10000,
+    "contract_backed_poolmanager_settlements":  7816,
+    "hook_executions":  11818,
+    "accepted_swaps":  7816,
+    "rejected_swaps":  5012,
+    "rejected_by_code":  {
+                             "PARAMS":  1000,
+                             "QTY_CAP":  472,
+                             "INPUT_CAP":  436,
+                             "INSUFFICIENT_BALANCE":  6,
+                             "ZERO_OUTPUT":  247,
+                             "OUTPUT_QTY_CAP":  1417,
+                             "RESERVE_BOUND":  644,
+                             "SLIPPAGE":  786,
+                             "NO_FEE_CASH":  4
+                         },
+    "stateful_sequence_steps":  1500,
+    "provisional_exact_out_comparisons":  126,
+    "excluded_from_hook_execution_by_reason":  {
+                                                   "Router rejects zero input before calling PoolManager":  1000,
+                                                   "Game fee cash gate rejects before submission":  4,
+                                                   "Game Seat funding gate rejects before submission":  6
+                                               },
+    "unreachable_probes":  88,
+    "unreachable_by_reason":  {
+                                  "INPUT_CAP returned before RESERVE_BOUND could be reached":  2,
+                                  "INPUT_CAP returned before SLIPPAGE could be reached":  2,
+                                  "Native quote returned an error before a swap could be submitted":  68,
+                                  "NO_FEE_CASH returned before PARAMS could be reached":  2,
+                                  "NO_FEE_CASH returned before QTY_CAP could be reached":  2,
+                                  "OUTPUT_QTY_CAP returned before RESERVE_BOUND could be reached":  2,
+                                  "OUTPUT_QTY_CAP returned before SLIPPAGE could be reached":  2,
+                                  "QTY_CAP returned before INSUFFICIENT_BALANCE could be reached":  2,
+                                  "RESERVE_BOUND returned before SLIPPAGE could be reached":  2,
+                                  "ZERO_OUTPUT returned before RESERVE_BOUND could be reached":  2,
+                                  "ZERO_OUTPUT returned before SLIPPAGE could be reached":  2
+                              },
+    "total_successful_poolmanager_settlements":  7942
+}
