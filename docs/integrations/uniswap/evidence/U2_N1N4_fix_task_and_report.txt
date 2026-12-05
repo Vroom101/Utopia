@@ -1,0 +1,37 @@
+### USER 2026-12-04T17:34:48.863Z
+<task>
+Finish and verify a partially completed correctness fix in the Rust crate C:/Users/avane/Desktop/Utopia/contracts/uniswap-v4/market-settlement (journal and orchestrator for a game-economy settlement ledger; local development, virtual assets). Another worker was interrupted mid-way; the working tree already compiles and `cargo test --offline --locked` passes (180 tests, including new tests/review_r3b.rs with 8 tests). Edit only inside market-settlement and the two docs named below. Do not touch crates/, identity-rs, any .sol file, Cargo.lock, vector files. No git commit/reset/clean.
+</task>
+<items>
+Four review items (N-1..N-4). Determine for each, from the current source and tests/review_r3b.rs, whether it is already fully implemented; implement what is missing test-first (write the failing test, see it fail, fix, see it pass), and for each item do a mutation check (temporarily revert the fix, confirm a test fails, restore; verify the source is byte-identical afterwards).
+N-1: a write-once marker file `attempt.fenced` next to a FINISHED close record must not be silently accepted. The journal verifier (journal.rs, around the check `!closed && !quarantined`), the journal reload, and orchestrator attempt_status must require a genuine fencing record (an operation in QUARANTINED, or an ATTEMPT_CLOSED record whose reason is not FINISHED) whenever the marker exists; otherwise the state is refused/treated as fenced.
+N-2: `Journal::transition` (journal.rs ~459-490) must refuse PREPARED for an operation of a Turn that already has TURN_COMMITTED, and require that Turn's FRAMES_SEALED and PLAN_COMPUTED to exist first; enforce the same in reload and `verify_journal_dir`.
+N-3: add a regression where an EARLIER committed Turn's checkpoint file is missing and `finish()` must refuse; it must fail when the check in orchestrator.rs finish() (~line 1260) is removed.
+N-4: (a) bind the attempt's first Turn (`first_turn`) into the ATTEMPT_OPEN record as an additive field, and make finish/verifier/resume refuse a journal whose first committed Turn differs; (b) make the constructors that create a missing journal (`Orchestrator::new`, `Journal::open`) clearly fixture-only (#[doc(hidden)] or renamed/gated) with `create`/`resume` as the production API, keeping existing tests working; (c) correct the residual-limit paragraph in docs/integrations/uniswap/U2_HANDOFF.md to say exactly what is and is not closed, including that a wholly lost journal cannot be proven lost without an external anchor, and recommend that the Checkpoint 4 chain adapter anchor the journal head/first_turn on the on-chain deployment binding or another external record.
+Docs: add a subsection "Re-review N-1..N-4 resolved" to docs/integrations/uniswap/U2_HANDOFF.md (status per item, regression test names, remaining limits, mutation results) and update docs/integrations/uniswap/U2_SETTLEMENT_JOURNAL_SPEC.md if any record format or rule changed.
+</items>
+<verification>
+Run the full suite with PowerShell-style cargo if Git Bash linking fails (`cargo test --offline --locked`); report per-binary counts and exit code (must be 0, 0 failed, 0 warnings). Confirm `git status` shows nothing changed under crates/ and Cargo.lock.
+</verification>
+<output_contract>
+Reply with a per-item table (already done / implemented now, regression names, mutation result), final test counts and exit code, files changed, anything unresolved. Be honest about failures.
+</output_contract>
+
+
+### FINAL ASSISTANT 2026-12-04T17:43:39.410Z
+N-1 through N-4 are resolved. The final PowerShell run of `cargo test --offline --locked` exited **0** with **183 passed, 0 failed, and 0 warnings**.
+
+| Item | Status | Regressions in `review_r3b.rs` | Mutation result |
+|---|---|---|---|
+| N-1 | The verifier and reload already handled a marker beside a `FINISHED` close. Added live marker detection, made `finish()` refuse a fenced attempt, and made reload reject a marker with a `FINISHED` reason. | `n1_a_fence_marker_next_to_a_finished_close_is_refused_and_reported_fenced`, `n1_reload_refuses_a_marker_that_would_restore_a_finished_close`, `n1_finish_refuses_when_a_fence_marker_appears_before_close` | All 5 mutations failed the expected test. |
+| N-2 | The commit, seal, and plan checks were already shared by append, reload, and verification. Added checked conversion so an out-of-range operation Turn cannot alias a valid Turn. | `n2_the_journal_refuses_prepared_for_an_already_committed_turn`, `n2_prepared_needs_the_turns_sealed_frames_and_plan`, `n2_the_verifier_and_reload_refuse_a_forged_operation_in_a_committed_turn`, `n2_an_out_of_range_operation_turn_cannot_alias_a_sealed_and_planned_turn` | All 3 mutations failed the expected test. |
+| N-3 | The guard and regression were already present. | `n3_finish_refuses_while_an_earlier_committed_turn_lacks_its_checkpoint` | Removing the guard let `finish()` succeed with Turn 2’s checkpoint missing and Turn 3’s intact. |
+| N-4 | The `firstTurn` binding, first-commit validation, and hidden fixture constructors were already in place. Corrected the handoff and documented the external anchor. | `n4_attempt_open_binds_the_first_turn_and_resume_refuses_another_one`, `n4_the_first_committed_turn_must_be_the_declared_first_turn` | Both mutations failed the expected test. |
+
+The new and strengthened regressions failed before the fixes and passed afterward. All 11 mutations exited 101, and the source was byte-identical after every restoration.
+
+**Passed per binary:** `lib` 4, `core_ops` 12, `followup` 8, `gate_and_funding` 8, `guard` 2, `journal` 16, `orchestrator` 22, `parity` 18, `qualification` 14, `recovery` 18, `review_r2` 20, `review_r3` 17, `review_r3b` 11, `shocks` 9, doctests 4. The first full run passed with one Git warning about an inaccessible global ignore file. The final run used a process-local Git configuration override and emitted zero warnings.
+
+**Files changed:** [journal.rs](C:/Users/avane/Desktop/Utopia/contracts/uniswap-v4/market-settlement/src/journal.rs), [orchestrator.rs](C:/Users/avane/Desktop/Utopia/contracts/uniswap-v4/market-settlement/src/orchestrator.rs), [review_r3b.rs](C:/Users/avane/Desktop/Utopia/contracts/uniswap-v4/market-settlement/tests/review_r3b.rs), [U2_HANDOFF.md](C:/Users/avane/Desktop/Utopia/docs/integrations/uniswap/U2_HANDOFF.md:255), and [U2_SETTLEMENT_JOURNAL_SPEC.md](C:/Users/avane/Desktop/Utopia/docs/integrations/uniswap/U2_SETTLEMENT_JOURNAL_SPEC.md:169). Git status showed no changes under `crates/` or to tracked lockfiles. The crate’s pre-existing untracked `Cargo.lock` retained its SHA-256.
+
+**Remaining limit:** A wholly lost journal cannot be proven lost locally. The handoff recommends that the Checkpoint 4 chain adapter anchor the journal head and `first_turn` in the on-chain deployment binding or another external record.

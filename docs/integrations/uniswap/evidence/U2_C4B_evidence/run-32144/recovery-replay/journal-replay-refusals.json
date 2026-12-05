@@ -1,0 +1,681 @@
+{
+  "attemptId": "0x2dfe315ff6900c480e3edb9f3144416a7122b2b45c568e2bb86b6f0edd6587a1",
+  "duplicatePreparedError": "DuplicateOperation(\"0x2861a43505819309b4362e93781787e931abb0389ab910fd5838bbc101c88297\")",
+  "headAfterRefusals": 28,
+  "journal": {
+    "records": [
+      {
+        "attemptId": "0x2dfe315ff6900c480e3edb9f3144416a7122b2b45c568e2bb86b6f0edd6587a1",
+        "body": {
+          "attemptId": "0x2dfe315ff6900c480e3edb9f3144416a7122b2b45c568e2bb86b6f0edd6587a1",
+          "chainId": "31337",
+          "deploymentRecordDigest": "0x3ec7371c9866fe1526246d052458c1d04276591487b6e184b26a5ca49fe029dc",
+          "executor": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+          "firstTurn": "1",
+          "hook": "0x67eab1b18484228814493459be0ed7789973aa88",
+          "journalVersion": "market-journal/v1",
+          "logicalMatchId": "0x9cdc7d68a0bcaf3d2ee682a0d701d1480bf02be8e36b82a2ef2598fa31c44ae3",
+          "matchDomain": "0x2576fe2f6c34cb9f2bfbbffdd100607f3e1d5bddeee337c4713b5808b19b1f6f",
+          "router": "0x7d1e74e05c6b544f24b034cdac6ba0bf4547719a",
+          "rulesetSha256": "0xbe40ebe16b9adff3fba42a3f1861b07dfd0754813a476b0c83f0197fa87e1efb",
+          "scenarioId": "0x0f612c9df0ea1b7df0f9aacb84bd7e17a799ea932dec170724c07de6e0573e52"
+        },
+        "from": null,
+        "kind": "ATTEMPT_OPEN",
+        "opId": null,
+        "prevHash": "0x6d0f18594102a923f8c66f3b990b7b23a9306b1cce2f4629647e1e48f9b46bc1",
+        "recordHash": "0xcf0f30e3e7077c7bd0c59dca9b9c66d4fdca65439f7cdf0c2799a9d58023f5e8",
+        "seq": 0,
+        "to": null,
+        "turn": null,
+        "v": "market-journal/v1",
+        "wallTimeUtc": "2026-12-05T14:03:35Z"
+      },
+      {
+        "attemptId": "0x2dfe315ff6900c480e3edb9f3144416a7122b2b45c568e2bb86b6f0edd6587a1",
+        "body": {
+          "chainViewId": "0x0baf5282bd3c63c7417cb56851b72d33dfaa043e17bafce93152200edd0b9d44",
+          "frames": [
+            {
+              "message": {
+                "id": "1",
+                "intent": {
+                  "amountIn": "100400",
+                  "direction": "buy",
+                  "minOut": "1",
+                  "pool": "RAW",
+                  "type": "swap"
+                },
+                "schemaVersion": "0.9",
+                "turn": "1",
+                "type": "INTENT"
+              },
+              "seatId": "0"
+            },
+            {
+              "message": {
+                "id": "0",
+                "schemaVersion": "0.9",
+                "turn": "1",
+                "type": "WAIT"
+              },
+              "seatId": "0"
+            },
+            {
+              "message": {
+                "id": "0",
+                "schemaVersion": "0.9",
+                "turn": "1",
+                "type": "WAIT"
+              },
+              "seatId": "1"
+            },
+            {
+              "message": {
+                "id": "0",
+                "schemaVersion": "0.9",
+                "turn": "1",
+                "type": "WAIT"
+              },
+              "seatId": "2"
+            },
+            {
+              "message": {
+                "id": "0",
+                "schemaVersion": "0.9",
+                "turn": "1",
+                "type": "WAIT"
+              },
+              "seatId": "3"
+            },
+            {
+              "message": {
+                "id": "0",
+                "schemaVersion": "0.9",
+                "turn": "1",
+                "type": "WAIT"
+              },
+              "seatId": "4"
+            },
+            {
+              "message": {
+                "id": "0",
+                "schemaVersion": "0.9",
+                "turn": "1",
+                "type": "WAIT"
+              },
+              "seatId": "5"
+            }
+          ],
+          "inputSha256": "0x4a525073c4f651e9fcb4eab2627a0e5bacf125722c78afd2409320f04444e4cd",
+          "payloadBytes": [
+            "148",
+            "57",
+            "57",
+            "57",
+            "57",
+            "57",
+            "57"
+          ],
+          "prevStateDigest": "0xa08faff6ee0fd01b8981b6dd8d37bd087c1ee72d4b6b98910bb498d8ffd38fc7",
+          "runtimeFailureObservations": [],
+          "scenarioContext": {
+            "allocations": [
+              {
+                "assignedQty": "0",
+                "customerId": "0"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "1"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "2"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "3"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "4"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "5"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "6"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "7"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "8"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "9"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "10"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "11"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "12"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "13"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "14"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "15"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "16"
+              },
+              {
+                "assignedQty": "1",
+                "customerId": "17"
+              },
+              {
+                "assignedQty": "1",
+                "customerId": "18"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "19"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "20"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "21"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "22"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "23"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "24"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "25"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "26"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "27"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "28"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "29"
+              },
+              {
+                "assignedQty": "1",
+                "customerId": "30"
+              },
+              {
+                "assignedQty": "1",
+                "customerId": "31"
+              },
+              {
+                "assignedQty": "1",
+                "customerId": "32"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "33"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "34"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "35"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "36"
+              },
+              {
+                "assignedQty": "1",
+                "customerId": "37"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "38"
+              },
+              {
+                "assignedQty": "1",
+                "customerId": "39"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "40"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "41"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "42"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "43"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "44"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "45"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "46"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "47"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "48"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "49"
+              },
+              {
+                "assignedQty": "1",
+                "customerId": "50"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "51"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "52"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "53"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "54"
+              },
+              {
+                "assignedQty": "1",
+                "customerId": "55"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "56"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "57"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "58"
+              },
+              {
+                "assignedQty": "1",
+                "customerId": "59"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "60"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "61"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "62"
+              },
+              {
+                "assignedQty": "1",
+                "customerId": "63"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "64"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "65"
+              },
+              {
+                "assignedQty": "1",
+                "customerId": "66"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "67"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "68"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "69"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "70"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "71"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "72"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "73"
+              },
+              {
+                "assignedQty": "2",
+                "customerId": "74"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "75"
+              },
+              {
+                "assignedQty": "1",
+                "customerId": "76"
+              },
+              {
+                "assignedQty": "1",
+                "customerId": "77"
+              },
+              {
+                "assignedQty": "1",
+                "customerId": "78"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "79"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "80"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "81"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "82"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "83"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "84"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "85"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "86"
+              },
+              {
+                "assignedQty": "1",
+                "customerId": "87"
+              },
+              {
+                "assignedQty": "1",
+                "customerId": "88"
+              },
+              {
+                "assignedQty": "1",
+                "customerId": "89"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "90"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "91"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "92"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "93"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "94"
+              },
+              {
+                "assignedQty": "0",
+                "customerId": "95"
+              }
+            ],
+            "forecastSignal": "HIGH",
+            "priorityBaseSeat": "2",
+            "rawShock": null,
+            "regime": "HIGH",
+            "retailDemandQty": "20",
+            "rulesetSha256": "be40ebe16b9adff3fba42a3f1861b07dfd0754813a476b0c83f0197fa87e1efb",
+            "scenarioSeed": "b66f297a8127989795d04bb733e7c42b3d99a93369aae307d76c7b946bfc76ae",
+            "schemaVersion": "0.9",
+            "tierId": "0",
+            "turn": "1"
+          }
+        },
+        "from": null,
+        "kind": "FRAMES_SEALED",
+        "opId": null,
+        "prevHash": "0xcf0f30e3e7077c7bd0c59dca9b9c66d4fdca65439f7cdf0c2799a9d58023f5e8",
+        "recordHash": "0x92fec7cb46e402e56c5d18ec1048cb8791ec2524b01b98b160e77f6a71f0b009",
+        "seq": 1,
+        "to": null,
+        "turn": 1,
+        "v": "market-journal/v1",
+        "wallTimeUtc": "2026-12-05T14:03:35Z"
+      },
+      {
+        "attemptId": "0x2dfe315ff6900c480e3edb9f3144416a7122b2b45c568e2bb86b6f0edd6587a1",
+        "body": {
+          "planDigest": "0x4b63feb5467b15615629f6cbf45d96f403d34c9d6df66bd558ec0f65ce73c0a8",
+          "stateDigest": "706f1b070d2376561f9ef8dfdbdffed245a09b472d99c4914133ecd0eb24052f"
+        },
+        "from": null,
+        "kind": "PLAN_COMPUTED",
+        "opId": null,
+        "prevHash": "0x92fec7cb46e402e56c5d18ec1048cb8791ec2524b01b98b160e77f6a71f0b009",
+        "recordHash": "0xaae9c959305755aa888de0cb7b7d6ba90570d01861358599276524864c4302c4",
+        "seq": 2,
+        "to": null,
+        "turn": 1,
+        "v": "market-journal/v1",
+        "wallTimeUtc": "2026-12-05T14:03:35Z"
+      },
+      {
+        "attemptId": "0x2dfe315ff6900c480e3edb9f3144416a7122b2b45c568e2bb86b6f0edd6587a1",
+        "body": {
+          "nextStateDigest": "706f1b070d2376561f9ef8dfdbdffed245a09b472d99c4914133ecd0eb24052f",
+          "op": {
+            "amountIn": "100400",
+            "amountSpecified": "-100400",
+            "direction": "buy",
+            "expectedAmountIn": "100400",
+            "expectedAmountOut": "9",
+            "expectedPostReserves": {
+              "reserveMgc": "40100400",
+              "reserveQty": "3991"
+            },
+            "expectedPreReserves": {
+              "reserveMgc": "40000000",
+              "reserveQty": "4000"
+            },
+            "identityVersion": "V1",
+            "intentIndex": 0,
+            "minOut": "1",
+            "opId": "0x2861a43505819309b4362e93781787e931abb0389ab910fd5838bbc101c88297",
+            "opType": 1,
+            "payer": "0x0000000000000000000000000000000000005000",
+            "payloadCommitment": "0xc854a3802e9dd6a555763bc0ab3789b22de14df7fbb5a38ea0525fbbd6d21027",
+            "planIndex": 0,
+            "pool": "RAW",
+            "recipient": "0x0000000000000000000000000000000000005000",
+            "seat": 0,
+            "turn": 1,
+            "zeroForOne": true
+          },
+          "planDigest": "0x4b63feb5467b15615629f6cbf45d96f403d34c9d6df66bd558ec0f65ce73c0a8",
+          "planOpIndex": 0,
+          "prevStateDigest": "0xa08faff6ee0fd01b8981b6dd8d37bd087c1ee72d4b6b98910bb498d8ffd38fc7"
+        },
+        "from": null,
+        "kind": "OP_TRANSITION",
+        "opId": "0x2861a43505819309b4362e93781787e931abb0389ab910fd5838bbc101c88297",
+        "prevHash": "0xaae9c959305755aa888de0cb7b7d6ba90570d01861358599276524864c4302c4",
+        "recordHash": "0x1068e53dd1424487bdd7bcc8d94fe1c0c4223e6063bbe0e48c65a3deaede7551",
+        "seq": 3,
+        "to": "PREPARED",
+        "turn": null,
+        "v": "market-journal/v1",
+        "wallTimeUtc": "2026-12-05T14:03:35Z"
+      },
+      {
+        "attemptId": "0x2dfe315ff6900c480e3edb9f3144416a7122b2b45c568e2bb86b6f0edd6587a1",
+        "body": {
+          "authorizationRef": null,
+          "expectedReserveRevision": {
+            "poolOrdinal": 0,
+            "preReserves": {
+              "reserveMgc": "40000000",
+              "reserveQty": "4000"
+            }
+          },
+          "fundingRef": "journal-only:0x2861a43505819309b4362e93781787e931abb0389ab910fd5838bbc101c88297",
+          "ordinal": "1",
+          "reservedAmount": "100400",
+          "reservedAsset": "GC"
+        },
+        "from": "PREPARED",
+        "kind": "OP_TRANSITION",
+        "opId": "0x2861a43505819309b4362e93781787e931abb0389ab910fd5838bbc101c88297",
+        "prevHash": "0x1068e53dd1424487bdd7bcc8d94fe1c0c4223e6063bbe0e48c65a3deaede7551",
+        "recordHash": "0xd31f1cb75b616812b95c1326939a24cf02f05a960a44921717731cdca0454c6b",
+        "seq": 4,
+        "to": "RESERVED",
+        "turn": null,
+        "v": "market-journal/v1",
+        "wallTimeUtc": "2026-12-05T14:03:36Z"
+      },
+      {
+        "attemptId": "0x2dfe315ff6900c480e3edb9f3144416a7122b2b45c568e2bb86b6f0edd6587a1",
+        "body": {
+          "chainViewId": "0x0baf5282bd3c63c7417cb56851b72d33dfaa043e17bafce93152200edd0b9d44",
+          "deadlineBlock": "43",
+          "gasLimit": "1000000",
+          "maxFeePerGas": "1033073331",
+          "nonce": "0",
+          "rawTx": "0xf9030c80843d9372b3830f4240948464135c8f25da09e49bc8782676a84730c318bc80b902a4aca98d402dfe315ff6900c480e3edb9f3144416a7122b2b45c568e2bb86b6f0edd6587a13ec7371c9866fe1526246d052458c1d04276591487b6e184b26a5ca49fe029dc0000000000000000000000008a655b96a1c291d01741d0b768b15efb5f4d2a55000000000000000000000000d11fa2258aa7a11dcb66c7142f5e0e864c7819bd0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000067eab1b18484228814493459be0ed7789973aa880000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002861a43505819309b4362e93781787e931abb0389ab910fd5838bbc101c88297c854a3802e9dd6a555763bc0ab3789b22de14df7fbb5a38ea0525fbbd6d210270000000000000000000000000000000000000000000000000000000000000001fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe77d000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000fa00000000000000000000000000000000000000000000000000000000002625a0000000000000000000000000000000000000000000000000000000000000188300000000000000000000000000000000000000000000000000000000000000009000000000000000000000000000000000000000000000000000000000000002b000000000000000000000000000000000000000000000000000000000000000182f4f5a0a75c9fded4f1b9329fc547386c2d8b2900b5783d12997da5499cb8bb98349d00a05d329555eff7d7d4c47456b4373cba0b6325bd4ca8658a1d0244fdabf5411424",
+          "signer": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+          "submissionSeq": 1,
+          "txHash": "0x6b3bc313fda93aa9459d2f94ea8d632c52ab347534e2fe6d896dd72a52d72975"
+        },
+        "from": "RESERVED",
+        "kind": "OP_TRANSITION",
+        "opId": "0x2861a43505819309b4362e93781787e931abb0389ab910fd5838bbc101c88297",
+        "prevHash": "0xd31f1cb75b616812b95c1326939a24cf02f05a960a44921717731cdca0454c6b",
+        "recordHash": "0xbe29336f095a3c0f1ac2f8c816f0a868261dcc794d21094c6df11b5c614df9be",
+        "seq": 5,
+        "to": "SUBMITTED",
+        "turn": null,
+        "v": "market-journal/v1",
+        "wallTimeUtc": "2026-12-05T14:03:36Z"
+      },
+      {
+        "attemptId": "0x2dfe315ff6900c480e3edb9f3144416a7122b2b45c568e2bb86b6f0edd6587a1",
+        "body": {
+          "evidence": "request differs from the sealed frames",
+          "reasonCode": "PLAN_DIGEST_MISMATCH"
+        },
+        "from": null,
+        "kind": "ATTEMPT_CLOSED",
+        "opId": null,
+        "prevHash": "0xbe29336f095a3c0f1ac2f8c816f0a868261dcc794d21094c6df11b5c614df9be",
+        "recordHash": "0x9e0879f49c548b54f4ac184c49d186ccbaaf90014d1b178faef9f007d7a9afb7",
+        "seq": 6,
+        "to": null,
+        "turn": null,
+        "v": "market-journal/v1",
+        "wallTimeUtc": "2026-12-05T14:03:36Z"
+      }
+    ],
+    "unappliedBacking": "0"
+  },
+  "modifiedRequestError": "Quarantined { reason: PlanDigestMismatch, op: None, detail: \"request differs from the sealed frames\" }",
+  "ordinalAfterRefusals": 1,
+  "originalSubmission": {
+    "chainViewId": "0x0baf5282bd3c63c7417cb56851b72d33dfaa043e17bafce93152200edd0b9d44",
+    "deadlineBlock": "43",
+    "gasLimit": "1000000",
+    "maxFeePerGas": "1033073331",
+    "nonce": "0",
+    "rawTx": "0xf9030c80843d9372b3830f4240948464135c8f25da09e49bc8782676a84730c318bc80b902a4aca98d402dfe315ff6900c480e3edb9f3144416a7122b2b45c568e2bb86b6f0edd6587a13ec7371c9866fe1526246d052458c1d04276591487b6e184b26a5ca49fe029dc0000000000000000000000008a655b96a1c291d01741d0b768b15efb5f4d2a55000000000000000000000000d11fa2258aa7a11dcb66c7142f5e0e864c7819bd0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000067eab1b18484228814493459be0ed7789973aa880000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002861a43505819309b4362e93781787e931abb0389ab910fd5838bbc101c88297c854a3802e9dd6a555763bc0ab3789b22de14df7fbb5a38ea0525fbbd6d210270000000000000000000000000000000000000000000000000000000000000001fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe77d000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000fa00000000000000000000000000000000000000000000000000000000002625a0000000000000000000000000000000000000000000000000000000000000188300000000000000000000000000000000000000000000000000000000000000009000000000000000000000000000000000000000000000000000000000000002b000000000000000000000000000000000000000000000000000000000000000182f4f5a0a75c9fded4f1b9329fc547386c2d8b2900b5783d12997da5499cb8bb98349d00a05d329555eff7d7d4c47456b4373cba0b6325bd4ca8658a1d0244fdabf5411424",
+    "signer": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+    "submissionSeq": 1,
+    "txHash": "0x6b3bc313fda93aa9459d2f94ea8d632c52ab347534e2fe6d896dd72a52d72975"
+  },
+  "publishedCheckpoint": false
+}

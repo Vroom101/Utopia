@@ -1,7 +1,8 @@
-lib/
+/lib/
 out/
 cache/
 test-results/arithmetic-*.json
 test-results/engine-*.json
 test-results/unreachable.json
 test-results/shock-*.json
+test-results/u2c-*.json

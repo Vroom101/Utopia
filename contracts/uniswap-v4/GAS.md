@@ -157,3 +157,81 @@ The figures are from the full test run. Shock-control tests include local fixtur
 | SecurityShockScheduleTest | testScenarioWrongScenarioIdInstanceRejectsProof | 16,954,098 |
 | SecurityShockScheduleTest | testScenarioWrongTurnMagnitudeAndDirectionAreEachRejected | 577,217 |
 | SecurityShockScheduleTest | testScenarioZeroRealizedShockConsumesLogicalKey | 1,823,914 |
+
+# U2 Checkpoint 2 measurements (local EVM, recovery session)
+
+**Superseded in part** by "U2 F-2 and execution binding V2 measurements" at the end of this file: `applyRawShock` was removed and `admit`, `executeSwap` and the sizes changed. The figures in this section are kept as measured before that change.
+
+All figures below are measurements from forge 1.10.0 with the unchanged `foundry.toml` (Solidity 0.8.26, Cancun, via IR, optimizer 200 runs, default size limits). They are not limits or guarantees.
+
+## Contract sizes (`forge build --sizes`, no size-limit override)
+
+| Contract | Runtime bytes | Initcode bytes | Runtime margin to 24,576 | Initcode margin to 49,152 |
+| --- | ---: | ---: | ---: | ---: |
+| DeploymentAuthority | 19,082 | 19,292 | 5,494 | 29,860 |
+| SettlementCustodian | 4,093 | 4,307 | 20,483 | 44,845 |
+| AttemptToken | 2,766 | 3,732 | 21,810 | 45,420 |
+| AgentCapitalMarketHook (U1, unchanged) | 10,757 | 12,281 | 13,819 | 36,871 |
+| AgentCapitalSwapRouter (U1, unchanged) | 4,477 | 4,785 | 20,099 | 44,367 |
+
+## Representative calls (`forge test --match-contract U2CGas --gas-report --isolate`)
+
+`--isolate` runs every top-level call as its own transaction, so accounts and storage start cold. One representative call per test in `test/U2CGas.t.sol`; the attempt has 6 Seats. Function gas excludes the 21,000 transaction base.
+
+| Call | Case | Gas (function) | Test total |
+| --- | --- | ---: | ---: |
+| `DeploymentAuthority.admit` | 6 Seats, 3 tokens, full 256-index Seat scan (D2) | 1,572,987 to 1,573,020 (23 calls incl. set-up admits) | 1,709,184 |
+| `DeploymentAuthority.executeSwap` | RAW buy, RAW sell, PART buy, PART sell (authority + custodian + router + hook) | 299,336 to 299,460 (4 calls) | 537,384 to 537,836 |
+| `DeploymentAuthority.applyRawShock` | inject 5 %, drain 10 %, drain at the 2,000 floor (realized 0) | 87,429 min, 147,204 median, 150,151 max (3 calls) | 351,282 to 394,321 |
+| `DeploymentAuthority.fence` | | 58,583 | 64,265 |
+| `DeploymentAuthority.complete` | | 58,451 | 64,441 |
+| `DeploymentAuthority.rotateOperators` | separation re-run over 6 Seats | 135,226 | 143,125 |
+
+Deployment cost in the same run: DeploymentAuthority 3,810,355; SettlementCustodian 961,987; AttemptToken 734,592; AgentCapitalSwapRouter 1,044,988 (the hook is etched in this fixture, so no deployment figure).
+
+Fix D2 makes `admit` read every Seat index (256 router reads). In the non-isolated `test_adv20_gasAdmitExecuteSwapAndShock` measurement `admit` went from 820,897 gas before the fix to 1,577,437 after it (+756,540, the cost of the 250 extra router reads); `admit` is a one-off owner transaction per attempt. The same test measured `executeSwap` through authority and custodian at 305,425, `applyRawShock` (5-level proof) at 149,139, a direct cold router swap at 198,866, so authority plus custodian overhead 106,559.
+
+## Parity through the authority (counts from the full run)
+
+- `U2CVectorsThroughAuthorityTest`: 1,328 swap vectors (1,230 accepted and Engine-equal, 56 rejected by the hook with the Engine code, 10 ledger-level, 4 zero input, 6 larger than the buffer, 22 start states outside the bounds), 1,000 arithmetic vectors (431 accepted and Engine-equal, 484 rejected by the hook with the Engine code, 85 zero input) and 1,500 sequence actions from 200 sequences (1,149 accepted, 151 rejected same code, 200 zero input), 0 mismatches.
+- `U2CShockVectorsThroughAuthorityTest` (new): 244 isolated shocks and 100 two-Turn sequences (200 shocks, 500 swaps: 476 accepted and Engine-equal, 6 rejected by the hook with the Engine code, 17 zero input refused by the authority, 1 RAW sell at the 16,000 ceiling refused as larger than the buffer where the Engine says RESERVE_BOUND), plus the 4 RULESET_RANGE probes, all through `applyRawShock` and `executeSwap`.
+- `U2CQualificationTest.test_L1_historicalOutOfBoundsFixturesRefusedAtAdmission`: the 22 historical out-of-bounds swap start states are each seeded on a hook and refused at admission with `BadGenesis`.
+
+# U2 F-2 and execution binding V2 measurements (local EVM)
+
+Same compiler settings (forge 1.10.0, unchanged `foundry.toml`, no size-limit override). Measurements, not limits.
+
+## Contract sizes (`forge build --sizes`)
+
+| Contract | Runtime bytes | Initcode bytes | Runtime margin to 24,576 | Initcode margin to 49,152 | Change from the previous section (runtime) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| DeploymentAuthority | 21,656 | 21,866 | 2,920 | 27,286 | +2,574 |
+| SettlementCustodian | 4,373 | 4,594 | 20,203 | 44,558 | +280 |
+| AttemptToken | 2,766 | 3,732 | 21,810 | 45,420 | 0 |
+| AgentCapitalMarketHook (U1, unchanged) | 10,757 | 12,281 | 13,819 | 36,871 | 0 |
+| AgentCapitalSwapRouter (U1, unchanged) | 4,477 | 4,785 | 20,099 | 44,367 | 0 |
+
+The authority's runtime margin is now 2,920 bytes. Further on-chain checks in the authority should be budgeted against it.
+
+## Representative calls (`forge test --match-contract U2CGas --gas-report --isolate`)
+
+| Call | Case | Gas (function) | Test total |
+| --- | --- | ---: | ---: |
+| `DeploymentAuthority.admit` (V2) | 6 Seats, 3 tokens, full 256-index Seat scan | 1,601,968 to 1,602,001 (23 calls incl. set-up admits) | 1,751,210 |
+| `DeploymentAuthority.executeSwap` (with binding digest and `firstTurn` check) | RAW buy, RAW sell, PART buy, PART sell | 303,069 to 303,193 (4 calls) | 568,688 to 569,179 |
+| `DeploymentAuthority.executeShock(ShockOp)` | drain 10 % at the 2,000 floor (realized 0) | 122,600 | 413,544 |
+| `DeploymentAuthority.executeShock(ShockOp)` | inject 5 %, drain 10 % | 182,375 median, 185,322 max | 453,085 to 456,117 |
+| `DeploymentAuthority.fence` | | 58,539 | 64,203 |
+| `DeploymentAuthority.complete` | | 58,429 | 64,467 |
+| `DeploymentAuthority.rotateOperators` | | 135,398 | 143,322 |
+
+The three `executeShock` calls give min 122,600, median 182,375, max 185,322. Against `applyRawShock` in the previous section (87,429 / 147,204 / 150,151) the F-2 bindings add about 35,000 gas per shock: the logical key recomputation, the pre- and post-state reads, the custodian ordinal call and the two receipts. `admit` is about 29,000 higher (the four genesis fields, `gcSupply`, `firstTurn`, the stored RAW pool id). `executeSwap` is about 3,700 higher (the digest and `firstTurn` checks).
+
+Deployment cost in the same run: DeploymentAuthority 4,760,524; SettlementCustodian 1,022,263; AttemptToken 734,592; AgentCapitalSwapRouter 1,044,988.
+
+Non-isolated `test_adv20_gasAdmitExecuteSwapAndShock` (`-vv`): `admit` 1,606,649; `executeSwap` through authority and custodian 309,258; `executeShock` (5-level proof) 189,302; direct cold router swap 198,870; authority plus custodian overhead per swap 110,388.
+
+## Parity through the authority
+
+- `U2CVectorsThroughAuthorityTest`: unchanged counts, now with the binding digest on every `executeSwap`; 0 mismatches.
+- `U2CShockVectorsThroughAuthorityTest`: the same 244 isolated shocks, 100 two-Turn sequences and 4 RULESET_RANGE probes, now through `executeShock(ShockOp)`. Each op carries the vector-derived pre-state (`previousReserveQty`, the RAW mGC), the planned post-state (`newReserveQty`) and the next ordinal of the shared sequence; each `ShockSettled` receipt is checked. 0 mismatches.

@@ -3,6 +3,8 @@
 
 use sha3::{Digest, Keccak256};
 
+pub mod binding;
+
 pub type Word = [u8; 32];
 
 pub fn keccak256(data: &[u8]) -> Word {

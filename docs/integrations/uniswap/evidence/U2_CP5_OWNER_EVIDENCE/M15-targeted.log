@@ -1,0 +1,20 @@
+   Compiling market-settlement v0.1.0 (C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-cjswb1b4\contracts\uniswap-v4\market-settlement)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.81s
+     Running tests\core_ops.rs (C:/Users/avane/AppData/Local/Temp/u2-cp5-mut-cjswb1b4/target\debug\build\market-settlement/9e9fdd45e9c72555\out\core_ops-9e9fdd45e9c72555.exe)
+
+running 1 test
+
+thread 'mutation_m15_a_valid_shock_event_after_a_swap_is_refused' (13476) panicked at tests\core_ops.rs:258:5:
+assertion failed: matches!(derive_operations(&plan, Some(&scheduled), &identity(1)),
+    Err(DeriveError::OutOfOrderShock))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test mutation_m15_a_valid_shock_event_after_a_swap_is_refused ... FAILED
+
+failures:
+
+failures:
+    mutation_m15_a_valid_shock_event_after_a_swap_is_refused
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `--test core_ops`

@@ -1,0 +1,29 @@
+   Compiling market-settlement v0.1.0 (C:\Users\avane\Desktop\Utopia\contracts\uniswap-v4\market-settlement)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.84s
+     Running tests\c4a.rs (target\debug\build\market-settlement/ad0cbe975342b107\out\c4a-ad0cbe975342b107.exe)
+
+running 5 tests
+test mutation_m13_first_turn_reserves_must_match_binding_even_when_port_matches_engine ... ok
+test mutation_m14_verified_engine_start_rejects_an_altered_first_turn_request ... ok
+test mutation_m12_final_reserve_drift_blocks_application_even_with_a_matching_receipt ... ok
+test mutation_m20_ordinal_drift_is_refused_before_preflight_or_signing ... ok
+test mutation_m04_current_shock_position_must_follow_the_preceding_turn_before_signing ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 1.85s
+
+     Running tests\core_ops.rs (target\debug\build\market-settlement/3d29bce4244295b7\out\core_ops-3d29bce4244295b7.exe)
+
+running 1 test
+test mutation_m15_a_valid_shock_event_after_a_swap_is_refused ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+
+     Running tests\recovery.rs (target\debug\build\market-settlement/f9f85354ffa5dd16\out\recovery-f9f85354ffa5dd16.exe)
+
+running 1 test
+test mutation_m19_a_different_application_filename_for_this_turn_blocks_publication ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.34s
+
+COMMAND: cargo test --offline --locked --test c4a --test core_ops --test recovery mutation_ -- --nocapture
+EXIT: 0

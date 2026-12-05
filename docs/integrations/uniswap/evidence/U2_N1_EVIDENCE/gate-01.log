@@ -1,0 +1,1 @@
+cargo test --offline --locked --test anvil_live -- live_ --list --skip live_missing_foundry_requires_an_explicit_skip_opt_out

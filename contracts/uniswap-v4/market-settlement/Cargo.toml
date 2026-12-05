@@ -1,0 +1,16 @@
+[package]
+name = "market-settlement"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Checkpoint 3: settlement orchestration, journal and recovery around the unchanged Economy Engine"
+
+# Standalone crate: its own empty workspace keeps the root Cargo workspace and Cargo.lock untouched.
+[workspace]
+
+[dependencies]
+economy-engine = { path = "../../../crates/economy-engine" }
+agent-capital-identity = { path = "../identity-rs" }
+serde_json = { version = "=1.0.154", features = ["float_roundtrip"] }
+sha2 = "=0.10.9"
+hex = "=0.4.3"

@@ -1,0 +1,28 @@
+M04: SURVIVED phase=live exit=0 378s
+M05: KILLED phase=fast exit=101 215s test g5_finish_refuses_two_shock_logs_at_the_same_position ... FAILED | error: test failed, to rerun pass `--test review_r2`
+M25: KILLED phase=fast exit=101 24s test missing_or_early_shocks_stop_before_signing ... FAILED | error: test failed, to rerun pass `--test c4a`
+M16: KILLED phase=fast exit=101 73s test omitted_duplicated_and_delayed_shock_logs_fail_the_gates_and_quarantine ... FAILED | error: test failed, to rerun pass `--test orchestrator`
+M15: pattern count 0, SKIP
+M06: pattern count 0, SKIP
+M07: pattern count 0, SKIP
+M20: pattern count 0, SKIP
+M01b: SURVIVED phase=live exit=0 401s
+M01: SURVIVED phase=live exit=0 390s
+M02: SURVIVED phase=live exit=0 1022s
+M08: SURVIVED phase=fast exit=0 1200s
+M10: SURVIVED phase=fast exit=0 850s
+M27: SURVIVED phase=live exit=0 360s
+M11: SURVIVED phase=live exit=0 255s
+M22: KILLED phase=live exit=101 292s test c4b2::live_recovery_keeps_pending_entitlement_and_reconciles_original_transaction ... FAILED | test c4b2::live_recovery_mined_but_unrecorded_single_swap_keeps_original_ordinal ... FAILED | test c4b2::live_recovery_rejects_modified_payload_and_duplicate_logical_operation ... FAILED | test c4b2::live_recovery_reopens_every_interruption_boundary_without_resettling ... FAILED
+M06: KILLED phase=fast exit=101 43s test resume_fences_unjournaled_ordinal_even_if_book_reserves_are_unchanged ... FAILED | error: test failed, to rerun pass `--test c4a`
+M07: KILLED phase=fast exit=101 124s test a_slot_already_consumed_before_submission_is_an_unjournaled_submission ... FAILED | error: test failed, to rerun pass `--test orchestrator`
+M20: SURVIVED phase=live exit=0 717s
+M12: SURVIVED phase=live exit=0 736s
+M13: SURVIVED phase=live exit=0 586s
+M17: KILLED phase=fast exit=101 35s test chain::tests::a_chain_receipt_read_from_another_chain_view_is_quarantined ... FAILED | error: test failed, to rerun pass `--lib`
+M18: KILLED phase=fast exit=101 219s test a_changed_receipt_on_the_same_chain_view_blocks_the_commit ... FAILED | error: test failed, to rerun pass `--test qualification`
+M19: SURVIVED phase=live exit=0 711s
+M23: KILLED phase=fast exit=101 59s test an_adopted_pending_transaction_that_reverts_is_never_resubmitted_or_released ... FAILED | test rpc_timeout_after_the_node_accepted_is_reconciled_by_lookup_without_a_duplicate ... FAILED | test rpc_timeout_with_the_identity_records_also_lost_is_still_found_by_operation_id ... FAILED | error: test failed, to rerun pass `--test followup`
+M26: pattern count 0, SKIP
+M15: SURVIVED phase=live exit=0 603s
+M01c: KILLED phase=live exit=101 280s test live_authority_rejects_unauthorized_re_admission_and_port_refuses_altered_fenced_or_missing_binding ... FAILED | error: test failed, to rerun pass `--test anvil_live`

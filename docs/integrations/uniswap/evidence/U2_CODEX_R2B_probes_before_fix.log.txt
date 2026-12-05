@@ -1,0 +1,22 @@
+   Compiling market-settlement v0.1.0 (C:\Users\avane\Desktop\Utopia\contracts\uniswap-v4\market-settlement)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 17.51s
+     Running tests\zz_check_review_r2b.rs (C:/Users/avane/AppData/Local/Temp/claude/s/324365276316/scratchpad/codex-review-r2b/target\debug\build\market-settlement/4a87c46d322754b7\out\zz_check_review_r2b-4a87c46d322754b7.exe)
+
+running 7 tests
+test differing_shock_receipt_and_log_positions_allow_commit ... G2: shock log=1, swap receipt=2, shock receipt=1001, checkpoints=1
+ok
+test excessive_request_event_cursor_returns_an_engine_error_without_publication ... max event cursor: Engine { code: "ARITHMETIC_OVERFLOW", reason: "engine arithmetic exceeds its bounds" }; header only, transactions=0
+ok
+test finish_accepts_two_shocks_in_the_same_log_position ... G3: positions=[10, 10], status=Completed
+ok
+test journal_accepts_applied_without_a_checkpoint_or_commit_record ... journal reload and verifier accept APPLIED; TURN_COMMITTED absent, checkpoints=0
+ok
+test reset_at_before_broadcast_executes_on_another_view ... broadcast reset: accepted transactions=1 before ChainViewMismatch, checkpoints=0
+ok
+test reset_before_finish_marks_a_lost_swap_attempt_completed ... finish reset: consumed=false, last_turn=2, status=Completed
+ok
+test reset_during_signing_commits_on_another_view ... sign reset: sealed view != submitted view; broadcasts=1, checkpoints=1
+ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.16s
+

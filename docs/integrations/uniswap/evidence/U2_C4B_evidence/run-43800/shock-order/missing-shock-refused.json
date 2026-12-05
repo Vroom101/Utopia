@@ -1,0 +1,6 @@
+{
+  "error": "Quarantined { reason: ShockGateFailed, op: None, detail: \"MissingShock\" }",
+  "head": 27,
+  "ordinal": 0,
+  "txHash": null
+}

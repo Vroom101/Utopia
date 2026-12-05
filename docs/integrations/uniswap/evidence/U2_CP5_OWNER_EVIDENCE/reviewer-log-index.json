@@ -1,0 +1,367 @@
+[
+  {
+    "reviewerLog": "C:/Users/avane/AppData/Local/Temp/claude/s/038475676925/scratchpad/cp5_review/mutlogs/M01.log",
+    "sha256": "d68dda5b45bb4e9040869656d08017a17be266369252fdd5139544cd30e51c1d",
+    "outcomeLines": [
+      "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.17s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.17s",
+      "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.86s",
+      "test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.21s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 38.85s",
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 27.25s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 62.73s",
+      "test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.24s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.25s",
+      "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.47s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.29s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.04s",
+      "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 144.84s"
+    ]
+  },
+  {
+    "reviewerLog": "C:/Users/avane/AppData/Local/Temp/claude/s/038475676925/scratchpad/cp5_review/mutlogs/M01b.log",
+    "sha256": "efa9fbeded6e1b3f9a11e67071d72d5847db924a380ac8f49c177347ea702801",
+    "outcomeLines": [
+      "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.71s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.35s",
+      "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.18s",
+      "test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.70s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 43.45s",
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 25.71s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 64.81s",
+      "test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.83s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.12s",
+      "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.31s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.48s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.50s",
+      "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 147.45s"
+    ]
+  },
+  {
+    "reviewerLog": "C:/Users/avane/AppData/Local/Temp/claude/s/038475676925/scratchpad/cp5_review/mutlogs/M01c.log",
+    "sha256": "b320c5b35ed901ee740ce308cc6dc08a52ef08b1888490d48f0594a65f4a861a",
+    "outcomeLines": [
+      "test live_authority_rejects_unauthorized_re_admission_and_port_refuses_altered_fenced_or_missing_binding ... FAILED",
+      "test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 271.69s"
+    ]
+  },
+  {
+    "reviewerLog": "C:/Users/avane/AppData/Local/Temp/claude/s/038475676925/scratchpad/cp5_review/mutlogs/M02.log",
+    "sha256": "c868e8574de50e80075a438104599b372908cf6ec025cf1fe84689e456bb6d67",
+    "outcomeLines": [
+      "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 45.30s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.01s",
+      "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.84s",
+      "test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.22s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 46.64s",
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.92s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 88.01s",
+      "test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 44.03s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 31.50s",
+      "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.28s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.07s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.50s",
+      "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s",
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 584.26s"
+    ]
+  },
+  {
+    "reviewerLog": "C:/Users/avane/AppData/Local/Temp/claude/s/038475676925/scratchpad/cp5_review/mutlogs/M04.log",
+    "sha256": "769d6f1598a6ca87fc5bd4f7ef4b1473fb4499f4ae2b24fa826dda9feafdc51a",
+    "outcomeLines": [
+      "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.39s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.20s",
+      "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s",
+      "test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.22s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 37.34s",
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.08s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 63.07s",
+      "test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.65s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.30s",
+      "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.04s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.27s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.94s",
+      "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 135.95s"
+    ]
+  },
+  {
+    "reviewerLog": "C:/Users/avane/AppData/Local/Temp/claude/s/038475676925/scratchpad/cp5_review/mutlogs/M05.log",
+    "sha256": "c3dfdfdaa87d680fd8821063bb6ce94993ecad024df1185c8acff2cdc7f84836",
+    "outcomeLines": [
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.98s",
+      "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.11s",
+      "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.25s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.21s",
+      "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.95s",
+      "test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.70s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 39.11s",
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.98s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 62.44s",
+      "test g5_finish_refuses_two_shock_logs_at_the_same_position ... FAILED",
+      "test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.72s"
+    ]
+  },
+  {
+    "reviewerLog": "C:/Users/avane/AppData/Local/Temp/claude/s/038475676925/scratchpad/cp5_review/mutlogs/M06.log",
+    "sha256": "29983d78bf6e86f0d3a6f6b66e2d8648866cd1f14a6fc04ea85d5421c04619fe",
+    "outcomeLines": [
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.07s",
+      "test resume_fences_unjournaled_ordinal_even_if_book_reserves_are_unchanged ... FAILED",
+      "test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.77s"
+    ]
+  },
+  {
+    "reviewerLog": "C:/Users/avane/AppData/Local/Temp/claude/s/038475676925/scratchpad/cp5_review/mutlogs/M07.log",
+    "sha256": "2af2efc12b73e4521154c9ac7e22a623840410736de36004f114b70857a8c63c",
+    "outcomeLines": [
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.31s",
+      "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.68s",
+      "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 50.40s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.92s",
+      "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.85s",
+      "test a_slot_already_consumed_before_submission_is_an_unjournaled_submission ... FAILED",
+      "test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.98s"
+    ]
+  },
+  {
+    "reviewerLog": "C:/Users/avane/AppData/Local/Temp/claude/s/038475676925/scratchpad/cp5_review/mutlogs/M08.log",
+    "sha256": "098beb78065b657d0dd8b940c213fb7f17c22da7fed093d830d0111f8300e31d",
+    "outcomeLines": [
+      "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 25.57s",
+      "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 72.32s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.21s",
+      "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.62s",
+      "test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.12s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 72.93s",
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 60.70s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 186.63s",
+      "test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 47.37s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 24.01s",
+      "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.79s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.68s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.55s",
+      "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s"
+    ]
+  },
+  {
+    "reviewerLog": "C:/Users/avane/AppData/Local/Temp/claude/s/038475676925/scratchpad/cp5_review/mutlogs/M10.log",
+    "sha256": "8af45ec571020791dd7be411c33fb5d8920f97272bceddb85e0f8a182e942291",
+    "outcomeLines": [
+      "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.37s",
+      "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.66s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.40s",
+      "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.35s",
+      "test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.76s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 50.81s",
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 39.08s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 105.71s",
+      "test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 25.38s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.38s",
+      "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.84s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.37s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.23s",
+      "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s"
+    ]
+  },
+  {
+    "reviewerLog": "C:/Users/avane/AppData/Local/Temp/claude/s/038475676925/scratchpad/cp5_review/mutlogs/M11.log",
+    "sha256": "f72bb13239ca9d126941cc225cdf96e085e7b7f29414b530ead2572db790e3a1",
+    "outcomeLines": [
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 248.53s"
+    ]
+  },
+  {
+    "reviewerLog": "C:/Users/avane/AppData/Local/Temp/claude/s/038475676925/scratchpad/cp5_review/mutlogs/M12.log",
+    "sha256": "e15066dbe877417198c0eb38a2804fa37979ff8458b5c67d1757eb2df572f1f0",
+    "outcomeLines": [
+      "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 46.69s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.31s",
+      "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.07s",
+      "test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.63s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 51.64s",
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 38.74s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 103.44s",
+      "test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.53s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.80s",
+      "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.53s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.40s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.22s",
+      "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s",
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 357.94s"
+    ]
+  },
+  {
+    "reviewerLog": "C:/Users/avane/AppData/Local/Temp/claude/s/038475676925/scratchpad/cp5_review/mutlogs/M13.log",
+    "sha256": "b09a38e845166adf3d1659fb17cb5d41d118938ef960008f017a9463367c3b8f",
+    "outcomeLines": [
+      "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 46.86s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.19s",
+      "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.91s",
+      "test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.77s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 44.41s",
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.97s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 68.40s",
+      "test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 25.83s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.05s",
+      "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.89s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.14s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.91s",
+      "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 269.77s"
+    ]
+  },
+  {
+    "reviewerLog": "C:/Users/avane/AppData/Local/Temp/claude/s/038475676925/scratchpad/cp5_review/mutlogs/M15.log",
+    "sha256": "1f7441ee9810b0a681ddd3d6cc35d54de0f499709814649aa02b16f800493ac8",
+    "outcomeLines": [
+      "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 44.58s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.19s",
+      "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.83s",
+      "test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.15s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 48.36s",
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 36.33s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 90.63s",
+      "test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.73s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.03s",
+      "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.04s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.50s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.86s",
+      "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 273.37s"
+    ]
+  },
+  {
+    "reviewerLog": "C:/Users/avane/AppData/Local/Temp/claude/s/038475676925/scratchpad/cp5_review/mutlogs/M16.log",
+    "sha256": "c68970622efc0080490972e9eea69b64fdfc45a755a4797acece4b7a2c20651f",
+    "outcomeLines": [
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.82s",
+      "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.61s",
+      "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 33.93s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.29s",
+      "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.99s",
+      "test omitted_duplicated_and_delayed_shock_logs_fail_the_gates_and_quarantine ... FAILED",
+      "test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.94s"
+    ]
+  },
+  {
+    "reviewerLog": "C:/Users/avane/AppData/Local/Temp/claude/s/038475676925/scratchpad/cp5_review/mutlogs/M17.log",
+    "sha256": "b25a56d78ae6bfee1cb553a8490bbd777232eec80f9465a2f44a097443ea8b29",
+    "outcomeLines": [
+      "test chain::tests::a_chain_receipt_read_from_another_chain_view_is_quarantined ... FAILED",
+      "test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.99s"
+    ]
+  },
+  {
+    "reviewerLog": "C:/Users/avane/AppData/Local/Temp/claude/s/038475676925/scratchpad/cp5_review/mutlogs/M18.log",
+    "sha256": "fb51f057a6bb231bcce6908670bd7f6e58d2a099fdb956537344bf5dab811727",
+    "outcomeLines": [
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.37s",
+      "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.42s",
+      "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 51.82s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.29s",
+      "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.27s",
+      "test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.65s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 51.05s",
+      "test a_changed_receipt_on_the_same_chain_view_blocks_the_commit ... FAILED",
+      "test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 37.67s"
+    ]
+  },
+  {
+    "reviewerLog": "C:/Users/avane/AppData/Local/Temp/claude/s/038475676925/scratchpad/cp5_review/mutlogs/M19.log",
+    "sha256": "d6a5a385684f6fe85f2ae9f7dbf7bd22475d547a58b5647137f3cfec49b0faed",
+    "outcomeLines": [
+      "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 53.02s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.26s",
+      "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.77s",
+      "test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.84s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 53.10s",
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 38.54s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 104.77s",
+      "test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 25.02s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.52s",
+      "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.49s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.10s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.15s",
+      "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 310.39s"
+    ]
+  },
+  {
+    "reviewerLog": "C:/Users/avane/AppData/Local/Temp/claude/s/038475676925/scratchpad/cp5_review/mutlogs/M20.log",
+    "sha256": "c6b60ddc17249c6cb4158b723b0606e8c07ea0fb95d912a88219cfd5510a2cbf",
+    "outcomeLines": [
+      "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 51.70s",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.82s",
+      "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.24s",
+      "test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.01s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 53.52s",
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 38.20s",
+      "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 101.97s",
+      "test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.30s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.20s",
+      "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.81s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.62s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.54s",
+      "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 332.38s"
+    ]
+  },
+  {
+    "reviewerLog": "C:/Users/avane/AppData/Local/Temp/claude/s/038475676925/scratchpad/cp5_review/mutlogs/M22.log",
+    "sha256": "dced645c1b30343cbc782855bce6e5f0b98676c250204543d9025fdfbcc33a80",
+    "outcomeLines": [
+      "test c4b2::live_recovery_keeps_pending_entitlement_and_reconciles_original_transaction ... FAILED",
+      "test c4b2::live_recovery_mined_but_unrecorded_single_swap_keeps_original_ordinal ... FAILED",
+      "test c4b2::live_recovery_rejects_modified_payload_and_duplicate_logical_operation ... FAILED",
+      "test c4b2::live_recovery_reopens_every_interruption_boundary_without_resettling ... FAILED",
+      "test result: FAILED. 10 passed; 4 failed; 0 ignored; 0 measured; 1 filtered out; finished in 280.06s"
+    ]
+  },
+  {
+    "reviewerLog": "C:/Users/avane/AppData/Local/Temp/claude/s/038475676925/scratchpad/cp5_review/mutlogs/M23.log",
+    "sha256": "8a7da96c7fa22550b003fa708f73ce76507511bb959f5106d1ca53ff2f5e70b6",
+    "outcomeLines": [
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.42s",
+      "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.42s",
+      "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+      "test an_adopted_pending_transaction_that_reverts_is_never_resubmitted_or_released ... FAILED",
+      "test rpc_timeout_after_the_node_accepted_is_reconciled_by_lookup_without_a_duplicate ... FAILED",
+      "test rpc_timeout_with_the_identity_records_also_lost_is_still_found_by_operation_id ... FAILED",
+      "test result: FAILED. 5 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 31.87s"
+    ]
+  },
+  {
+    "reviewerLog": "C:/Users/avane/AppData/Local/Temp/claude/s/038475676925/scratchpad/cp5_review/mutlogs/M25.log",
+    "sha256": "5ba4ceb028150c6cd0221d966c0f33b95e7f4a27f73d1ed6f14e73ba90d6fbe4",
+    "outcomeLines": [
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.91s",
+      "test missing_or_early_shocks_stop_before_signing ... FAILED",
+      "test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.82s"
+    ]
+  },
+  {
+    "reviewerLog": "C:/Users/avane/AppData/Local/Temp/claude/s/038475676925/scratchpad/cp5_review/mutlogs/M27.log",
+    "sha256": "a8b8ede4eed1110302a969fad33021024231378580326370df6430cafc1878dc",
+    "outcomeLines": [
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 347.62s"
+    ]
+  }
+]

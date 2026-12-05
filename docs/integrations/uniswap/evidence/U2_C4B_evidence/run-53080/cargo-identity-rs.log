@@ -1,0 +1,43 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running unittests src\lib.rs (target\debug\build\agent-capital-identity/54853107ead34719\out\agent_capital_identity-54853107ead34719.exe)
+
+running 23 tests
+test binding::tests::gc_genesis_binds_each_pool_seed ... ok
+test binding::tests::seats_hash_vectors ... ok
+test binding::tests::genesis_and_combined_hash_vectors ... ok
+test tests::attempt_id_vectors ... ok
+test binding::v2_tests::v2_derived_genesis_and_backing_vectors ... ok
+test tests::logical_match_id_vectors ... ok
+test binding::v2_tests::v2_seats_and_route_vectors ... ok
+test binding::tests::binding_typehash_and_digest_vectors ... ok
+test binding::tests::canonical_route_table_vectors ... ok
+test tests::every_identity_component_changes_the_derived_values ... ok
+test tests::logical_shock_key_vectors ... ok
+test tests::match_domain_vectors ... ok
+test binding::v2_tests::aggregate_backing_reconciles_with_the_gc_genesis_allocation ... ok
+test tests::logical_swap_key_vectors ... ok
+test tests::recovery_rederives_same_domain_and_new_attempt_differs ... ok
+test tests::scenario_id_vectors ... ok
+test tests::merkle_worked_example ... ok
+test binding::v2_tests::every_genesis_field_gc_supply_and_first_turn_change_the_digest ... ok
+test tests::shock_payload_vectors ... ok
+test tests::shock_leaf_vectors ... ok
+test tests::swap_payload_vectors ... ok
+test binding::v2_tests::v2_typehash_and_digest_vectors ... ok
+test binding::v2_tests::v1_typehash_and_v1_digest_are_rejected_by_the_v2_path ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\binding_v2_regen.rs (target\debug\build\agent-capital-identity/1cc2793bba1caed5\out\binding_v2_regen-1cc2793bba1caed5.exe)
+
+running 1 test
+test committed_v2_vectors_are_byte_identical_to_the_generator ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests agent_capital_identity
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

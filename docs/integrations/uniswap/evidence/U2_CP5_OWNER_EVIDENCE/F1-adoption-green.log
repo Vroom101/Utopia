@@ -1,0 +1,11 @@
+   Compiling market-settlement v0.1.0 (C:\Users\avane\Desktop\Utopia\contracts\uniswap-v4\market-settlement)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.44s
+     Running tests\anvil_live.rs (target\debug\build\market-settlement/847827b0726f45e0\out\anvil_live-847827b0726f45e0.exe)
+
+running 1 test
+test c4b2::live_unknown_outcome_adopts_original_hash_before_economic_application ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 13.11s
+
+COMMAND: cargo test --offline --locked --test anvil_live live_unknown_outcome_adopts_original_hash_before_economic_application -- --nocapture
+EXIT: 0

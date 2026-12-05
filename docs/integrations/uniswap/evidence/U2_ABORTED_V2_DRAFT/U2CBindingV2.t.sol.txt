@@ -1,0 +1,173 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.26;
+
+import {Test} from "@uniswap/v4-core/lib/forge-std/src/Test.sol";
+import {AttemptFixture} from "./AttemptFixture.sol";
+import {DeploymentAuthority} from "../src/DeploymentAuthority.sol";
+import {ExecutionBindingV1} from "../src/lib/ExecutionBindingV1.sol";
+import {ExecutionBindingV2} from "../src/lib/ExecutionBindingV2.sol";
+
+contract U2CBindingV2AdmissionTest is AttemptFixture {
+    function setUp() public {
+        _deployInfra();
+    }
+
+    function test_rejectsUnsupportedTypeAndMismatchedDigest() public {
+        Attempt memory a = _build(_params());
+        DeploymentAuthority.AuthRef memory ref = a.ref;
+        ref.bindingTypehash = ExecutionBindingV1.BINDING_TYPEHASH_V1;
+        ref.bindingDigest = ExecutionBindingV1.digest(_legacyBinding(a));
+        vm.prank(OWNER);
+        vm.expectRevert(DeploymentAuthority.UnsupportedBindingType.selector);
+        authority.admit(a.binding, ref);
+
+        ref.bindingTypehash = bytes32(uint256(3));
+        vm.prank(OWNER);
+        vm.expectRevert(DeploymentAuthority.UnsupportedBindingType.selector);
+        authority.admit(a.binding, ref);
+
+        ref.bindingTypehash = ExecutionBindingV2.BINDING_TYPEHASH_V2;
+        vm.prank(OWNER);
+        vm.expectRevert(DeploymentAuthority.BindingDigestMismatch.selector);
+        authority.admit(a.binding, ref);
+        assertEq(uint8(authority.status(a.binding.attemptId)), uint8(DeploymentAuthority.Status.NONE));
+
+        _admit(a);
+        assertEq(authority.attempt(a.binding.attemptId).bindingDigest, ExecutionBindingV2.digest(a.binding));
+    }
+
+    function test_admissionRejectsEveryIncorrectGenesisField() public {
+        Attempt memory a = _build(_params());
+        a.binding.rawQty++;
+        _expectBadGenesis(a);
+        a.binding.rawQty--;
+        a.binding.rawMgc++;
+        _expectBadGenesis(a);
+        a.binding.rawMgc--;
+        a.binding.partQty++;
+        _expectBadGenesis(a);
+        a.binding.partQty--;
+        a.binding.partMgc++;
+        _expectBadGenesis(a);
+        a.binding.partMgc--;
+        a.binding.gcSupply++;
+        _expectBadGenesis(a);
+        a.binding.gcSupply--;
+        _admit(a);
+    }
+
+    function test_admittedReservesReconcileWithClaimsAndTokenSupplies() public {
+        Attempt memory a = _deployAdmitted();
+        ExecutionBindingV2.Binding memory b = a.binding;
+        (uint256 rawQty, uint256 rawMgc) = a.hook.reserves(a.rawKey.toId());
+        (uint256 partQty, uint256 partMgc) = a.hook.reserves(a.partKey.toId());
+        assertEq(b.rawQty, rawQty);
+        assertEq(b.rawMgc, rawMgc);
+        assertEq(b.partQty, partQty);
+        assertEq(b.partMgc, partMgc);
+
+        uint256 gcBacking = b.rawMgc + b.partMgc;
+        assertEq(manager.balanceOf(b.hook, uint256(uint160(b.gc))), gcBacking);
+        assertEq(manager.balanceOf(b.hook, uint256(uint160(b.raw))), b.rawQty);
+        assertEq(manager.balanceOf(b.hook, uint256(uint160(b.part))), b.partQty);
+        assertEq(a.gc.balanceOf(b.poolManager), gcBacking);
+        assertEq(a.raw.balanceOf(b.poolManager), b.rawQty);
+        assertEq(a.part.balanceOf(b.poolManager), b.partQty);
+        assertEq(a.gc.balanceOf(b.vault) + gcBacking, b.gcSupply);
+        assertEq(a.raw.balanceOf(b.vault) + b.rawQty, authority.RAW_MAX_QTY());
+        assertEq(a.part.balanceOf(b.vault) + b.partQty, authority.PART_MAX_QTY());
+    }
+
+    function _expectBadGenesis(Attempt memory a) private {
+        DeploymentAuthority.AuthRef memory ref = a.ref;
+        ref.bindingDigest = ExecutionBindingV2.digest(a.binding);
+        vm.prank(OWNER);
+        vm.expectRevert(DeploymentAuthority.BadGenesis.selector);
+        authority.admit(a.binding, ref);
+    }
+}
+
+contract U2CBindingV2VectorTest is Test {
+    string private constant FILE = "test/vectors/binding_v2_vectors.json";
+
+    function test_typehashAndDigestVectors() public view {
+        string memory json = vm.readFile(FILE);
+        assertEq(vm.parseJsonUint(json, ".version"), 2);
+        bytes32 typehash = ExecutionBindingV2.BINDING_TYPEHASH_V2;
+        assertEq(typehash, vm.parseJsonBytes32(json, ".typehash.hash"));
+        assertEq(typehash, keccak256(bytes(vm.parseJsonString(json, ".typehash.string"))));
+        uint256 i;
+        for (; vm.keyExists(json, _path(i, "expected")); ++i) {
+            ExecutionBindingV2.Binding memory b = _binding(json, i);
+            assertEq(ExecutionBindingV2.digest(b), vm.parseJsonBytes32(json, _path(i, "expected")));
+            uint256 gcBacking = b.rawMgc + b.partMgc;
+            assertEq(gcBacking, vm.parseJsonUint(json, _path(i, "gcBacking")));
+            assertEq(gcBacking + vm.parseJsonUint(json, _path(i, "gcVault")), b.gcSupply);
+            assertEq(
+                ExecutionBindingV2.gcGenesisHash(b.controller, b.vault, b.rawMgc, b.partMgc, b.gcSupply),
+                vm.parseJsonBytes32(json, _path(i, "gcGenesis"))
+            );
+            assertEq(
+                ExecutionBindingV2.tokenGenesisHash(b.controller, b.vault, b.rawQty, 16_000),
+                vm.parseJsonBytes32(json, _path(i, "rawGenesis"))
+            );
+            assertEq(
+                ExecutionBindingV2.tokenGenesisHash(b.controller, b.vault, b.partQty, 6_000),
+                vm.parseJsonBytes32(json, _path(i, "partGenesis"))
+            );
+        }
+        assertGe(i, 3);
+    }
+
+    function test_individualGenesisFieldsChangeDigest() public view {
+        ExecutionBindingV2.Binding memory b = _binding(vm.readFile(FILE), 0);
+        bytes32 digest = ExecutionBindingV2.digest(b);
+        b.rawQty++;
+        assertNotEq(ExecutionBindingV2.digest(b), digest, "rawQty");
+        b.rawQty--;
+        b.rawMgc++;
+        assertNotEq(ExecutionBindingV2.digest(b), digest, "rawMgc");
+        b.rawMgc--;
+        b.partQty++;
+        assertNotEq(ExecutionBindingV2.digest(b), digest, "partQty");
+        b.partQty--;
+        b.partMgc++;
+        assertNotEq(ExecutionBindingV2.digest(b), digest, "partMgc");
+        b.partMgc--;
+        b.gcSupply++;
+        assertNotEq(ExecutionBindingV2.digest(b), digest, "gcSupply");
+    }
+
+    function _path(uint256 i, string memory field) private pure returns (string memory) {
+        return string.concat(".binding[", vm.toString(i), "].", field);
+    }
+
+    function _binding(string memory json, uint256 i) private pure returns (ExecutionBindingV2.Binding memory b) {
+        b.logicalMatchId = vm.parseJsonBytes32(json, _path(i, "logicalMatchId"));
+        b.attempt = uint32(vm.parseJsonUint(json, _path(i, "attempt")));
+        b.attemptId = vm.parseJsonBytes32(json, _path(i, "attemptId"));
+        b.scenarioId = vm.parseJsonBytes32(json, _path(i, "scenarioId"));
+        b.rulesetSha256 = vm.parseJsonBytes32(json, _path(i, "rulesetSha256"));
+        b.chainId = uint256(vm.parseJsonBytes32(json, _path(i, "chainId")));
+        b.matchDomain = vm.parseJsonBytes32(json, _path(i, "matchDomain"));
+        b.poolManager = vm.parseJsonAddress(json, _path(i, "poolManager"));
+        b.hook = vm.parseJsonAddress(json, _path(i, "hook"));
+        b.router = vm.parseJsonAddress(json, _path(i, "router"));
+        b.gc = vm.parseJsonAddress(json, _path(i, "gc"));
+        b.raw = vm.parseJsonAddress(json, _path(i, "raw"));
+        b.part = vm.parseJsonAddress(json, _path(i, "part"));
+        b.vault = vm.parseJsonAddress(json, _path(i, "vault"));
+        b.controller = vm.parseJsonAddress(json, _path(i, "controller"));
+        b.authority = vm.parseJsonAddress(json, _path(i, "authority"));
+        b.swapOperator = vm.parseJsonAddress(json, _path(i, "swapOperator"));
+        b.shockOperator = vm.parseJsonAddress(json, _path(i, "shockOperator"));
+        b.shockScheduleRoot = vm.parseJsonBytes32(json, _path(i, "shockScheduleRoot"));
+        b.seatsHash = vm.parseJsonBytes32(json, _path(i, "seatsHash"));
+        b.routesHash = vm.parseJsonBytes32(json, _path(i, "routesHash"));
+        b.rawQty = vm.parseJsonUint(json, _path(i, "rawQty"));
+        b.rawMgc = vm.parseJsonUint(json, _path(i, "rawMgc"));
+        b.partQty = vm.parseJsonUint(json, _path(i, "partQty"));
+        b.partMgc = vm.parseJsonUint(json, _path(i, "partMgc"));
+        b.gcSupply = vm.parseJsonUint(json, _path(i, "gcSupply"));
+    }
+}

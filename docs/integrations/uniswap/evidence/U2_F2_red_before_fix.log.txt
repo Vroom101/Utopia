@@ -1,0 +1,22 @@
+# F-2 RED characterization, run against the PRE-FIX code (DeploymentAuthority sha256 fd6ccdaa1964402d, SettlementCustodian eefbd555951029c2).
+# Command: forge test --match-contract U2F2RedCharacterization -vv (contracts/uniswap-v4, forge forge Version: 1.10.0)
+# Every PASS below is a defect: an invalid shock execution was ACCEPTED on-chain.
+
+No files changed, compilation skipped
+
+Ran 5 tests for test/U2F2RedCharacterization.t.sol:U2F2RedCharacterizationTest
+[PASS] testRED_laterTurnShockBeforeEarlierTurnIsAccepted() (gas: 674442)
+[PASS] testRED_shockAfterInterveningSwapAgainstStalePlanIsAccepted() (gas: 986786)
+Logs:
+  planned pre: 4000
+  actual pre: 3922
+  planned post: 4200
+  actual post: 4118
+
+[PASS] testRED_shockAtAnyBlockIsAccepted() (gas: 405703)
+[PASS] testRED_shockOutOfOrderRelativeToSwapSequenceIsAccepted() (gas: 954226)
+[PASS] testRED_zeroRealizedInsteadOfPlannedAmountIsAccepted() (gas: 2491488)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 33.75ms (27.70ms CPU time)
+
+Ran 1 test suite in 46.78ms (33.75ms CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)
+exit=0

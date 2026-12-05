@@ -1,0 +1,21 @@
+   Compiling market-settlement v0.1.0 (C:\Users\avane\Desktop\Utopia\contracts\uniswap-v4\market-settlement)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 32.81s
+     Running unittests src\lib.rs (target\debug\build\market-settlement/8a87feb4664aa5b4\out\market_settlement-8a87feb4664aa5b4.exe)
+
+running 1 test
+
+thread 'chain::tests::rejects_a_receipt_relabelled_with_another_operations_chain_provenance' (19400) panicked at src\chain.rs:225:9:
+unexpected result: None
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test chain::tests::rejects_a_receipt_relabelled_with_another_operations_chain_provenance ... FAILED
+
+failures:
+
+failures:
+    chain::tests::rejects_a_receipt_relabelled_with_another_operations_chain_provenance
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.89s
+
+error: test failed, to rerun pass `--lib`
+COMMAND: cargo test --offline --locked --lib rejects_a_receipt_relabelled_with_another_operations_chain_provenance -- --nocapture
+EXIT: 101

@@ -1,0 +1,67 @@
+﻿# RED run of tests/review_r3d.rs on UNFIXED code. src/journal.rs sha256=59a0aaee82efc9e2fa50b62c80ef3c97b416426bed8d2b6a670d736b9362ac06
+# command: cargo test --offline --locked --test review_r3d -- --test-threads=1
+   Compiling agent-capital-identity v0.1.0 (C:\Users\avane\Desktop\Utopia\contracts\uniswap-v4\identity-rs)
+   Compiling market-settlement v0.1.0 (C:\Users\avane\Desktop\Utopia\contracts\uniswap-v4\market-settlement)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16m 33s
+     Running tests\review_r3d.rs (target\debug\build\market-settlement/c1695cf360b014c2\out\review_r3d-c1695cf360b014c2.exe)
+
+running 6 tests
+test a1_finished_is_refused_while_a_committed_turn_is_unpublished ... FAILED
+test a1_resume_of_a_finished_attempt_with_a_lost_zero_op_checkpoint_fails_closed ... FAILED
+test a1_turn_committed_requires_a_checkpoint_digest ... FAILED
+test a2_a_failed_fencing_record_leaves_the_handle_fenced ... FAILED
+test a2_a_marker_on_disk_refuses_every_non_fencing_append ... FAILED
+test a3_envelope_fields_of_another_kind_are_refused ... FAILED
+
+failures:
+
+---- a1_finished_is_refused_while_a_committed_turn_is_unpublished stdout ----
+
+thread 'a1_finished_is_refused_while_a_committed_turn_is_unpublished' (33880) panicked at tests\review_r3d.rs:104:5:
+FINISHED over an unpublished Turn: Ok(4)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- a1_resume_of_a_finished_attempt_with_a_lost_zero_op_checkpoint_fails_closed stdout ----
+
+thread 'a1_resume_of_a_finished_attempt_with_a_lost_zero_op_checkpoint_fails_closed' (39388) panicked at tests\review_r3d.rs:172:18:
+resume accepted a FINISHED attempt whose checkpoint is lost: status Completed
+
+---- a1_turn_committed_requires_a_checkpoint_digest stdout ----
+
+thread 'a1_turn_committed_requires_a_checkpoint_digest' (22688) panicked at tests\review_r3d.rs:130:9:
+assertion `left == right` failed: digest None
+  left: Ok(3)
+ right: Err(MissingField { kind: "TURN_COMMITTED", field: "checkpointSha256" })
+
+---- a2_a_failed_fencing_record_leaves_the_handle_fenced stdout ----
+
+thread 'a2_a_failed_fencing_record_leaves_the_handle_fenced' (41024) panicked at tests\review_r3d.rs:264:5:
+assertion `left == right` failed: CONFIRMED_SUCCESS
+  left: Ok(6)
+ right: Err(Quarantined)
+
+---- a2_a_marker_on_disk_refuses_every_non_fencing_append stdout ----
+
+thread 'a2_a_marker_on_disk_refuses_every_non_fencing_append' (46088) panicked at tests\review_r3d.rs:200:5:
+assertion `left == right` failed: APPLIED
+  left: Ok(8)
+ right: Err(Quarantined)
+
+---- a3_envelope_fields_of_another_kind_are_refused stdout ----
+
+thread 'a3_envelope_fields_of_another_kind_are_refused' (44468) panicked at tests\review_r3d.rs:307:9:
+opId on FRAMES_SEALED: verifier
+
+
+failures:
+    a1_finished_is_refused_while_a_committed_turn_is_unpublished
+    a1_resume_of_a_finished_attempt_with_a_lost_zero_op_checkpoint_fails_closed
+    a1_turn_committed_requires_a_checkpoint_digest
+    a2_a_failed_fencing_record_leaves_the_handle_fenced
+    a2_a_marker_on_disk_refuses_every_non_fencing_append
+    a3_envelope_fields_of_another_kind_are_refused
+
+test result: FAILED. 0 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.88s
+
+error: test failed, to rerun pass `--test review_r3d`
+exit=101

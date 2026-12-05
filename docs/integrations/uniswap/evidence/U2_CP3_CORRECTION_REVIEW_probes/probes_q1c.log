@@ -1,0 +1,31 @@
+﻿cargo :    Compiling market-settlement v0.1.0 (C:\Users\avane\AppData\Local\Temp\claude\s\575402367444\scratchpad\revie
+w-a2\work\contracts\uniswap-v4\market-settlement)
+At line:1 char:483
++ ... ettlement"; cargo test --offline --locked --test probe_a2 q1c -- --no ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (   Compiling ma...ket-settlement):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.69s
+     Running tests\probe_a2.rs (C:\Users\avane\AppData\Local\Temp\claude\s\575402367444\scratchpad\review-a2\target\deb
+ug\build\market-settlement/2b876d142b30b874\out\probe_a2-2b876d142b30b874.exe)
+
+running 1 test
+test q1c_quarantine_op_then_close_and_retry ... Q1c run=Err("Quarantined { reason: ReceiptDivergence, op: Some(OperationId([53, 91, 205, 198, 183, 238, 82, 58, 2, 133, 72, 145, 32, 92, 148, 144, 168, 238, 109, 13, 206, 218, 236, 193, 226, 180, 175, 94, 240, 74, 72, 134])), detail: \"Divergence(\\\"amountOut\\\")\" }")
+Q1c tail=[(AttemptClosed, None), (OpTransition, Some(Quarantined))] status=Fenced
+Q1c verify=Ok(8) resume=Ok(status=Fenced spendable=0)
+Q1c2 run1=Err("Interrupted(AfterMined)")
+Q1c2 run2 blocked=Err("Journal(Io(\"Cannot create a file when that file already exists. (os error 183)\"))")
+Q1c2 marker=true fenced=true quarantined=false
+Q1c2 reopened closed=true fenced=true last=Some((AttemptClosed, Some(String("attempt.fenced"))))
+Q1c2 verify=Ok(7)
+Q1c3 quarantine#1=Err(Io("Cannot create a file when that file already exists. (os error 183)"))
+Q1c3 retry QUARANTINED=Ok(())
+Q1c3 then fencing close=Ok(())
+Q1c3 marker content={"evidence":"x","reasonCode":"RECEIPT_DIVERGENCE"}
+Q1c3 verify=Ok(6) reload=Ok("records=6 closed=true fenced=true last=Some((AttemptClosed, None))")
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 1.58s
+
+exit=0

@@ -1,0 +1,324 @@
+﻿cargo :     Finished `test` profile [unoptimized + debuginfo] target(s) in 1.83s
+At line:1 char:548
++ ... ettlement"; cargo test --offline --locked --no-fail-fast 2>&1 | Out-F ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (    Finished `t...get(s) in 1.83s:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+     Running unittests src\lib.rs (C:\Users\avane\AppData\Local\Temp\claude\s\575402367444\scratchpad\review-a\target\d
+ebug\build\market-settlement/5269c47f6b2b75fd\out\market_settlement-5269c47f6b2b75fd.exe)
+
+running 4 tests
+test chain::tests::only_chain_provenance_becomes_a_confirmed_receipt ... ok
+test chain::tests::a_chain_receipt_read_from_another_chain_view_is_quarantined ... ok
+test chain::tests::chain_provenance_with_the_deployment_identity_passes_the_contract_backed_gate ... ok
+test chain::tests::a_chain_receipt_from_another_chain_id_or_emitter_is_quarantined_and_never_published ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.97s
+
+     Running tests\core_ops.rs (C:\Users\avane\AppData\Local\Temp\claude\s\575402367444\scratchpad\review-a\target\debu
+g\build\market-settlement/c8ef7c37f8d5a5e6\out\core_ops-c8ef7c37f8d5a5e6.exe)
+
+running 12 tests
+test rejected_intents_and_fee_events_produce_no_operation ... ok
+test swap_without_its_collected_intent_or_with_a_different_intent_is_an_inconsistent_plan ... ok
+test typehash_strings_equal_the_shared_identity_vectors ... ok
+test no_non_chain_provenance_can_become_a_confirmed_receipt ... ok
+test a_duplicate_logical_operation_is_refused ... ok
+test zero_realized_shock_still_yields_an_operation ... ok
+test receipt_equality_covers_every_planned_number ... ok
+test shock_operation_requires_the_independent_schedule_and_matches_it ... ok
+test operations_follow_plan_event_order_not_intent_order ... ok
+test buy_and_sell_are_exact_input_with_the_pool_direction_from_the_binding ... ok
+test swap_and_shock_payload_commitments_match_the_shared_vectors ... ok
+test logical_swap_and_shock_keys_match_every_shared_vector ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\followup.rs (C:\Users\avane\AppData\Local\Temp\claude\s\575402367444\scratchpad\review-a\target\debu
+g\build\market-settlement/deb4d5a0c19bd6aa\out\followup-deb4d5a0c19bd6aa.exe)
+
+running 8 tests
+test a_changed_confirmation_with_matching_plan_amounts_blocks_turn_publication ... ok
+test a_later_contract_rejection_never_publishes_the_earlier_confirmed_operations ... ok
+test an_adopted_pending_transaction_that_reverts_is_never_resubmitted_or_released ... ok
+test crash_after_broadcast_with_the_tx_identity_never_recorded_adopts_the_mined_operation ... ok
+test rpc_timeout_after_the_node_accepted_is_reconciled_by_lookup_without_a_duplicate ... ok
+test rpc_timeout_with_the_identity_records_also_lost_is_still_found_by_operation_id ... ok
+test crash_after_broadcast_with_the_tx_identity_never_recorded_waits_for_a_pending_transaction ... ok
+test nothing_is_published_before_every_operation_is_confirmed_at_every_interruption_stage ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 55.32s
+
+     Running tests\gate_and_funding.rs (C:\Users\avane\AppData\Local\Temp\claude\s\575402367444\scratchpad\review-a\tar
+get\debug\build\market-settlement/e0a271c2406b8001\out\gate_and_funding-e0a271c2406b8001.exe)
+
+running 8 tests
+test contract_backed_gate_refuses_test_double_native_and_empty_evidence ... ok
+test spendable_backing_sums_active_attempts_only ... ok
+test an_active_attempt_has_spendable_backing_only_for_its_own_unapplied_reservations ... ok
+test the_native_reference_turn_does_not_pass_the_gate ... ok
+test a_fenced_attempt_has_no_spendable_backing_and_cannot_fund_a_replacement ... ok
+test a_test_double_receipt_can_never_become_the_evidence_that_passes_the_gate ... ok
+test reopening_an_attempt_uses_durable_reservations_and_excludes_them_after_fencing ... ok
+test a_completed_attempt_has_no_spendable_backing_and_cannot_fund_a_replacement ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.38s
+
+     Running tests\guard.rs (C:\Users\avane\AppData\Local\Temp\claude\s\575402367444\scratchpad\review-a\target\debug\b
+uild\market-settlement/0c112601060ce5f5\out\guard-0c112601060ce5f5.exe)
+
+running 2 tests
+error: Could not access 'c3d9046'
+test crates_economy_engine_is_byte_identical_to_checkpoint_c3d9046 ... FAILED
+test the_six_vector_files_keep_their_recorded_sha256 ... ok
+
+failures:
+
+---- crates_economy_engine_is_byte_identical_to_checkpoint_c3d9046 stdout ----
+
+thread 'crates_economy_engine_is_byte_identical_to_checkpoint_c3d9046' (28652) panicked at tests\guard.rs:14:5:
+crates/economy-engine differs from c3d9046 (git diff exit code Some(1))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    crates_economy_engine_is_byte_identical_to_checkpoint_c3d9046
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.79s
+
+error: test failed, to rerun pass `--test guard`
+     Running tests\journal.rs (C:\Users\avane\AppData\Local\Temp\claude\s\575402367444\scratchpad\review-a\target\debug
+\build\market-settlement/7569ff442c12604d\out\journal-7569ff442c12604d.exe)
+
+running 16 tests
+test context_conditions_of_the_table_are_enforced ... ok
+test never_release_from_submitted_unknown_or_confirmed_success_under_any_context ... ok
+test required_fields_are_enforced_per_state ... ok
+test a_journal_for_another_attempt_or_deployment_is_not_reopened ... ok
+test the_transition_table_equals_the_specification_for_every_pair ... ok
+test next_op_cannot_reserve_until_the_previous_op_is_confirmed ... ok
+test illegal_transitions_are_rejected_and_write_nothing ... ok
+test leftover_temp_files_are_ignored_and_deleted_on_open ... ok
+test a_tampered_tail_hash_is_treated_as_a_torn_tail ... ok
+test a_torn_tail_record_is_quarantined_aside_and_treated_as_lost ... ok
+test retry_budget_is_three_resubmissions ... ok
+test second_writer_is_refused_by_the_owner_lock_and_by_write_once ... ok
+test applied_needs_every_op_of_the_turn_confirmed ... ok
+test quarantine_is_terminal_and_sticky_for_the_whole_attempt ... ok
+test records_are_hash_chained_write_once_files_and_reload_identically ... ok
+test mid_chain_corruption_a_gap_or_an_unknown_version_fails_closed ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+
+     Running tests\orchestrator.rs (C:\Users\avane\AppData\Local\Temp\claude\s\575402367444\scratchpad\review-a\target\
+debug\build\market-settlement/bbf05890adf60dc8\out\orchestrator-bbf05890adf60dc8.exe)
+
+running 22 tests
+test an_engine_error_is_not_a_rejection_and_does_not_quarantine ... ok
+test a_one_unit_difference_between_chain_and_plan_quarantines_as_receipt_divergence ... ok
+test chain_reserves_that_differ_from_the_engine_state_refuse_the_turn_before_any_tx ... ok
+test a_preflight_revert_of_a_plan_valid_op_quarantines_before_any_transaction ... ok
+test a_different_request_for_an_already_sealed_turn_is_quarantined ... ok
+test class_d_contract_rejection_of_a_plan_valid_op_quarantines_with_no_fallback_or_rejection ... ok
+test an_engine_shock_without_a_scheduled_slot_or_a_scheduled_slot_without_a_shock_is_quarantined ... ok
+test a_zero_realized_shock_still_consumes_its_slot_and_is_settled ... ok
+test a_slot_already_consumed_before_submission_is_an_unjournaled_submission ... ok
+test native_reference_mode_never_touches_the_port_or_the_journal ... ok
+test the_turn_state_machine_follows_the_design_order ... ok
+test a_scheduled_shock_is_settled_first_then_swaps_in_plan_order ... ok
+test class_b_infrastructure_failure_fences_the_turn_and_retries_the_identical_op ... ok
+test class_b_revert_without_a_hook_selector_is_retried_with_the_same_op_id ... ok
+test a_committed_turn_is_the_engines_own_output_and_the_chain_mirrors_it ... ok
+test production_policy_refuses_test_double_receipts_and_quarantines ... ok
+test economic_rejection_is_decided_by_the_engine_never_reaches_the_port_and_fee_is_charged_once ... ok
+test class_c_unknown_outcome_fences_never_releases_and_resubmits_only_after_a_lookup ... ok
+test the_journal_records_tx_identity_before_the_receipt_and_reserves_a_null_finality_ref ... ok
+test no_fee_cash_charges_nothing_and_no_operation_exists ... ok
+test finish_runs_g3_and_closes_the_attempt ... ok
+test omitted_duplicated_and_delayed_shock_logs_fail_the_gates_and_quarantine ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.23s
+
+     Running tests\parity.rs (C:\Users\avane\AppData\Local\Temp\claude\s\575402367444\scratchpad\review-a\target\debug\
+build\market-settlement/493f6177103abcf7\out\parity-493f6177103abcf7.exe)
+
+running 18 tests
+test planning_parity_duplicate_logical_operation_is_a_protocol_violation_with_one_operation ... ok
+test planning_parity_insufficient_balance_buy_and_sell ... ok
+test planning_parity_no_fee_cash ... ok
+test planning_parity_raw_buy ... ok
+test planning_parity_padded_target_buy_is_exact_input_with_min_out ... ok
+test planning_parity_part_sell ... ok
+test planning_parity_part_buy ... ok
+test planning_parity_cash_equal_to_fee_plus_input_is_accepted_with_zero_cash_left ... ok
+test planning_parity_raw_inject_and_raw_drain ... ok
+test planning_parity_raw_sell ... ok
+test planning_parity_quantity_and_input_caps_at_and_above_the_limit ... ok
+test planning_parity_zero_realized_shock_consumes_the_slot ... ok
+test planning_parity_rejection_precedence_fee_exactly_cash_and_no_fee_cash_after_fees ... ok
+test planning_parity_rejected_swaps_retain_the_fee_and_never_become_operations ... ok
+test planning_parity_shock_followed_by_swap_in_the_same_turn ... ok
+test planning_parity_output_qty_cap_and_reserve_bounds ... ok
+test planning_parity_repeated_accepted_swaps_are_order_dependent_and_exact ... ok
+test planning_parity_multi_turn_stateful_fixture_with_production_and_retail_around_swaps ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 35.94s
+
+     Running tests\qualification.rs (C:\Users\avane\AppData\Local\Temp\claude\s\575402367444\scratchpad\review-a\target
+\debug\build\market-settlement/d0fab209ad4e0a69\out\qualification-d0fab209ad4e0a69.exe)
+
+running 14 tests
+test a_different_chain_view_at_commit_blocks_publication_even_with_an_identical_receipt ... ok
+test an_identity_whose_match_domain_is_not_derived_from_the_attempt_is_refused ... ok
+test a_shock_log_that_differs_from_the_plan_fails_the_precommit_gate ... ok
+test a_receipt_for_another_operation_id_is_quarantined_and_nothing_is_published ... ok
+test a_receipt_with_another_payload_commitment_is_quarantined_and_nothing_is_published ... ok
+test a_stale_receipt_whose_pre_state_predates_the_planned_pre_state_is_quarantined ... ok
+test a_changed_receipt_on_the_same_chain_view_blocks_the_commit ... ok
+test an_engine_invalid_request_seals_nothing_and_the_corrected_request_then_settles ... ok
+test a_receipt_of_an_earlier_turn_presented_for_a_new_operation_is_quarantined ... ok
+test a_next_turn_whose_prior_state_is_not_the_committed_state_is_refused ... ok
+test a_later_turn_is_refused_while_an_earlier_turn_is_fenced_on_an_unknown_outcome ... ok
+test replaying_an_older_committed_turn_after_the_chain_moved_on_is_read_only ... ok
+test a_signed_transaction_the_journal_never_recorded_that_reaches_the_chain_is_adopted_never_duplicated ... ok
+test a_match_with_a_crash_in_every_turn_charges_each_fee_once_and_equals_one_native_run ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 35.72s
+
+     Running tests\recovery.rs (C:\Users\avane\AppData\Local\Temp\claude\s\575402367444\scratchpad\review-a\target\debu
+g\build\market-settlement/6d0ed1c02bb779b0\out\recovery-6d0ed1c02bb779b0.exe)
+
+running 18 tests
+test a_second_orchestrator_is_refused_while_the_first_holds_the_journal ... ok
+test boundary_4_node_restart_without_persistence_is_detected_and_quarantined ... ok
+test a_forged_consumption_with_another_payload_is_quarantined_on_recovery ... ok
+test a_crash_after_commit_before_the_next_turn_is_a_read_only_check ... ok
+test a_conflicting_checkpoint_under_the_same_turn_is_an_application_conflict ... ok
+test boundary_4_after_broadcast_with_the_receipt_unread ... ok
+test boundary_4_dropped_transaction_is_unknown_never_released_then_rebroadcast_after_a_lookup ... ok
+test boundary_3_torn_submitted_record_proves_no_broadcast_happened ... ok
+test boundary_4_rpc_timeout_holds_the_fence_and_never_releases ... ok
+test boundary_3_variant_signed_but_the_submitted_record_was_never_written ... ok
+test boundary_1_before_reservation ... ok
+test boundary_2_after_reservation ... ok
+test boundary_3_before_submission_rebroadcasts_the_same_bytes ... ok
+test boundary_5_after_contract_success_before_the_journal_catches_up ... ok
+test boundary_6_before_local_ledger_application ... ok
+test boundary_7_after_application_before_journal_completion ... ok
+test resume_turn_recovers_from_the_sealed_input_without_asking_the_caller_again ... ok
+test every_boundary_for_first_and_last_operation_recovers_to_the_native_result has been running for over 60 seconds
+test every_boundary_for_first_and_last_operation_recovers_to_the_native_result ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 122.89s
+
+     Running tests\review_r2.rs (C:\Users\avane\AppData\Local\Temp\claude\s\575402367444\scratchpad\review-a\target\deb
+ug\build\market-settlement/fccf5d0dcd8573e9\out\review_r2-fccf5d0dcd8573e9.exe)
+
+running 20 tests
+test an_excessive_event_cursor_is_an_engine_error_and_publishes_nothing ... ok
+test f5_a_maximal_prior_turn_is_an_error_not_a_panic_and_seals_nothing ... ok
+test f7_an_attempt_level_quarantine_reports_fenced_backing_not_a_completed_attempt ... ok
+test f4_a_shock_at_the_same_log_position_as_the_first_swap_fails_g2 ... ok
+test g1_a_node_reset_during_signing_is_fenced_before_the_submission_is_journaled_or_broadcast ... ok
+test f1_a_class_b_retry_after_a_chain_reset_is_fenced_and_never_signs_or_commits ... ok
+test f1_a_torn_submitted_tail_on_a_different_chain_view_is_fenced ... ok
+test g1_a_transaction_signed_for_another_chain_view_is_never_journaled_or_broadcast ... ok
+test f1_a_new_turn_on_a_reset_chain_view_is_fenced_before_anything_is_journaled ... ok
+test g3_a_shock_receipt_at_another_position_than_its_log_fails_the_shock_gate ... ok
+test f2_finish_refuses_while_a_turn_is_sealed_but_not_committed ... ok
+test g2_finish_after_a_node_reset_fences_the_attempt_instead_of_completing_it ... ok
+test g2_finish_with_the_port_unreachable_is_class_b_and_changes_nothing ... ok
+test g4_an_applied_turn_whose_checkpoint_is_missing_or_different_refuses_the_journal ... ok
+test f2_finish_refuses_while_a_scheduled_shock_is_unresolved_and_the_turn_then_completes ... ok
+test g4_applied_without_the_turn_commit_record_is_refused_and_the_turn_still_recovers ... ok
+test g5_finish_refuses_two_shock_logs_at_the_same_position ... ok
+test f3_a_stale_last_event_sequence_is_refused_before_journaling ... ok
+test g4_boundary_7_recovery_still_completes_the_journal_from_the_checkpoint ... ok
+test f6_the_next_turn_is_refused_when_the_previous_checkpoint_is_missing_or_different ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.12s
+
+     Running tests\review_r3.rs (C:\Users\avane\AppData\Local\Temp\claude\s\575402367444\scratchpad\review-a\target\deb
+ug\build\market-settlement/da69651a370f28ce\out\review_r3-da69651a370f28ce.exe)
+
+running 17 tests
+test r4_turn_committed_needs_the_sealed_frames_and_the_next_turn_number ... ok
+test r4_the_journal_refuses_turn_committed_over_an_unresolved_operation ... ok
+test r3_a_torn_operation_quarantine_tail_keeps_the_attempt_fenced ... ok
+test r4_the_verifier_and_reload_refuse_a_forged_turn_committed_over_an_unresolved_operation ... ok
+test r6_a_swap_at_the_same_log_position_as_the_shock_fails_g2 ... ok
+test r3_a_torn_attempt_closed_tail_does_not_unfence_the_attempt ... ok
+test r1_a_lost_journal_cannot_continue_the_attempt_mid_match ... ok
+test r5_a_class_b_retry_never_signs_into_a_slot_consumed_since_the_failure ... ok
+test r2_finish_refuses_an_unjournaled_shock_after_the_last_committed_turn ... ok
+test r2_finish_refuses_when_the_chain_reserves_differ_from_the_last_committed_state ... ok
+test r7_u64_record_fields_are_decimal_strings_and_large_positions_still_commit ... ok
+test r2_finish_refuses_a_mined_shock_whose_turn_records_were_lost ... ok
+test r8_a_derivation_error_seals_nothing_and_the_turn_runs_once_the_configuration_is_fixed ... ok
+test r1_create_refuses_an_existing_journal_and_resume_refuses_a_missing_one ... ok
+test r5_a_class_b_retry_on_a_moved_pool_is_quarantined_before_signing ... ok
+test r5_a_class_b_retry_looks_up_and_checks_the_pre_state_before_signing ... ok
+test r9_finish_refuses_while_a_committed_zero_operation_turn_lacks_its_checkpoint ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.12s
+
+     Running tests\review_r3b.rs (C:\Users\avane\AppData\Local\Temp\claude\s\575402367444\scratchpad\review-a\target\de
+bug\build\market-settlement/2feabf69109f5328\out\review_r3b-2feabf69109f5328.exe)
+
+running 11 tests
+test n2_prepared_needs_the_turns_sealed_frames_and_plan ... ok
+test n1_reload_refuses_a_marker_that_would_restore_a_finished_close ... ok
+test n4_the_first_committed_turn_must_be_the_declared_first_turn ... ok
+test n2_an_out_of_range_operation_turn_cannot_alias_a_sealed_and_planned_turn ... ok
+test n2_the_journal_refuses_prepared_for_an_already_committed_turn ... ok
+test n2_the_verifier_and_reload_refuse_a_forged_operation_in_a_committed_turn ... ok
+test n1_finish_refuses_when_a_fence_marker_appears_before_close ... ok
+test n1_a_fence_marker_next_to_a_finished_close_is_refused_and_reported_fenced ... ok
+test n4_attempt_open_binds_the_first_turn_and_resume_refuses_another_one ... ok
+test n3_finish_refuses_while_an_earlier_committed_turn_lacks_its_checkpoint ... ok
+test n4_residual_a_wholly_lost_journal_recreated_with_a_moved_first_turn_is_not_detected_locally ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.55s
+
+     Running tests\review_r3c.rs (C:\Users\avane\AppData\Local\Temp\claude\s\575402367444\scratchpad\review-a\target\de
+bug\build\market-settlement/fe99e7ada53e698b\out\review_r3c-fe99e7ada53e698b.exe)
+
+running 6 tests
+test fa_finished_refuses_a_live_fence_marker ... ok
+test fd_first_turn_requires_canonical_decimal ... ok
+test fc_create_refuses_each_surviving_attempt_artifact ... ok
+test fe_record_files_require_a_canonical_envelope ... ok
+test fb_only_the_next_turn_can_open ... ok
+test fa_finished_requires_commits_and_terminal_operations ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.86s
+
+     Running tests\shocks.rs (C:\Users\avane\AppData\Local\Temp\claude\s\575402367444\scratchpad\review-a\target\debug\
+build\market-settlement/7abd7a0c8fa0c114\out\shocks-7abd7a0c8fa0c114.exe)
+
+running 9 tests
+test g2_detects_a_shock_applied_after_the_turns_first_swap ... ok
+test g1_and_g2_refuse_a_shock_log_in_an_unscheduled_turn ... ok
+test g2_refuses_a_shock_at_the_same_log_position_as_the_first_swap ... ok
+test the_schedule_is_derived_per_turn_from_an_independent_derivation ... ok
+test a_zero_realized_shock_consumes_its_slot ... ok
+test g3_detects_omitted_duplicated_unscheduled_and_out_of_order_shocks ... ok
+test g1_requires_exactly_one_matching_log_for_a_scheduled_slot ... ok
+test a_valid_proof_for_every_present_shock_does_not_establish_completeness ... ok
+test the_root_equals_the_identity_crate_merkle_root_and_published_root_mismatch_refuses_start ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+   Doc-tests market_settlement
+
+running 4 tests
+test src\core.rs - core::Receipt (line 487) - compile fail ... ok
+test src\chain.rs - chain (line 15) - compile fail ... ok
+test src\chain.rs - chain (line 23) - compile fail ... ok
+test src\core.rs - core::ConfirmedReceipt (line 552) - compile fail ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+
+error: 1 target failed:
+    `--test guard`

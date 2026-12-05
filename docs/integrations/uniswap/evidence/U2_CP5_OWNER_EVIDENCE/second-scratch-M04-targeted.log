@@ -1,0 +1,997 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling typenum v1.20.1
+   Compiling cfg-if v1.0.5
+   Compiling paste v1.0.15
+   Compiling version_check v0.9.5
+   Compiling cpufeatures v0.3.1
+   Compiling unicode-segmentation v1.13.3
+   Compiling unicode-xid v0.2.6
+   Compiling equivalent v1.0.3
+   Compiling serde_core v1.0.229
+   Compiling keccak v0.2.2
+   Compiling const-hex v1.20.0
+   Compiling heck v0.5.0
+   Compiling ruint v1.21.1
+   Compiling hashbrown v0.17.2
+   Compiling dunce v1.0.5
+   Compiling itoa v1.0.19
+   Compiling generic-array v0.14.9
+   Compiling convert_case v0.10.0
+   Compiling zmij v1.0.23
+   Compiling ruint-macro v1.2.1
+   Compiling bytes v1.12.2
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling hybrid-array v0.4.15
+   Compiling indexmap v2.14.2
+   Compiling cpufeatures v0.2.17
+   Compiling memchr v2.8.3
+   Compiling regex-syntax v0.8.12
+   Compiling hex v0.4.3
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling crypto-common v0.1.6
+   Compiling syn v2.0.119
+   Compiling syn v3.0.10
+   Compiling block-buffer v0.10.4
+   Compiling proc-macro-error-attr3 v3.0.1
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling digest v0.11.3
+   Compiling sha3 v0.11.0
+   Compiling agent-capital-identity v0.1.0 (C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\contracts\uniswap-v4\identity-rs)
+   Compiling serde_derive v1.0.229
+   Compiling syn-solidity v1.7.3
+   Compiling macro-string v0.2.0
+   Compiling proc-macro-error3 v3.0.1
+   Compiling derive_more-impl v2.1.1
+   Compiling alloy-sol-macro-input v1.7.3
+   Compiling alloy-sol-macro-expander v1.7.3
+   Compiling derive_more v2.1.1
+   Compiling alloy-primitives v1.7.3
+   Compiling alloy-sol-macro v1.7.3
+   Compiling alloy-sol-types v1.7.3
+   Compiling canonical-codec v0.1.0 (C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec)
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/baseline-set.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/byte-counter-sidecar.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/calibration-report.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/calibration-seed-set.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/chain-evidence.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/common.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/event.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/evidence-manifest.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/final-matrix.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/final-roster.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/game-state.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/match-manifest.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/native-build-provenance.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/observation-sidecar.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/publication-manifest.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/receipts.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/replay-viewer-input.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/result-manifest.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/roster.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/ruleset.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/runtime-configuration.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/runtime-message.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/schedule-manifest.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/schedule-policy.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/season-manifest.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/stage-result.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/verification-report.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/retail/common.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/retail/ruleset.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/retail/runtime-configuration.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/retail/runtime-message.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/retail/observation-sidecar.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/retail/agent-inputs.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/retail/byte-counter-sidecar.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/retail/event.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/retail/match-trace.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/retail/game-state.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/retail/calibration-report.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/retail/match-manifest.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/retail/season-manifest.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/retail/result-manifest.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/retail/evidence-manifest.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/retail/verification-report.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/retail/replay-viewer-input.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/retail/scenario-genesis.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/retail/scenario-turn.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\../../../schemas/retail/retail-scenario-context.schema.json`: The system cannot find the path specified. (os error 3)
+  --> C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-vtzqjsul\crates\canonical-codec\src\schema.rs:14:44
+   |
+14 |               $(($name, serde_json::from_str(include_str!(concat!(
+   |  ____________________________________________^
+15 | |                 "../../../schemas/", $name, ".schema.json"
+16 | |             ))).expect("frozen JSON schema"))),+
+   | |______________^
+...
+21 | / schemas!(
+22 | |     "baseline-set", "byte-counter-sidecar", "calibration-report", "calibration-seed-set",
+23 | |     "chain-evidence", "common", "event",
+24 | |     "evidence-manifest", "final-matrix", "final-roster", "game-state", "match-manifest",
+...  |
+35 | |     "retail/scenario-genesis", "retail/scenario-turn", "retail/retail-scenario-context",
+36 | | );
+   | |_- in this macro invocation
+   |
+   = note: this error originates in the macro `include_str` which comes from the expansion of the macro `schemas` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: could not compile `canonical-codec` (lib) due to 47 previous errors

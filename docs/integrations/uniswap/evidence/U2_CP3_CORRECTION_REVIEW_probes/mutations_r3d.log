@@ -1,0 +1,14 @@
+﻿# journal.rs sha256 before=B0CE60B17D0F1823B76D052C71A3C257D51AA88622514AF7A09C15CDE162889A tests=[--test review_r3d]
+M1 A-1 append: FINISHED unpublished check removed : KILLED :: a1_finished_is_refused_while_a_committed_turn_is_unpublished; result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+M2 A-1 reload: scope always Applied : KILLED :: a1_finished_is_refused_while_a_committed_turn_is_unpublished; a1_resume_of_a_finished_attempt_with_a_lost_zero_op_checkpoint_fails_closed; result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.84s
+M3 A-1 checkpointSha256 requirement removed : KILLED :: a1_turn_committed_requires_a_checkpoint_digest; result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.30s
+M4 A-2 reverted to FINISHED-only : KILLED :: a2_a_failed_fencing_record_leaves_the_handle_fenced; a2_a_marker_on_disk_refuses_every_non_fencing_append; result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.06s
+M4b A-2 record-only (marker ignored) : KILLED :: a2_a_failed_fencing_record_leaves_the_handle_fenced; a2_a_marker_on_disk_refuses_every_non_fencing_append; result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
+M4c A-2 handle-marker only (disk stat ignored) : KILLED :: a2_a_marker_on_disk_refuses_every_non_fencing_append; result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.15s
+M5a A-3 opId/from/to rule removed : KILLED :: a3_envelope_fields_of_another_kind_are_refused; result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.29s
+M5b A-3 turn rule removed : KILLED :: a3_envelope_fields_of_another_kind_are_refused; result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
+M5c A-3 only opId checked : KILLED :: a3_envelope_fields_of_another_kind_are_refused; result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.26s
+M5d A-3 turn allowed on ATTEMPT_CLOSED : KILLED :: a3_envelope_fields_of_another_kind_are_refused; result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.23s
+M5e A-3 turn allowed on OP_TRANSITION : KILLED :: a3_envelope_fields_of_another_kind_are_refused; result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.18s
+M6 reload scope always Committed (exemption removed) : SURVIVED (reviewer correction: original script matched "failed" case-insensitively; r3d result was "ok. 6 passed; 0 failed")
+# journal.rs sha256 after=B0CE60B17D0F1823B76D052C71A3C257D51AA88622514AF7A09C15CDE162889A identical=True

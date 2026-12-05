@@ -1,0 +1,42 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling typenum v1.20.1
+   Compiling cfg-if v1.0.5
+   Compiling paste v1.0.15
+   Compiling version_check v0.9.5
+   Compiling cpufeatures v0.3.1
+   Compiling unicode-segmentation v1.13.3
+   Compiling ruint v1.21.1
+   Compiling heck v0.5.0
+   Compiling dunce v1.0.5
+   Compiling keccak v0.2.2
+   Compiling const-hex v1.20.0
+   Compiling serde_core v1.0.229
+   Compiling unicode-xid v0.2.6
+   Compiling equivalent v1.0.3
+   Compiling hashbrown v0.17.2
+   Compiling ruint-macro v1.2.1
+   Compiling zmij v1.0.23
+   Compiling generic-array v0.14.9
+   Compiling convert_case v0.10.0
+   Compiling itoa v1.0.19
+   Compiling serde_json v1.0.154
+   Compiling serde v1.0.229
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-Wl,C:/Users/avane/AppData/Local/Temp/u2-cp5-mut-q6f96mzd/target\\debug\\build\\ruint-macro/d8199d4a92ea4351\\out\\rustcJjf77W\\list.def" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:/Users/avane/AppData/Local/Temp/u2-cp5-mut-q6f96mzd/target\\debug\\build\\ruint-macro/d8199d4a92ea4351\\out\\rustcJjf77W\\symbols.o" "<2 object files omitted>" "C:/Users/avane/AppData/Local/Temp/u2-cp5-mut-q6f96mzd/target\\debug\\build\\ruint-macro/d8199d4a92ea4351\\out\\rustcJjf77W\\rmeta.o" "<1 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libproc_macro-*,librustc_literal_escaper-*,libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:/Users/avane/AppData/Local/Temp/u2-cp5-mut-q6f96mzd/target\\debug\\build\\ruint-macro/d8199d4a92ea4351\\out\\ruint_macro-d8199d4a92ea4351.dll" "-Wl,--gc-sections" "-shared" "-Wl,--out-implib=C:/Users/avane/AppData/Local/Temp/u2-cp5-mut-q6f96mzd/target\\debug\\build\\ruint-macro/d8199d4a92ea4351\\out\\libruint_macro-d8199d4a92ea4351.dll.a" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: collect2.exe: error: ld returned 116 exit status
+          
+
+error: could not compile `ruint-macro` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+  |
+  = note: "x86_64-w64-mingw32-gcc" "-Wl,C:/Users/avane/AppData/Local/Temp/u2-cp5-mut-q6f96mzd/target\\debug\\build\\paste/3a8019a332ddfb0d\\out\\rustcxJDXLd\\list.def" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "C:/Users/avane/AppData/Local/Temp/u2-cp5-mut-q6f96mzd/target\\debug\\build\\paste/3a8019a332ddfb0d\\out\\rustcxJDXLd\\symbols.o" "<4 object files omitted>" "C:/Users/avane/AppData/Local/Temp/u2-cp5-mut-q6f96mzd/target\\debug\\build\\paste/3a8019a332ddfb0d\\out\\rustcxJDXLd\\rmeta.o" "<1 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libproc_macro-*,librustc_literal_escaper-*,libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lsynchronization" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "C:/Users/avane/AppData/Local/Temp/u2-cp5-mut-q6f96mzd/target\\debug\\build\\paste/3a8019a332ddfb0d\\out\\paste-3a8019a332ddfb0d.dll" "-Wl,--gc-sections" "-shared" "-Wl,--out-implib=C:/Users/avane/AppData/Local/Temp/u2-cp5-mut-q6f96mzd/target\\debug\\build\\paste/3a8019a332ddfb0d\\out\\libpaste-3a8019a332ddfb0d.dll.a" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: collect2.exe: error: ld returned 116 exit status
+          
+
+error: could not compile `paste` (lib) due to 1 previous error

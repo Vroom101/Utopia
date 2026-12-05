@@ -1,0 +1,38 @@
+forge exit=exit code: 1
+No files changed, compilation skipped
+Traces:
+  [18264518] → new DeployU2Attempt@0x5b73C5498c1E3b4dbA84de0F1833c4a029d90519
+    └─ ← [Return] 91047 bytes of code
+
+  [16843] DeployU2Attempt::run("script/c4b-53080-r3-duplicate-shocks.input.json", "script/c4b-53080-r3-duplicate-shocks.output.json")
+    ├─ [0] VM::readFile("script/c4b-53080-r3-duplicate-shocks.input.json") [staticcall]
+    │   └─ ← [Return] <file>
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".chainId") [staticcall]
+    │   └─ ← [Return] 31337 [3.133e4]
+    ├─ [0] VM::parseJsonBytes32("<stringified JSON>", ".seasonId") [staticcall]
+    │   └─ ← [Return] 0x3819384de25917f92591c8c76eb9471ff8a399300f39d6268b5b793b9627fc09
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".stage") [staticcall]
+    │   └─ ← [Return] 1
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".matchIndex") [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".firstTurn") [staticcall]
+    │   └─ ← [Return] 1
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".seatCount") [staticcall]
+    │   └─ ← [Return] 6
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".scenarioTurns") [staticcall]
+    │   └─ ← [Return] 60
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".authorizedFirstTurn") [staticcall]
+    │   └─ ← [Return] 1
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".authorizedLastTurn") [staticcall]
+    │   └─ ← [Return] 60
+    ├─ [0] VM::parseJsonUintArray("<stringified JSON>", ".shockTurns") [staticcall]
+    │   └─ ← [Return] [1, 1]
+    ├─ [0] VM::parseJsonBoolArray("<stringified JSON>", ".shockInject") [staticcall]
+    │   └─ ← [Return] [true, false]
+    ├─ [0] VM::parseJsonUintArray("<stringified JSON>", ".shockMagnitudePercent") [staticcall]
+    │   └─ ← [Return] [10, 10]
+    └─ ← [Revert] shock turns must be unique and ordered
+
+
+
+Error: script failed: shock turns must be unique and ordered

@@ -1,0 +1,65 @@
+   Compiling market-settlement v0.1.0 (C:\Users\avane\Desktop\Utopia\contracts\uniswap-v4\market-settlement)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 40.81s
+     Running tests\zz_review_r2.rs (C:/Users/avane/AppData/Local/Temp/claude/s/324365276316/scratchpad/codex-review-r2/target\debug\build\market-settlement/518133364e4f6282\out\zz_review_r2-518133364e4f6282.exe)
+
+running 8 tests
+test malformed_max_turn_panics_before_engine_validation ... FAILED
+test finish_closes_over_pending_scheduled_shock ... FAILED
+test g2_accepts_a_shock_at_the_swaps_log_position ... FAILED
+test class_b_retry_crosses_chain_reset ... FAILED
+test corrupted_submission_tail_loses_the_chain_view_fence ... FAILED
+test after_apply_recovery_cannot_complete_when_port_offline ... ok
+test restart_accepts_next_turn_after_checkpoint_loss ... FAILED
+test stale_event_cursor_commits_duplicate_sequences ... FAILED
+
+failures:
+
+---- malformed_max_turn_panics_before_engine_validation stdout ----
+
+thread 'malformed_max_turn_panics_before_engine_validation' (15408) panicked at tests\zz_review_r2.rs:199:5:
+assertion failed: panic.is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- finish_closes_over_pending_scheduled_shock stdout ----
+
+thread 'finish_closes_over_pending_scheduled_shock' (1672) panicked at tests\zz_review_r2.rs:49:32:
+called `Result::unwrap()` on an `Err` value: Unfinished { turn: 2, detail: "the Turn is sealed but not committed" }
+
+---- g2_accepts_a_shock_at_the_swaps_log_position stdout ----
+
+thread 'g2_accepts_a_shock_at_the_swaps_log_position' (8772) panicked at tests\zz_review_r2.rs:180:41:
+called `Result::unwrap()` on an `Err` value: Quarantined { reason: ShockGateFailed, op: None, detail: "Delayed { turn: 2 }" }
+
+---- class_b_retry_crosses_chain_reset stdout ----
+
+thread 'class_b_retry_crosses_chain_reset' (53056) panicked at tests\zz_review_r2.rs:30:36:
+called `Result::unwrap()` on an `Err` value: Quarantined { reason: ChainViewMismatch, op: None, detail: "the port's chain view 0x959ed0d7092a96d49839e7e9e8e15a58ff0e002c634001603529eb723eb582a4 is not the attempt's \"0xb4c80bf16746dcb9d5d7b0ea53cf66a783898bae8ce27529a5cda8c56afb1df1\"" }
+
+---- corrupted_submission_tail_loses_the_chain_view_fence stdout ----
+
+thread 'corrupted_submission_tail_loses_the_chain_view_fence' (31360) panicked at tests\zz_review_r2.rs:150:38:
+called `Result::unwrap()` on an `Err` value: Quarantined { reason: ChainViewMismatch, op: None, detail: "the port's chain view 0x959ed0d7092a96d49839e7e9e8e15a58ff0e002c634001603529eb723eb582a4 is not the attempt's \"0xb4c80bf16746dcb9d5d7b0ea53cf66a783898bae8ce27529a5cda8c56afb1df1\"" }
+
+---- restart_accepts_next_turn_after_checkpoint_loss stdout ----
+
+thread 'restart_accepts_next_turn_after_checkpoint_loss' (37636) panicked at tests\zz_review_r2.rs:100:59:
+called `Result::unwrap()` on an `Err` value: Continuity { turn: 3, detail: "the Turn 2 checkpoint is missing or differs from TURN_COMMITTED (replay Turn 2)" }
+
+---- stale_event_cursor_commits_duplicate_sequences stdout ----
+
+thread 'stale_event_cursor_commits_duplicate_sequences' (48896) panicked at tests\zz_review_r2.rs:77:39:
+called `Result::unwrap()` on an `Err` value: Continuity { turn: 3, detail: "lastEventSequence is not the one committed by Turn 2" }
+
+
+failures:
+    class_b_retry_crosses_chain_reset
+    corrupted_submission_tail_loses_the_chain_view_fence
+    finish_closes_over_pending_scheduled_shock
+    g2_accepts_a_shock_at_the_swaps_log_position
+    malformed_max_turn_panics_before_engine_validation
+    restart_accepts_next_turn_after_checkpoint_loss
+    stale_event_cursor_commits_duplicate_sequences
+
+test result: FAILED. 1 passed; 7 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.18s
+
+error: test failed, to rerun pass `--test zz_review_r2`

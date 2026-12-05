@@ -1,0 +1,9 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.35s
+     Running tests\anvil_live.rs (target\debug\build\market-settlement/847827b0726f45e0\out\anvil_live-847827b0726f45e0.exe)
+
+running 1 test
+test c4b2::live_recovery_reopens_every_interruption_boundary_without_resettling has been running for over 60 seconds
+test c4b2::live_recovery_reopens_every_interruption_boundary_without_resettling ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 101.64s
+

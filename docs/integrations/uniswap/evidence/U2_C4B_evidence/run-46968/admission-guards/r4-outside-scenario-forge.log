@@ -1,0 +1,32 @@
+forge exit=exit code: 1
+No files changed, compilation skipped
+Traces:
+  [18264518] → new DeployU2Attempt@0x5b73C5498c1E3b4dbA84de0F1833c4a029d90519
+    └─ ← [Return] 91047 bytes of code
+
+  [11941] DeployU2Attempt::run("script/c4b-46968-r4-outside-scenario.input.json", "script/c4b-46968-r4-outside-scenario.output.json")
+    ├─ [0] VM::readFile("script/c4b-46968-r4-outside-scenario.input.json") [staticcall]
+    │   └─ ← [Return] <file>
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".chainId") [staticcall]
+    │   └─ ← [Return] 31337 [3.133e4]
+    ├─ [0] VM::parseJsonBytes32("<stringified JSON>", ".seasonId") [staticcall]
+    │   └─ ← [Return] 0x3819384de25917f92591c8c76eb9471ff8a399300f39d6268b5b793b9627fc09
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".stage") [staticcall]
+    │   └─ ← [Return] 1
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".matchIndex") [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".firstTurn") [staticcall]
+    │   └─ ← [Return] 61
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".seatCount") [staticcall]
+    │   └─ ← [Return] 6
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".scenarioTurns") [staticcall]
+    │   └─ ← [Return] 60
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".authorizedFirstTurn") [staticcall]
+    │   └─ ← [Return] 1
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".authorizedLastTurn") [staticcall]
+    │   └─ ← [Return] 60
+    └─ ← [Revert] execution range
+
+
+
+Error: script failed: execution range

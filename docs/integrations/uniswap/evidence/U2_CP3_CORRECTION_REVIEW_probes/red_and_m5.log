@@ -1,0 +1,18 @@
+﻿# corrected journal.rs sha256=B0CE60B17D0F1823B76D052C71A3C257D51AA88622514AF7A09C15CDE162889A
+M5 pattern count=1
+M5 seal next-turn check removed: test fb_only_the_next_turn_can_open ... FAILED
+# RED: old journal.rs sha256=59A0AAEE82EFC9E2FA50B62C80EF3C97B416426BED8D2B6A670D736B9362AC06
+test a1_finished_is_refused_while_a_committed_turn_is_unpublished ... FAILED
+test a1_resume_of_a_finished_attempt_with_a_lost_zero_op_checkpoint_fails_closed ... FAILED
+test a1_turn_committed_requires_a_checkpoint_digest ... FAILED
+test a2_a_failed_fencing_record_leaves_the_handle_fenced ... FAILED
+test a2_a_marker_on_disk_refuses_every_non_fencing_append ... FAILED
+test a3_envelope_fields_of_another_kind_are_refused ... FAILED
+thread 'a1_finished_is_refused_while_a_committed_turn_is_unpublished' (48900) panicked at tests\review_r3d.rs:104:5:
+thread 'a1_resume_of_a_finished_attempt_with_a_lost_zero_op_checkpoint_fails_closed' (3860) panicked at tests\review_r3d.rs:172:18:
+thread 'a1_turn_committed_requires_a_checkpoint_digest' (44572) panicked at tests\review_r3d.rs:130:9:
+thread 'a2_a_failed_fencing_record_leaves_the_handle_fenced' (40976) panicked at tests\review_r3d.rs:264:5:
+thread 'a2_a_marker_on_disk_refuses_every_non_fencing_append' (54524) panicked at tests\review_r3d.rs:200:5:
+thread 'a3_envelope_fields_of_another_kind_are_refused' (37068) panicked at tests\review_r3d.rs:307:9:
+test result: FAILED. 0 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.39s
+# restored sha256=B0CE60B17D0F1823B76D052C71A3C257D51AA88622514AF7A09C15CDE162889A

@@ -1,0 +1,30 @@
+{
+  "scratch": "C:/Users/avane/AppData/Local/Temp/u2-cp5-mut-vtzqjsul",
+  "results": [
+    {
+      "id": "M04",
+      "status": "ERROR",
+      "exit": 101,
+      "cargoPid": 15436,
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--test",
+        "c4a",
+        "mutation_m04_current_shock_position_must_follow_the_preceding_turn_before_signing",
+        "--",
+        "--exact",
+        "--nocapture"
+      ],
+      "test": "mutation_m04_current_shock_position_must_follow_the_preceding_turn_before_signing",
+      "source": "src/orchestrator.rs",
+      "log": "M04-targeted.log",
+      "sha256Before": "ee78c37644ab07cc89bea4b59d2a03e53d4ee1c2eac1199435f2fbe2ca31afad",
+      "sha256Mutant": "8a6e604620a3a558cdda8f4800e07724a128092300db0952d2717c6da3d3a34d",
+      "sha256AfterRestore": "ee78c37644ab07cc89bea4b59d2a03e53d4ee1c2eac1199435f2fbe2ca31afad",
+      "sha256Repository": "ee78c37644ab07cc89bea4b59d2a03e53d4ee1c2eac1199435f2fbe2ca31afad"
+    }
+  ]
+}

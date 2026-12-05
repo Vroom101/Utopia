@@ -1,0 +1,79 @@
+# Mutation check, 2026-12-05T11:27:44
+# fixed src/journal.rs sha256=b0ce60b17d0f1823b76d052c71a3c257d51aa88622514af7a09c15cde162889a
+# each mutant: apply alone, `cargo test --offline --locked --test review_r3d -- --test-threads=1`, restore, check sha256
+
+## M1 A-1 part 1: Journal::write no longer refuses FINISHED over an unpublished Turn
+- exit=101; failing tests: 1; restored sha256=b0ce60b17d0f1823b76d052c71a3c257d51aa88622514af7a09c15cde162889a (identical)
+    test a1_finished_is_refused_while_a_committed_turn_is_unpublished ... FAILED
+    test a1_resume_of_a_finished_attempt_with_a_lost_zero_op_checkpoint_fails_closed ... ok
+    test a1_turn_committed_requires_a_checkpoint_digest ... ok
+    test a2_a_failed_fencing_record_leaves_the_handle_fenced ... ok
+    test a2_a_marker_on_disk_refuses_every_non_fencing_append ... ok
+    test a3_envelope_fields_of_another_kind_are_refused ... ok
+    thread 'a1_finished_is_refused_while_a_committed_turn_is_unpublished' (45628) panicked at tests\review_r3d.rs:104:5:
+    test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.35s
+    error: test failed, to rerun pass `--test review_r3d`
+
+## M2 A-1 part 2: open_mode reload scope back to Publications::Applied for closed journals
+- exit=101; failing tests: 2; restored sha256=b0ce60b17d0f1823b76d052c71a3c257d51aa88622514af7a09c15cde162889a (identical)
+    test a1_finished_is_refused_while_a_committed_turn_is_unpublished ... FAILED
+    test a1_resume_of_a_finished_attempt_with_a_lost_zero_op_checkpoint_fails_closed ... FAILED
+    test a1_turn_committed_requires_a_checkpoint_digest ... ok
+    test a2_a_failed_fencing_record_leaves_the_handle_fenced ... ok
+    test a2_a_marker_on_disk_refuses_every_non_fencing_append ... ok
+    test a3_envelope_fields_of_another_kind_are_refused ... ok
+    thread 'a1_finished_is_refused_while_a_committed_turn_is_unpublished' (39760) panicked at tests\review_r3d.rs:111:5:
+    thread 'a1_resume_of_a_finished_attempt_with_a_lost_zero_op_checkpoint_fails_closed' (19156) panicked at tests\review_r3d.rs:172:18:
+    test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.61s
+    error: test failed, to rerun pass `--test review_r3d`
+
+## M3 A-1 part 3: Model::check no longer requires TURN_COMMITTED checkpointSha256 as a string
+- exit=101; failing tests: 1; restored sha256=b0ce60b17d0f1823b76d052c71a3c257d51aa88622514af7a09c15cde162889a (identical)
+    test a1_finished_is_refused_while_a_committed_turn_is_unpublished ... ok
+    test a1_resume_of_a_finished_attempt_with_a_lost_zero_op_checkpoint_fails_closed ... ok
+    test a1_turn_committed_requires_a_checkpoint_digest ... FAILED
+    test a2_a_failed_fencing_record_leaves_the_handle_fenced ... ok
+    test a2_a_marker_on_disk_refuses_every_non_fencing_append ... ok
+    test a3_envelope_fields_of_another_kind_are_refused ... ok
+    thread 'a1_turn_committed_requires_a_checkpoint_digest' (52240) panicked at tests\review_r3d.rs:130:9:
+    test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.33s
+    error: test failed, to rerun pass `--test review_r3d`
+
+## M4 A-2: fenced-handle refusal back to FINISHED-only (the pre-fix rule)
+- exit=101; failing tests: 2; restored sha256=b0ce60b17d0f1823b76d052c71a3c257d51aa88622514af7a09c15cde162889a (identical)
+    test a1_finished_is_refused_while_a_committed_turn_is_unpublished ... ok
+    test a1_resume_of_a_finished_attempt_with_a_lost_zero_op_checkpoint_fails_closed ... ok
+    test a1_turn_committed_requires_a_checkpoint_digest ... ok
+    test a2_a_failed_fencing_record_leaves_the_handle_fenced ... FAILED
+    test a2_a_marker_on_disk_refuses_every_non_fencing_append ... FAILED
+    test a3_envelope_fields_of_another_kind_are_refused ... ok
+    thread 'a2_a_failed_fencing_record_leaves_the_handle_fenced' (19860) panicked at tests\review_r3d.rs:264:5:
+    thread 'a2_a_marker_on_disk_refuses_every_non_fencing_append' (9700) panicked at tests\review_r3d.rs:200:5:
+    test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.31s
+    error: test failed, to rerun pass `--test review_r3d`
+
+## M5a A-3: opId/from/to null-rule removed (turn rule kept)
+- exit=101; failing tests: 1; restored sha256=b0ce60b17d0f1823b76d052c71a3c257d51aa88622514af7a09c15cde162889a (identical)
+    test a1_finished_is_refused_while_a_committed_turn_is_unpublished ... ok
+    test a1_resume_of_a_finished_attempt_with_a_lost_zero_op_checkpoint_fails_closed ... ok
+    test a1_turn_committed_requires_a_checkpoint_digest ... ok
+    test a2_a_failed_fencing_record_leaves_the_handle_fenced ... ok
+    test a2_a_marker_on_disk_refuses_every_non_fencing_append ... ok
+    test a3_envelope_fields_of_another_kind_are_refused ... FAILED
+    thread 'a3_envelope_fields_of_another_kind_are_refused' (29836) panicked at tests\review_r3d.rs:307:9:
+    test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.03s
+    error: test failed, to rerun pass `--test review_r3d`
+
+## M5b A-3: turn null-rule removed (opId/from/to rule kept)
+- exit=101; failing tests: 1; restored sha256=b0ce60b17d0f1823b76d052c71a3c257d51aa88622514af7a09c15cde162889a (identical)
+    test a1_finished_is_refused_while_a_committed_turn_is_unpublished ... ok
+    test a1_resume_of_a_finished_attempt_with_a_lost_zero_op_checkpoint_fails_closed ... ok
+    test a1_turn_committed_requires_a_checkpoint_digest ... ok
+    test a2_a_failed_fencing_record_leaves_the_handle_fenced ... ok
+    test a2_a_marker_on_disk_refuses_every_non_fencing_append ... ok
+    test a3_envelope_fields_of_another_kind_are_refused ... FAILED
+    thread 'a3_envelope_fields_of_another_kind_are_refused' (9884) panicked at tests\review_r3d.rs:326:9:
+    test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.35s
+    error: test failed, to rerun pass `--test review_r3d`
+
+# final src/journal.rs sha256=b0ce60b17d0f1823b76d052c71a3c257d51aa88622514af7a09c15cde162889a

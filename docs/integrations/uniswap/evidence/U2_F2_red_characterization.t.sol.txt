@@ -1,0 +1,79 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.26;
+
+import {AttemptFixture} from "./AttemptFixture.sol";
+import {SettlementCustodian} from "../src/SettlementCustodian.sol";
+
+/// @notice F-2 RED characterization against the PRE-FIX code (`DeploymentAuthority.applyRawShock(attemptId, key, turn,
+/// inject, magnitudePercent, proof)`). Every test here PASSES on that code, and each pass is a defect: an invalid shock
+/// execution is ACCEPTED on-chain. The planned values below are what a journal would have planned for the shock.
+contract U2F2RedCharacterizationTest is AttemptFixture {
+    Attempt internal a;
+
+    function setUp() public {
+        _deployInfra();
+        a = _deployAdmitted();
+    }
+
+    function _rawQty() internal view returns (uint256 q) {
+        (q,) = a.hook.reserves(a.rawKey.toId());
+    }
+
+    /// Planned: inject 5 percent at the genesis book (4,000 -> 4,200, realized 200). A RAW swap is settled first, so
+    /// the planned pre-state is stale. The shock is still accepted, against a different reserve state, and realizes a
+    /// different amount than planned.
+    function testRED_shockAfterInterveningSwapAgainstStalePlanIsAccepted() public {
+        uint256 plannedPrev = _rawQty();
+        uint256 plannedNext = plannedPrev + plannedPrev * 5 / 100;
+        assertEq(plannedPrev, 4_000);
+        assertEq(plannedNext, 4_200);
+        _swap(a, _op(a, true, true, 800_000, 0, 0, 1, 1)); // the pool moves after planning
+        uint256 actualPrev = _rawQty();
+        assertTrue(actualPrev != plannedPrev, "the planned pre-state is stale");
+        _shock(a, 1, true, 5); // ACCEPTED today
+        uint256 actualNext = _rawQty();
+        assertTrue(actualNext != plannedNext, "ACCEPTED with a post-state different from the plan");
+        emit log_named_uint("planned pre", plannedPrev);
+        emit log_named_uint("actual pre", actualPrev);
+        emit log_named_uint("planned post", plannedNext);
+        emit log_named_uint("actual post", actualNext);
+    }
+
+    /// Planned order (one sequence per attempt): ordinal 1 = shock of Turn 1, ordinal 2 = swap. The swap is settled
+    /// first under ordinal 1, then the shock is applied afterwards: both are ACCEPTED and the shock consumes no ordinal,
+    /// so swaps and shocks are not in one on-chain order.
+    function testRED_shockOutOfOrderRelativeToSwapSequenceIsAccepted() public {
+        SettlementCustodian.CustodianOp memory swap = _op(a, true, true, 100_400, 0, 0, 1, 1);
+        assertEq(swap.ordinal, 1);
+        _swap(a, swap); // executed before the planned shock
+        assertEq(a.custodian.lastOrdinal(), 1);
+        _shock(a, 1, true, 5); // ACCEPTED after the swap
+        assertEq(a.custodian.lastOrdinal(), 1, "the shock consumed no ordinal");
+    }
+
+    /// A shock planned for an early block is ACCEPTED at any later block: there is no execution deadline.
+    function testRED_shockAtAnyBlockIsAccepted() public {
+        uint256 plannedAt = block.number;
+        vm.roll(plannedAt + 10_000_000);
+        _shock(a, 1, true, 5); // ACCEPTED ten million blocks later
+        assertEq(_rawQty(), 4_200);
+    }
+
+    /// Two scheduled shocks are ACCEPTED in the reverse Turn order.
+    function testRED_laterTurnShockBeforeEarlierTurnIsAccepted() public {
+        _shock(a, 2, false, 10); // Turn 2 first: 4,000 -> 3,600
+        _shock(a, 1, true, 5); // then Turn 1: 3,600 -> 3,780 (the plan was 4,000 -> 4,200 -> 3,780)
+        assertEq(_rawQty(), 3_780);
+    }
+
+    /// Planned: drain 10 percent from 4,000 (realized 400). The pool was drained to the 2,000 floor by earlier scheduled
+    /// shocks executed meanwhile, so the shock realizes ZERO. It is ACCEPTED and consumes its slot.
+    function testRED_zeroRealizedInsteadOfPlannedAmountIsAccepted() public {
+        for (uint32 turn = 1; turn <= 7; ++turn) {
+            _shock(a, turn, false, 10);
+        }
+        assertEq(_rawQty(), 2_000);
+        _shock(a, 8, false, 10); // planned realized 400 against 4,000; realized 0, ACCEPTED
+        assertEq(_rawQty(), 2_000);
+    }
+}

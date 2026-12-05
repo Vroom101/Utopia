@@ -1,0 +1,48 @@
+forge exit=exit code: 1
+No files changed, compilation skipped
+Traces:
+  [18264518] → new DeployU2Attempt@0x5b73C5498c1E3b4dbA84de0F1833c4a029d90519
+    └─ ← [Return] 91047 bytes of code
+
+  [20108] DeployU2Attempt::run("script/c4b-43800-uint128-genesis-overflow.input.json", "script/c4b-43800-uint128-genesis-overflow.output.json")
+    ├─ [0] VM::readFile("script/c4b-43800-uint128-genesis-overflow.input.json") [staticcall]
+    │   └─ ← [Return] <file>
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".chainId") [staticcall]
+    │   └─ ← [Return] 31337 [3.133e4]
+    ├─ [0] VM::parseJsonBytes32("<stringified JSON>", ".seasonId") [staticcall]
+    │   └─ ← [Return] 0x3819384de25917f92591c8c76eb9471ff8a399300f39d6268b5b793b9627fc09
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".stage") [staticcall]
+    │   └─ ← [Return] 1
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".matchIndex") [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".firstTurn") [staticcall]
+    │   └─ ← [Return] 1
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".seatCount") [staticcall]
+    │   └─ ← [Return] 6
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".scenarioTurns") [staticcall]
+    │   └─ ← [Return] 60
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".authorizedFirstTurn") [staticcall]
+    │   └─ ← [Return] 1
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".authorizedLastTurn") [staticcall]
+    │   └─ ← [Return] 60
+    ├─ [0] VM::parseJsonUintArray("<stringified JSON>", ".shockTurns") [staticcall]
+    │   └─ ← [Return] []
+    ├─ [0] VM::parseJsonBoolArray("<stringified JSON>", ".shockInject") [staticcall]
+    │   └─ ← [Return] []
+    ├─ [0] VM::parseJsonUintArray("<stringified JSON>", ".shockMagnitudePercent") [staticcall]
+    │   └─ ← [Return] []
+    ├─ [0] VM::parseJsonBytes32("<stringified JSON>", ".scenarioId") [staticcall]
+    │   └─ ← [Return] 0x0f612c9df0ea1b7df0f9aacb84bd7e17a799ea932dec170724c07de6e0573e52
+    ├─ [0] VM::parseJsonBytes32("<stringified JSON>", ".rulesetSha256") [staticcall]
+    │   └─ ← [Return] 0xbe40ebe16b9adff3fba42a3f1861b07dfd0754813a476b0c83f0197fa87e1efb
+    ├─ [0] VM::parseJsonBytes32("<stringified JSON>", ".shockScheduleRoot") [staticcall]
+    │   └─ ← [Return] 0xefaa0059243b834561bf8a50d1ce2df843c86bbab254b0da940c8712a8b33d69
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".rawQty") [staticcall]
+    │   └─ ← [Return] 4000
+    ├─ [0] VM::parseJsonUint("<stringified JSON>", ".rawMgc") [staticcall]
+    │   └─ ← [Return] 340282366920938463463374607431768211456 [3.402e38]
+    └─ ← [Revert] amount exceeds u128
+
+
+
+Error: script failed: amount exceeds u128

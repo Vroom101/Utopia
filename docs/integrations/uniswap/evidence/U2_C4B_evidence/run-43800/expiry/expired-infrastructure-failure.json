@@ -1,0 +1,154 @@
+{
+  "classification": "INFRASTRUCTURE_FAILURE",
+  "deadlineBlock": "43",
+  "events": [],
+  "logicalKey": "0x697fc8f031bbbf8f077c6a08099136382b59777e19334262b4af3678d4e95edc",
+  "ordinal": "1",
+  "payloadCommitment": "0xe1f2fd2ea31c667816da13b6373104ff944d82b0196df8420f6c8ab118d9a336",
+  "post": {
+    "assets": {
+      "GC": {
+        "controller": "0",
+        "hook": "0",
+        "hookClaims": "83200000",
+        "manager": "83200000",
+        "seats": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "supply": "229000000",
+        "vault": "145800000"
+      },
+      "PART": {
+        "controller": "0",
+        "hook": "0",
+        "hookClaims": "1500",
+        "manager": "1500",
+        "seats": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "supply": "6000",
+        "vault": "4500"
+      },
+      "RAW": {
+        "controller": "0",
+        "hook": "0",
+        "hookClaims": "4000",
+        "manager": "4000",
+        "seats": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "supply": "16000",
+        "vault": "12000"
+      }
+    },
+    "marketGcBacking": "83200000",
+    "reserves": {
+      "PART": {
+        "reserveMgc": "43200000",
+        "reserveQty": "1500"
+      },
+      "RAW": {
+        "reserveMgc": "40000000",
+        "reserveQty": "4000"
+      }
+    }
+  },
+  "pre": {
+    "assets": {
+      "GC": {
+        "controller": "0",
+        "hook": "0",
+        "hookClaims": "83200000",
+        "manager": "83200000",
+        "seats": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "supply": "229000000",
+        "vault": "145800000"
+      },
+      "PART": {
+        "controller": "0",
+        "hook": "0",
+        "hookClaims": "1500",
+        "manager": "1500",
+        "seats": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "supply": "6000",
+        "vault": "4500"
+      },
+      "RAW": {
+        "controller": "0",
+        "hook": "0",
+        "hookClaims": "4000",
+        "manager": "4000",
+        "seats": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "supply": "16000",
+        "vault": "12000"
+      }
+    },
+    "marketGcBacking": "83200000",
+    "reserves": {
+      "PART": {
+        "reserveMgc": "43200000",
+        "reserveQty": "1500"
+      },
+      "RAW": {
+        "reserveMgc": "40000000",
+        "reserveQty": "4000"
+      }
+    }
+  },
+  "receipt": {
+    "blockHash": "0x232e48eb807b27f91d52acd2b2acf8ba0b33c2c446ba1a4685b157dc4e0d24ad",
+    "blockNumber": "0x2d",
+    "blockTimestamp": 1796481246,
+    "contractAddress": null,
+    "cumulativeGasUsed": "0xdcce",
+    "effectiveGasPrice": "0x3d937157",
+    "from": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+    "gasUsed": "0xdcce",
+    "logs": [],
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "revertReason": "custom error 0x203d82d8, data: \"0x203d82d8\"",
+    "status": "0x0",
+    "to": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "transactionHash": "0xfbd1606434576d081df342ca7340012c598f051953293e8282a054bb307e323c",
+    "transactionIndex": "0x0",
+    "type": "0x0"
+  },
+  "receiptStatus": "0x0",
+  "txHash": "0xfbd1606434576d081df342ca7340012c598f051953293e8282a054bb307e323c"
+}

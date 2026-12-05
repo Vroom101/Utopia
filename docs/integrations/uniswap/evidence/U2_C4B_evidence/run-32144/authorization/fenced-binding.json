@@ -1,0 +1,4 @@
+{
+  "error": "Rejected(\"attempt is missing, inactive, fenced or differs from the authorized binding\")",
+  "txHash": null
+}

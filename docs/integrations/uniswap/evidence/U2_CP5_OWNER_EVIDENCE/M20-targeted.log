@@ -1,0 +1,19 @@
+   Compiling market-settlement v0.1.0 (C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-cjswb1b4\contracts\uniswap-v4\market-settlement)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.06s
+     Running tests\c4a.rs (C:/Users/avane/AppData/Local/Temp/u2-cp5-mut-cjswb1b4/target\debug\build\market-settlement/b69c12a5b60f27f1\out\c4a-b69c12a5b60f27f1.exe)
+
+running 1 test
+
+thread 'mutation_m20_ordinal_drift_is_refused_before_preflight_or_signing' (13396) panicked at tests\c4a.rs:377:5:
+Quarantined { reason: UnjournaledSubmission, op: None, detail: "custodian lastOrdinal 2; journal expects 1" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test mutation_m20_ordinal_drift_is_refused_before_preflight_or_signing ... FAILED
+
+failures:
+
+failures:
+    mutation_m20_ordinal_drift_is_refused_before_preflight_or_signing
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.47s
+
+error: test failed, to rerun pass `--test c4a`

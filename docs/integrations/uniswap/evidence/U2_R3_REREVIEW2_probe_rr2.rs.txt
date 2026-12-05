@@ -1,0 +1,314 @@
+//! Independent re-review probes (N-1..N-4 variations). Each test prints what happened and asserts the
+//! behavior it OBSERVES so the run documents it; comments say which observation is a defect.
+mod common;
+use common::*;
+use market_settlement::canon::{canon, hex32, sha256};
+use market_settlement::core::*;
+use market_settlement::fixtures::swap;
+use market_settlement::journal::*;
+use market_settlement::orchestrator::*;
+use market_settlement::shocks::ShockSchedule;
+
+use serde_json::{json, Value};
+use std::path::{Path, PathBuf};
+
+fn attempt_dir(tmp: &TempDir) -> PathBuf {
+    tmp.path().join(hex::encode(identity(6).attempt_id))
+}
+
+fn header() -> AttemptHeader {
+    AttemptHeader::from_identity(&identity(6))
+}
+
+fn cfg(tmp: &TempDir, sched: &ShockSchedule, first_turn: u32) -> Config {
+    Config { first_turn, ..config(tmp.path(), ProvenancePolicy::AllowTestDouble, sched.clone()) }
+}
+
+fn rec_files(dir: &Path) -> Vec<PathBuf> {
+    let mut v: Vec<PathBuf> = std::fs::read_dir(dir).unwrap().map(|e| e.unwrap().path())
+        .filter(|p| p.extension().is_some_and(|e| e == "rec")).collect();
+    v.sort();
+    v
+}
+
+/// Rewrite the whole chain after `edit` changed record bodies (a forger with write access re-hashes).
+fn rehash_chain(dir: &Path, mut edit: impl FnMut(usize, &mut Value)) {
+    let files = rec_files(dir);
+    let mut prev: Option<String> = None;
+    for (i, path) in files.iter().enumerate() {
+        let mut v: Value = serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
+        edit(i, &mut v);
+        if let Some(p) = &prev {
+            v["prevHash"] = json!(p);
+        }
+        let mut unhashed = v.clone();
+        unhashed.as_object_mut().unwrap().remove("recordHash");
+        let h = hex32(&sha256(&[canon(&unhashed).as_bytes()]));
+        v["recordHash"] = json!(h.clone());
+        std::fs::write(path, canon(&v)).unwrap();
+        prev = Some(h);
+    }
+}
+
+// ---- P1 (N-4): an old-format journal (ATTEMPT_OPEN without firstTurn) fails closed on recovery -------
+#[test]
+fn p1_legacy_header_without_first_turn_fails_closed_on_orchestrator_recovery() {
+    let mut w = world(10_000_000);
+    let sched = schedule(&[]);
+    let (tmp, chain) = (TempDir::new("p1"), chain_for(&w));
+    let mut orch = Orchestrator::create(cfg(&tmp, &sched, 2), chain.clone()).unwrap();
+    w.commit(&orch.run_turn(&w.request(&[vec![swap("RAW", "buy", 100_400, 1)]], None)).unwrap().output);
+    drop(orch);
+    // Downgrade: strip firstTurn and re-hash the chain (equivalent to a journal written before the field).
+    rehash_chain(&attempt_dir(&tmp), |i, v| if i == 0 { v["body"].as_object_mut().unwrap().remove("firstTurn"); });
+    let verified = verify_journal_dir(&attempt_dir(&tmp));
+    println!("P1 verify legacy: {:?}", verified.as_ref().map(|r| r.records).map_err(|e| e.clone()));
+    let resumed = Orchestrator::resume(cfg(&tmp, &sched, 2), chain.clone());
+    println!("P1 resume legacy: {:?}", resumed.as_ref().err());
+    assert!(matches!(resumed, Err(SettleError::Journal(JournalError::Corrupt(_)))), "legacy header must not resume");
+    let created = Orchestrator::create(cfg(&tmp, &sched, 2), chain.clone());
+    assert!(matches!(created, Err(SettleError::Journal(JournalError::AlreadyExists))));
+    let fixture = Orchestrator::new_for_tests(cfg(&tmp, &sched, 2), chain.clone());
+    assert!(fixture.is_err(), "even the fixture constructor refuses the legacy header under a firstTurn config");
+    // Journal level: the legacy header still opens with a header that has no firstTurn (documented).
+    let j = Journal::open_existing(tmp.path(), &header()).unwrap();
+    assert_eq!(j.first_turn(), None);
+}
+
+// ---- P2 (N-1 / N-4 adjacent): a FINISHED close is not validated by the journal or the verifier -------
+#[test]
+fn p2_finished_close_over_an_open_reserved_op_with_no_commit_reads_completed() {
+    let w = world(10_000_000);
+    let sched = schedule(&[]);
+    let (tmp, chain) = (TempDir::new("p2"), chain_for(&w));
+    let d = hex32(&[1; 32]);
+    {
+        let mut j = Journal::create(tmp.path(), &header().with_first_turn(2)).unwrap();
+        j.append_turn(RecordKind::FramesSealed, Some(2), json!({"inputSha256": d, "frames": []})).unwrap();
+        j.append_turn(RecordKind::PlanComputed, Some(2), json!({"planDigest": d})).unwrap();
+        let id = OperationId([0x61; 32]);
+        j.transition(&id, State::Prepared, json!({"op": {"opId": id.hex(), "turn": 2, "pool": "RAW"},
+            "planDigest": d, "planOpIndex": 0, "prevStateDigest": d, "nextStateDigest": d})).unwrap();
+        j.transition(&id, State::Reserved, json!({"reservedAsset": "GC", "reservedAmount": "777",
+            "expectedReserveRevision": null, "fundingRef": null, "authorizationRef": null})).unwrap();
+        let closed = j.append_turn(RecordKind::AttemptClosed, None, json!({"reasonCode": "FINISHED"})).map(|r| r.seq);
+        println!("P2 journal accepted FINISHED over RESERVED op, sealed uncommitted Turn 2, zero commits: {closed:?}");
+    }
+    let verified = verify_journal_dir(&attempt_dir(&tmp)).map(|r| r.records);
+    println!("P2 strict verifier: {verified:?}");
+    let orch = Orchestrator::resume(cfg(&tmp, &sched, 2), chain).unwrap();
+    println!("P2 status={:?} spendable={} fund={:?}", orch.attempt_status(), orch.spendable_backing(),
+        orch.fund_replacement([0x99; 32]));
+    // DEFECT if Completed: the attempt never committed a Turn and holds an outstanding reservation.
+    assert_eq!(orch.attempt_status(), AttemptStatus::Completed);
+    assert_eq!(orch.spendable_backing(), 0);
+    assert_eq!(orch.fund_replacement([0x99; 32]), Err(FundingError::SourceCompleted));
+    assert!(verified.is_ok());
+}
+
+#[test]
+fn p2b_finished_close_after_a_quarantined_op_stays_fenced() {
+    let w = world(10_000_000);
+    let sched = schedule(&[]);
+    let (tmp, chain) = (TempDir::new("p2b"), chain_for(&w));
+    let d = hex32(&[1; 32]);
+    {
+        let mut j = Journal::create(tmp.path(), &header().with_first_turn(2)).unwrap();
+        j.append_turn(RecordKind::FramesSealed, Some(2), json!({"inputSha256": d, "frames": []})).unwrap();
+        j.append_turn(RecordKind::PlanComputed, Some(2), json!({"planDigest": d})).unwrap();
+        let id = OperationId([0x62; 32]);
+        j.transition(&id, State::Prepared, json!({"op": {"opId": id.hex(), "turn": 2, "pool": "RAW"},
+            "planDigest": d, "planOpIndex": 0, "prevStateDigest": d, "nextStateDigest": d})).unwrap();
+        j.transition(&id, State::Quarantined, json!({"reasonCode": "RECEIPT_DIVERGENCE", "evidence": "x"})).unwrap();
+        let closed = j.append_turn(RecordKind::AttemptClosed, None, json!({"reasonCode": "FINISHED"})).map(|r| r.seq);
+        println!("P2b FINISHED after QUARANTINED accepted: {closed:?}");
+    }
+    println!("P2b verifier: {:?}", verify_journal_dir(&attempt_dir(&tmp)).map(|r| r.records));
+    let orch = Orchestrator::resume(cfg(&tmp, &sched, 2), chain).unwrap();
+    println!("P2b status={:?}", orch.attempt_status());
+    assert_eq!(orch.attempt_status(), AttemptStatus::Fenced, "marker plus quarantined op is never Completed");
+}
+
+// ---- P3 (N-2 variant): a new operation in a Turn older than the last committed one --------------------
+#[test]
+fn p3_prepared_for_a_stale_turn_after_a_later_commit() {
+    let mut w = world(10_000_000);
+    let sched = schedule(&[]);
+    let (tmp, chain) = (TempDir::new("p3"), chain_for(&w));
+    let mut orch = Orchestrator::create(cfg(&tmp, &sched, 2), chain.clone()).unwrap();
+    w.commit(&orch.run_turn(&w.request(&[vec![swap("RAW", "buy", 100_400, 1)]], None)).unwrap().output);
+    drop(orch);
+    let d = hex32(&[1; 32]);
+    let id = OperationId([0x63; 32]);
+    {
+        let mut j = Journal::open_existing(tmp.path(), &header().with_first_turn(2)).unwrap();
+        let s = j.append_turn(RecordKind::FramesSealed, Some(1), json!({"inputSha256": d, "frames": []})).map(|r| r.seq);
+        let p = j.append_turn(RecordKind::PlanComputed, Some(1), json!({"planDigest": d})).map(|r| r.seq);
+        let o = j.transition(&id, State::Prepared, json!({"op": {"opId": id.hex(), "turn": 1, "pool": "RAW"},
+            "planDigest": d, "planOpIndex": 0, "prevStateDigest": d, "nextStateDigest": d})).map(|r| r.seq);
+        let r = j.transition(&id, State::Reserved, json!({"reservedAsset": "GC", "reservedAmount": "5",
+            "expectedReserveRevision": null, "fundingRef": null, "authorizationRef": null})).map(|r| r.seq);
+        println!("P3 stale Turn 1 after commit 2: sealed={s:?} plan={p:?} prepared={o:?} reserved={r:?}");
+    }
+    println!("P3 verifier: {:?}", verify_journal_dir(&attempt_dir(&tmp)).map(|r| r.records));
+    let mut orch = Orchestrator::resume(cfg(&tmp, &sched, 2), chain).unwrap();
+    let fin = orch.finish();
+    println!("P3 finish: {fin:?} status={:?}", orch.attempt_status());
+    assert!(fin.is_err(), "finish must not complete over a stale open Turn");
+    assert_eq!(orch.attempt_status(), AttemptStatus::Active);
+}
+
+// ---- P4 (N-1 torn files) ----------------------------------------------------------------------------
+#[test]
+fn p4_marker_plus_torn_finished_close_and_torn_marker() {
+    let w = world(10_000_000);
+    let sched = schedule(&[]);
+    // (a) A marker next to a FINISHED close whose record is torn: reload must restore a fence.
+    let (tmp, chain) = (TempDir::new("p4a"), chain_for(&w));
+    let mut orch = Orchestrator::create(cfg(&tmp, &sched, 2), chain.clone()).unwrap();
+    orch.run_turn(&w.request(&[vec![]], None)).unwrap();
+    orch.finish().unwrap();
+    drop(orch);
+    std::fs::write(attempt_dir(&tmp).join(FENCE_MARKER), canon(&json!({"reasonCode": "RECEIPT_DIVERGENCE", "evidence": "x"}))).unwrap();
+    let last = rec_files(&attempt_dir(&tmp)).pop().unwrap();
+    let bytes = std::fs::read(&last).unwrap();
+    std::fs::write(&last, &bytes[..bytes.len() / 2]).unwrap();
+    let mut orch = Orchestrator::resume(cfg(&tmp, &sched, 2), chain.clone()).unwrap();
+    println!("P4a status={:?} last kind={:?}", orch.attempt_status(), orch.journal().unwrap().records().last().map(|r| (r.kind, r.body.clone())));
+    assert_eq!(orch.attempt_status(), AttemptStatus::Fenced);
+    assert!(orch.finish().is_err());
+    drop(orch);
+    println!("P4a verifier after restore: {:?}", verify_journal_dir(&attempt_dir(&tmp)).map(|r| r.records));
+
+    // (b) A torn (half-written) marker beside a FINISHED close: fail closed everywhere.
+    let (tmp, chain) = (TempDir::new("p4b"), chain_for(&w));
+    let mut orch = Orchestrator::create(cfg(&tmp, &sched, 2), chain.clone()).unwrap();
+    orch.run_turn(&w.request(&[vec![]], None)).unwrap();
+    orch.finish().unwrap();
+    std::fs::write(attempt_dir(&tmp).join(FENCE_MARKER), b"{\"reasonCode\":\"RECE").unwrap();
+    assert_eq!(orch.attempt_status(), AttemptStatus::Fenced, "open handle");
+    drop(orch);
+    let resumed = Orchestrator::resume(cfg(&tmp, &sched, 2), chain.clone());
+    println!("P4b resume with torn marker: {:?}", resumed.as_ref().err());
+    assert!(resumed.is_err());
+    assert!(verify_journal_dir(&attempt_dir(&tmp)).is_err());
+
+    // (c) The marker is a directory: never read as Completed.
+    let (tmp, chain) = (TempDir::new("p4c"), chain_for(&w));
+    let mut orch = Orchestrator::create(cfg(&tmp, &sched, 2), chain.clone()).unwrap();
+    orch.run_turn(&w.request(&[vec![]], None)).unwrap();
+    orch.finish().unwrap();
+    std::fs::create_dir(attempt_dir(&tmp).join(FENCE_MARKER)).unwrap();
+    assert_eq!(orch.attempt_status(), AttemptStatus::Fenced);
+    drop(orch);
+    let resumed = Orchestrator::resume(cfg(&tmp, &sched, 2), chain.clone());
+    println!("P4c resume with directory marker: {:?}", resumed.as_ref().err());
+    assert!(resumed.is_err() || resumed.unwrap().attempt_status() == AttemptStatus::Fenced);
+    assert!(verify_journal_dir(&attempt_dir(&tmp)).is_err());
+}
+
+// ---- P5 (N-3 variants) -----------------------------------------------------------------------------
+#[test]
+fn p5_earlier_checkpoint_tampered_or_renamed_then_legit_recovery() {
+    let mut w = world(10_000_000);
+    let sched = schedule(&[]);
+    let (tmp, chain) = (TempDir::new("p5"), chain_for(&w));
+    let mut orch = Orchestrator::create(cfg(&tmp, &sched, 2), chain.clone()).unwrap();
+    // Turn 2: zero operations (reload does not check its checkpoint). Turn 3: one swap.
+    w.commit(&orch.run_turn(&w.request(&[vec![]], None)).unwrap().output);
+    w.commit(&orch.run_turn(&w.request(&[vec![swap("RAW", "buy", 100_400, 1)]], None)).unwrap().output);
+    drop(orch);
+    let turn2 = std::fs::read_dir(attempt_dir(&tmp).join("turn")).unwrap().map(|e| e.unwrap().path())
+        .find(|p| p.file_name().unwrap().to_string_lossy().starts_with("000002-")).unwrap();
+    let original = std::fs::read(&turn2).unwrap();
+    // (a) same name, one byte changed
+    let mut tampered = original.clone();
+    let n = tampered.len() - 2;
+    tampered[n] ^= 1;
+    std::fs::write(&turn2, &tampered).unwrap();
+    let mut orch = Orchestrator::resume(cfg(&tmp, &sched, 2), chain.clone()).unwrap();
+    let fin = orch.finish();
+    println!("P5a finish with tampered Turn 2 checkpoint: {fin:?} status={:?}", orch.attempt_status());
+    assert!(matches!(fin, Err(SettleError::Unfinished { turn: 2, .. })));
+    drop(orch);
+    assert!(verify_journal_dir(&attempt_dir(&tmp)).is_err());
+    // (b) the file renamed to another applicationId
+    std::fs::write(&turn2, &original).unwrap();
+    let renamed = turn2.with_file_name(format!("000002-{}.checkpoint", "ab".repeat(32)));
+    std::fs::rename(&turn2, &renamed).unwrap();
+    let mut orch = Orchestrator::resume(cfg(&tmp, &sched, 2), chain.clone()).unwrap();
+    let fin = orch.finish();
+    println!("P5b finish with renamed Turn 2 checkpoint: {fin:?}");
+    assert!(matches!(fin, Err(SettleError::Unfinished { turn: 2, .. })));
+    // (c) legit recovery of an EARLIER Turn: delete Turn 2's checkpoint, replay Turn 2 after Turn 3 committed
+    std::fs::remove_file(&renamed).unwrap();
+    let replay = orch.resume_turn(2).map(|c| c.turn);
+    println!("P5c replay of earlier Turn 2 after Turn 3 committed: {replay:?} files={}", checkpoint_files(tmp.path(), 2));
+    let fin = orch.finish().map(|r| r.last_turn);
+    println!("P5c finish after replay: {fin:?} status={:?}", orch.attempt_status());
+    drop(orch);
+    println!("P5c verifier: {:?}", verify_journal_dir(&attempt_dir(&tmp)).map(|r| r.records));
+}
+
+// ---- P6 (N-4 variants) -----------------------------------------------------------------------------
+#[test]
+fn p6_non_canonical_first_turn_and_partial_loss_recreate() {
+    // (a) firstTurn "+2" / "02": accepted by the verifier as 2? Refused by resume?
+    for text in ["+2", "02", " 2", "2.0", ""] {
+        let w = world(10_000_000);
+        let sched = schedule(&[]);
+        let (tmp, chain) = (TempDir::new("p6a"), chain_for(&w));
+        let mut orch = Orchestrator::create(cfg(&tmp, &sched, 2), chain.clone()).unwrap();
+        orch.run_turn(&w.request(&[vec![]], None)).unwrap();
+        drop(orch);
+        rehash_chain(&attempt_dir(&tmp), |i, v| if i == 0 { v["body"]["firstTurn"] = json!(text); });
+        let verified = verify_journal_dir(&attempt_dir(&tmp)).map(|r| r.records);
+        let resumed = Orchestrator::resume(cfg(&tmp, &sched, 2), chain.clone()).map(|_| ());
+        println!("P6a firstTurn={text:?}: verifier={verified:?} resume={resumed:?}");
+        assert!(resumed.is_err());
+    }
+    // (b) partial loss: every .rec deleted, but the Turn checkpoints, evidence and lock remain locally.
+    let mut w = world(10_000_000);
+    let sched = schedule(&[]);
+    let (tmp, chain) = (TempDir::new("p6b"), chain_for(&w));
+    let mut orch = Orchestrator::create(cfg(&tmp, &sched, 2), chain.clone()).unwrap();
+    w.commit(&orch.run_turn(&w.request(&[vec![swap("RAW", "buy", 100_400, 1)]], None)).unwrap().output);
+    w.commit(&orch.run_turn(&w.request(&[vec![]], None)).unwrap().output);
+    drop(orch);
+    for p in rec_files(&attempt_dir(&tmp)) { std::fs::remove_file(p).unwrap(); }
+    let leftovers: Vec<String> = ["turn", "evidence"].iter().flat_map(|d| std::fs::read_dir(attempt_dir(&tmp).join(d)).unwrap()
+        .map(move |e| format!("{d}/{}", e.unwrap().file_name().to_string_lossy()))).collect();
+    println!("P6b leftovers after losing only the records: {leftovers:?}");
+    let created = Orchestrator::create(cfg(&tmp, &sched, 4), chain.clone());
+    println!("P6b create(first_turn 4) over leftovers: {:?}", created.as_ref().err());
+    let mut orch = created.unwrap();
+    let t = orch.run_turn(&w.request(&[vec![]], None)).map(|c| c.turn);
+    let fin = orch.finish().map(|r| r.last_turn);
+    println!("P6b run={t:?} finish={fin:?} status={:?}", orch.attempt_status());
+}
+
+// ---- P7 (N-2 adjacent): the envelope `turn` is truncated to u32 on read ------------------------------
+#[test]
+fn p7_envelope_turn_above_u32_aliases_on_read() {
+    let tmp = TempDir::new("p7");
+    let d = hex32(&[1; 32]);
+    let dir = {
+        let mut j = Journal::open_for_tests(tmp.path(), &header()).unwrap();
+        j.append_turn(RecordKind::FramesSealed, Some(2), json!({"inputSha256": d, "frames": []})).unwrap();
+        j.dir().to_path_buf()
+    };
+    // Rewrite the on-disk envelope turn to 2^32 + 2 while keeping the recordHash over turn 2.
+    let path = dir.join("0000000001.rec");
+    let mut v: Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+    v["turn"] = json!(u64::from(u32::MAX) + 3);
+    std::fs::write(&path, canon(&v)).unwrap();
+    let verified = verify_journal_dir(&dir).map(|r| r.records);
+    let reopened = Journal::open_existing(tmp.path(), &header()).map(|j| j.turn_record(RecordKind::FramesSealed, 2).is_some());
+    println!("P7 on-disk turn 4294967298 with hash over turn 2: verifier={verified:?} reload sees Turn 2 sealed={reopened:?}");
+    // Extra top-level field: also not bound by the record hash.
+    let mut v: Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+    v["turn"] = json!(2);
+    v["unboundField"] = json!("anything");
+    std::fs::write(&path, canon(&v)).unwrap();
+    println!("P7 extra unbound field: verifier={:?}", verify_journal_dir(&dir).map(|r| r.records));
+}

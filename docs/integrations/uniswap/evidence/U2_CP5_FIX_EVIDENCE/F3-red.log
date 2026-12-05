@@ -1,0 +1,28 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.70s
+     Running tests\anvil_live.rs (target\debug\build\market-settlement/847827b0726f45e0\out\anvil_live-847827b0726f45e0.exe)
+
+running 1 test
+
+thread 'live_missing_foundry_requires_an_explicit_skip_opt_out' (26256) panicked at tests\anvil_live.rs:471:5:
+missing Foundry passed without opt-out:
+
+running 1 test
+test live_pending_transaction_is_outcome_unknown_and_keeps_the_ledger_uncommitted ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.00s
+
+NON-PASS (SKIPPED): Anvil not found at C:\Users\avane\AppData\Local\Temp\ms-test-53524-cp5-missing-foundry-0\absent\anvil.exe
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test live_missing_foundry_requires_an_explicit_skip_opt_out ... FAILED
+
+failures:
+
+failures:
+    live_missing_foundry_requires_an_explicit_skip_opt_out
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.07s
+
+error: test failed, to rerun pass `--test anvil_live`
+COMMAND: cargo test --offline --locked --test anvil_live live_missing_foundry_requires_an_explicit_skip_opt_out -- --nocapture
+EXIT: 101

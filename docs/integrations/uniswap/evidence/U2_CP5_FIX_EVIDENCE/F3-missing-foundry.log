@@ -1,0 +1,22 @@
+   Compiling market-settlement v0.1.0 (C:\Users\avane\Desktop\Utopia\contracts\uniswap-v4\market-settlement)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.35s
+     Running tests\anvil_live.rs (target\debug\build\market-settlement/847827b0726f45e0\out\anvil_live-847827b0726f45e0.exe)
+
+running 1 test
+
+thread 'live_pending_transaction_is_outcome_unknown_and_keeps_the_ledger_uncommitted' (37684) panicked at tests\anvil_live.rs:53:17:
+Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test live_pending_transaction_is_outcome_unknown_and_keeps_the_ledger_uncommitted ... FAILED
+
+failures:
+
+failures:
+    live_pending_transaction_is_outcome_unknown_and_keeps_the_ledger_uncommitted
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test anvil_live`
+U2_FOUNDRY_BIN=C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry
+COMMAND: cargo test --offline --locked --test anvil_live live_pending_transaction_is_outcome_unknown_and_keeps_the_ledger_uncommitted -- --nocapture
+EXIT: 101

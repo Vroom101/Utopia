@@ -1,0 +1,17 @@
+# Execution binding V2 RED characterization, run against the PRE-CHANGE code (V1 binding with the F-1 genesis meaning; DeploymentAuthority sha256 fd6ccdaa1964402d).
+# Command: forge test --match-contract U2V2RedCharacterization -vv
+# Every PASS shows a gap. testRED_oneV1TypehashTwoGenesisMeanings and testRED_admittedDigestDependsOnAnUnversionedMeaning are behavioral (one type string, two digests for one deployment).
+# testRED_firstTurnIsNotAnchored and testRED_executionCarriesNoBindingIdentity are interface gaps only: the pre-change code has no first-Turn field and no identity argument, so no behavioral RED exists for them.
+# The F-1-fixed V1 admission already compares both pools' live reserves (through the genesis hashes), so V2 admission has NO behavioral RED for the per-pool reserve check itself.
+
+No files changed, compilation skipped
+
+Ran 4 tests for test/U2V2RedCharacterization.t.sol:U2V2RedCharacterizationTest
+[PASS] testRED_admittedDigestDependsOnAnUnversionedMeaning() (gas: 18078701)
+[PASS] testRED_executionCarriesNoBindingIdentity() (gas: 18318825)
+[PASS] testRED_firstTurnIsNotAnchored() (gas: 18312744)
+[PASS] testRED_oneV1TypehashTwoGenesisMeanings() (gas: 128994)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 22.21ms (75.07ms CPU time)
+
+Ran 1 test suite in 26.96ms (22.21ms CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)
+exit=0

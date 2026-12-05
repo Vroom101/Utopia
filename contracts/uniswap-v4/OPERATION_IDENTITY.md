@@ -288,3 +288,56 @@ A valid proof shows that a shock was scheduled. It does not show that the schedu
 | Shock after the same Turn's swaps | None. | The native START phase applies the shock before swaps within a Turn. This is a Rust-side obligation, checked by the verifier from log order. |
 
 An on-chain ordering guard needs per-Turn schedule state, such as a counter of applied shocks or a per-Turn "shock pending" bit, and would need the root to commit to the number of shocks per Turn. That would change the leaf and the swap path, and it is not implemented.
+
+## Execution binding V1 (U2 Checkpoint 2): SUPERSEDED
+
+**Superseded by execution binding V2 (next section) and not used for admission.** The F-1 fix changed the meaning of the V1 `genesisHash` field without changing the V1 type string, so one V1 typehash names two incompatible digests. `test/vectors/binding_vectors.json` (SHA-256 `239c3994...2ce8`) encodes the intermediate F-1 meaning and is SUPERSEDED and NON-AUTHORITATIVE; it is kept only for the historical V1 library tests. The original pre-F-1 V1 vectors are preserved unchanged in `test/vectors/historical/binding_vectors.v1_original_pre_f1.json` (SHA-256 `a7d16bd1...d654`). The text below describes V1 as it was.
+
+The production authorization layer adds one more identity, the execution binding of an admitted attempt. It is derived and stored by `src/DeploymentAuthority.sol` and computed by `src/lib/ExecutionBindingV1.sol`. The match derivations moved from the test helper to `src/lib/MatchIdentityV1.sol` with identical hashes (`test/MatchIdentity.sol` is now an alias, and `identity-rs/vectors.json` still checks them). Version V1 never changes; a field change is a new typehash string.
+
+```text
+BINDING_TYPEHASH_V1 = keccak256("AgentCapitalExecutionBindingV1(bytes32 logicalMatchId,uint32 attempt,bytes32 attemptId,bytes32 scenarioId,bytes32 rulesetSha256,uint256 chainId,bytes32 matchDomain,address poolManager,address hook,address router,address gc,address raw,address part,address vault,address controller,address authority,address swapOperator,address shockOperator,bytes32 shockScheduleRoot,bytes32 seatsHash,bytes32 routesHash,bytes32 genesisHash)")
+bindingDigest = keccak256(abi.encode(BINDING_TYPEHASH_V1, <the 22 fields in this order>))
+```
+
+`vault` is also the SettlementCustodian (router executor, hook vault and buffer). Derived fields, all one word each in the digest:
+
+| Field | Derivation |
+| --- | --- |
+| `seatsHash` | `keccak256(abi.encodePacked(uint256 n, address[] seats))`, every address padded to one word, Seats in index order 0 to n-1 |
+| per-token routes hash | `keccak256(abi.encode(Route[]))` where `Route = (address caller, address from, address to)`, in this order: input leg `(router, seat_i, manager)`, output leg `(manager, manager, seat_i)`, custodian funding `(vault, vault, seat_i)`, custodian pull-back `(vault, seat_i, vault)`, pool seed `(hook, controller, manager)`, and for RAW only `(hook, vault, manager)` and `(manager, manager, vault)` |
+| `routesHash` | `keccak256(abi.encode(gcRoutesHash, rawRoutesHash, partRoutesHash))` |
+| GC genesis hash | `keccak256(abi.encode(address[3] holders = [controller, controller, vault], uint256[3] amounts = [rawMgc, partMgc, supply - rawMgc - partMgc]))`: each pool's mGC seed is bound, not only the sum (review finding F-1; `AttemptToken.finalize` sums repeated holders) |
+| RAW and PART genesis hash | `keccak256(abi.encode(address[2] holders = [controller, vault], uint256[2] amounts = [seed, supply - seed]))` where `seed` is the pool quantity of that token |
+| `genesisHash` | `keccak256(abi.encode(gcGenesis, rawGenesis, partGenesis))` |
+
+Cross-language check: `identity-rs/src/binding.rs` re-derives all of it from the word layout only, and `identity-rs/examples/gen_binding_vectors.rs` writes `test/vectors/binding_vectors.json` (a NEW file; the six U1 vector files and `identity-rs/vectors.json` are unchanged). `U2CBindingVectorTest` and five `identity-rs` tests (17 in total, the original 12 unchanged; vectors regenerated for the F-1 GC genesis change, which added the `gcGenesis` section and changed the binding digests) assert the same file: `cd identity-rs && cargo test --locked --offline`.
+
+## Execution binding V2 (authoritative)
+
+`DeploymentAuthority.admit` accepts only V2 (`src/lib/ExecutionBindingV2.sol`); the V1 admission ABI no longer exists.
+
+```text
+BINDING_TYPEHASH_V2 = keccak256("AgentCapitalExecutionBindingV2(bytes32 logicalMatchId,uint32 attempt,bytes32 attemptId,bytes32 scenarioId,bytes32 rulesetSha256,uint256 chainId,bytes32 matchDomain,uint32 firstTurn,address poolManager,address hook,address router,address gc,address raw,address part,address vault,address controller,address authority,address swapOperator,address shockOperator,bytes32 shockScheduleRoot,bytes32 seatsHash,bytes32 routesHash,uint256 rawGenesisQty,uint256 rawGenesisMgc,uint256 partGenesisQty,uint256 partGenesisMgc,uint256 gcSupply)")
+bindingDigest = keccak256(abi.encode(BINDING_TYPEHASH_V2, <the 27 fields in this order>))
+```
+
+Differences from V1:
+
+| Field | Meaning |
+| --- | --- |
+| `genesisHash` (V1) | Removed. Replaced by the explicit fields below. |
+| `firstTurn` | New. The first Turn the attempt's journal may commit; non-zero (`BadIdentity` at admission). Stored at admission, immutable for the attempt. Both execution entry points refuse an operation whose Turn is below it (`TurnBeforeFirstTurn`). It is not an ordinal and not a block deadline. |
+| `rawGenesisQty`, `rawGenesisMgc` | Genesis `hook.reserves` of the RAW pool. Each must equal the live value (`BadGenesis`). |
+| `partGenesisQty`, `partGenesisMgc` | Genesis `hook.reserves` of the PART pool. Each must equal the live value (`BadGenesis`). |
+| `gcSupply` | GC total supply. It is not derivable from the reserves (the custodian buffer is the rest), so it is a field. Must equal `gc.totalSupply()` (`BadGenesis`). RAW and PART supplies are the fixed constants 16,000 and 6,000 and are not fields. |
+
+Derived, never carried: aggregate GC backing `gcBackingMgc = rawGenesisMgc + partGenesisMgc`; GC genesis hash `keccak256(abi.encode([controller, controller, vault], [rawGenesisMgc, partGenesisMgc, gcSupply - gcBackingMgc]))`; RAW and PART genesis hashes `keccak256(abi.encode([controller, vault], [seed, supply - seed]))`. `seatsHash`, the route tables, `routesHash` and every other field keep their V1 meaning.
+
+Execution identity: `executeSwap(attemptId, bindingDigest, op)` and `executeShock(ShockOp)` (which carries `bindingDigest`) revert with `BindingMismatch` unless the digest equals the admitted V2 digest; the V1 digest of the same deployment is refused.
+
+Vectors: `test/vectors/binding_v2_vectors.json` (version 2, AUTHORITATIVE), written by `identity-rs/examples/gen_binding_v2_vectors.rs` from `identity-rs/src/binding.rs` (`binding::v2`, own word encoding). It holds the typehash string and hash, the rejected V1 typehash, seven binding rows with expected digests and derived backing and genesis hashes (one row differs from row 0 only in `firstTurn`, one moves mGC between pools, one swaps the RAW and PART quantities), and Seat and route rows. Checked by `U2CBindingV2VectorTest` and the `identity-rs` `v2_tests`; `identity-rs/tests/binding_v2_regen.rs` requires the committed file to be byte-identical to the generator output.
+
+## Shock operation and ordinal (U2, review finding F-2)
+
+A shock runs only through `DeploymentAuthority.executeShock(ShockOp)`. The op binds the admitted digest, the attempt, the logical shock key (recomputed on-chain and compared, `BadShockKey`), the Turn (`>= firstTurn`), the exact RAW pool key (`WrongPool`, `WrongHook`), direction and magnitude (proved against the schedule root by the hook), the expected RAW pre-state qty and mGC (`StaleState`), the planned post-state qty (`ShockMismatch`, checked after the hook call, so the realized amount, including zero, is the planned one), the operation ordinal and an inclusive block deadline. Swaps and shocks share one ordinal sequence per attempt (`SettlementCustodian.lastOrdinal`; each op must be `lastOrdinal + 1`). A zero-realized shock consumes its ordinal and its logical key. Logical Turn order stays the journal's; the block deadline is an execution-time guard only.

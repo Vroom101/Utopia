@@ -1,0 +1,6 @@
+{
+  "error": "Quarantined { reason: UnjournaledSubmission, op: None, detail: \"custodian lastOrdinal 1; recovered journal confirms 0\" }",
+  "head": 28,
+  "ordinal": 1,
+  "txHash": null
+}

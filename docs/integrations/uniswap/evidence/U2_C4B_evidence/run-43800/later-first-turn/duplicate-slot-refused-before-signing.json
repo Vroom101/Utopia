@@ -1,0 +1,7 @@
+{
+  "error": "Quarantined { reason: UnjournaledSubmission, op: Some(OperationId([113, 111, 100, 130, 247, 94, 147, 78, 21, 225, 190, 107, 151, 141, 51, 99, 224, 226, 152, 28, 75, 167, 241, 138, 50, 47, 174, 187, 14, 228, 66, 119])), detail: \"the slot is pending or consumed but the journal never submitted it\" }",
+  "headAfter": 30,
+  "headBefore": 30,
+  "logicalKey": "0x716f6482f75e934e15e1be6b978d3363e0e2981c4ba7f18a322faebb0ee44277",
+  "txHash": null
+}

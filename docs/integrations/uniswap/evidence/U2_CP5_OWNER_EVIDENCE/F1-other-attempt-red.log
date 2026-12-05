@@ -1,0 +1,20 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.78s
+     Running unittests src\lib.rs (target\debug\build\market-settlement/8a87feb4664aa5b4\out\market_settlement-8a87feb4664aa5b4.exe)
+
+running 1 test
+
+thread 'chain::tests::rejects_another_attempt_or_binding_even_if_the_hash_is_journaled_for_this_op' (49552) panicked at src\chain.rs:311:13:
+unexpected result: None
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test chain::tests::rejects_another_attempt_or_binding_even_if_the_hash_is_journaled_for_this_op ... FAILED
+
+failures:
+
+failures:
+    chain::tests::rejects_another_attempt_or_binding_even_if_the_hash_is_journaled_for_this_op
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.79s
+
+error: test failed, to rerun pass `--lib`
+COMMAND: cargo test --offline --locked --lib rejects_another_attempt_or_binding_even_if_the_hash_is_journaled_for_this_op -- --nocapture
+EXIT: 101

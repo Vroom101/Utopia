@@ -1,0 +1,7 @@
+Scratch root: C:/Users/avane/AppData/Local/Temp/u2-cp5-mut-vtzqjsul; runner PID: 41100
+M04 cargo test --offline --locked --test c4a mutation_m04_current_shock_position_must_follow_the_preceding_turn_before_signing -- --exact --nocapture
+M04 ERROR exit=101
+Stopped this run. Inspect the exact command and error in its log.
+CWD: .
+COMMAND: python docs/integrations/uniswap/evidence/U2_CP5_OWNER_EVIDENCE/run_targeted_mutants.py
+EXIT: 1

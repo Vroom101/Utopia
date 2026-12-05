@@ -1,0 +1,53 @@
+### USER 2026-12-04T18:00:18.786Z
+<task>
+Apply five small hardening fixes (F-A..F-E) to the journal model in the Rust crate C:/Users/avane/Desktop/Utopia/contracts/uniswap-v4/market-settlement (game-economy settlement ledger; local development, virtual assets). Test-first: add a failing regression for each in a new file tests/review_r3c.rs, then fix, then mutation-check each fix (revert, confirm a test fails, restore byte-identical). Edit only inside market-settlement plus the two docs U2_HANDOFF.md and U2_SETTLEMENT_JOURNAL_SPEC.md in docs/integrations/uniswap. Do not touch crates/, identity-rs, .sol files, Cargo.lock, vectors. No git commit/reset/clean. Keep all 183 existing tests passing.
+Reviewer probes (reproductions you can adapt; do not copy wholesale): C:/Users/avane/AppData/Local/Temp/claude/s/980089717682/scratchpad/rereview2/contracts/uniswap-v4/market-settlement/tests/probe_rr2.rs (P2, P2b, P3, P6a, P6b, P7).
+</task>
+<items>
+F-A: a FINISHED ATTEMPT_CLOSED record is accepted with no validation (journal.rs ~466; verify_journal_dir ~747-772; orchestrator attempt_status ~496-505). In the journal's model check, a FINISHED close must require: attempt not quarantined/fenced; at least one TURN_COMMITTED; every sealed Turn committed; every operation APPLIED or RELEASED. Enforce on append, reload and in the strict verifier. (Probe P2: open reservation + no committed Turn + FINISHED accepted; P2b: FINISHED after a QUARANTINED op accepted.)
+F-B: FRAMES_SEALED, PLAN_COMPUTED and PREPARED are accepted for a Turn that can never be committed (journal.rs ~467-475). FRAMES_SEALED must be for (last committed Turn + 1), or first_turn when nothing is committed, and no other Turn may be open. (Probe P3: Turn 1 records accepted after Turn 2 committed.)
+F-C: Journal create/Orchestrator::create (journal.rs ~823) only looks for .rec files, so deleting only the .rec files while checkpoints/evidence remain allows a fresh create with a later first_turn. create must refuse when the attempt directory still holds any turn/*.checkpoint, evidence/*, quarantine/* file or a fence marker. (Probe P6b.) Update the handoff's residual-limit text to say partial loss is now detected locally and wholly lost state still needs an external anchor.
+F-D: verifier parses firstTurn with parse::<u32> (journal.rs ~419), accepting non-canonical "+2" and "02". Require canonical decimal (t.to_string() == text). (Probe P6a.)
+F-E: journal.rs ~362 converts a record's turn with `as u32`, and the verifier (~725-736) recomputes the hash from the parsed record, so a file with turn 4294967298 (hash computed over 2) passes and an extra top-level field passes. Use u32::try_from and refuse out of range; require the file bytes to equal the canonical re-serialization of the parsed record in verifier and reload. (Probe P7.) Check that all existing journals written by this crate still pass.
+</items>
+<verification>
+Run the full suite with PowerShell-style cargo if Git Bash linking fails (`cargo test --offline --locked`); the guard test needs the git checkout, run in place. Report per-binary counts and exit code (0 failed, 0 warnings). Confirm git status shows nothing changed under crates/ and Cargo.lock untouched. Add a short subsection "Re-review F-A..F-E resolved" to docs/integrations/uniswap/U2_HANDOFF.md (status, regression names, mutation results, remaining limits) and update U2_SETTLEMENT_JOURNAL_SPEC.md for any rule/format change.
+</verification>
+<output_contract>
+Reply with a per-item table (regression names, mutation result), final counts and exit code, files changed, anything unresolved. Be honest about failures.
+</output_contract>
+
+
+### FINAL ASSISTANT 2026-12-04T18:12:13.935Z
+Applied F-A through F-E. The final in-place PowerShell run of `cargo test --offline --locked` exited **0** with **189 passed, 0 failed, and 0 warnings**. All 183 existing tests passed.
+
+| Fix | Regression | Mutation result |
+| --- | --- | --- |
+| F-A | `fa_finished_requires_commits_and_terminal_operations`, `fa_finished_refuses_a_live_fence_marker` | Bypassing the model check or the live fence check failed its regression. |
+| F-B | `fb_only_the_next_turn_can_open` | Restoring permissive seal and plan handling failed. |
+| F-C | `fc_create_refuses_each_surviving_attempt_artifact` | Ignoring surviving artifacts failed. |
+| F-D | `fd_first_turn_requires_canonical_decimal` | Restoring permissive decimal parsing failed. |
+| F-E | `fe_record_files_require_a_canonical_envelope` | Restoring the narrowing cast or skipping the canonical byte check failed. |
+
+All six regressions failed before the fixes. Each of the seven mutations produced the expected test failure with exit code 101, and `journal.rs` was restored byte for byte after each. A preliminary suite run overlapped a mutation build and was discarded. The final run was isolated from mutation work.
+
+**Passed per binary**
+
+| Binary | Passed | Binary | Passed |
+| --- | ---: | --- | ---: |
+| Library unit tests | 4 | `qualification` | 14 |
+| `core_ops` | 12 | `recovery` | 18 |
+| `followup` | 8 | `review_r2` | 20 |
+| `gate_and_funding` | 8 | `review_r3` | 17 |
+| `guard` | 2 | `review_r3b` | 11 |
+| `journal` | 16 | `review_r3c` | 6 |
+| `orchestrator` | 22 | `shocks` | 9 |
+| `parity` | 18 | Doc tests | 4 |
+
+**Files changed**
+
+- Journal validation and new regressions. [journal.rs](C:/Users/avane/Desktop/Utopia/contracts/uniswap-v4/market-settlement/src/journal.rs), [review_r3c.rs](C:/Users/avane/Desktop/Utopia/contracts/uniswap-v4/market-settlement/tests/review_r3c.rs)
+- Existing tests updated to assert rejection at the earliest invalid record. [review_r3.rs](C:/Users/avane/Desktop/Utopia/contracts/uniswap-v4/market-settlement/tests/review_r3.rs), [review_r3b.rs](C:/Users/avane/Desktop/Utopia/contracts/uniswap-v4/market-settlement/tests/review_r3b.rs)
+- Handoff and journal specification. [U2_HANDOFF.md](C:/Users/avane/Desktop/Utopia/docs/integrations/uniswap/U2_HANDOFF.md:274), [U2_SETTLEMENT_JOURNAL_SPEC.md](C:/Users/avane/Desktop/Utopia/docs/integrations/uniswap/U2_SETTLEMENT_JOURNAL_SPEC.md:157)
+
+Git status showed no changes under `crates/`, and both `Cargo.lock` hashes matched their starting values. Journals generated by the suite passed reload and verification where expected. The workspace contained no saved `.rec` files to check separately. Creation now detects partial loss when durable artifacts survive. Detecting total loss still requires an external anchor.

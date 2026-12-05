@@ -1,0 +1,41 @@
+forge exit=exit code: 0
+No files changed, compilation skipped
+Script ran successfully.
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 31337
+
+Estimated max fee per gas: 2.000000001 gwei
+Estimated base fee per gas: 1 gwei
+Estimated max priority fee per gas: 0.000000001 gwei
+
+Estimated total gas used for script: 28293066
+
+Estimated amount required: 0.056586132028293066 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Transactions saved to: C:/Users/avane/Desktop/Utopia/contracts/uniswap-v4/broadcast\DeployU2Attempt.s.sol\31337\run-latest.json
+
+Sensitive values saved to: C:/Users/avane/Desktop/Utopia/contracts/uniswap-v4/cache\DeployU2Attempt.s.sol\31337\run-latest.json
+
+
+
+Deployed contracts (chain 31337):
+  DeploymentAuthority     0x8464135c8F25Da09e49BC8782676a84730C318bC
+  PoolManager             0x71C95911E9a5D330f4D621842EC243EE1343292e
+  U2AttemptController     0x882d6D45A960713A9FaCad4E03355C5f1c8D1e32
+  SettlementCustodian     0x2eE028acD1103FC7717B7324eD62F69f24EB875C
+  AttemptToken            0x8a655B96A1C291D01741D0b768b15efb5F4D2A55
+  AttemptToken            0xD11Fa2258Aa7A11dCB66c7142f5e0e864C7819bD
+  AttemptToken            0xE666E828199Bad79840dff3DA67cEbCDC1B4d624
+  AgentCapitalSwapRouter  0x7d1e74e05C6b544f24b034CDAC6bA0bF4547719a
+  AgentCapitalMarketHook  0x67eaB1B18484228814493459BE0eD7789973aA88

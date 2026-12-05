@@ -1,0 +1,7 @@
+{
+  "forgeExit": 1,
+  "postBlock": "0",
+  "preBlock": "0",
+  "reason": "amount exceeds u128",
+  "txHash": null
+}

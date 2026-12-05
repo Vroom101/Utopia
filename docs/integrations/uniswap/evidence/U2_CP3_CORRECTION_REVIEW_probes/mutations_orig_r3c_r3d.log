@@ -1,0 +1,18 @@
+﻿# journal.rs sha256 before=B0CE60B17D0F1823B76D052C71A3C257D51AA88622514AF7A09C15CDE162889A
+M1 FINISHED model check removed : KILLED :: fa_finished_requires_commits_and_terminal_operations
+M1a FINISHED: fenced/quarantined clause removed : SURVIVED :: 
+M1b FINISHED: committed-Turn clause removed : KILLED :: fa_finished_requires_commits_and_terminal_operations
+M1c FINISHED: open-Turn clause removed : KILLED :: fa_finished_requires_commits_and_terminal_operations
+M1d FINISHED: terminal-op clause removed : KILLED :: fa_finished_requires_commits_and_terminal_operations
+M2' live marker check removed (now the A-2 rule) : KILLED :: fa_finished_refuses_a_live_fence_marker; a2_a_failed_fencing_record_leaves_the_handle_fenced; a2_a_marker_on_disk_refuses_every_non_fencing_append
+M3 verifier skips ATTEMPT_CLOSED check : KILLED :: fa_finished_requires_commits_and_terminal_operations; a3_envelope_fields_of_another_kind_are_refused
+M4 reload skips ATTEMPT_CLOSED check : KILLED :: fa_finished_requires_commits_and_terminal_operations; a3_envelope_fields_of_another_kind_are_refused
+M5 seal next-turn check removed : PATTERN COUNT 2 (skipped)
+M6 seal open-turn check removed : KILLED :: fb_only_the_next_turn_can_open
+M7 plan without seal : KILLED :: fb_only_the_next_turn_can_open
+M8 artifacts ignored : KILLED :: fc_create_refuses_each_surviving_attempt_artifact
+M8m marker ignored : KILLED :: fc_create_refuses_each_surviving_attempt_artifact
+M9 firstTurn permissive : KILLED :: fd_first_turn_requires_canonical_decimal
+M10 turn narrowing cast : KILLED :: fe_record_files_require_a_canonical_envelope
+M11 canonical byte check removed : KILLED :: fe_record_files_require_a_canonical_envelope
+# journal.rs sha256 after=B0CE60B17D0F1823B76D052C71A3C257D51AA88622514AF7A09C15CDE162889A identical=True

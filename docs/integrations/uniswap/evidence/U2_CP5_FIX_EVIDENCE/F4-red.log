@@ -1,0 +1,20 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.87s
+     Running tests\anvil_live.rs (target\debug\build\market-settlement/847827b0726f45e0\out\anvil_live-847827b0726f45e0.exe)
+
+running 1 test
+
+thread 'live_refuses_missing_early_and_late_out_of_order_shocks_and_unjournaled_ordinals' (41100) panicked at tests\anvil_live.rs:533:5:
+the parity report must attribute the live orchestrator refusal to the observed reason
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test live_refuses_missing_early_and_late_out_of_order_shocks_and_unjournaled_ordinals ... FAILED
+
+failures:
+
+failures:
+    live_refuses_missing_early_and_late_out_of_order_shocks_and_unjournaled_ordinals
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 15 filtered out; finished in 24.33s
+
+error: test failed, to rerun pass `--test anvil_live`
+COMMAND: cargo test --offline --locked --test anvil_live live_refuses_missing_early_and_late_out_of_order_shocks_and_unjournaled_ordinals -- --nocapture
+EXIT: 101

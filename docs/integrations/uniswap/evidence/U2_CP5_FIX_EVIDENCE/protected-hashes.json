@@ -1,0 +1,86 @@
+[
+    {
+        "path":  "src/AgentCapitalMarketHook.sol",
+        "sha256":  "849129c36e3c0c5c5c26b5367ac279b0b691018805770d3ae342bda45f59ab6f",
+        "expectedPrefix":  "849129c3",
+        "matches":  true
+    },
+    {
+        "path":  "src/AgentCapitalSwapRouter.sol",
+        "sha256":  "2b00d67a2df6698afe5d5aae6302dc72b8c6f52d410bc078e0b101110e08d348",
+        "expectedPrefix":  "2b00d67a",
+        "matches":  true
+    },
+    {
+        "path":  "src/OperationIdentity.sol",
+        "sha256":  "3bbf814b4eeac33c8118586b64be82a32ecec69cb35037cf2a8d12ac76d77780",
+        "expectedPrefix":  "3bbf814b",
+        "matches":  true
+    },
+    {
+        "path":  "src/tokens/ControlledGameToken.sol",
+        "sha256":  "07cdc6d9f1872c05afadbbbbf87514df97899e89d7bec0ef2478044d51769ba2",
+        "expectedPrefix":  "07cdc6d9",
+        "matches":  true
+    },
+    {
+        "path":  "test/vectors/swap_vectors.json",
+        "sha256":  "a4965ba999148b8d0b7a0b5602568dbc7e4f965feffcd0594a93f17988038177",
+        "expectedPrefix":  "a4965ba9",
+        "matches":  true
+    },
+    {
+        "path":  "test/vectors/arithmetic_vectors.json",
+        "sha256":  "54bb4c1e2c506ffeb0ba803e417194d0537d55efee114bafc1c3a514c16eda0d",
+        "expectedPrefix":  "54bb4c1e",
+        "matches":  true
+    },
+    {
+        "path":  "test/vectors/sequence_vectors.json",
+        "sha256":  "7729e92e1ef11752645fa7ca722ce27d77ab1cd033c5b7ee475dcc8f47f65fac",
+        "expectedPrefix":  "7729e92e",
+        "matches":  true
+    },
+    {
+        "path":  "test/vectors/shock_vectors.json",
+        "sha256":  "e0ce89165b15b36b6fa82ed5fd1f1d3dde30aafe0cdd2d0c4b0ef692c1ca361d",
+        "expectedPrefix":  "e0ce8916",
+        "matches":  true
+    },
+    {
+        "path":  "test/vectors/binding_vectors.json",
+        "sha256":  "239c399425615081039fa5e6fae543c98165c988d881a17950fd532600502ce8",
+        "expectedPrefix":  "239c3994",
+        "matches":  true
+    },
+    {
+        "path":  "test/vectors/binding_v2_vectors.json",
+        "sha256":  "4b10ec2ca53138068726ea64b9ecf5ad92c47d08bed29e857584d9a35ff72bbf",
+        "expectedPrefix":  "4b10ec2c",
+        "matches":  true
+    },
+    {
+        "path":  "test/vectors/historical/binding_vectors.v1_original_pre_f1.json",
+        "sha256":  "a7d16bd1d5a3e570e99044680dfa23d95f1fc9fd2c41ac7ceff68eca40dfd654",
+        "expectedPrefix":  "a7d16bd1",
+        "matches":  true
+    },
+    {
+        "path":  "identity-rs/vectors.json",
+        "sha256":  "6d17429c2bf6d0eab5e79111a70d0f936a96429188c519fd7e0b33ad9c26ab07",
+        "expectedPrefix":  "6d17429c",
+        "matches":  true
+    },
+    {
+        "path":  "market-settlement/src/journal.rs",
+        "sha256":  "b0ce60b17d0f1823b76d052c71a3c257d51aa88622514af7a09c15cde162889a",
+        "expectedPrefix":  "b0ce60b1",
+        "matches":  true
+    },
+    {
+        "path":  "market-settlement/Cargo.lock",
+        "sha256":  "f6ff982f2a614ba17e42fc531244572b8a6f5ee1a24e657be6dec13258672e9d",
+        "expectedPrefix":  "f6ff982f",
+        "matches":  true
+    }
+]

@@ -1,0 +1,12 @@
+   Compiling market-settlement v0.1.0 (C:\Users\avane\Desktop\Utopia\contracts\uniswap-v4\market-settlement)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.01s
+   Doc-tests market_settlement
+
+running 4 tests
+test src\core.rs - core::Receipt (line 623) - compile fail ... ok
+test src\chain.rs - chain (line 15) - compile fail ... ok
+test src\chain.rs - chain (line 23) - compile fail ... ok
+test src\core.rs - core::ConfirmedReceipt (line 690) - compile fail ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+

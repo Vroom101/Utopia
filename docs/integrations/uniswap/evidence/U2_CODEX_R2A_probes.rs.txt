@@ -1,0 +1,201 @@
+mod common;
+
+use common::*;
+use market_settlement::core::{MarketOperation, OperationId, Pool, Reserves, Word};
+use market_settlement::fixtures::swap;
+use market_settlement::journal::{RecordKind, State};
+use market_settlement::orchestrator::*;
+use market_settlement::port::{Lookup, PortError, SettlementPort, ShockLog, SignedTx};
+use market_settlement::testchain::{Mine, TestChain};
+use serde_json::json;
+use std::ops::Range;
+
+#[test]
+fn class_b_retry_crosses_chain_reset() {
+    let w = world(10_000_000);
+    let req = w.request(&[vec![swap("RAW", "buy", 100_400, 1)]], None);
+    let chain = chain_for(&w);
+    let tmp = TempDir::new("review-b-reset");
+    let cfg = || config(tmp.path(), ProvenancePolicy::AllowTestDouble, schedule(&[]));
+    let mut orch = Orchestrator::new(cfg(), chain.clone()).unwrap();
+    let initial_view = chain.chain_view_id().unwrap();
+    chain.revert_next(None);
+    assert_eq!(orch.run_turn(&req).unwrap_err().class(), "B");
+    let op = orch.journal().unwrap().ops_of_turn(2)[0];
+    assert_eq!(orch.journal().unwrap().op_view(&op).unwrap().state, State::ConfirmedFailure);
+    drop(orch);
+    chain.reset_unpersisted();
+    assert_ne!(chain.chain_view_id().unwrap(), initial_view);
+    let mut orch = Orchestrator::new(cfg(), chain.clone()).unwrap();
+    let turn = orch.resume_turn(2).unwrap();
+    assert_eq!(checkpoint_files(tmp.path(), 2), 1);
+    assert_eq!(chain.tx_count(), 2);
+    println!("class B before reset; Turn {} committed on reset view, broadcasts accepted={}", turn.turn, chain.tx_count());
+}
+
+#[test]
+fn finish_closes_over_pending_scheduled_shock() {
+    let w = world(10_000_000);
+    let req = w.request(&[vec![]], Some(("drain", 10)));
+    let chain = chain_for(&w);
+    let tmp = TempDir::new("review-open-finish");
+    let cfg = || config(tmp.path(), ProvenancePolicy::AllowTestDouble, schedule(&[(2, false, 10)]));
+    chain.set_mine_mode(Mine::Manual);
+    chain.timeout_next_broadcast_after_accept();
+    let mut orch = Orchestrator::new(cfg(), chain.clone()).unwrap();
+    assert_eq!(orch.run_turn(&req).unwrap_err().class(), "C");
+    let op = orch.journal().unwrap().ops_of_turn(2)[0];
+    assert_eq!(orch.journal().unwrap().op_view(&op).unwrap().state, State::OutcomeUnknown);
+    let report = orch.finish().unwrap();
+    assert_eq!(orch.attempt_status(), AttemptStatus::Completed);
+    assert_eq!((report.last_turn, report.shock_logs), (0, 0));
+    assert_eq!(orch.journal().unwrap().op_view(&op).unwrap().state, State::OutcomeUnknown);
+    drop(orch);
+    chain.mine_pending();
+    assert!(chain.consumed(&op));
+    let mut orch = Orchestrator::new(cfg(), chain.clone()).unwrap();
+    let error = orch.resume_turn(2).unwrap_err();
+    assert!(matches!(error, SettleError::Journal(market_settlement::journal::JournalError::AttemptClosed)));
+    assert_eq!(checkpoint_files(tmp.path(), 2), 0);
+    println!("finish reported {:?}; shock later consumed; recovery={error:?}, checkpoints=0", report);
+}
+
+#[test]
+fn stale_event_cursor_commits_duplicate_sequences() {
+    let mut w = world(10_000_000);
+    let chain = chain_for(&w);
+    let tmp = TempDir::new("review-cursor");
+    let cfg = || config(tmp.path(), ProvenancePolicy::AllowTestDouble, schedule(&[]));
+    let req = w.request(&[vec![swap("RAW", "buy", 100_400, 1)]], None);
+    let mut orch = Orchestrator::new(cfg(), chain.clone()).unwrap();
+    let prior = orch.run_turn(&req).unwrap();
+    w.commit(&prior.output);
+    drop(orch);
+    let mut next = w.request(&[vec![swap("PART", "sell", 7, 0)]], None);
+    next["lastEventSequence"] = req["lastEventSequence"].clone();
+    let mut orch = Orchestrator::new(cfg(), chain.clone()).unwrap();
+    let second = orch.run_turn(&next).unwrap();
+    let seq = |c: &CommittedTurn| c.output["events"].as_array().unwrap().iter().map(|e| e["sequence"].as_str().unwrap().parse::<u64>().unwrap()).collect::<Vec<_>>();
+    let first_seq = seq(&prior);
+    let second_seq = seq(&second);
+    assert_eq!(first_seq[0], second_seq[0]);
+    assert_eq!(checkpoint_files(tmp.path(), 3), 1);
+    println!("Turn 2 sequences={first_seq:?}, Turn 3 sequences={second_seq:?}, both committed");
+}
+
+#[test]
+fn restart_accepts_next_turn_after_checkpoint_loss() {
+    let mut w = world(10_000_000);
+    let chain = chain_for(&w);
+    let tmp = TempDir::new("review-checkpoint-loss");
+    let cfg = || config(tmp.path(), ProvenancePolicy::AllowTestDouble, schedule(&[]));
+    let req = w.request(&[vec![swap("RAW", "buy", 100_400, 1)]], None);
+    let mut orch = Orchestrator::new(cfg(), chain.clone()).unwrap();
+    let prior = orch.run_turn(&req).unwrap();
+    w.commit(&prior.output);
+    let file = std::fs::read_dir(orch.journal().unwrap().dir().join("turn")).unwrap().next().unwrap().unwrap().path();
+    drop(orch);
+    std::fs::remove_file(&file).unwrap();
+    let mut orch = Orchestrator::new(cfg(), chain.clone()).unwrap();
+    let next = orch.run_turn(&w.request(&[vec![]], None)).unwrap();
+    assert_eq!(next.turn, 3);
+    assert_eq!(checkpoint_files(tmp.path(), 2), 0);
+    assert_eq!(checkpoint_files(tmp.path(), 3), 1);
+    orch.resume_turn(2).unwrap();
+    assert!(file.exists());
+    println!("Turn 3 committed with Turn 2 checkpoint absent; replay republished Turn 2 checkpoint");
+}
+
+#[test]
+fn after_apply_recovery_cannot_complete_when_port_offline() {
+    let w = world(10_000_000);
+    let req = w.request(&[vec![swap("RAW", "buy", 100_400, 1)]], None);
+    let chain = chain_for(&w);
+    let tmp = TempDir::new("review-after-apply");
+    let cfg = || config(tmp.path(), ProvenancePolicy::AllowTestDouble, schedule(&[]));
+    let mut orch = Orchestrator::new(cfg(), chain.clone()).unwrap();
+    orch.set_checkpoint(Box::new(|e| e.point == MarketCheckpoint::AfterApplyBeforeJournal));
+    assert!(matches!(orch.run_turn(&req), Err(SettleError::Interrupted(MarketCheckpoint::AfterApplyBeforeJournal))));
+    assert_eq!(checkpoint_files(tmp.path(), 2), 1);
+    drop(orch);
+    chain.set_offline(true);
+    let mut orch = Orchestrator::new(cfg(), chain.clone()).unwrap();
+    let err = orch.resume_turn(2).unwrap_err();
+    assert_eq!(err.class(), "B");
+    assert!(orch.journal().unwrap().turn_record(RecordKind::TurnCommitted, 2).is_none());
+    println!("checkpoint exists, class B on restart, TURN_COMMITTED still absent: {err:?}");
+}
+
+#[test]
+fn corrupted_submission_tail_loses_the_chain_view_fence() {
+    let w = world(10_000_000);
+    let req = w.request(&[vec![swap("RAW", "buy", 100_400, 1)]], None);
+    let chain = chain_for(&w);
+    let tmp = TempDir::new("review-tail-reset");
+    let cfg = || config(tmp.path(), ProvenancePolicy::AllowTestDouble, schedule(&[]));
+    chain.set_mine_mode(Mine::Manual);
+    let mut orch = Orchestrator::new(cfg(), chain.clone()).unwrap();
+    orch.set_checkpoint(Box::new(|e| e.point == MarketCheckpoint::AfterBroadcast));
+    assert!(matches!(orch.run_turn(&req), Err(SettleError::Interrupted(MarketCheckpoint::AfterBroadcast))));
+    let journal = orch.journal().unwrap();
+    let tail = journal.records().last().unwrap();
+    assert_eq!(tail.to, Some(State::Submitted));
+    let path = journal.dir().join(format!("{:010}.rec", tail.seq));
+    assert_eq!(chain.tx_count(), 1);
+    drop(orch);
+    std::fs::write(&path, b"{").unwrap();
+    chain.reset_unpersisted();
+    chain.set_mine_mode(Mine::Instant);
+    let mut orch = Orchestrator::new(cfg(), chain.clone()).unwrap();
+    let result = orch.resume_turn(2).unwrap();
+    assert_eq!(checkpoint_files(tmp.path(), 2), 1);
+    assert_eq!((chain.calls().sign, chain.tx_count()), (2, 2));
+    println!("damaged post-broadcast SUBMITTED treated as missing; Turn {} committed, sign=2 and accepted broadcasts=2", result.turn);
+}
+
+struct EqualPositions(TestChain);
+impl SettlementPort for EqualPositions {
+    fn chain_view_id(&self) -> Result<Word, PortError> { self.0.chain_view_id() }
+    fn reserves(&self, pool: Pool) -> Result<Reserves, PortError> { self.0.reserves(pool) }
+    fn sign(&self, op: &MarketOperation) -> Result<SignedTx, PortError> { self.0.sign(op) }
+    fn broadcast(&self, tx: &SignedTx, op: &MarketOperation) -> Result<(), PortError> { self.0.broadcast(tx, op) }
+    fn lookup(&self, id: &OperationId) -> Result<Lookup, PortError> { self.0.lookup(id) }
+    fn shock_logs(&self, turns: Range<u32>) -> Result<Vec<ShockLog>, PortError> {
+        let mut logs = self.0.shock_logs(turns)?;
+        for log in &mut logs {
+            log.position += 1;
+        }
+        Ok(logs)
+    }
+}
+
+#[test]
+fn g2_accepts_a_shock_at_the_swaps_log_position() {
+    let w = world(10_000_000);
+    let req = w.request(&[vec![swap("RAW", "buy", 100_400, 1)]], Some(("drain", 10)));
+    let chain = chain_for(&w);
+    let tmp = TempDir::new("review-equal-position");
+    let cfg = config(tmp.path(), ProvenancePolicy::AllowTestDouble, schedule(&[(2, false, 10)]));
+    let mut orch = Orchestrator::new(cfg, EqualPositions(chain.clone())).unwrap();
+    let committed = orch.run_turn(&req).unwrap();
+    let reported = EqualPositions(chain.clone()).shock_logs(2..3).unwrap()[0].position;
+    let swap_position = chain.position_of(&committed.op_ids[1]).unwrap();
+    assert_eq!(reported, swap_position);
+    assert_eq!(checkpoint_files(tmp.path(), 2), 1);
+    println!("committed with reported shock position={reported}, swap position={swap_position}");
+}
+
+#[test]
+fn malformed_max_turn_panics_before_engine_validation() {
+    let w = world(10_000_000);
+    let mut req = w.request(&[vec![]], None);
+    req["prevState"]["turn"] = json!("4294967295");
+    assert!(economy_engine::step(&req).is_err());
+    let chain = chain_for(&w);
+    let tmp = TempDir::new("review-max-turn");
+    let cfg = config(tmp.path(), ProvenancePolicy::AllowTestDouble, schedule(&[]));
+    let mut orch = Orchestrator::new(cfg, chain).unwrap();
+    let panic = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| orch.run_turn(&req)));
+    assert!(panic.is_err());
+    println!("Engine returned an error; orchestrator panicked before sealing");
+}

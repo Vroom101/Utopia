@@ -1,0 +1,27 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.66s
+     Running tests\zz_review_r2.rs (C:/Users/avane/AppData/Local/Temp/claude/s/324365276316/scratchpad/codex-review-r2/target\debug\build\market-settlement/518133364e4f6282\out\zz_review_r2-518133364e4f6282.exe)
+
+running 8 tests
+test after_apply_recovery_cannot_complete_when_port_offline ... checkpoint exists, class B on restart, TURN_COMMITTED still absent: Infrastructure { op: None, detail: "Unavailable(\"offline\")" }
+ok
+test class_b_retry_crosses_chain_reset ... class B before reset; Turn 2 committed on reset view, broadcasts accepted=2
+ok
+test corrupted_submission_tail_loses_the_chain_view_fence ... damaged post-broadcast SUBMITTED treated as missing; Turn 2 committed, sign=2 and accepted broadcasts=2
+ok
+test finish_closes_over_pending_scheduled_shock ... finish reported FinishReport { shock_logs: 0, last_turn: 0 }; shock later consumed; recovery=Journal(AttemptClosed), checkpoints=0
+ok
+test g2_accepts_a_shock_at_the_swaps_log_position ... committed with reported shock position=2, swap position=2
+ok
+test malformed_max_turn_panics_before_engine_validation ... 
+thread 'malformed_max_turn_panics_before_engine_validation' (34424) panicked at src\orchestrator.rs:519:56:
+attempt to add with overflow
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Engine returned an error; orchestrator panicked before sealing
+ok
+test restart_accepts_next_turn_after_checkpoint_loss ... Turn 3 committed with Turn 2 checkpoint absent; replay republished Turn 2 checkpoint
+ok
+test stale_event_cursor_commits_duplicate_sequences ... Turn 2 sequences=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], Turn 3 sequences=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], both committed
+ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 33.60s
+

@@ -1,0 +1,6 @@
+{
+  "error": "Quarantined { reason: ReserveDivergence, op: None, detail: \"RAW chain Reserves { qty: 3600, mgc: 40000000 } engine Reserves { qty: 4000, mgc: 40000000 }\" }",
+  "headAfter": 28,
+  "headBefore": 28,
+  "txHash": null
+}

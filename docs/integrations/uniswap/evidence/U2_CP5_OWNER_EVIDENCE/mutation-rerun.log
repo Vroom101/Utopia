@@ -1,0 +1,29 @@
+Scratch root: C:/Users/avane/AppData/Local/Temp/u2-cp5-mut-cjswb1b4; runner PID: 52288
+M04 cargo test --offline --locked --test c4a mutation_m04_current_shock_position_must_follow_the_preceding_turn_before_signing -- --exact --nocapture
+M04 KILLED exit=101
+M08 cargo test --offline --locked --test anvil_live rpc_faults::live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce -- --exact --nocapture
+M08 KILLED exit=101
+M09 cargo test --offline --locked --test anvil_live rpc_faults::live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce -- --exact --nocapture
+M09 KILLED exit=101
+M10 cargo test --offline --locked --test anvil_live rpc_faults::live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce -- --exact --nocapture
+M10 KILLED exit=101
+M11 cargo test --offline --locked --test anvil_live rpc_faults::live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce -- --exact --nocapture
+M11 KILLED exit=101
+M12 cargo test --offline --locked --test c4a mutation_m12_final_reserve_drift_blocks_application_even_with_a_matching_receipt -- --exact --nocapture
+M12 KILLED exit=101
+M13 cargo test --offline --locked --test c4a mutation_m13_first_turn_reserves_must_match_binding_even_when_port_matches_engine -- --exact --nocapture
+M13 KILLED exit=101
+M14 cargo test --offline --locked --test c4a mutation_m14_verified_engine_start_rejects_an_altered_first_turn_request -- --exact --nocapture
+M14 KILLED exit=101
+M15 cargo test --offline --locked --test core_ops mutation_m15_a_valid_shock_event_after_a_swap_is_refused -- --exact --nocapture
+M15 KILLED exit=101
+M19 cargo test --offline --locked --test recovery mutation_m19_a_different_application_filename_for_this_turn_blocks_publication -- --exact --nocapture
+M19 KILLED exit=101
+M20 cargo test --offline --locked --test c4a mutation_m20_ordinal_drift_is_refused_before_preflight_or_signing -- --exact --nocapture
+M20 KILLED exit=101
+M21 cargo test --offline --locked --test anvil_live rpc_faults::live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce -- --exact --nocapture
+M21 KILLED exit=101
+M27 cargo test --offline --locked --test anvil_live rpc_faults::live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce -- --exact --nocapture
+M27 KILLED exit=101
+COMMAND: python docs/integrations/uniswap/evidence/U2_CP5_OWNER_EVIDENCE/run_targeted_mutants.py
+EXIT: 0

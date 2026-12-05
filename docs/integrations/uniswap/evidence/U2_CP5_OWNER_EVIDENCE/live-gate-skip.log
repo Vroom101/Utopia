@@ -1,0 +1,90 @@
+cargo test --offline --locked --test anvil_live -- live_ --list --skip live_missing_foundry_requires_an_explicit_skip_opt_out
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.89s
+     Running tests\anvil_live.rs (target\debug\build\market-settlement/847827b0726f45e0\out\anvil_live-847827b0726f45e0.exe)
+c4b2::live_recovery_keeps_pending_entitlement_and_reconciles_original_transaction: test
+c4b2::live_recovery_mined_but_unrecorded_single_swap_keeps_original_ordinal: test
+c4b2::live_recovery_rejects_modified_payload_and_duplicate_logical_operation: test
+c4b2::live_recovery_reopens_every_interruption_boundary_without_resettling: test
+c4b2::live_stateful_production_retail_and_shocks_reconcile_every_turn: test
+c4b2::live_unknown_outcome_adopts_original_hash_before_economic_application: test
+live_authority_rejects_unauthorized_re_admission_and_port_refuses_altered_fenced_or_missing_binding: test
+live_engine_swaps_shocks_and_economic_rejections: test
+live_expired_transaction_is_infrastructure_and_retries_the_same_ordinal: test
+live_insufficient_capital_and_no_fee_cash_preserve_native_accounting: test
+live_later_first_turn_requires_verified_engine_start_for_every_constructor_and_policy: test
+live_later_first_turn_zero_realized_consecutive_shocks_and_duplicate_revert: test
+live_pending_transaction_is_outcome_unknown_and_keeps_the_ledger_uncommitted: test
+live_pre_admission_rejects_duplicate_schedule_and_invalid_turn_or_genesis: test
+live_pre_state_drift_fences_before_orchestrator_signs: test
+live_refuses_missing_early_and_late_out_of_order_shocks_and_unjournaled_ordinals: test
+rpc_faults::live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce: test
+
+17 tests, 0 benchmarks
+cargo exit 0
+cargo test --offline --locked --test anvil_live -- live_ --test-threads=1 --skip live_missing_foundry_requires_an_explicit_skip_opt_out
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.98s
+     Running tests\anvil_live.rs (target\debug\build\market-settlement/847827b0726f45e0\out\anvil_live-847827b0726f45e0.exe)
+
+running 17 tests
+test c4b2::live_recovery_keeps_pending_entitlement_and_reconciles_original_transaction ... U2_LIVE_GATE EXPLICITLY_SKIPPED c4b2::live_recovery_keeps_pending_entitlement_and_reconciles_original_transaction | NON-PASS (SKIPPED): Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe (U2_ALLOW_SKIP_LIVE=1)
+ok
+test c4b2::live_recovery_mined_but_unrecorded_single_swap_keeps_original_ordinal ... U2_LIVE_GATE EXPLICITLY_SKIPPED c4b2::live_recovery_mined_but_unrecorded_single_swap_keeps_original_ordinal | NON-PASS (SKIPPED): Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe (U2_ALLOW_SKIP_LIVE=1)
+ok
+test c4b2::live_recovery_rejects_modified_payload_and_duplicate_logical_operation ... U2_LIVE_GATE EXPLICITLY_SKIPPED c4b2::live_recovery_rejects_modified_payload_and_duplicate_logical_operation | NON-PASS (SKIPPED): Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe (U2_ALLOW_SKIP_LIVE=1)
+ok
+test c4b2::live_recovery_reopens_every_interruption_boundary_without_resettling ... U2_LIVE_GATE EXPLICITLY_SKIPPED c4b2::live_recovery_reopens_every_interruption_boundary_without_resettling | NON-PASS (SKIPPED): Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe (U2_ALLOW_SKIP_LIVE=1)
+ok
+test c4b2::live_stateful_production_retail_and_shocks_reconcile_every_turn ... U2_LIVE_GATE EXPLICITLY_SKIPPED c4b2::live_stateful_production_retail_and_shocks_reconcile_every_turn | NON-PASS (SKIPPED): Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe (U2_ALLOW_SKIP_LIVE=1)
+ok
+test c4b2::live_unknown_outcome_adopts_original_hash_before_economic_application ... U2_LIVE_GATE EXPLICITLY_SKIPPED c4b2::live_unknown_outcome_adopts_original_hash_before_economic_application | NON-PASS (SKIPPED): Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe (U2_ALLOW_SKIP_LIVE=1)
+ok
+test live_authority_rejects_unauthorized_re_admission_and_port_refuses_altered_fenced_or_missing_binding ... U2_LIVE_GATE EXPLICITLY_SKIPPED live_authority_rejects_unauthorized_re_admission_and_port_refuses_altered_fenced_or_missing_binding | NON-PASS (SKIPPED): Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe (U2_ALLOW_SKIP_LIVE=1)
+ok
+test live_engine_swaps_shocks_and_economic_rejections ... U2_LIVE_GATE EXPLICITLY_SKIPPED live_engine_swaps_shocks_and_economic_rejections | NON-PASS (SKIPPED): Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe (U2_ALLOW_SKIP_LIVE=1)
+ok
+test live_expired_transaction_is_infrastructure_and_retries_the_same_ordinal ... U2_LIVE_GATE EXPLICITLY_SKIPPED live_expired_transaction_is_infrastructure_and_retries_the_same_ordinal | NON-PASS (SKIPPED): Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe (U2_ALLOW_SKIP_LIVE=1)
+ok
+test live_insufficient_capital_and_no_fee_cash_preserve_native_accounting ... U2_LIVE_GATE EXPLICITLY_SKIPPED live_insufficient_capital_and_no_fee_cash_preserve_native_accounting | NON-PASS (SKIPPED): Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe (U2_ALLOW_SKIP_LIVE=1)
+ok
+test live_later_first_turn_requires_verified_engine_start_for_every_constructor_and_policy ... U2_LIVE_GATE EXPLICITLY_SKIPPED live_later_first_turn_requires_verified_engine_start_for_every_constructor_and_policy | NON-PASS (SKIPPED): Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe (U2_ALLOW_SKIP_LIVE=1)
+ok
+test live_later_first_turn_zero_realized_consecutive_shocks_and_duplicate_revert ... U2_LIVE_GATE EXPLICITLY_SKIPPED live_later_first_turn_zero_realized_consecutive_shocks_and_duplicate_revert | NON-PASS (SKIPPED): Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe (U2_ALLOW_SKIP_LIVE=1)
+ok
+test live_pending_transaction_is_outcome_unknown_and_keeps_the_ledger_uncommitted ... U2_LIVE_GATE EXPLICITLY_SKIPPED live_pending_transaction_is_outcome_unknown_and_keeps_the_ledger_uncommitted | NON-PASS (SKIPPED): Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe (U2_ALLOW_SKIP_LIVE=1)
+ok
+test live_pre_admission_rejects_duplicate_schedule_and_invalid_turn_or_genesis ... U2_LIVE_GATE EXPLICITLY_SKIPPED live_pre_admission_rejects_duplicate_schedule_and_invalid_turn_or_genesis | NON-PASS (SKIPPED): Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe (U2_ALLOW_SKIP_LIVE=1)
+ok
+test live_pre_state_drift_fences_before_orchestrator_signs ... U2_LIVE_GATE EXPLICITLY_SKIPPED live_pre_state_drift_fences_before_orchestrator_signs | NON-PASS (SKIPPED): Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe (U2_ALLOW_SKIP_LIVE=1)
+ok
+test live_refuses_missing_early_and_late_out_of_order_shocks_and_unjournaled_ordinals ... U2_LIVE_GATE EXPLICITLY_SKIPPED live_refuses_missing_early_and_late_out_of_order_shocks_and_unjournaled_ordinals | NON-PASS (SKIPPED): Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe (U2_ALLOW_SKIP_LIVE=1)
+ok
+test rpc_faults::live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce ... U2_LIVE_GATE EXPLICITLY_SKIPPED rpc_faults::live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce | NON-PASS (SKIPPED): Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe (U2_ALLOW_SKIP_LIVE=1)
+ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.02s
+
+cargo exit 0
+EXPLICITLY_SKIPPED c4b2::live_recovery_keeps_pending_entitlement_and_reconciles_original_transaction
+EXPLICITLY_SKIPPED c4b2::live_recovery_mined_but_unrecorded_single_swap_keeps_original_ordinal
+EXPLICITLY_SKIPPED c4b2::live_recovery_rejects_modified_payload_and_duplicate_logical_operation
+EXPLICITLY_SKIPPED c4b2::live_recovery_reopens_every_interruption_boundary_without_resettling
+EXPLICITLY_SKIPPED c4b2::live_stateful_production_retail_and_shocks_reconcile_every_turn
+EXPLICITLY_SKIPPED c4b2::live_unknown_outcome_adopts_original_hash_before_economic_application
+EXPLICITLY_SKIPPED live_authority_rejects_unauthorized_re_admission_and_port_refuses_altered_fenced_or_missing_binding
+EXPLICITLY_SKIPPED live_engine_swaps_shocks_and_economic_rejections
+EXPLICITLY_SKIPPED live_expired_transaction_is_infrastructure_and_retries_the_same_ordinal
+EXPLICITLY_SKIPPED live_insufficient_capital_and_no_fee_cash_preserve_native_accounting
+EXPLICITLY_SKIPPED live_later_first_turn_requires_verified_engine_start_for_every_constructor_and_policy
+EXPLICITLY_SKIPPED live_later_first_turn_zero_realized_consecutive_shocks_and_duplicate_revert
+EXPLICITLY_SKIPPED live_pending_transaction_is_outcome_unknown_and_keeps_the_ledger_uncommitted
+EXPLICITLY_SKIPPED live_pre_admission_rejects_duplicate_schedule_and_invalid_turn_or_genesis
+EXPLICITLY_SKIPPED live_pre_state_drift_fences_before_orchestrator_signs
+EXPLICITLY_SKIPPED live_refuses_missing_early_and_late_out_of_order_shocks_and_unjournaled_ordinals
+EXPLICITLY_SKIPPED rpc_faults::live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce
+EXECUTED_AND_PASSED=0
+EXPLICITLY_SKIPPED=17
+ENVIRONMENT_UNAVAILABLE=0
+FAILED=0
+NON-PASS: mandatory live-EVM qualification was not met
+COMMAND: powershell -NoProfile -File contracts/uniswap-v4/market-settlement/verify-live.ps1
+EXIT: 1

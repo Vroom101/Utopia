@@ -1,0 +1,21 @@
+   Compiling market-settlement v0.1.0 (C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-cjswb1b4\contracts\uniswap-v4\market-settlement)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.59s
+     Running tests\c4a.rs (C:/Users/avane/AppData/Local/Temp/u2-cp5-mut-cjswb1b4/target\debug\build\market-settlement/b69c12a5b60f27f1\out\c4a-b69c12a5b60f27f1.exe)
+
+running 1 test
+
+thread 'mutation_m14_verified_engine_start_rejects_an_altered_first_turn_request' (31856) panicked at tests\c4a.rs:430:5:
+assertion failed: matches!(orch.run_turn(&altered),
+    Err(SettleError::ExecutionAuthorization(ref detail)) if
+    detail.contains("verified Engine state and event cursor"))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test mutation_m14_verified_engine_start_rejects_an_altered_first_turn_request ... FAILED
+
+failures:
+
+failures:
+    mutation_m14_verified_engine_start_rejects_an_altered_first_turn_request
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.39s
+
+error: test failed, to rerun pass `--test c4a`

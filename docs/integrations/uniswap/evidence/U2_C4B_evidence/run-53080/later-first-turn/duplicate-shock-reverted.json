@@ -1,0 +1,152 @@
+{
+  "events": [],
+  "logicalKey": "0x716f6482f75e934e15e1be6b978d3363e0e2981c4ba7f18a322faebb0ee44277",
+  "ordinal": "2",
+  "payloadCommitment": "0x39ac21cc32224bde10418a78e5ae22262d7bd0d96319a521e78e284cb92047c8",
+  "post": {
+    "assets": {
+      "GC": {
+        "controller": "0",
+        "hook": "0",
+        "hookClaims": "83300400",
+        "manager": "83300400",
+        "seats": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "supply": "229000000",
+        "vault": "145699600"
+      },
+      "PART": {
+        "controller": "0",
+        "hook": "0",
+        "hookClaims": "1500",
+        "manager": "1500",
+        "seats": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "supply": "6000",
+        "vault": "4500"
+      },
+      "RAW": {
+        "controller": "0",
+        "hook": "0",
+        "hookClaims": "16000",
+        "manager": "16000",
+        "seats": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "supply": "16000",
+        "vault": "0"
+      }
+    },
+    "marketGcBacking": "83300400",
+    "reserves": {
+      "PART": {
+        "reserveMgc": "43200000",
+        "reserveQty": "1500"
+      },
+      "RAW": {
+        "reserveMgc": "40100400",
+        "reserveQty": "16000"
+      }
+    }
+  },
+  "pre": {
+    "assets": {
+      "GC": {
+        "controller": "0",
+        "hook": "0",
+        "hookClaims": "83300400",
+        "manager": "83300400",
+        "seats": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "supply": "229000000",
+        "vault": "145699600"
+      },
+      "PART": {
+        "controller": "0",
+        "hook": "0",
+        "hookClaims": "1500",
+        "manager": "1500",
+        "seats": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "supply": "6000",
+        "vault": "4500"
+      },
+      "RAW": {
+        "controller": "0",
+        "hook": "0",
+        "hookClaims": "16000",
+        "manager": "16000",
+        "seats": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "supply": "16000",
+        "vault": "0"
+      }
+    },
+    "marketGcBacking": "83300400",
+    "reserves": {
+      "PART": {
+        "reserveMgc": "43200000",
+        "reserveQty": "1500"
+      },
+      "RAW": {
+        "reserveMgc": "40100400",
+        "reserveQty": "16000"
+      }
+    }
+  },
+  "receipt": {
+    "blockHash": "0x90db3b598d2cced8be448cb0dedde51812f0351734aad8a3b1d81205b45cddbb",
+    "blockNumber": "0x1d",
+    "blockTimestamp": 1796466449,
+    "contractAddress": null,
+    "cumulativeGasUsed": "0x1649b",
+    "effectiveGasPrice": "0x3d54c0b6",
+    "from": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+    "gasUsed": "0x1649b",
+    "logs": [],
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "revertReason": "custom error 0xc988345d, data: \"0xc988345d\"",
+    "status": "0x0",
+    "to": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "transactionHash": "0x8ade30bae1cf1c9a55ab2ae53d86e1286b5e2a407a385a235cbc379285d43f76",
+    "transactionIndex": "0x0",
+    "type": "0x0"
+  },
+  "receiptStatus": "0x0",
+  "txHash": "0x8ade30bae1cf1c9a55ab2ae53d86e1286b5e2a407a385a235cbc379285d43f76"
+}

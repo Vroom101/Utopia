@@ -1,0 +1,68 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.26;
+
+import {AttemptFixture} from "./AttemptFixture.sol";
+import {ExecutionBindingV1} from "../src/lib/ExecutionBindingV1.sol";
+import {SettlementCustodian} from "../src/SettlementCustodian.sol";
+
+/// @notice Execution binding V2 RED characterization against the PRE-CHANGE code (V1 binding, F-1 meaning). Every test
+/// PASSES on that code; each pass shows the gap V2 closes. Where V2 is only a new interface this says so.
+contract U2V2RedCharacterizationTest is AttemptFixture {
+    string private constant ORIGINAL = "test/vectors/historical/binding_vectors.v1_original_pre_f1.json";
+    string private constant INTERMEDIATE = "test/vectors/binding_vectors.json";
+
+    /// One V1 type string, two incompatible `genesisHash` meanings: the original (pre-F-1) vectors and the regenerated
+    /// (post-F-1) vectors declare the same typehash, the same binding fields except `genesisHash`, and different
+    /// digests. A V1 consumer cannot tell from the version which meaning a digest uses.
+    function testRED_oneV1TypehashTwoGenesisMeanings() public view {
+        string memory o = vm.readFile(ORIGINAL);
+        string memory n = vm.readFile(INTERMEDIATE);
+        assertEq(vm.parseJsonString(o, ".typehash.string"), vm.parseJsonString(n, ".typehash.string"));
+        assertEq(vm.parseJsonBytes32(o, ".typehash.hash"), vm.parseJsonBytes32(n, ".typehash.hash"));
+        assertEq(vm.parseJsonBytes32(o, ".binding[0].routesHash"), vm.parseJsonBytes32(n, ".binding[0].routesHash"));
+        assertEq(vm.parseJsonBytes32(o, ".binding[0].seatsHash"), vm.parseJsonBytes32(n, ".binding[0].seatsHash"));
+        assertTrue(
+            vm.parseJsonBytes32(o, ".binding[0].genesisHash") != vm.parseJsonBytes32(n, ".binding[0].genesisHash")
+        );
+        assertTrue(vm.parseJsonBytes32(o, ".binding[0].expected") != vm.parseJsonBytes32(n, ".binding[0].expected"));
+    }
+
+    /// The digest stored for an admitted deployment is reproducible only under the post-F-1 meaning. Under the original
+    /// V1 meaning (GC genesis = two holders, the SUM of both pool seeds) the same deployment gives another digest with
+    /// the same typehash.
+    function testRED_admittedDigestDependsOnAnUnversionedMeaning() public {
+        _deployInfra();
+        Attempt memory a = _deployAdmitted();
+        bytes32 stored = authority.attempt(a.binding.attemptId).bindingDigest;
+        ExecutionBindingV1.Binding memory original = abi.decode(abi.encode(a.binding), (ExecutionBindingV1.Binding)); // a copy, not an alias
+        address vault = address(a.custodian);
+        original.genesisHash = ExecutionBindingV1.combine(
+            ExecutionBindingV1.tokenGenesisHash(address(this), vault, 83_200_000, GC_SUPPLY),
+            ExecutionBindingV1.tokenGenesisHash(address(this), vault, 4_000, 16_000),
+            ExecutionBindingV1.tokenGenesisHash(address(this), vault, 1_500, 6_000)
+        );
+        assertEq(stored, ExecutionBindingV1.digest(a.binding));
+        assertTrue(ExecutionBindingV1.digest(original) != stored, "same V1 typehash, different digest");
+    }
+
+    /// The V1 binding has no first-Turn field: deployments intended for different first Turns have the same digest,
+    /// and a shock for any scheduled Turn is accepted. (Interface gap: V2 adds `firstTurn`; no on-chain behavior of
+    /// the pre-change code depends on it.)
+    function testRED_firstTurnIsNotAnchored() public {
+        _deployInfra();
+        Attempt memory a = _deployAdmitted();
+        _shock(a, 1, true, 5); // accepted whatever Turn the attempt's journal starts at
+        assertEq(a.custodian.lastOrdinal(), 0);
+    }
+
+    /// The execution entry points carry no deployment identity at all (pure interface gap: there is no parameter to
+    /// compare with the admitted digest, so a caller holding a stale or V1 digest is never told).
+    function testRED_executionCarriesNoBindingIdentity() public {
+        _deployInfra();
+        Attempt memory a = _deployAdmitted();
+        SettlementCustodian.CustodianOp memory op = _op(a, true, true, 100_400, 0, 0, 1, 1);
+        vm.prank(SWAP_OP);
+        authority.executeSwap(a.binding.attemptId, op); // accepted with no identity argument
+        assertTrue(a.hook.consumed(op.swap.logicalKey));
+    }
+}

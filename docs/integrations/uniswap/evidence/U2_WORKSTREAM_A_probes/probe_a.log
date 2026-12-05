@@ -1,0 +1,156 @@
+﻿cargo :    Compiling market-settlement v0.1.0 (C:\Users\avane\AppData\Local\Temp\claude\s\575402367444\scratchpad\revie
+w-a\work\contracts\uniswap-v4\market-settlement)
+At line:1 char:548
++ ... ettlement"; cargo test --offline --locked --test probe_a -- --nocaptu ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (   Compiling ma...ket-settlement):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.90s
+     Running tests\probe_a.rs (C:\Users\avane\AppData\Local\Temp\claude\s\575402367444\scratchpad\review-a\target\debug
+\build\market-settlement/17adfd023ee18e58\out\probe_a-17adfd023ee18e58.exe)
+
+running 10 tests
+test pa1_journal_finished_over_unpublished_zero_op_commit ... PA1 [no checkpointSha256] commit_append=Ok(()) finished_append=Ok(()) unpublished_turn=Some(2)
+PA1 [no checkpointSha256] verify=Err(Corrupt("Turn 2 is committed but its checkpoint publication is missing or differs from TURN_COMMITTED"))
+PA1 [no checkpointSha256] reload=Ok("records=5 closed=true fenced=false last=Some(AttemptClosed)")
+PA1 [checkpointSha256 of a file that does not exist] commit_append=Ok(()) finished_append=Ok(()) unpublished_turn=Some(2)
+PA1 [checkpointSha256 of a file that does not exist] verify=Err(Corrupt("Turn 2 is committed but its checkpoint publication is missing or differs from TURN_COMMITTED"))
+PA1 [checkpointSha256 of a file that does not exist] reload=Ok("records=5 closed=true fenced=false last=Some(AttemptClosed)")
+ok
+test pa1b_orchestrator_completed_then_zero_op_checkpoint_lost ... PA1b turn=2 ops=0
+PA1b finish=Ok(2) status=Completed
+PA1b verify before deletion=Ok(5)
+PA1b verify after deletion=Err(Corrupt("Turn 2 is committed but its checkpoint publication is missing or differs from TURN_COMMITTED"))
+PA1b resume=Ok status=Completed unpublished_turn=Some(2)
+ok
+test pa2a_external_marker_then_economic_appends ... PA2a is_fenced=true
+PA2a plan=Ok(())
+PA2a prepared=Ok(())
+PA2a reserved=Ok(())
+PA2a submitted=Ok(())
+PA2a confirmed=Ok(())
+PA2a turn_committed=Ok(())
+PA2a applied=Ok(())
+PA2a finished=Err(Quarantined) rec_files_before=9 after=9
+PA2a verify(before reload)=Err(Corrupt("attempt.fenced exists but the journal does not record the fence"))
+PA2a reload=Ok("records=10 closed=true fenced=true last=Some(AttemptClosed)")
+PA2a verify(after reload)=Ok(10)
+ok
+test pa2b_failed_fencing_record_then_same_handle_applies ... PA2b quarantine_append=Err(Io("Cannot create a file when that file already exists. (os error 183)")) marker_exists=true is_fenced=true is_quarantined=false
+PA2b confirmed=Ok(())
+PA2b turn_committed=Ok(())
+PA2b applied=Ok(())
+PA2b seal next turn=Ok(())
+PA2b finished=Err(MissingTurnRecord { kind: "TURN_COMMITTED", turn: 3 })
+PA2b reload=Ok("records=11 closed=true fenced=true last=Some(AttemptClosed)")
+PA2b verify(after reload)=Ok(11)
+PA2b op history after reload=Some(["PREPARED", "RESERVED", "SUBMITTED", "CONFIRMED_SUCCESS", "APPLIED"])
+ok
+test pa3_refused_finished_leaves_no_trace_and_no_duplicate_application ... PA3 finished(confirmed-only)=Err(UnsettledTurn { turn: 2, op: "0x0303030303030303030303030303030303030303030303030303030303030303" }) files_unchanged=true marker=false
+PA3 duplicate TURN_COMMITTED=Err(DuplicateTurnRecord { kind: "TURN_COMMITTED", turn: 2 })
+PA3 APPLIED wrong app=Err(IllegalTransition { op: "0x0303030303030303030303030303030303030303030303030303030303030303", from: Some(ConfirmedSuccess), to: Applied, reason: "APPLIED needs the Turn's TURN_COMMITTED with the same applicationId and checkpoint digest" })
+PA3 APPLIED=Ok(())
+PA3 APPLIED again=Err(IllegalTransition { op: "0x0303030303030303030303030303030303030303030303030303030303030303", from: Some(Applied), to: Applied, reason: "APPLIED, RELEASED and QUARANTINED are terminal" })
+PA3 FINISHED now=Ok(())
+PA3 any record after FINISHED=Err(AttemptClosed)
+PA3 verify=Ok(10) reload=Ok("records=10 closed=true fenced=false last=Some(AttemptClosed)")
+PA3 marker beside FINISHED: verify=Err(Corrupt("attempt.fenced exists but the journal does not record the fence")) reload=Ok("records=10 closed=true fenced=true last=Some(AttemptClosed)")
+ok
+test pa3b_forged_finished_variants ... PA3b [sealed+planned no commit] append=Err(Corrupt("FINISHED requires a committed Turn")) forged: verify=Err(Corrupt("FINISHED requires a committed Turn")) reload=Err(Corrupt("FINISHED requires a committed Turn"))
+PA3b [commit then sealed-only 3] append=Err(MissingTurnRecord { kind: "TURN_COMMITTED", turn: 3 }) forged: verify=Err(MissingTurnRecord { kind: "TURN_COMMITTED", turn: 3 }) reload=Err(MissingTurnRecord { kind: "TURN_COMMITTED", turn: 3 })
+PA3b [commit then sealed+planned 3 with PREPARED op] append=Err(MissingTurnRecord { kind: "TURN_COMMITTED", turn: 3 }) forged: verify=Err(MissingTurnRecord { kind: "TURN_COMMITTED", turn: 3 }) reload=Err(MissingTurnRecord { kind: "TURN_COMMITTED", turn: 3 })
+PA3b [commit + RELEASED op] commit with released op=Err(UnsettledTurn { turn: 2, op: "0x0303030303030303030303030303030303030303030303030303030303030303" })
+PA3b [commit + RELEASED op] append=Err(Corrupt("FINISHED requires a committed Turn")) forged: verify=Err(Corrupt("FINISHED requires a committed Turn")) reload=Err(Corrupt("FINISHED requires a committed Turn"))
+PA3b [commit, op CONFIRMED_FAILURE B] commit=Err(UnsettledTurn { turn: 2, op: "0x0303030303030303030303030303030303030303030303030303030303030303" })
+PA3b [commit, op CONFIRMED_FAILURE B] append=Err(Corrupt("FINISHED requires a committed Turn")) forged: verify=Err(Corrupt("FINISHED requires a committed Turn")) reload=Err(Corrupt("FINISHED requires a committed Turn"))
+ok
+test pb_turn_order_variants ... PB [seal N+2 after commit] append=Err(TurnOutOfOrder { turn: 4, last: 2 }) no_trace=true forged: verify=Err(TurnOutOfOrder { turn: 4, last: 2 }) reload=Err(TurnOutOfOrder { turn: 4, last: 2 })
+PB [seal 3 while 2 open] append=Err(FirstTurnMismatch { turn: 3, first: 2 }) no_trace=true forged: verify=Err(FirstTurnMismatch { turn: 3, first: 2 }) reload=Err(FirstTurnMismatch { turn: 3, first: 2 })
+PB [seal 3 while 2 sealed only] append=Err(FirstTurnMismatch { turn: 3, first: 2 }) no_trace=true forged: verify=Err(FirstTurnMismatch { turn: 3, first: 2 }) reload=Err(FirstTurnMismatch { turn: 3, first: 2 })
+PB [re-seal committed 2] append=Err(DuplicateTurnRecord { kind: "FRAMES_SEALED", turn: 2 }) no_trace=true forged: verify=Err(DuplicateTurnRecord { kind: "FRAMES_SEALED", turn: 2 }) reload=Err(DuplicateTurnRecord { kind: "FRAMES_SEALED", turn: 2 })
+PB [seal turn null] append=Err(MissingField { kind: "FRAMES_SEALED", field: "turn" }) no_trace=true forged: verify=Err(MissingField { kind: "FRAMES_SEALED", field: "turn" }) reload=Err(MissingField { kind: "FRAMES_SEALED", field: "turn" })
+PB [seal before firstTurn] append=Err(FirstTurnMismatch { turn: 1, first: 2 }) no_trace=true forged: verify=Err(FirstTurnMismatch { turn: 1, first: 2 }) reload=Err(FirstTurnMismatch { turn: 1, first: 2 })
+PB [plan 3 unsealed] append=Err(MissingTurnRecord { kind: "FRAMES_SEALED", turn: 3 }) no_trace=true forged: verify=Err(MissingTurnRecord { kind: "FRAMES_SEALED", turn: 3 }) reload=Err(MissingTurnRecord { kind: "FRAMES_SEALED", turn: 3 })
+PB [plan committed 2 again] append=Err(DuplicateTurnRecord { kind: "PLAN_COMPUTED", turn: 2 }) no_trace=true forged: verify=Err(DuplicateTurnRecord { kind: "PLAN_COMPUTED", turn: 2 }) reload=Err(DuplicateTurnRecord { kind: "PLAN_COMPUTED", turn: 2 })
+PB [plan 2 before seal] append=Err(MissingTurnRecord { kind: "FRAMES_SEALED", turn: 2 }) no_trace=true forged: verify=Err(MissingTurnRecord { kind: "FRAMES_SEALED", turn: 2 }) reload=Err(MissingTurnRecord { kind: "FRAMES_SEALED", turn: 2 })
+PB [commit 2 without plan] append=Err(MissingTurnRecord { kind: "PLAN_COMPUTED", turn: 2 }) no_trace=true forged: verify=Err(MissingTurnRecord { kind: "PLAN_COMPUTED", turn: 2 }) reload=Err(MissingTurnRecord { kind: "PLAN_COMPUTED", turn: 2 })
+PB [commit 3 unsealed] append=Err(MissingTurnRecord { kind: "FRAMES_SEALED", turn: 3 }) no_trace=true forged: verify=Err(MissingTurnRecord { kind: "FRAMES_SEALED", turn: 3 }) reload=Err(MissingTurnRecord { kind: "FRAMES_SEALED", turn: 3 })
+PB [PREPARED sealed unplanned] append=Err(MissingTurnRecord { kind: "PLAN_COMPUTED", turn: 2 }) no_trace=true forged: verify=Err(MissingTurnRecord { kind: "PLAN_COMPUTED", turn: 2 }) reload=Err(MissingTurnRecord { kind: "PLAN_COMPUTED", turn: 2 })
+PB [PREPARED next unsealed] append=Err(MissingTurnRecord { kind: "FRAMES_SEALED", turn: 3 }) no_trace=true forged: verify=Err(MissingTurnRecord { kind: "FRAMES_SEALED", turn: 3 }) reload=Err(MissingTurnRecord { kind: "FRAMES_SEALED", turn: 3 })
+PB [PREPARED committed turn] append=Err(IllegalTransition { op: "0x0303030303030303030303030303030303030303030303030303030303030303", from: None, to: Prepared, reason: "the operation's Turn is already committed" }) no_trace=true forged: verify=Err(IllegalTransition { op: "0x0303030303030303030303030303030303030303030303030303030303030303", from: None, to: Prepared, reason: "the operation's Turn is already committed" }) reload=Err(IllegalTransition { op: "0x0303030303030303030303030303030303030303030303030303030303030303", from: None, to: Prepared, reason: "the operation's Turn is already committed" })
+PB [legacy] seal 7=Ok(()) seal 8=Err(MissingTurnRecord { kind: "TURN_COMMITTED", turn: 7 })
+ok
+test pc_create_with_surviving_artifacts ... PC [evidence/turn-000002-input.json] Journal::create=Err(AlreadyExists) rec0_exists_after=false
+PC [quarantine/0000000003.rec] Journal::create=Err(AlreadyExists) rec0_exists_after=false
+PC [attempt.fenced] Journal::create=Err(AlreadyExists) rec0_exists_after=false
+PC [attempt.fenced/ (dir)] Journal::create=Err(AlreadyExists) rec0_exists_after=false
+PC [turn/000002-app.checkpoint] Journal::create=Err(AlreadyExists) rec0_exists_after=false
+PC [turn/000002-app.checkpoint/ (dir)] Journal::create=Ok(1) rec0_exists_after=true
+PC [turn/notes.txt] Journal::create=Ok(1) rec0_exists_after=true
+PC [turn/txn-1-2] Journal::create=Ok(1) rec0_exists_after=true
+PC [evidence/sub/file (nested)] Journal::create=Ok(1) rec0_exists_after=true
+PC [turn/sub/000002-app.checkpoint (nested)] Journal::create=Ok(1) rec0_exists_after=true
+PC [empty turn/ evidence/ quarantine/] Journal::create=Ok(1) rec0_exists_after=true
+PC [root/other.json] Journal::create=Ok(1) rec0_exists_after=true
+PC [0000000005.rec only (gap)] Journal::create=Err(AlreadyExists) rec0_exists_after=false
+ok
+test pd_first_turn_text_variants ... PD ["2"] verify=Ok(1) reload=Ok("records=1 closed=false fenced=false last=Some(AttemptOpen)")
+PD ["+2"] verify=Err(Corrupt("ATTEMPT_OPEN firstTurn must be a canonical decimal u32 string")) reload=Err(Corrupt("the journal declares another firstTurn than the configuration"))
+PD ["02"] verify=Err(Corrupt("ATTEMPT_OPEN firstTurn must be a canonical decimal u32 string")) reload=Err(Corrupt("the journal declares another firstTurn than the configuration"))
+PD ["-0"] verify=Err(Corrupt("ATTEMPT_OPEN firstTurn must be a canonical decimal u32 string")) reload=Err(Corrupt("the journal declares another firstTurn than the configuration"))
+PD [" 2"] verify=Err(Corrupt("ATTEMPT_OPEN firstTurn must be a canonical decimal u32 string")) reload=Err(Corrupt("the journal declares another firstTurn than the configuration"))
+PD ["2 "] verify=Err(Corrupt("ATTEMPT_OPEN firstTurn must be a canonical decimal u32 string")) reload=Err(Corrupt("the journal declares another firstTurn than the configuration"))
+PD ["2.0"] verify=Err(Corrupt("ATTEMPT_OPEN firstTurn must be a canonical decimal u32 string")) reload=Err(Corrupt("the journal declares another firstTurn than the configuration"))
+PD ["4294967296"] verify=Err(Corrupt("ATTEMPT_OPEN firstTurn must be a canonical decimal u32 string")) reload=Err(Corrupt("the journal declares another firstTurn than the configuration"))
+PD ["２"] verify=Err(Corrupt("ATTEMPT_OPEN firstTurn must be a canonical decimal u32 string")) reload=Err(Corrupt("the journal declares another firstTurn than the configuration"))
+PD ["٢"] verify=Err(Corrupt("ATTEMPT_OPEN firstTurn must be a canonical decimal u32 string")) reload=Err(Corrupt("the journal declares another firstTurn than the configuration"))
+PD [""] verify=Err(Corrupt("ATTEMPT_OPEN firstTurn must be a canonical decimal u32 string")) reload=Err(Corrupt("the journal declares another firstTurn than the configuration"))
+PD ["0x2"] verify=Err(Corrupt("ATTEMPT_OPEN firstTurn must be a canonical decimal u32 string")) reload=Err(Corrupt("the journal declares another firstTurn than the configuration"))
+PD [2] verify=Err(Corrupt("ATTEMPT_OPEN firstTurn must be a canonical decimal u32 string")) reload=Err(Corrupt("the journal declares another firstTurn than the configuration"))
+PD [null] verify=Err(Corrupt("ATTEMPT_OPEN firstTurn must be a canonical decimal u32 string")) reload=Err(Corrupt("the journal declares another firstTurn than the configuration"))
+PD ["2\u0000"] verify=Err(Corrupt("ATTEMPT_OPEN firstTurn must be a canonical decimal u32 string")) reload=Err(Corrupt("the journal declares another firstTurn than the configuration"))
+PD ["0" control] verify=Ok(1) reload=Ok("records=1 closed=false fenced=false last=Some(AttemptOpen)")
+ok
+test pe_record_byte_variants ... PE [tail=true] [control] verify=Ok(2) reload=Ok("records=2 closed=false fenced=false last=Some(FramesSealed)") tail_moved_to_quarantine=false
+PE [tail=true] [reordered keys] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-56\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-56\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) tail_moved_to_quarantine=false
+PE [tail=true] [pretty] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-57\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-57\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) tail_moved_to_quarantine=false
+PE [tail=true] [trailing LF] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-58\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-58\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) tail_moved_to_quarantine=false
+PE [tail=true] [trailing CRLF] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-59\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-59\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) tail_moved_to_quarantine=false
+PE [tail=true] [BOM] verify=Err(Corrupt("record 1 is unparsable or its hash fails")) reload=Ok("records=1 closed=false fenced=false last=Some(AttemptOpen)") tail_moved_to_quarantine=true
+PE [tail=true] [dup turn same] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-61\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-61\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) tail_moved_to_quarantine=false
+PE [tail=true] [dup turn 3 then 2] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-62\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-62\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) tail_moved_to_quarantine=false
+PE [tail=true] [turn string] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-63\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-63\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) tail_moved_to_quarantine=false
+PE [tail=true] [turn -1] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-64\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-64\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) tail_moved_to_quarantine=false
+PE [tail=true] [turn 2.0] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-65\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-65\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) tail_moved_to_quarantine=false
+PE [tail=true] [turn 2e0 raw] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-66\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-66\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) tail_moved_to_quarantine=false
+PE [tail=true] [turn 2^32+2 rehashed] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-67\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-67\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) tail_moved_to_quarantine=false
+PE [tail=true] [extra field rehashed] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-68\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-68\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) tail_moved_to_quarantine=false
+PE [tail=true] [escaped kind] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-69\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-69\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) tail_moved_to_quarantine=false
+PE [tail=true] [seq string] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-70\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-70\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) tail_moved_to_quarantine=false
+PE [tail=true] [uppercase recordHash] verify=Err(Corrupt("record 1 is unparsable or its hash fails")) reload=Ok("records=1 closed=false fenced=false last=Some(AttemptOpen)") tail_moved_to_quarantine=true
+PE [tail=true] [opId on FRAMES_SEALED] verify=Ok(2) reload=Ok("records=2 closed=false fenced=false last=Some(FramesSealed)") tail_moved_to_quarantine=false
+PE [tail=true] [to on FRAMES_SEALED] verify=Ok(2) reload=Ok("records=2 closed=false fenced=false last=Some(FramesSealed)") tail_moved_to_quarantine=false
+PE [tail=false] [control] verify=Ok(3) reload=Ok("records=3 closed=false fenced=false last=Some(PlanComputed)") tail_moved_to_quarantine=false
+PE [tail=false] [reordered keys] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-75\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-75\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) tail_moved_to_quarantine=false
+PE [tail=false] [pretty] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-76\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-76\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) tail_moved_to_quarantine=false
+PE [tail=false] [trailing LF] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-77\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-77\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) tail_moved_to_quarantine=false
+PE [tail=false] [trailing CRLF] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-78\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-78\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) tail_moved_to_quarantine=false
+PE [tail=false] [BOM] verify=Err(Corrupt("record 1 is unparsable or its hash fails")) reload=Err(Corrupt("record 1 is unparsable or its hash fails")) tail_moved_to_quarantine=false
+PE [tail=false] [dup turn same] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-80\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-80\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) tail_moved_to_quarantine=false
+PE [tail=false] [dup turn 3 then 2] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-81\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-81\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) tail_moved_to_quarantine=false
+PE [tail=false] [turn string] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-82\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-82\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) tail_moved_to_quarantine=false
+PE [tail=false] [turn -1] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-83\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-83\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) tail_moved_to_quarantine=false
+PE [tail=false] [turn 2.0] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-84\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-84\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) tail_moved_to_quarantine=false
+PE [tail=false] [turn 2e0 raw] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-85\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-85\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) tail_moved_to_quarantine=false
+PE [tail=false] [turn 2^32+2 rehashed] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-86\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-86\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) tail_moved_to_quarantine=false
+PE [tail=false] [extra field rehashed] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-87\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-87\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) tail_moved_to_quarantine=false
+PE [tail=false] [escaped kind] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-88\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-88\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec is not a canonical record")) tail_moved_to_quarantine=false
+PE [tail=false] [seq string] verify=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-89\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) reload=Err(Corrupt("C:\\Users\\avane\\AppData\\Local\\Temp\\ms-test-53500-pe-89\\7272727272727272727272727272727272727272727272727272727272727272\\0000000001.rec has an invalid record envelope")) tail_moved_to_quarantine=false
+PE [tail=false] [uppercase recordHash] verify=Err(Corrupt("record 1 is unparsable or its hash fails")) reload=Err(Corrupt("record 1 is unparsable or its hash fails")) tail_moved_to_quarantine=false
+PE [tail=false] [opId on FRAMES_SEALED] verify=Err(Corrupt("hash chain broken at seq 2")) reload=Err(Corrupt("hash chain broken at seq 2")) tail_moved_to_quarantine=false
+PE [tail=false] [to on FRAMES_SEALED] verify=Err(Corrupt("hash chain broken at seq 2")) reload=Err(Corrupt("hash chain broken at seq 2")) tail_moved_to_quarantine=false
+ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.32s
+

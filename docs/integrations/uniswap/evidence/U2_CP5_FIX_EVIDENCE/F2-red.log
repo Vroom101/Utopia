@@ -1,0 +1,21 @@
+   Compiling market-settlement v0.1.0 (C:\Users\avane\Desktop\Utopia\contracts\uniswap-v4\market-settlement)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.66s
+     Running tests\anvil_live.rs (target\debug\build\market-settlement/847827b0726f45e0\out\anvil_live-847827b0726f45e0.exe)
+
+running 1 test
+
+thread 'live_later_first_turn_requires_verified_engine_start_for_every_constructor_and_policy' (21920) panicked at tests\anvil_live.rs:454:5:
+chain orchestrators accepted without verified EngineStart: [("new_for_tests", RequireChain), ("create", AllowTestDouble), ("resume", AllowTestDouble), ("new_for_tests", AllowTestDouble)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test live_later_first_turn_requires_verified_engine_start_for_every_constructor_and_policy ... FAILED
+
+failures:
+
+failures:
+    live_later_first_turn_requires_verified_engine_start_for_every_constructor_and_policy
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 15 filtered out; finished in 22.13s
+
+error: test failed, to rerun pass `--test anvil_live`
+COMMAND: cargo test --offline --locked --test anvil_live live_later_first_turn_requires_verified_engine_start_for_every_constructor_and_policy -- --nocapture
+EXIT: 101

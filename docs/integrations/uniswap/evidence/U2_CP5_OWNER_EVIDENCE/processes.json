@@ -1,0 +1,381 @@
+{
+  "repositoryAnvilChildren": [
+    {
+      "chainId": 31337,
+      "pid": 25384,
+      "port": 8545,
+      "testBinaryPid": 35064,
+      "case": "recovery-adopt-hash",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-35064/recovery-adopt-hash/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 32344,
+      "port": 8545,
+      "testBinaryPid": 41660,
+      "case": "mutation-rpc-guards",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-41660/mutation-rpc-guards/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 36876,
+      "port": 8545,
+      "testBinaryPid": 4300,
+      "case": "admission-guards",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-4300/admission-guards/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 52612,
+      "port": 8545,
+      "testBinaryPid": 4300,
+      "case": "authorization",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-4300/authorization/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 51412,
+      "port": 8545,
+      "testBinaryPid": 4300,
+      "case": "cash-and-fees",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-4300/cash-and-fees/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 54348,
+      "port": 8545,
+      "testBinaryPid": 4300,
+      "case": "cp5-engine-start",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-4300/cp5-engine-start/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 45572,
+      "port": 8545,
+      "testBinaryPid": 4300,
+      "case": "engine",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-4300/engine/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 50632,
+      "port": 8545,
+      "testBinaryPid": 4300,
+      "case": "expiry",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-4300/expiry/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 31788,
+      "port": 8545,
+      "testBinaryPid": 4300,
+      "case": "later-first-turn",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-4300/later-first-turn/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 28684,
+      "port": 8545,
+      "testBinaryPid": 4300,
+      "case": "mutation-rpc-guards",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-4300/mutation-rpc-guards/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 48388,
+      "port": 8545,
+      "testBinaryPid": 4300,
+      "case": "pending-outcome",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-4300/pending-outcome/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 19208,
+      "port": 8545,
+      "testBinaryPid": 4300,
+      "case": "recovery-adopt-hash",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-4300/recovery-adopt-hash/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 24764,
+      "port": 8545,
+      "testBinaryPid": 4300,
+      "case": "recovery-boundaries",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-4300/recovery-boundaries/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 38360,
+      "port": 8545,
+      "testBinaryPid": 4300,
+      "case": "recovery-mined-single",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-4300/recovery-mined-single/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 2392,
+      "port": 8545,
+      "testBinaryPid": 4300,
+      "case": "recovery-pending",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-4300/recovery-pending/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 21344,
+      "port": 8545,
+      "testBinaryPid": 4300,
+      "case": "recovery-replay",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-4300/recovery-replay/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 32344,
+      "port": 8545,
+      "testBinaryPid": 4300,
+      "case": "reserve-drift",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-4300/reserve-drift/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 49444,
+      "port": 8545,
+      "testBinaryPid": 4300,
+      "case": "shock-order",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-4300/shock-order/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 19888,
+      "port": 8545,
+      "testBinaryPid": 4300,
+      "case": "stateful-five-turns",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-4300/stateful-five-turns/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 36032,
+      "port": 8545,
+      "testBinaryPid": 43800,
+      "case": "admission-guards",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-43800/admission-guards/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 12372,
+      "port": 8545,
+      "testBinaryPid": 43800,
+      "case": "authorization",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-43800/authorization/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 33648,
+      "port": 8545,
+      "testBinaryPid": 43800,
+      "case": "cash-and-fees",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-43800/cash-and-fees/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 19416,
+      "port": 8545,
+      "testBinaryPid": 43800,
+      "case": "cp5-engine-start",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-43800/cp5-engine-start/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 17976,
+      "port": 8545,
+      "testBinaryPid": 43800,
+      "case": "engine",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-43800/engine/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 21408,
+      "port": 8545,
+      "testBinaryPid": 43800,
+      "case": "expiry",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-43800/expiry/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 5052,
+      "port": 8545,
+      "testBinaryPid": 43800,
+      "case": "later-first-turn",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-43800/later-first-turn/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 33144,
+      "port": 8545,
+      "testBinaryPid": 43800,
+      "case": "mutation-rpc-guards",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-43800/mutation-rpc-guards/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 28972,
+      "port": 8545,
+      "testBinaryPid": 43800,
+      "case": "pending-outcome",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-43800/pending-outcome/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 6412,
+      "port": 8545,
+      "testBinaryPid": 43800,
+      "case": "recovery-adopt-hash",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-43800/recovery-adopt-hash/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 12212,
+      "port": 8545,
+      "testBinaryPid": 43800,
+      "case": "recovery-boundaries",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-43800/recovery-boundaries/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 36100,
+      "port": 8545,
+      "testBinaryPid": 43800,
+      "case": "recovery-mined-single",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-43800/recovery-mined-single/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 48992,
+      "port": 8545,
+      "testBinaryPid": 43800,
+      "case": "recovery-pending",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-43800/recovery-pending/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 54964,
+      "port": 8545,
+      "testBinaryPid": 43800,
+      "case": "recovery-replay",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-43800/recovery-replay/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 1720,
+      "port": 8545,
+      "testBinaryPid": 43800,
+      "case": "reserve-drift",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-43800/reserve-drift/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 51448,
+      "port": 8545,
+      "testBinaryPid": 43800,
+      "case": "shock-order",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-43800/shock-order/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 17908,
+      "port": 8545,
+      "testBinaryPid": 43800,
+      "case": "stateful-five-turns",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-43800/stateful-five-turns/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 6412,
+      "port": 8545,
+      "testBinaryPid": 47012,
+      "case": "reserve-drift",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-47012/reserve-drift/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 34832,
+      "port": 8545,
+      "testBinaryPid": 5152,
+      "case": "shock-order",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-5152/shock-order/anvil-process.json"
+    }
+  ],
+  "scratchAnvilChildren": [
+    {
+      "chainId": 31337,
+      "pid": 32564,
+      "port": 8545,
+      "testBinaryPid": 13708,
+      "case": "mutation-rpc-guards",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-13708/mutation-rpc-guards/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 38112,
+      "port": 8545,
+      "testBinaryPid": 23592,
+      "case": "mutation-rpc-guards",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-23592/mutation-rpc-guards/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 11084,
+      "port": 8545,
+      "testBinaryPid": 34552,
+      "case": "mutation-rpc-guards",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-34552/mutation-rpc-guards/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 40368,
+      "port": 8545,
+      "testBinaryPid": 40064,
+      "case": "mutation-rpc-guards",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-40064/mutation-rpc-guards/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 42556,
+      "port": 8545,
+      "testBinaryPid": 42032,
+      "case": "mutation-rpc-guards",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-42032/mutation-rpc-guards/anvil-process.json"
+    },
+    {
+      "chainId": 31337,
+      "pid": 30248,
+      "port": 8545,
+      "testBinaryPid": 9836,
+      "case": "mutation-rpc-guards",
+      "evidence": "docs/integrations/uniswap/evidence/U2_C4B_evidence/run-9836/mutation-rpc-guards/anvil-process.json"
+    }
+  ],
+  "mutationPythonRunnerPids": [
+    55188,
+    41100,
+    52288
+  ],
+  "targetedCargoPids": [
+    33784,
+    15436,
+    53612,
+    37804,
+    32636,
+    49968,
+    20128,
+    21120,
+    6584,
+    31164,
+    52636,
+    51936,
+    54432,
+    23252,
+    27048
+  ],
+  "termination": "Only Anvil child handles owned by the harness were stopped and reaped. No process was terminated by executable name."
+}

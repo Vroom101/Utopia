@@ -1,0 +1,6 @@
+{
+  "error": "Quarantined { reason: ShockGateFailed, op: Some(OperationId([216, 79, 199, 119, 103, 100, 126, 218, 247, 154, 229, 136, 26, 204, 138, 241, 191, 229, 97, 206, 152, 204, 105, 227, 160, 73, 182, 175, 30, 239, 201, 155])), detail: \"Unscheduled { turn: 17 }\" }",
+  "head": 28,
+  "ordinal": 1,
+  "txHash": null
+}

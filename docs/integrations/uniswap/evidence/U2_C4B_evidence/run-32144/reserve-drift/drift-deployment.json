@@ -1,0 +1,60 @@
+{
+  "attemptId": "0xbd2dea799d6ce2c412fc954d2f953b9955fcad4fc5da589d43dcf36ce6ec1987",
+  "binding": {
+    "attempt": 0,
+    "attemptId": "0xbd2dea799d6ce2c412fc954d2f953b9955fcad4fc5da589d43dcf36ce6ec1987",
+    "authority": "0x8464135c8F25Da09e49BC8782676a84730C318bC",
+    "chainId": 31337,
+    "controller": "0xfe6E6579bc2e5eD8242e684Ad23232C965C3081c",
+    "firstTurn": 1,
+    "gc": "0xD907F4492B25802aAED4B307612394177Ca38B0A",
+    "gcSupply": "229000000",
+    "hook": "0xA6e6fdd3aF7e858EB3085a53A7499a9FD388AA88",
+    "logicalMatchId": "0x927b4cd3396309cf00b7e0c9f55703c19a50399b1418282ee1b1ea147fea9a1e",
+    "matchDomain": "0xd153fd649238e0da535716c54d9a1feb2351d90444ff3886f1e1fdc8dbc7f3c6",
+    "part": "0x1169022963Ddf13738E40816f239213944Ef8742",
+    "partGenesisMgc": "43200000",
+    "partGenesisQty": "1500",
+    "poolManager": "0x71C95911E9a5D330f4D621842EC243EE1343292e",
+    "raw": "0xAd8aF4bbB0f81b1Ff3CDE82678825692Ccb15cF1",
+    "rawGenesisMgc": "40000000",
+    "rawGenesisQty": "4000",
+    "router": "0xC38C73eFB25cd21787aCd1B4f7cF457B2E561B9D",
+    "routesHash": "0x9c42821c84138bd91e2a89c41aedbbcd8353e1557d1713663a20b5c46ccc2e9d",
+    "rulesetSha256": "0xbe40ebe16b9adff3fba42a3f1861b07dfd0754813a476b0c83f0197fa87e1efb",
+    "scenarioId": "0x0f612c9df0ea1b7df0f9aacb84bd7e17a799ea932dec170724c07de6e0573e52",
+    "seatsHash": "0x1f45288a9bee7b9782b763a0ee534b02dfef51d480e57419b02887ff509c05aa",
+    "shockOperator": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "shockScheduleRoot": "0x069d07675de166d9263015e59fa6d28b1bb09d02a3a38dcf33a833203af2fc30",
+    "swapOperator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "vault": "0x2db5208eA9AB82D2B8a8B738Ac0Bcd142C9a57aC"
+  },
+  "bindingDigest": "0x3fb6db650fe3d4582c42bda7c81c166796f3c82db664f9fd6b2a9e3909832880",
+  "controllerDeployer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "create2Factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+  "owner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "partPool": {
+    "currency0": "0x1169022963Ddf13738E40816f239213944Ef8742",
+    "currency1": "0xD907F4492B25802aAED4B307612394177Ca38B0A",
+    "fee": 0,
+    "hooks": "0xA6e6fdd3aF7e858EB3085a53A7499a9FD388AA88",
+    "poolId": "0x9a528d81db71cc41f49c0a257b3ecb2baa446b33df0601c9b7c9e88a19ebbc31",
+    "tickSpacing": 1
+  },
+  "rawPool": {
+    "currency0": "0xAd8aF4bbB0f81b1Ff3CDE82678825692Ccb15cF1",
+    "currency1": "0xD907F4492B25802aAED4B307612394177Ca38B0A",
+    "fee": 0,
+    "hooks": "0xA6e6fdd3aF7e858EB3085a53A7499a9FD388AA88",
+    "poolId": "0x99e0709497c0551ac4318b5f15a35c8738293febe71fe7c67fe1871e117d5adc",
+    "tickSpacing": 1
+  },
+  "seats": [
+    "0x0000000000000000000000000000000000005000",
+    "0x0000000000000000000000000000000000005001",
+    "0x0000000000000000000000000000000000005002",
+    "0x0000000000000000000000000000000000005003",
+    "0x0000000000000000000000000000000000005004",
+    "0x0000000000000000000000000000000000005005"
+  ]
+}

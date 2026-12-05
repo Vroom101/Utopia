@@ -1,0 +1,10 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.72s
+     Running tests\anvil_live.rs (target\debug\build\market-settlement/847827b0726f45e0\out\anvil_live-847827b0726f45e0.exe)
+
+running 1 test
+test live_pre_state_drift_fences_before_orchestrator_signs ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 9.66s
+
+COMMAND: cargo test --offline --locked --test anvil_live live_pre_state_drift_fences_before_orchestrator_signs -- --nocapture
+EXIT: 0

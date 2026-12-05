@@ -1,0 +1,39 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.46s
+     Running tests\anvil_live.rs (target\debug\build\market-settlement/847827b0726f45e0\out\anvil_live-847827b0726f45e0.exe)
+
+running 1 test
+
+thread 'c4b2::live_recovery_reopens_every_interruption_boundary_without_resettling' (32456) panicked at tests\anvil_live.rs:212:9:
+forge exit=exit code: 1
+No files changed, compilation skipped
+Script ran successfully.
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 31337
+
+Estimated max fee per gas: 2.000000001 gwei
+Estimated base fee per gas: 1 gwei
+Estimated max priority fee per gas: 0.000000001 gwei
+
+Estimated total gas used for script: 28343627
+
+Estimated amount required: 0.056687254028343627 ETH
+
+==========================
+
+Error: the previous broadcast `C:/Users/avane/Desktop/Utopia/contracts/uniswap-v4/broadcast\DeployU2Attempt.s.sol\31337\run-latest.json` has unfinished operations; finish it with `--resume`, or pass `--start-fresh` to archive it and broadcast anew
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test c4b2::live_recovery_reopens_every_interruption_boundary_without_resettling ... FAILED
+
+failures:
+
+failures:
+    c4b2::live_recovery_reopens_every_interruption_boundary_without_resettling
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 17 filtered out; finished in 3.66s
+
+error: test failed, to rerun pass `--test anvil_live`

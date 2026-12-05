@@ -1,0 +1,15 @@
+   Compiling market-settlement v0.1.0 (C:\Users\avane\Desktop\Utopia\contracts\uniswap-v4\market-settlement)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.49s
+     Running unittests src\lib.rs (target\debug\build\market-settlement/8a87feb4664aa5b4\out\market_settlement-8a87feb4664aa5b4.exe)
+
+running 5 tests
+test chain::tests::only_chain_provenance_becomes_a_confirmed_receipt ... ok
+test chain::tests::a_chain_receipt_read_from_another_chain_view_is_quarantined ... ok
+test chain::tests::rejects_a_receipt_relabelled_with_another_operations_chain_provenance ... ok
+test chain::tests::chain_provenance_with_the_deployment_identity_passes_the_contract_backed_gate ... ok
+test chain::tests::a_chain_receipt_from_another_chain_id_or_emitter_is_quarantined_and_never_published ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.32s
+
+COMMAND: cargo test --offline --locked --lib
+EXIT: 0

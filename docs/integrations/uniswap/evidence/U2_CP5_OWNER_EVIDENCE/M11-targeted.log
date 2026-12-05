@@ -1,0 +1,28 @@
+   Compiling market-settlement v0.1.0 (C:\Users\avane\AppData\Local\Temp\u2-cp5-mut-cjswb1b4\contracts\uniswap-v4\market-settlement)
+warning: unused variable: `book`
+   --> src\chain\anvil\mod.rs:228:27
+    |
+228 |         for (name, token, book, total) in [
+    |                           ^^^^ help: if this is intentional, prefix it with an underscore: `_book`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `market-settlement` (lib) generated 1 warning (run `cargo fix --lib -p market-settlement` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.44s
+     Running tests\anvil_live.rs (C:/Users/avane/AppData/Local/Temp/u2-cp5-mut-cjswb1b4/target\debug\build\market-settlement/ebf5f699ae943a33\out\anvil_live-ebf5f699ae943a33.exe)
+
+running 1 test
+
+thread 'rpc_faults::live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce' (38152) panicked at tests\anvil_live\rpc_faults.rs:159:9:
+Claims: Confirmed(Receipt { provenance: Chain(ChainProvenance { chain_id: 31337, chain_view_id: [230, 212, 215, 247, 116, 5, 11, 140, 25, 105, 21, 122, 243, 54, 227, 172, 219, 2, 129, 232, 57, 137, 149, 196, 15, 134, 224, 46, 73, 89, 241, 69], hook: [96, 235, 237, 132, 163, 17, 117, 87, 66, 225, 223, 166, 205, 99, 138, 113, 246, 20, 170, 136], tx_hash: [187, 20, 187, 89, 245, 166, 57, 217, 140, 6, 227, 14, 176, 253, 230, 24, 39, 174, 127, 162, 184, 193, 27, 106, 28, 81, 148, 186, 103, 209, 162, 206], block_hash: [238, 204, 22, 227, 111, 108, 236, 146, 214, 209, 109, 157, 160, 107, 87, 21, 67, 36, 111, 153, 245, 98, 126, 179, 237, 233, 33, 23, 25, 248, 113, 170], settlement: SettlementIdentity { attempt_id: [159, 72, 95, 66, 176, 116, 92, 249, 59, 230, 195, 82, 158, 252, 139, 28, 225, 4, 177, 119, 252, 202, 160, 101, 27, 127, 253, 209, 204, 109, 89, 24], binding_digest: [160, 200, 49, 84, 189, 255, 121, 254, 198, 209, 92, 115, 131, 231, 233, 232, 146, 168, 187, 13, 125, 37, 211, 172, 136, 130, 46, 213, 35, 230, 176, 10], operation_id: OperationId([66, 51, 204, 155, 29, 24, 26, 22, 135, 237, 192, 49, 156, 109, 220, 37, 56, 135, 243, 219, 81, 72, 34, 238, 183, 54, 71, 18, 36, 90, 96, 109]), payload_commitment: [250, 58, 76, 42, 200, 151, 226, 237, 48, 59, 212, 218, 253, 104, 116, 93, 56, 188, 230, 98, 154, 190, 110, 100, 54, 64, 116, 218, 164, 76, 29, 147], ordinal: 1 }, block_number: 28, log_index: 2 }), op_id: OperationId([66, 51, 204, 155, 29, 24, 26, 22, 135, 237, 192, 49, 156, 109, 220, 37, 56, 135, 243, 219, 81, 72, 34, 238, 183, 54, 71, 18, 36, 90, 96, 109]), payload_commitment: [250, 58, 76, 42, 200, 151, 226, 237, 48, 59, 212, 218, 253, 104, 116, 93, 56, 188, 230, 98, 154, 190, 110, 100, 54, 64, 116, 218, 164, 76, 29, 147], position: 120259084290, body: Swap { seat: 0, token_in: [155, 82, 242, 104, 203, 213, 166, 184, 228, 151, 28, 25, 232, 128, 135, 178, 24, 253, 129, 203], token_out: [188, 141, 20, 8, 67, 189, 215, 72, 219, 154, 175, 190, 248, 157, 49, 133, 99, 3, 167, 251], amount_in: 100400, amount_out: 9, previous: Reserves { qty: 4000, mgc: 40000000 }, new: Reserves { qty: 3991, mgc: 40100400 } }, metadata: ReceiptMetadata { ordinal: 1, tx_index: 0, gas_used: 252093 }, finality_ref: None })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test rpc_faults::live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce ... FAILED
+
+failures:
+
+failures:
+    rpc_faults::live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 17 filtered out; finished in 11.29s
+
+error: test failed, to rerun pass `--test anvil_live`

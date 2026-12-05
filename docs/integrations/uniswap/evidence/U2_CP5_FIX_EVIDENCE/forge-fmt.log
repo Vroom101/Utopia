@@ -1,0 +1,3 @@
+CWD: contracts/uniswap-v4
+COMMAND: C:/Users/avane/.foundry/bin/forge.exe fmt --check
+EXIT: 0

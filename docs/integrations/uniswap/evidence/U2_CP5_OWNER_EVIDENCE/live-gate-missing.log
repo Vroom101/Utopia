@@ -1,0 +1,200 @@
+cargo test --offline --locked --test anvil_live -- live_ --list --skip live_missing_foundry_requires_an_explicit_skip_opt_out
+   Compiling market-settlement v0.1.0 (C:\Users\avane\Desktop\Utopia\contracts\uniswap-v4\market-settlement)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.49s
+     Running tests\anvil_live.rs (target\debug\build\market-settlement/847827b0726f45e0\out\anvil_live-847827b0726f45e0.exe)
+c4b2::live_recovery_keeps_pending_entitlement_and_reconciles_original_transaction: test
+c4b2::live_recovery_mined_but_unrecorded_single_swap_keeps_original_ordinal: test
+c4b2::live_recovery_rejects_modified_payload_and_duplicate_logical_operation: test
+c4b2::live_recovery_reopens_every_interruption_boundary_without_resettling: test
+c4b2::live_stateful_production_retail_and_shocks_reconcile_every_turn: test
+c4b2::live_unknown_outcome_adopts_original_hash_before_economic_application: test
+live_authority_rejects_unauthorized_re_admission_and_port_refuses_altered_fenced_or_missing_binding: test
+live_engine_swaps_shocks_and_economic_rejections: test
+live_expired_transaction_is_infrastructure_and_retries_the_same_ordinal: test
+live_insufficient_capital_and_no_fee_cash_preserve_native_accounting: test
+live_later_first_turn_requires_verified_engine_start_for_every_constructor_and_policy: test
+live_later_first_turn_zero_realized_consecutive_shocks_and_duplicate_revert: test
+live_pending_transaction_is_outcome_unknown_and_keeps_the_ledger_uncommitted: test
+live_pre_admission_rejects_duplicate_schedule_and_invalid_turn_or_genesis: test
+live_pre_state_drift_fences_before_orchestrator_signs: test
+live_refuses_missing_early_and_late_out_of_order_shocks_and_unjournaled_ordinals: test
+rpc_faults::live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce: test
+
+17 tests, 0 benchmarks
+cargo exit 0
+cargo test --offline --locked --test anvil_live -- live_ --test-threads=1 --skip live_missing_foundry_requires_an_explicit_skip_opt_out
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.87s
+     Running tests\anvil_live.rs (target\debug\build\market-settlement/847827b0726f45e0\out\anvil_live-847827b0726f45e0.exe)
+
+running 17 tests
+test c4b2::live_recovery_keeps_pending_entitlement_and_reconciles_original_transaction ... U2_LIVE_GATE ENVIRONMENT_UNAVAILABLE c4b2::live_recovery_keeps_pending_entitlement_and_reconciles_original_transaction | Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+FAILED
+test c4b2::live_recovery_mined_but_unrecorded_single_swap_keeps_original_ordinal ... U2_LIVE_GATE ENVIRONMENT_UNAVAILABLE c4b2::live_recovery_mined_but_unrecorded_single_swap_keeps_original_ordinal | Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+FAILED
+test c4b2::live_recovery_rejects_modified_payload_and_duplicate_logical_operation ... U2_LIVE_GATE ENVIRONMENT_UNAVAILABLE c4b2::live_recovery_rejects_modified_payload_and_duplicate_logical_operation | Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+FAILED
+test c4b2::live_recovery_reopens_every_interruption_boundary_without_resettling ... U2_LIVE_GATE ENVIRONMENT_UNAVAILABLE c4b2::live_recovery_reopens_every_interruption_boundary_without_resettling | Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+FAILED
+test c4b2::live_stateful_production_retail_and_shocks_reconcile_every_turn ... U2_LIVE_GATE ENVIRONMENT_UNAVAILABLE c4b2::live_stateful_production_retail_and_shocks_reconcile_every_turn | Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+FAILED
+test c4b2::live_unknown_outcome_adopts_original_hash_before_economic_application ... U2_LIVE_GATE ENVIRONMENT_UNAVAILABLE c4b2::live_unknown_outcome_adopts_original_hash_before_economic_application | Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+FAILED
+test live_authority_rejects_unauthorized_re_admission_and_port_refuses_altered_fenced_or_missing_binding ... U2_LIVE_GATE ENVIRONMENT_UNAVAILABLE live_authority_rejects_unauthorized_re_admission_and_port_refuses_altered_fenced_or_missing_binding | Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+FAILED
+test live_engine_swaps_shocks_and_economic_rejections ... U2_LIVE_GATE ENVIRONMENT_UNAVAILABLE live_engine_swaps_shocks_and_economic_rejections | Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+FAILED
+test live_expired_transaction_is_infrastructure_and_retries_the_same_ordinal ... U2_LIVE_GATE ENVIRONMENT_UNAVAILABLE live_expired_transaction_is_infrastructure_and_retries_the_same_ordinal | Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+FAILED
+test live_insufficient_capital_and_no_fee_cash_preserve_native_accounting ... U2_LIVE_GATE ENVIRONMENT_UNAVAILABLE live_insufficient_capital_and_no_fee_cash_preserve_native_accounting | Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+FAILED
+test live_later_first_turn_requires_verified_engine_start_for_every_constructor_and_policy ... U2_LIVE_GATE ENVIRONMENT_UNAVAILABLE live_later_first_turn_requires_verified_engine_start_for_every_constructor_and_policy | Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+FAILED
+test live_later_first_turn_zero_realized_consecutive_shocks_and_duplicate_revert ... U2_LIVE_GATE ENVIRONMENT_UNAVAILABLE live_later_first_turn_zero_realized_consecutive_shocks_and_duplicate_revert | Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+FAILED
+test live_pending_transaction_is_outcome_unknown_and_keeps_the_ledger_uncommitted ... U2_LIVE_GATE ENVIRONMENT_UNAVAILABLE live_pending_transaction_is_outcome_unknown_and_keeps_the_ledger_uncommitted | Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+FAILED
+test live_pre_admission_rejects_duplicate_schedule_and_invalid_turn_or_genesis ... U2_LIVE_GATE ENVIRONMENT_UNAVAILABLE live_pre_admission_rejects_duplicate_schedule_and_invalid_turn_or_genesis | Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+FAILED
+test live_pre_state_drift_fences_before_orchestrator_signs ... U2_LIVE_GATE ENVIRONMENT_UNAVAILABLE live_pre_state_drift_fences_before_orchestrator_signs | Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+FAILED
+test live_refuses_missing_early_and_late_out_of_order_shocks_and_unjournaled_ordinals ... U2_LIVE_GATE ENVIRONMENT_UNAVAILABLE live_refuses_missing_early_and_late_out_of_order_shocks_and_unjournaled_ordinals | Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+FAILED
+test rpc_faults::live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce ... U2_LIVE_GATE ENVIRONMENT_UNAVAILABLE rpc_faults::live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce | Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+FAILED
+
+failures:
+
+---- c4b2::live_recovery_keeps_pending_entitlement_and_reconciles_original_transaction stdout ----
+
+thread 'c4b2::live_recovery_keeps_pending_entitlement_and_reconciles_original_transaction' (26592) panicked at tests\anvil_live.rs:52:5:
+Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- c4b2::live_recovery_mined_but_unrecorded_single_swap_keeps_original_ordinal stdout ----
+
+thread 'c4b2::live_recovery_mined_but_unrecorded_single_swap_keeps_original_ordinal' (15408) panicked at tests\anvil_live.rs:52:5:
+Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+
+---- c4b2::live_recovery_rejects_modified_payload_and_duplicate_logical_operation stdout ----
+
+thread 'c4b2::live_recovery_rejects_modified_payload_and_duplicate_logical_operation' (26280) panicked at tests\anvil_live.rs:52:5:
+Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+
+---- c4b2::live_recovery_reopens_every_interruption_boundary_without_resettling stdout ----
+
+thread 'c4b2::live_recovery_reopens_every_interruption_boundary_without_resettling' (17184) panicked at tests\anvil_live.rs:52:5:
+Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+
+---- c4b2::live_stateful_production_retail_and_shocks_reconcile_every_turn stdout ----
+
+thread 'c4b2::live_stateful_production_retail_and_shocks_reconcile_every_turn' (25764) panicked at tests\anvil_live.rs:52:5:
+Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+
+---- c4b2::live_unknown_outcome_adopts_original_hash_before_economic_application stdout ----
+
+thread 'c4b2::live_unknown_outcome_adopts_original_hash_before_economic_application' (14104) panicked at tests\anvil_live.rs:52:5:
+Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+
+---- live_authority_rejects_unauthorized_re_admission_and_port_refuses_altered_fenced_or_missing_binding stdout ----
+
+thread 'live_authority_rejects_unauthorized_re_admission_and_port_refuses_altered_fenced_or_missing_binding' (54532) panicked at tests\anvil_live.rs:52:5:
+Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+
+---- live_engine_swaps_shocks_and_economic_rejections stdout ----
+
+thread 'live_engine_swaps_shocks_and_economic_rejections' (41504) panicked at tests\anvil_live.rs:52:5:
+Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+
+---- live_expired_transaction_is_infrastructure_and_retries_the_same_ordinal stdout ----
+
+thread 'live_expired_transaction_is_infrastructure_and_retries_the_same_ordinal' (40660) panicked at tests\anvil_live.rs:52:5:
+Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+
+---- live_insufficient_capital_and_no_fee_cash_preserve_native_accounting stdout ----
+
+thread 'live_insufficient_capital_and_no_fee_cash_preserve_native_accounting' (47400) panicked at tests\anvil_live.rs:52:5:
+Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+
+---- live_later_first_turn_requires_verified_engine_start_for_every_constructor_and_policy stdout ----
+
+thread 'live_later_first_turn_requires_verified_engine_start_for_every_constructor_and_policy' (28244) panicked at tests\anvil_live.rs:52:5:
+Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+
+---- live_later_first_turn_zero_realized_consecutive_shocks_and_duplicate_revert stdout ----
+
+thread 'live_later_first_turn_zero_realized_consecutive_shocks_and_duplicate_revert' (15340) panicked at tests\anvil_live.rs:52:5:
+Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+
+---- live_pending_transaction_is_outcome_unknown_and_keeps_the_ledger_uncommitted stdout ----
+
+thread 'live_pending_transaction_is_outcome_unknown_and_keeps_the_ledger_uncommitted' (30988) panicked at tests\anvil_live.rs:52:5:
+Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+
+---- live_pre_admission_rejects_duplicate_schedule_and_invalid_turn_or_genesis stdout ----
+
+thread 'live_pre_admission_rejects_duplicate_schedule_and_invalid_turn_or_genesis' (10056) panicked at tests\anvil_live.rs:52:5:
+Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+
+---- live_pre_state_drift_fences_before_orchestrator_signs stdout ----
+
+thread 'live_pre_state_drift_fences_before_orchestrator_signs' (29104) panicked at tests\anvil_live.rs:52:5:
+Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+
+---- live_refuses_missing_early_and_late_out_of_order_shocks_and_unjournaled_ordinals stdout ----
+
+thread 'live_refuses_missing_early_and_late_out_of_order_shocks_and_unjournaled_ordinals' (17432) panicked at tests\anvil_live.rs:52:5:
+Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+
+---- rpc_faults::live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce stdout ----
+
+thread 'rpc_faults::live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce' (45144) panicked at tests\anvil_live.rs:52:5:
+Anvil not found at C:/Users/avane/Desktop/Utopia/nonexistent-cp5-foundry\anvil.exe. Set U2_ALLOW_SKIP_LIVE=1 only to opt out of live verification.
+
+
+failures:
+    c4b2::live_recovery_keeps_pending_entitlement_and_reconciles_original_transaction
+    c4b2::live_recovery_mined_but_unrecorded_single_swap_keeps_original_ordinal
+    c4b2::live_recovery_rejects_modified_payload_and_duplicate_logical_operation
+    c4b2::live_recovery_reopens_every_interruption_boundary_without_resettling
+    c4b2::live_stateful_production_retail_and_shocks_reconcile_every_turn
+    c4b2::live_unknown_outcome_adopts_original_hash_before_economic_application
+    live_authority_rejects_unauthorized_re_admission_and_port_refuses_altered_fenced_or_missing_binding
+    live_engine_swaps_shocks_and_economic_rejections
+    live_expired_transaction_is_infrastructure_and_retries_the_same_ordinal
+    live_insufficient_capital_and_no_fee_cash_preserve_native_accounting
+    live_later_first_turn_requires_verified_engine_start_for_every_constructor_and_policy
+    live_later_first_turn_zero_realized_consecutive_shocks_and_duplicate_revert
+    live_pending_transaction_is_outcome_unknown_and_keeps_the_ledger_uncommitted
+    live_pre_admission_rejects_duplicate_schedule_and_invalid_turn_or_genesis
+    live_pre_state_drift_fences_before_orchestrator_signs
+    live_refuses_missing_early_and_late_out_of_order_shocks_and_unjournaled_ordinals
+    rpc_faults::live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce
+
+test result: FAILED. 0 passed; 17 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `--test anvil_live`
+cargo exit 101
+ENVIRONMENT_UNAVAILABLE c4b2::live_recovery_keeps_pending_entitlement_and_reconciles_original_transaction
+ENVIRONMENT_UNAVAILABLE c4b2::live_recovery_mined_but_unrecorded_single_swap_keeps_original_ordinal
+ENVIRONMENT_UNAVAILABLE c4b2::live_recovery_rejects_modified_payload_and_duplicate_logical_operation
+ENVIRONMENT_UNAVAILABLE c4b2::live_recovery_reopens_every_interruption_boundary_without_resettling
+ENVIRONMENT_UNAVAILABLE c4b2::live_stateful_production_retail_and_shocks_reconcile_every_turn
+ENVIRONMENT_UNAVAILABLE c4b2::live_unknown_outcome_adopts_original_hash_before_economic_application
+ENVIRONMENT_UNAVAILABLE live_authority_rejects_unauthorized_re_admission_and_port_refuses_altered_fenced_or_missing_binding
+ENVIRONMENT_UNAVAILABLE live_engine_swaps_shocks_and_economic_rejections
+ENVIRONMENT_UNAVAILABLE live_expired_transaction_is_infrastructure_and_retries_the_same_ordinal
+ENVIRONMENT_UNAVAILABLE live_insufficient_capital_and_no_fee_cash_preserve_native_accounting
+ENVIRONMENT_UNAVAILABLE live_later_first_turn_requires_verified_engine_start_for_every_constructor_and_policy
+ENVIRONMENT_UNAVAILABLE live_later_first_turn_zero_realized_consecutive_shocks_and_duplicate_revert
+ENVIRONMENT_UNAVAILABLE live_pending_transaction_is_outcome_unknown_and_keeps_the_ledger_uncommitted
+ENVIRONMENT_UNAVAILABLE live_pre_admission_rejects_duplicate_schedule_and_invalid_turn_or_genesis
+ENVIRONMENT_UNAVAILABLE live_pre_state_drift_fences_before_orchestrator_signs
+ENVIRONMENT_UNAVAILABLE live_refuses_missing_early_and_late_out_of_order_shocks_and_unjournaled_ordinals
+ENVIRONMENT_UNAVAILABLE rpc_faults::live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce
+EXECUTED_AND_PASSED=0
+EXPLICITLY_SKIPPED=0
+ENVIRONMENT_UNAVAILABLE=17
+FAILED=0
+NON-PASS: mandatory live-EVM qualification was not met
+COMMAND: powershell -NoProfile -File contracts/uniswap-v4/market-settlement/verify-live.ps1
+EXIT: 1
