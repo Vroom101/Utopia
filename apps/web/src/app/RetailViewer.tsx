@@ -3,15 +3,16 @@ import type { CSSProperties } from 'react';
 import type { ReplayPlayer } from '../replay/player.ts';
 import { PurchaseAnimation, PURCHASE_DURATION_MS } from '../replay/purchase-animation.ts';
 import type { PurchaseFrame } from '../replay/purchase-animation.ts';
-import { formatGc } from '../replay/presentation.ts';
 import { isPurchase, p20RulesetDigest } from '../replay/retail.ts';
 import type { RetailReplay } from '../replay/retail.ts';
 import type { ReplayEvent } from '../replay/types.ts';
 import ruleset from '../../../../fixtures/golden/retail/ruleset-0.9.p20.json' with { type: 'json' };
-import { Competition, Evidence, Inspection, Merchant, Panel, Ticker } from './RetailPanels.tsx';
+import { Competition, Evidence, Inspection, Merchant, Ticker } from './RetailPanels.tsx';
 import { buildMap } from './town/layout.ts';
 import type { Selection } from './town/scene.ts';
 import { Town } from './town/Town.tsx';
+import { AgentProfiles, FairnessRules, GovernancePresentation, MarketDashboard } from './SpectatorPanels.tsx';
+import type { AgentIdentitySnapshotV1 } from '../identity/types.ts';
 
 const clock = {
   now: () => performance.now(),
@@ -19,9 +20,11 @@ const clock = {
   cancel: (handle: number) => cancelAnimationFrame(handle),
 };
 type Position = { turn: string; sequence?: string };
+type DockTab = 'agents' | 'inspect' | 'markets' | 'integrity';
 
-export function RetailViewer({ doc, player, fixture, standaloneReport }: {
+export function RetailViewer({ doc, player, fixture, standaloneReport, identities = [] }: {
   doc: RetailReplay; player: ReplayPlayer; fixture: boolean; standaloneReport?: RetailReplay['verification'];
+  identities?: AgentIdentitySnapshotV1[];
 }) {
   const [cursor, setCursor] = useState<Position>({ turn: '0' });
   const [playing, play] = useState(false);
@@ -34,6 +37,7 @@ export function RetailViewer({ doc, player, fixture, standaloneReport }: {
   const [nativeFullscreen, setNativeFullscreen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [activity, setActivity] = useState<PurchaseFrame['kind'] | null>(null);
+  const [dockTab, setDockTab] = useState<DockTab>('agents');
   const frame = useRef<PurchaseFrame | null>(null);
   const timer = useRef<number | undefined>(undefined);
   const playbackEpoch = useRef(0);
@@ -116,19 +120,36 @@ export function RetailViewer({ doc, player, fixture, standaloneReport }: {
   function selectMap(value: Selection | null) {
     select(value);
     if (value?.kind === 'store') setSeat(value.id.split('/')[0]!);
+    if (value) setDockTab('inspect');
   }
   const previous = position.events.at(-2);
   const next = doc.events[nextIndex];
   const active = position.events.at(-1);
   const totalTurns = Number(ruleset.match.turns);
-  return <main className="workspace">
-    <div className="play-area">
+  return <main className="arena-shell">
+    <header className="match-toolbar">
+      <div className="match-title">
+        <p className="match-eyebrow">AGENTCAPITAL <span>／</span> SPECTATOR ARENA</p>
+        <h1>Retail Town <span className={'match-state' + (playing ? ' is-playing' : '')}>{playing ? 'REPLAYING' : 'PAUSED'}</span></h1>
+        <p className="match-meta">MATCH {doc.matchManifest.matchIndex} · ATTEMPT {doc.matchManifest.attempt} · TIER {doc.matchManifest.tierId}
+          {fixture && <span className="match-fixture"> · LOCAL FIXTURE</span>}</p>
+      </div>
+      <div className="match-hud" aria-label="Current replay status">
+        <div><span>TURN</span><b>{cursor.turn}<small> / {totalTurns}</small></b></div>
+        <div><span>EVENTS</span><b>{position.events.length}<small> / {doc.events.length}</small></b></div>
+        <div><span>AGENTS</span><b>{position.seats.length}</b></div>
+      </div>
+      <div className="match-evidence"><i />{doc.verification.commitment.replaceAll('_', ' ')}<small>{doc.verification.validity.replaceAll('_', ' ')}</small></div>
+    </header>
+    <div className="arena-board">
+    <div className="arena-stage">
       <section className="map-panel" ref={panel} data-expanded={expanded || undefined}>
         <header className="map-heading">
-          <div><p className="map-region">Match {doc.matchManifest.matchIndex} · Attempt {doc.matchManifest.attempt} · Tier {doc.matchManifest.tierId}{fixture && <span className="fullscreen-fixture"> · FIXTURE</span>}</p>
-            <h1>Retail town</h1></div>
+          <div><p className="map-region">Economic map · Replay view{fixture && <span className="fullscreen-fixture"> · FIXTURE</span>}</p>
+            <h1>City view</h1></div>
           <div className="map-stats">
-            <span><b>{doc.initialState.town.width} × {doc.initialState.town.height}</b> economy</span>
+            <span><b>{map.width} × {map.height}</b> city grid</span>
+            <span><b>{doc.initialState.town.width} × {doc.initialState.town.height}</b> replay economy</span>
             <span><b>{map.people.length}</b> customers</span><span><b>{map.sites.length}</b> sites</span>
           </div>
         </header>
@@ -151,7 +172,7 @@ export function RetailViewer({ doc, player, fixture, standaloneReport }: {
           <span id="map-controls-help">Drag to pan · Pinch or scroll to zoom · Skyline and roads are cosmetic</span>
         </footer>
       </section>
-      <section className="panel timeline" aria-label="Match replay controls">
+      <section className="panel timeline replay-deck" aria-label="Match replay controls">
         <div className="timeline-heading"><div><h2>Match replay</h2><span className={'play-state' + (playing ? ' running' : '')}>{playing ? 'Playing' : 'Paused'}</span></div>
           <p className="turn-count">Turn {cursor.turn} / {totalTurns}</p></div>
         <input type="range" aria-label="Replay Turn" min={0} max={totalTurns} value={cursor.turn}
@@ -162,11 +183,15 @@ export function RetailViewer({ doc, player, fixture, standaloneReport }: {
           <button className="play-button" disabled={!playing && !next} onClick={togglePlay}>{playing ? 'Ⅱ Pause' : '▶ Play'}</button>
           <div className="step-controls">
             <button aria-label="Reset replay" onClick={() => seek({ turn: '0' })}>↤</button>
+            <button aria-label="Previous Turn" title="Previous Turn" disabled={Number(cursor.turn) <= 0}
+              onClick={() => seek({ turn: String(Math.max(0, Number(cursor.turn) - 1)) })}>T−</button>
             <button aria-label="Previous event" disabled={!active}
               onClick={() => seek(previous ? { turn: previous.turn, sequence: previous.sequence } : { turn: '0' })}>‹</button>
             <button aria-label="Next event" disabled={!next} onClick={() => {
               if (next) { cancelPlayback(); play(false); animation.seek(); advance(next); }
             }}>›</button>
+            <button aria-label="Next Turn" title="Next Turn" disabled={Number(cursor.turn) >= totalTurns}
+              onClick={() => seek({ turn: String(Math.min(totalTurns, Number(cursor.turn) + 1)) })}>T+</button>
           </div>
           <span className="event-sequence" aria-live="polite">{active ? 'Event #' + active.sequence : 'Genesis'}</span>
           <label className="speed-select">Speed<select value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
@@ -176,16 +201,31 @@ export function RetailViewer({ doc, player, fixture, standaloneReport }: {
         </div>
       </section>
       <Ticker position={position} completed={completed} select={(event) => seek({ turn: event.turn, sequence: event.sequence })} />
-      <Panel title="RAW and PART markets" subtitle="Recorded reserves at this position">
-        <div className="market">{(['RAW', 'PART'] as const).map((pool) => <div key={pool}><h3>{pool}</h3>
-          <p>{position.pools[pool]!.reserveQty} units · {formatGc(position.pools[pool]!.reserveMgc)}</p></div>)}</div>
-      </Panel>
     </div>
-    <aside className="town-sidebar">
-      <Competition doc={doc} position={position} seat={seat} select={setSeat} />
-      <Inspection doc={doc} position={position} selected={selected} select={selectMap} focus={(selection) => setFocus({ selection })} completed={completed} />
-      <Merchant doc={doc} position={position} seat={seat} />
-      <Evidence doc={doc} fixture={fixture} standaloneReport={standaloneReport} />
+    <aside className="arena-dock" aria-label="Match management panels">
+      <nav className="dock-tabs" aria-label="Arena panels">
+        <button aria-pressed={dockTab === 'agents'} onClick={() => setDockTab('agents')}><span>♟</span> Agents</button>
+        <button aria-pressed={dockTab === 'inspect'} onClick={() => setDockTab('inspect')}><span>⌖</span> Inspect</button>
+        <button aria-pressed={dockTab === 'markets'} onClick={() => setDockTab('markets')}><span>↗</span> Markets</button>
+        <button aria-pressed={dockTab === 'integrity'} onClick={() => setDockTab('integrity')}><span>◇</span> Rules</button>
+      </nav>
+      <div className="dock-content">
+        {dockTab === 'agents' && <>
+          <Competition doc={doc} position={position} seat={seat} select={setSeat} />
+          <AgentProfiles doc={doc} position={position} seat={seat} identities={identities} />
+        </>}
+        {dockTab === 'inspect' && <>
+          <Inspection doc={doc} position={position} selected={selected} select={selectMap} focus={(selection) => setFocus({ selection })} completed={completed} />
+          <Merchant doc={doc} position={position} seat={seat} />
+        </>}
+        {dockTab === 'markets' && <MarketDashboard doc={doc} position={position} />}
+        {dockTab === 'integrity' && <>
+          <FairnessRules doc={doc} />
+          <Evidence doc={doc} fixture={fixture} standaloneReport={standaloneReport} />
+          <GovernancePresentation />
+        </>}
+      </div>
     </aside>
+    </div>
   </main>;
 }

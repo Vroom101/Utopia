@@ -35,8 +35,42 @@ function tint(hex: string, amount: number) {
 
 function asTexture(surface: HTMLCanvasElement) {
   const texture = Texture.from(surface);
-  texture.source.scaleMode = 'nearest';
+  texture.source.scaleMode = 'linear';
   return texture;
+}
+
+/** Loads the original isometric city-builder sprite atlas as downsampled display textures. */
+export async function cityBuildingTextures(): Promise<Texture[]> {
+  const image = new Image();
+  image.decoding = 'async';
+  image.src = new URL('../assets/city-buildings.png', import.meta.url).href;
+  await image.decode();
+  const cellWidth = image.naturalWidth / 4;
+  const cellHeight = image.naturalHeight / 4;
+  return Array.from({ length: 16 }, (_, index) => {
+    const surface = canvas(128, 144);
+    const ctx = surface.getContext('2d')!;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    const column = index % 4;
+    const row = Math.floor(index / 4);
+    ctx.drawImage(image, column * cellWidth, row * cellHeight, cellWidth, cellHeight, 4, 2, 120, 132);
+    const pixels = ctx.getImageData(0, 0, surface.width, surface.height);
+    for (let offset = 3; offset < pixels.data.length; offset += 4) {
+      if (pixels.data[offset]! < 34) pixels.data[offset] = 0;
+    }
+    ctx.putImageData(pixels, 0, 0);
+    return asTexture(surface);
+  });
+}
+
+export function cityBuildingIndex(kind: BuildingKind, style: number): number | undefined {
+  const variants: Partial<Record<BuildingKind, number[]>> = {
+    tower: [0, 1, 4, 5], office: [5, 13, 14, 0], apartment: [3, 2, 7], civic: [8],
+    warehouse: [9, 11], factory: [10], fulfilment: [11], store: [6, 12, 13, 14], raw: [10], part: [9],
+  };
+  const choices = variants[kind];
+  return choices?.[Math.abs(style) % choices.length];
 }
 
 export function terrainTexture(map: TownMap) {
@@ -96,6 +130,12 @@ export function terrainTexture(map: TownMap) {
           patch(0.30, gap, 0.43, gap + 0.05, '#d4c99e');
           patch(gap, 0.30, gap + 0.05, 0.43, '#d4c99e');
         }
+      }
+      if (connected[0] || connected[2]) {
+        for (const start of [-0.30, -0.04, 0.22]) patch(start, -0.012, start + 0.12, 0.012, '#c8c09a');
+      }
+      if (connected[1] || connected[3]) {
+        for (const start of [-0.30, -0.04, 0.22]) patch(-0.012, start, 0.012, start + 0.12, '#c8c09a');
       }
       continue;
     }
@@ -176,16 +216,45 @@ export function buildingCanvas({ kind, style, owner }: BuildingOptions) {
     return surface;
   }
 
-  if (kind === 'tower') {
-    const wall = ['#9eae97', '#b5b09b', '#90a8a4', '#b5a189'][style % 4]!;
-    const height = 41 + style % 3 * 6;
-    box(-0.35, -0.33, 0.35, 0.33, 0, height, wall);
-    for (let z = 7; z < height - 4; z += 7) {
-      for (const x of [-0.25, -0.05, 0.15]) window(x, 0.10, 0.33, z, z + 3);
-      side(0.35, -0.22, 0.19, z, z + 3, '#587a7d');
+  if (kind === 'tower' || kind === 'office' || kind === 'apartment' || kind === 'civic') {
+    const palette = ['#91a9aa', '#b5b09b', '#90a8a4', '#c39c79', '#9b9eab', '#81a59a', '#d0ba8c', '#8797aa'];
+    const wall = palette[style % palette.length]!;
+    const highRise = kind === 'office' || kind === 'tower';
+    const height = kind === 'civic' ? 32 : highRise ? [42, 52, 46, 57, 49, 39, 54, 44][style % 8]! : 29 + style % 5 * 3;
+    const wide = kind === 'civic' ? 0.42 : 0.34 + style % 3 * 0.025;
+    const depth = kind === 'civic' ? 0.39 : 0.32 + style % 2 * 0.025;
+    const glass = kind === 'office' || kind === 'tower' && style % 3 === 0;
+    box(-wide, -depth, wide, depth, 0, height, glass ? '#66878a' : wall);
+    for (let z = 5; z < height - 3; z += kind === 'apartment' ? 6 : 7) {
+      if (kind === 'apartment') {
+        for (const x of [-0.25, -0.05, 0.15]) {
+          window(x, 0.10, depth, z, z + 3);
+          if ((z / 6 + style) % 2 === 0) front(x - 0.015, x + 0.115, depth + 0.018, z - 1, z, '#807f73');
+        }
+      } else {
+        for (const x of [-0.25, -0.05, 0.15]) {
+          if (glass) {
+            front(x - 0.01, x + 0.105, depth + 0.012, z, z + 4, style % 2 ? '#9fc2bb' : '#b6c8bc');
+            front(x + 0.04, x + 0.055, depth + 0.02, z, z + 4, '#637f82');
+          } else window(x, 0.10, depth, z, z + 3);
+        }
+      }
+      side(wide, -depth + 0.06, depth - 0.08, z, z + 3, '#5b7c7e');
+      if (kind === 'tower' && style % 4 === 1) front(-wide, wide, depth + 0.016, z - 1, z, '#e3d6b2');
     }
-    box(-0.29, -0.27, 0.29, 0.27, height, height + 2, '#697e71');
-    box(-0.15, -0.16, 0.12, 0.09, height + 2, height + 6, '#9fa88d');
+    if (kind === 'civic') {
+      box(-0.34, -0.30, 0.34, 0.32, height, height + 3, tint(wall, -13));
+      for (const x of [-0.26, -0.09, 0.08, 0.25]) front(x, x + 0.045, depth + 0.025, 2, height - 2, '#e4d9b9');
+      box(-0.14, -0.12, 0.14, 0.12, height + 3, height + 10, '#b7aa8d');
+    } else {
+      const roof = kind === 'office' ? '#657b76' : '#788776';
+      box(-wide - 0.035, -depth - 0.03, wide + 0.035, depth + 0.03, height, height + 2, roof);
+      if (style % 3 === 0) box(-0.13, -0.12, 0.12, 0.10, height + 2, height + 8, tint(wall, 13));
+      if (style % 4 === 2) {
+        box(-0.018, -0.018, 0.018, 0.018, height + 2, height + 15, '#5d6660');
+        box(-0.19, -0.015, 0.19, 0.015, height + 11, height + 12, '#5d6660');
+      }
+    }
     return surface;
   }
   if (kind === 'home') {

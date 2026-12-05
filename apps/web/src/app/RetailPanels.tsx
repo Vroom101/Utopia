@@ -7,6 +7,7 @@ import type { RetailPosition } from '../replay/retail-position.ts';
 import type { ReplayEvent } from '../replay/types.ts';
 import { seatColors, storeKey } from './town/layout.ts';
 import type { Selection } from './town/scene.ts';
+import ruleset from '../../../../fixtures/golden/retail/ruleset-0.9.p20.json' with { type: 'json' };
 
 // P4 collapsible panel layout with native keyboard and touch disclosure.
 export function Panel({ title, subtitle, children, className = '', open }: {
@@ -34,17 +35,29 @@ function gross(sale: Purchase, position: RetailPosition): string {
 export function Competition({ doc, position, seat, select }: {
   doc: RetailReplay; position: RetailPosition; seat: string; select: (id: string) => void;
 }) {
-  const ranks = matchStandings(position, doc.seatOwnership);
-  const entries = ranks.length ? ranks.map(({ seat }) => position.seats[Number(seat)]!) : position.seats;
+  const finalRanks = matchStandings(position, doc.seatOwnership);
+  const provisional = position.seats.filter((s) => doc.seatOwnership[Number(s.seatId)]?.kind === '0').map((s) => {
+    const salvage = Object.entries(s.inventory).reduce((sum, [resource, qty]) =>
+      sum + BigInt(qty) * BigInt(ruleset.salvageMgc[resource as keyof typeof ruleset.salvageMgc]), 0n);
+    const start = BigInt(doc.initialState.seats[Number(s.seatId)]!.cashMgc);
+    return { seat: s.seatId, profitMgc: String(BigInt(s.cashMgc) + salvage - start), rank: 0, shared: false };
+  }).sort((a, b) => BigInt(b.profitMgc) > BigInt(a.profitMgc) ? 1 : BigInt(b.profitMgc) < BigInt(a.profitMgc) ? -1 : Number(a.seat) - Number(b.seat))
+    .map((row, index, rows) => {
+      const previousTie = rows[index - 1]?.profitMgc === row.profitMgc;
+      const nextTie = rows[index + 1]?.profitMgc === row.profitMgc;
+      return { ...row, rank: previousTie ? rows[index - 1]!.rank : index + 1, shared: previousTie || nextTie };
+    });
+  const ranks = finalRanks.length ? finalRanks : provisional;
+  const entries = finalRanks.length ? finalRanks.map(({ seat }) => position.seats[Number(seat)]!) : position.seats;
   const channelGross = position.sales.reduce<Record<string, bigint>>((totals, sale) => {
     const key = sale.payload.seat;
     totals[key] = (totals[key] ?? 0n) + BigInt(gross(sale, position));
     return totals;
   }, {});
   const hasSales = Object.keys(channelGross).length > 0;
-  return <Panel title="Competition" className="standings" subtitle={ranks.length ? 'Match standings by recorded marked profit' : 'Cash and Tool attempts at this position'}>
+  return <Panel title="Competition" className="standings" subtitle={finalRanks.length ? 'Final standings · recorded marked profit' : 'Provisional marked profit using Ruleset salvage values'}>
     <table>
-      <thead><tr><th scope="col">Rank</th><th scope="col">Agent</th><th scope="col" className="num">{ranks.length ? 'Marked profit' : 'Cash'}</th><th scope="col" className="num">Tools</th></tr></thead>
+      <thead><tr><th scope="col">Rank</th><th scope="col">Agent</th><th scope="col" className="num">Marked profit</th><th scope="col" className="num">Tools</th></tr></thead>
       <tbody>{entries.map((s) => {
         const mark = ranks.find(({ seat }) => seat === s.seatId);
         return <tr key={s.seatId} data-status={s.status} className={seat === s.seatId ? 'rank-active' : ''}>
@@ -55,7 +68,7 @@ export function Competition({ doc, position, seat, select }: {
                 {s.status}{mark && mark.rank === null ? ' · BASELINE' : ''}
               </small></span>
           </button></th>
-          <td className={'num ' + (mark && BigInt(mark.profitMgc) < 0n ? 'loss' : '')}>{formatGc(mark?.profitMgc ?? s.cashMgc)}</td>
+          <td className={'num ' + (mark && BigInt(mark.profitMgc) < 0n ? 'loss' : '')}>{formatGc(mark?.profitMgc ?? String(BigInt(s.cashMgc) + Object.entries(s.inventory).reduce((sum, [resource, qty]) => sum + BigInt(qty) * BigInt(ruleset.salvageMgc[resource as keyof typeof ruleset.salvageMgc]), 0n) - BigInt(doc.initialState.seats[Number(s.seatId)]!.cashMgc)))}</td>
           <td className="num">{s.attemptsUsed}</td>
         </tr>;
       })}</tbody>
@@ -66,7 +79,7 @@ export function Competition({ doc, position, seat, select }: {
           onClick={() => select(s.seatId)} aria-label={seatName(doc, s.seatId) + ' ' + formatGc(String(channelGross[s.seatId]))}
           title={seatName(doc, s.seatId) + ' · ' + formatGc(String(channelGross[s.seatId]))} />)}</div>
     </div>}
-    {ranks.length > 0 && <p className="basis">Equal marked profit shares a rank. Reference Baselines are unranked.</p>}
+    {ranks.length > 0 && <p className="basis">{finalRanks.length ? 'Final rank' : 'Provisional order'} · Equal marked profit shares a rank. Reference Baselines are unranked.</p>}
   </Panel>;
 }
 
@@ -211,10 +224,16 @@ export function Evidence({ doc, fixture, standaloneReport }: {
   doc: RetailReplay; fixture: boolean; standaloneReport?: RetailReplay['verification'];
 }) {
   const report = standaloneReport ?? doc.verification;
+  const contractRefs = report.externalReferences?.filter(({ kind }) => /CHAIN|CONTRACT|RECEIPT|SETTLEMENT/i.test(kind)) ?? [];
   return <Panel title="Evidence" className="evidence" subtitle={standaloneReport ? 'Standalone verifier report matched to replay'
     : fixture ? 'FIXTURE · supplied contract fields' : 'Verification report supplied with replay'}>
     {rows(verdictDimensions.map((dimension) => [dimension, report[dimension]]))}
     <div className="entity-detail">
+      <h4>Settlement evidence source</h4>
+      <p className="inspection-hint">Replay trace is native match evidence. Commitment status above reflects the supplied verifier report. {
+        contractRefs.length ? 'Contract/receipt references are listed below.' : 'No contract receipt or settlement record is attached to this replay.'}</p>
+      {contractRefs.length > 0 && <ul>{contractRefs.map((reference, index) => <li key={`${reference.kind}-${index}`}>
+        {reference.kind} · {reference.availability} · {reference.contentVerification}</li>)}</ul>}
       <dl className="bindings">
         {[
           ['Ruleset digest', doc.matchManifest.rulesetSha256], ['Genesis state digest', doc.matchManifest.genesisStateSha256],

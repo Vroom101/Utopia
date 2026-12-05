@@ -3,7 +3,7 @@ import type { PurchaseFrame, Point } from '../../replay/purchase-animation.ts';
 import type { RetailPosition } from '../../replay/retail-position.ts';
 import { seatColors, storeKey, visualPoint } from './layout.ts';
 import type { TownMap } from './layout.ts';
-import { buildingTexture, personTexture, project, terrainTexture, treeTexture, vanTexture } from './art.ts';
+import { buildingTexture, cityBuildingIndex, cityBuildingTextures, personTexture, project, terrainTexture, treeTexture, vanTexture } from './art.ts';
 
 export type Selection = { kind: 'store' | 'npc' | 'site' | 'hub'; id: string };
 export interface SceneFrame {
@@ -66,8 +66,14 @@ export async function initScene(
   signal: AbortSignal,
 ) {
   const app = new Application();
-  await app.init({ width: 1, height: 1, antialias: false, backgroundAlpha: 0, preference: 'webgl', powerPreference: 'low-power' });
+  await app.init({ width: 1, height: 1, antialias: true, backgroundAlpha: 0, preference: 'webgl', powerPreference: 'low-power' });
   if (signal.aborted) {
+    app.destroy({ removeView: true });
+    return;
+  }
+  const cityArt = await cityBuildingTextures().catch(() => []);
+  if (signal.aborted) {
+    for (const texture of cityArt) texture.destroy(true);
     app.destroy({ removeView: true });
     return;
   }
@@ -87,6 +93,7 @@ export async function initScene(
   const people = new Map<string, Renderable>();
   const companies = new Map<string, Renderable>();
   const sites = new Map<string, Renderable>();
+  cityArt.forEach((entry, index) => textures.set('city-art:' + index, entry));
   const terrain = terrainTexture(map);
   textures.set('terrain', terrain.texture);
   const floor = new Sprite(terrain.texture);
@@ -107,8 +114,9 @@ export async function initScene(
     item.sprite.position.set(x, y);
     item.sprite.zIndex = y + behind;
   }
-  function add(spriteTexture: Texture, point: Point, height = 76, width = 76, anchorY = 61 / 76, selection?: Selection) {
+  function add(spriteTexture: Texture, point: Point, height = 76, width = 76, anchorY = 61 / 76, selection?: Selection, resizeTexture = false) {
     const sprite = new Sprite(spriteTexture);
+    if (resizeTexture) { sprite.width = width; sprite.height = height; }
     sprite.anchor.set(0.5, anchorY);
     const item = { x: 0, y: 0, width, height, sprite, selection };
     place(item, point);
@@ -123,7 +131,10 @@ export async function initScene(
     add(texture('home-' + home.style, () => buildingTexture({ kind: 'home', style: home.style })), home);
   }
   for (const lot of map.scenery) {
-    add(texture(lot.kind + ':' + lot.style, () => buildingTexture(lot)), lot);
+    const artIndex = cityBuildingIndex(lot.kind, lot.style);
+    const art = artIndex === undefined ? undefined : cityArt[artIndex];
+    add(art ?? texture(lot.kind + ':' + lot.style, () => buildingTexture(lot)), lot,
+      art ? 140 : 76, art ? 126 : 76, art ? 0.96 : 61 / 76, undefined, !!art);
   }
   const scaffold = texture('scaffold', () => buildingTexture({ kind: 'construction', style: 0 }));
   const siteMarker = new Graphics();
@@ -139,8 +150,9 @@ export async function initScene(
     });
   }
   siteMarker.destroy();
-  const hub = add(texture('hub', () => buildingTexture({ kind: 'fulfilment', style: 1 })), map.hub,
-    35, 34, 61 / 76, { kind: 'hub', id: 'ONLINE' });
+  const hubArt = cityArt[11];
+  const hub = add(hubArt ?? texture('hub', () => buildingTexture({ kind: 'fulfilment', style: 1 })), map.hub,
+    hubArt ? 94 : 35, hubArt ? 92 : 34, hubArt ? 0.96 : 61 / 76, { kind: 'hub', id: 'ONLINE' }, !!hubArt);
   for (const npc of map.people) {
     const person = add(texture('person-' + npc.outfit + ':0', () => personTexture(npc.outfit, 0)), npc,
       15, 12, 14 / 17, { kind: 'npc', id: npc.id });
@@ -149,9 +161,11 @@ export async function initScene(
   const vehicle = add(texture('van:0', () => vanTexture(seatColors[0])), map.hub, 28, 42, 20 / 28);
   vehicle.sprite.visible = false;
   let fit = 1;
-  let zoom = 1;
   let width = 0;
   let height = 0;
+  // Keep city blocks readable as the display-only map grows.
+  const defaultZoom = () => width < 520 ? 1.12 : 1.52;
+  let zoom = defaultZoom();
   let firstResize = true;
   function setZoom(next: number, pivotX = width / 2, pivotY = height / 2) {
     const before = world.scale.x;
@@ -162,11 +176,11 @@ export async function initScene(
     onZoom(Math.round(zoom * 100));
   }
   function reset() {
-    zoom = 1;
-    world.scale.set(fit);
-    world.position.set(width / 2 - (map.width - map.height) * 10 * fit,
-      (height - (map.width + map.height - 2) * 10 * fit) / 2 + 7);
-    onZoom(100);
+    zoom = defaultZoom();
+    world.scale.set(zoom * fit);
+    world.position.set(width / 2 - (map.width - map.height) * 10 * fit * zoom,
+      (height - (map.width + map.height - 2) * 10 * fit * zoom) / 2 + 7 * fit * zoom);
+    onZoom(Math.round(zoom * 100));
   }
   function resize() {
     const oldWidth = width;
