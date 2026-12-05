@@ -1,0 +1,46 @@
+:root {
+  color-scheme: dark;
+
+  /* Chumbi Valley enchanted sky, forest moss & warm parchment palette */
+  --sky-zenith: #072248;
+  --sky-mid: #165993;
+  --sky-horizon: #5ea5b0;
+  --sky-sun: #f3da8b;
+
+  --forest-deep: #091711;
+  --forest-panel: rgba(12, 29, 20, 0.88);
+  --forest-card: rgba(18, 41, 28, 0.90);
+  --forest-well: rgba(8, 20, 14, 0.78);
+  --forest-hover: rgba(34, 72, 48, 0.72);
+
+  --ink: #f9f5e6;
+  --ink-soft: #cde0cf;
+  --ink-muted: #8fb198;
+
+  --border-leaf: rgba(145, 214, 158, 0.24);
+  --border-strong: rgba(184, 234, 192, 0.42);
+  --border-gold: rgba(244, 200, 108, 0.56);
+
+  --leaf: #6ae072;
+  --leaf-dark: #1d572e;
+  --gold: #f4c86c;
+  --aqua: #6be8d4;
+  --rose: #fb8a8a;
+
+  --font-sans: "Plus Jakarta Sans", "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Fredoka", "Nunito", "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 13px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  --shadow-hud: 0 12px 32px rgba(3, 12, 8, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --shadow-card: 0 10px 26px rgba(3, 12, 8, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}

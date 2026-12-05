@@ -20,6 +20,7 @@ async function loadBundled(entry) {
 const snapshotApi = await loadBundled('../src/identity/snapshot.ts');
 const ensApi = await loadBundled('../src/identity/ens.ts');
 const admissionApi = await loadBundled('../src/identity/admission.ts');
+const admissionV2Api = await loadBundled('../src/identity/admission-v2.ts');
 const records = {
   participant: 'p-7', governedAccount: '0x0000000000000000000000000000000000000001',
   artifactCommitment: 'ab'.repeat(32), artifactVersion: 'v3', competitionHistory: null,
@@ -115,6 +116,88 @@ test('signed admission authorization binds the snapshot and rejects a recomputed
   assert.equal(await snapshotApi.verifyIdentitySnapshot(changedBody), true, 'a recomputed digest is self-consistent, not authenticated');
   assert.equal(await admissionApi.verifyAdmissionAuthorization(client, admission, changedBody), false);
   assert.equal(await admissionApi.verifyAdmissionAuthorization({ ...client, getChainId: async () => 1 }, admission, snapshot), false);
+});
+
+test('admission v2 requires controller and Governed Account signatures plus ENSv2 authority', async () => {
+  const controller = privateKeyToAccount('0x' + '00'.repeat(31) + '03');
+  const governed = privateKeyToAccount('0x' + '00'.repeat(31) + '04');
+  const ownedRecords = { ...records, governedAccount: governed.address };
+  const ownedResolution = { ...resolution, resolvedAddress: governed.address, records: ownedRecords };
+  const ownedDraft = { ...draft, governedAccount: governed.address };
+  const snapshot = await snapshotApi.createIdentitySnapshot(ownedDraft, ownedResolution);
+  const challenge = {
+    competitionId: 'competition-1', matchId: 'match-4', participantId: 'p-7', seatId: '2',
+    admissionNonce: '0x' + 'ab'.repeat(32), expiresAtUnixSeconds: 2_000_000_000,
+    authorizedEnsController: controller.address,
+  };
+  const message = admissionV2Api.createAdmissionMessageV2(snapshot, challenge);
+  const signingText = admissionV2Api.admissionSigningTextV2(message);
+  const proof = {
+    ...message,
+    ensControllerSignature: await controller.signMessage({ message: signingText }),
+    governedAccountSignature: await governed.signMessage({ message: signingText }),
+  };
+  const client = {
+    getChainId: async () => 11155111,
+    verifyMessage: async ({ address, message: text, signature }) =>
+      (await recoverMessageAddress({ message: text, signature })).toLowerCase() === address.toLowerCase(),
+  };
+  const authorityCalls = [];
+  const ensReader = { isAuthorizedController: async (input) => { authorityCalls.push(input); return true; } };
+  const consumed = new Set();
+  const replayGuard = { consume: async (scope, nonce) => {
+    const key = scope + '/' + nonce;
+    if (consumed.has(key)) return false;
+    consumed.add(key);
+    return true;
+  } };
+  const context = { participantId: 'p-7', competitionId: 'competition-1', matchId: 'match-4', seatId: '2' };
+  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, proof, snapshot, context, 1_900_000_000, ensReader, replayGuard), true);
+  assert.equal(authorityCalls[0].normalizedName, 'agent.eth');
+  assert.equal(authorityCalls[0].requiredTextKeys.length, 5);
+  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, proof, snapshot, context, 1_900_000_000, ensReader, replayGuard), false, 'consumed nonce cannot be reused');
+  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, proof, snapshot, { ...context, competitionId: 'other' }, 1_900_000_000, ensReader, replayGuard), false);
+  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2({ ...client, getChainId: async () => 1 }, proof, snapshot, context, 1_900_000_000, ensReader, replayGuard), false);
+  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, { ...proof, expiresAtUnixSeconds: 1_800_000_000 }, snapshot, context, 1_900_000_000, ensReader, replayGuard), false);
+});
+
+test('admission v2 rejects invalid signatures, unauthorized ENS controllers, wrong accounts, and post-capture record changes', async () => {
+  const controller = privateKeyToAccount('0x' + '00'.repeat(31) + '05');
+  const governed = privateKeyToAccount('0x' + '00'.repeat(31) + '06');
+  const ownedRecords = { ...records, governedAccount: governed.address };
+  const ownedResolution = { ...resolution, resolvedAddress: governed.address, records: ownedRecords };
+  const snapshot = await snapshotApi.createIdentitySnapshot({ ...draft, governedAccount: governed.address }, ownedResolution);
+  const challenge = {
+    competitionId: 'competition-1', matchId: 'match-4', participantId: 'p-7', seatId: '2',
+    admissionNonce: '0x' + 'bc'.repeat(32), expiresAtUnixSeconds: 2_000_000_000,
+    authorizedEnsController: controller.address,
+  };
+  const message = admissionV2Api.createAdmissionMessageV2(snapshot, challenge);
+  const text = admissionV2Api.admissionSigningTextV2(message);
+  const proof = { ...message, ensControllerSignature: await controller.signMessage({ message: text }),
+    governedAccountSignature: await governed.signMessage({ message: text }) };
+  const client = { getChainId: async () => 11155111, verifyMessage: async ({ address, message, signature }) =>
+    (await recoverMessageAddress({ message, signature })).toLowerCase() === address.toLowerCase() };
+  const neverReplay = { consume: async () => true };
+  const context = { participantId: 'p-7', competitionId: 'competition-1', matchId: 'match-4', seatId: '2' };
+  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, { ...proof, ensControllerSignature: '0x1234' }, snapshot, context, 1_900_000_000, { isAuthorizedController: async () => true }, neverReplay), false);
+  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, proof, snapshot, context, 1_900_000_000, { isAuthorizedController: async () => false }, neverReplay), false);
+  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, { ...proof, governedAccount: '0x0000000000000000000000000000000000000008' }, snapshot, context, 1_900_000_000, { isAuthorizedController: async () => true }, neverReplay), false);
+
+  const changed = structuredClone(snapshot);
+  changed.ens.records.artifactVersion = 'v4';
+  changed.recordComparison.artifactVersionMatches = false;
+  const body = Object.fromEntries(Object.entries(changed).filter(([key]) => key !== 'snapshotSha256'));
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(snapshotApi.canonicalJson(body)));
+  changed.snapshotSha256 = [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+  assert.equal(await snapshotApi.verifyIdentitySnapshot(changed), true, 'the recomputed digest is internally consistent');
+  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, proof, changed, context, 1_900_000_000, { isAuthorizedController: async () => true }, neverReplay), false);
+});
+
+test('admission v2 roster detects Seat conflicts but permits shared artifacts across participants', () => {
+  const row = { schemaVersion: 'agentcapital.identity-admission.v2', competitionId: 'c', matchId: 'm', participantId: 'p1', seatId: '1' };
+  assert.equal(admissionV2Api.validateAdmissionRosterV2([row, { ...row, participantId: 'p2', seatId: '2' }]), true);
+  assert.equal(admissionV2Api.validateAdmissionRosterV2([row, { ...row, participantId: 'p2', seatId: '1' }]), false);
 });
 
 test('RPC chain binding rejects a provider on the wrong network', () => {

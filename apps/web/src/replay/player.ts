@@ -1,5 +1,6 @@
 import { matchingVerifierReport, validateRetailReplay } from './retail.ts';
 import { retailPosition } from './retail-position.ts';
+import type { RetailPosition } from './retail-position.ts';
 import type { RetailReplay } from './retail.ts';
 import { ReplayError } from './types.ts';
 import type { ReplayDocument, ReplayEvent, Resource, Role, SeatSnapshot, Snapshot } from './types.ts';
@@ -9,6 +10,7 @@ import { validateReplay } from './validate.ts';
 // quantities; no price, fee, swap or settlement is ever computed here.
 const OUTPUT: Record<Role, Resource> = { Producer: 'RAW', Manufacturer: 'PART', Trader: 'GOODS' };
 const SINKS = ['FEE', 'FACILITY', 'RECIPE', 'SEIZURE'];
+const MAX_CACHED_POSITIONS = 48;
 const add = (a: string, b: string) => (BigInt(a) + BigInt(b)).toString();
 const sub = (a: string, b: string) => (BigInt(a) - BigInt(b)).toString();
 const clone = <T>(v: T): T => structuredClone(v);
@@ -94,21 +96,39 @@ export class ReplayPlayer {
 
   private retail: RetailReplay | null = null;
 
+  private retailCache = new Map<string, RetailPosition>();
+
   loadRetail(input: unknown, verifierResponse?: unknown): RetailReplay {
     validateRetailReplay(input);
     const replay = verifierResponse === undefined ? input
       : { ...input, verification: matchingVerifierReport(verifierResponse, input.verification) };
-    retailPosition(replay, '60');
+    const finalPosition = retailPosition(replay, '60');
     this.retail = clone(replay);
-    return replay;
+    this.retailCache.clear();
+    this.retailCache.set('60:', finalPosition);
+    return this.retail;
   }
 
-  seekRetail(turn: string, through?: string) {
+  seekRetail(turn: string, through?: string): RetailPosition {
     if (!this.retail) throw new ReplayError('INVALID_REPLAY', 'No retail replay loaded.');
     if (!/^(0|[1-9][0-9]?)$/.test(turn) || Number(turn) > 60) {
       throw new ReplayError('INVALID_TURN', 'Turn must be a decimal string from 0 to 60.');
     }
-    return retailPosition(this.retail, turn, through);
+    const key = `${turn}:${through ?? ''}`;
+    const cached = this.retailCache.get(key);
+    if (cached) {
+      // Refresh LRU recency.
+      this.retailCache.delete(key);
+      this.retailCache.set(key, cached);
+      return cached;
+    }
+    const position = retailPosition(this.retail, turn, through);
+    if (this.retailCache.size >= MAX_CACHED_POSITIONS) {
+      const oldest = this.retailCache.keys().next().value;
+      if (oldest !== undefined) this.retailCache.delete(oldest);
+    }
+    this.retailCache.set(key, position);
+    return position;
   }
 
   /** Validates and replaces the loaded Match; the previous Match survives a failed load. */
@@ -158,9 +178,9 @@ export class ReplayPlayer {
     }
     for (const row of replay.financialUpdates) {
       if (!applied.has(row.sequence)) continue;
-      const s = state.seats[Number(row.seat)]!;
-      s.cashMgc = row.cashMgc;
-      s.attemptsUsed = row.attemptsUsed;
+      const seat = state.seats[Number(row.seat)]!;
+      seat.cashMgc = row.cashMgc;
+      seat.attemptsUsed = row.attemptsUsed;
     }
     return state;
   }
