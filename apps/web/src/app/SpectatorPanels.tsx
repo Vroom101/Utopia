@@ -19,7 +19,8 @@ export function AgentProfiles({ doc, position, seat, identities }: {
   const owner = doc.seatOwnership[Number(seat)] as { participantId?: string; baselineId?: string; kind?: string } | undefined;
   const agent = position.seats[Number(seat)]!;
   const artifact = getOwnerArtifact(doc, seat);
-  const identity = identities.find((entry) => entry.submittedArtifactCommitment.toLowerCase() === artifact?.toLowerCase());
+  const identity = owner?.kind === '0' ? identities.find((entry) =>
+    entry.participantId === owner.participantId && entry.submittedArtifactCommitment.toLowerCase() === artifact?.toLowerCase()) : undefined;
   const mark = position.finalMarks?.find((entry) => entry.seat === seat);
   const transfers = position.events.filter((event) => event.type === 'LEDGER_TRANSFER');
   const receipts = transfers.filter((event) => event.payload.to.kind === 'AGENT' && event.payload.to.seat === seat)
@@ -35,7 +36,7 @@ export function AgentProfiles({ doc, position, seat, identities }: {
   return <Panel title="Agent profile" subtitle={identity?.agentName ?? ownerLabel}>
     <div className="identity-profile">
       <div className="identity-pill">{ownerLabel} · Seat {seat}</div>
-      {identity ? <><p className="profile-name">{identity.agentName}</p>
+      {identity ? <><div className="identity-pill">Local identity preview · not roster-admitted</div><p className="profile-name">{identity.agentName}</p>
         <dl className="profile-facts"><div><dt>Governed Account</dt><dd>{identity.governedAccount}</dd></div>
           <div><dt>Identity snapshot</dt><dd>{identity.snapshotSha256.slice(0, 16)}…</dd></div>
           <div><dt>ENS record block</dt><dd>{identity.ens.network} · {identity.ens.blockNumber}</dd></div>

@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { build } from 'esbuild';
 import { fileURLToPath } from 'node:url';
+import { privateKeyToAccount } from 'viem/accounts';
+import { recoverMessageAddress } from 'viem';
 
 async function loadBundled(entry) {
   const result = await build({
@@ -17,6 +19,7 @@ async function loadBundled(entry) {
 
 const snapshotApi = await loadBundled('../src/identity/snapshot.ts');
 const ensApi = await loadBundled('../src/identity/ens.ts');
+const admissionApi = await loadBundled('../src/identity/admission.ts');
 const records = {
   participant: 'p-7', governedAccount: '0x0000000000000000000000000000000000000001',
   artifactCommitment: 'ab'.repeat(32), artifactVersion: 'v3', competitionHistory: null,
@@ -53,6 +56,70 @@ test('snapshot verification rejects edits and bad submission commitments', async
   const snapshot = await snapshotApi.createIdentitySnapshot(draft, resolution);
   assert.equal(await snapshotApi.verifyIdentitySnapshot({ ...snapshot, governedAccount: '0x0000000000000000000000000000000000000002' }), false);
   await assert.rejects(snapshotApi.createIdentitySnapshot({ ...draft, submittedArtifactCommitment: 'bad' }, resolution), /32-byte SHA-256/);
+});
+
+test('snapshot validation rejects malformed nested addresses and unsupported chain bindings', async () => {
+  const snapshot = await snapshotApi.createIdentitySnapshot(draft, resolution);
+  const malformed = structuredClone(snapshot);
+  malformed.ens.records.governedAccount = 'not-an-address';
+  assert.equal(await snapshotApi.verifyIdentitySnapshot(malformed), false);
+  const wrongChain = structuredClone(snapshot);
+  wrongChain.ens.chainId = 1;
+  assert.equal(await snapshotApi.verifyIdentitySnapshot(wrongChain), false);
+  const wrongAddress = { ...draft, governedAccount: 'not-an-address' };
+  await assert.rejects(snapshotApi.createIdentitySnapshot(wrongAddress, resolution), /valid EVM address/);
+});
+
+test('admission refuses missing or mismatching ENS identity associations', async () => {
+  const missing = { ...resolution, records: { ...records, participant: null } };
+  await assert.rejects(snapshotApi.createIdentitySnapshot(draft, missing), /requires matching ENS participant/);
+  const mismatched = { ...resolution, records: { ...records, governedAccount: '0x0000000000000000000000000000000000000002' } };
+  await assert.rejects(snapshotApi.createIdentitySnapshot(draft, mismatched), /requires matching ENS participant/);
+});
+
+test('admission message binds identity, match context, Seat and snapshot; roster rejects duplicate participant or Seat', async () => {
+  const snapshot = await snapshotApi.createIdentitySnapshot(draft, resolution);
+  const message = await admissionApi.createAdmissionMessage(snapshot, 'competition-1', 'match-4', '2');
+  assert.equal(message.identitySnapshotSha256, snapshot.snapshotSha256);
+  assert.equal(message.seatId, '2');
+  const row = { ...message, signature: '0x' + '11'.repeat(65) };
+  assert.equal(admissionApi.validateAdmissionRoster([row]), true);
+  assert.equal(admissionApi.validateAdmissionRoster([row, { ...row, participantId: 'p-8', seatId: '3' }]), true);
+  assert.equal(admissionApi.validateAdmissionRoster([row, { ...row, participantId: 'p-7', seatId: '3' }]), false);
+  assert.equal(admissionApi.validateAdmissionRoster([row, { ...row, participantId: 'p-8', seatId: '2' }]), false);
+  assert.equal(admissionApi.validateAdmissionRoster([row, { ...row, participantId: 'p-8', seatId: '3', artifactCommitment: 'ff'.repeat(32) }]), true);
+});
+
+test('signed admission authorization binds the snapshot and rejects a recomputed unsigned identity change', async () => {
+  const account = privateKeyToAccount('0x' + '00'.repeat(31) + '01');
+  const signedRecords = { ...records, governedAccount: account.address };
+  const signedResolution = { ...resolution, resolvedAddress: account.address, records: signedRecords };
+  const signedDraft = { ...draft, governedAccount: account.address };
+  const snapshot = await snapshotApi.createIdentitySnapshot(signedDraft, signedResolution);
+  const message = await admissionApi.createAdmissionMessage(snapshot, 'competition-1', 'match-4', '2');
+  const signature = await account.signMessage({ message: admissionApi.admissionSigningText(message) });
+  const admission = { ...message, signature };
+  const client = {
+    getChainId: async () => 11155111,
+    verifyMessage: async ({ address, message: text, signature: sig }) =>
+      (await recoverMessageAddress({ message: text, signature: sig })).toLowerCase() === address.toLowerCase(),
+  };
+  assert.equal(await admissionApi.verifyAdmissionAuthorization(client, admission, snapshot), true);
+  const changedBody = structuredClone(snapshot);
+  changedBody.participantId = 'attacker';
+  changedBody.ens.records.participant = 'attacker';
+  changedBody.recordComparison.participantMatches = true;
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(snapshotApi.canonicalJson(
+    Object.fromEntries(Object.entries(changedBody).filter(([key]) => key !== 'snapshotSha256')))));
+  changedBody.snapshotSha256 = [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+  assert.equal(await snapshotApi.verifyIdentitySnapshot(changedBody), true, 'a recomputed digest is self-consistent, not authenticated');
+  assert.equal(await admissionApi.verifyAdmissionAuthorization(client, admission, changedBody), false);
+  assert.equal(await admissionApi.verifyAdmissionAuthorization({ ...client, getChainId: async () => 1 }, admission, snapshot), false);
+});
+
+test('RPC chain binding rejects a provider on the wrong network', () => {
+  assert.equal(ensApi.assertSupportedRpcChain('sepolia', 11155111), 11155111);
+  assert.throws(() => ensApi.assertSupportedRpcChain('sepolia', 1), /RPC network mismatch/);
 });
 
 test('canonical JSON sorts object keys and preserves array order', () => {

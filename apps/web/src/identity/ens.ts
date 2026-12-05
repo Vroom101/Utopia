@@ -17,6 +17,14 @@ export function ensClient(network: EnsNetwork, rpcUrl?: string) {
   return client;
 }
 
+export function assertSupportedRpcChain(network: EnsNetwork, actualChainId: number): number {
+  const expected = networks[network].id;
+  if (actualChainId !== expected) {
+    throw new Error(`RPC network mismatch: expected ${network} (chain ${expected}), received chain ${actualChainId}.`);
+  }
+  return expected;
+}
+
 export function normalizeAgentName(value: string): string {
   const candidate = value.trim();
   if (!candidate.includes('.') || candidate.length < 3) {
@@ -51,6 +59,8 @@ export async function resolveAgentIdentity(nameInput: string, network: EnsNetwor
     rpcEndpoint = parsed.origin;
   }
   const client = ensClient(network, rpcUrl);
+  const actualChainId = await client.getChainId();
+  const expectedChainId = assertSupportedRpcChain(network, actualChainId);
   const blockNumber = await client.getBlockNumber();
   const [block, resolvedAddress, records] = await Promise.all([
     client.getBlock({ blockNumber }),
@@ -60,6 +70,10 @@ export async function resolveAgentIdentity(nameInput: string, network: EnsNetwor
   const primaryNameForResolvedAddress = resolvedAddress
     ? await client.getEnsName({ address: resolvedAddress, blockNumber })
     : null;
+  const confirmationBlock = await client.getBlock({ blockNumber });
+  if (confirmationBlock.hash !== block.hash) {
+    throw new Error('The RPC returned inconsistent block data during ENS resolution. Retry against a stable endpoint.');
+  }
   const chainId = networks[network].id as 1 | 11155111;
   return {
     network, chainId, blockNumber: blockNumber.toString(), blockHash: block.hash, rpcEndpoint, normalizedName,

@@ -43,6 +43,11 @@ export function IdentityWorkbench({ identities, onSave, startTab = 'register' }:
   const filtered = useMemo(() => identities.filter((entry) =>
     [entry.agentName, entry.participantId, entry.governedAccount, entry.submittedArtifactCommitment]
       .some((field) => field.toLowerCase().includes(query.trim().toLowerCase()))), [identities, query]);
+  const registrationRecordsMatch = !!resolution && resolution.records.participant === draft.participantId.trim() &&
+    !!resolution.records.governedAccount && validAddressOrEmpty(resolution.records.governedAccount) &&
+    resolution.records.governedAccount.toLowerCase() === draft.governedAccount.trim().toLowerCase() &&
+    resolution.records.artifactCommitment?.replace(/^0x/i, '').toLowerCase() === draft.submittedArtifactCommitment.trim().replace(/^0x/i, '').toLowerCase() &&
+    resolution.records.artifactVersion === draft.submittedArtifactVersion.trim();
 
   async function resolve(name: string, network: EnsNetwork, target: 'registration' | 'lookup', endpoint: string) {
     setBusy(true); setError(null);
@@ -100,7 +105,8 @@ export function IdentityWorkbench({ identities, onSave, startTab = 'register' }:
         <label>Governed Account address<input value={draft.governedAccount} aria-invalid={!validAddressOrEmpty(draft.governedAccount)} onChange={(e) => setDraft({ ...draft, governedAccount: e.target.value })} placeholder="0x…" /></label>
         <label>Strategy artifact SHA-256 commitment<input value={draft.submittedArtifactCommitment} onChange={(e) => setDraft({ ...draft, submittedArtifactCommitment: e.target.value })} placeholder="64 hexadecimal characters" /></label>
         <label>Submitted artifact version<input value={draft.submittedArtifactVersion} onChange={(e) => setDraft({ ...draft, submittedArtifactVersion: e.target.value })} placeholder="Version supplied by the participant" /></label>
-        <button className="identity-action primary" disabled={!resolution || busy} onClick={() => void capture()}>Capture admission snapshot</button>
+        <button className="identity-action primary" disabled={!registrationRecordsMatch || busy} onClick={() => void capture()}>Capture admission snapshot</button>
+        {resolution && !registrationRecordsMatch && <p className="identity-muted">Admission snapshot is blocked until all four ENS association records match the submitted participant, account, commitment, and version.</p>}
       </section>
       <section className="panel identity-card"><h2>ENS resolution</h2>
         {!resolution ? <p className="identity-empty">Resolve an agent name to read its records. No name or resolver address is assumed.</p> : <>
