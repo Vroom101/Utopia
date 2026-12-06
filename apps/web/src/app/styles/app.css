@@ -2518,6 +2518,8 @@ details[open] > .panel-heading::after {
 .identity-page .identity-directory article button { color:#244e6d; background:rgba(255,255,255,.82); border-color:rgba(96,145,177,.34); }
 .identity-page .snapshot-result { background:rgba(225,243,253,.74); border-color:rgba(105,155,184,.38); color:#284f6b; }
 .identity-page .identity-error { color:#873f43; background:rgba(255,239,238,.82); border-color:rgba(210,130,131,.4); }
+.identity-admission-form, .identity-admission-form label { display: grid; gap: 8px; min-width: 0; }
+.identity-admission-form textarea { width: 100%; color: #193d59; background: #f3faff; border: 1px solid #91b4c4; border-radius: 8px; padding: 8px; resize: vertical; }
 @media (max-width:760px) {
   .identity-page { min-height:calc(100vh - 110px); padding:30px 14px 38px; gap:14px; }
   .identity-page .identity-grid,.identity-page .discovery-grid { gap:14px; }

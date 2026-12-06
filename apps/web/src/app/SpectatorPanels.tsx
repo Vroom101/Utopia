@@ -8,6 +8,7 @@ import { governanceFixture } from '../identity/governance-fixture.ts';
 import type { GovernanceEvidenceV1 } from '../identity/governance.ts';
 import ruleset from '../../../../fixtures/golden/retail/ruleset-0.9.p20.json' with { type: 'json' };
 import { Panel } from './RetailPanels.tsx';
+import type { IdentityRoster } from './TeamEvidencePanel.tsx';
 
 const getOwnerArtifact = (doc: RetailReplay, seat: string): string | undefined => {
   const owner = doc.seatOwnership[Number(seat)] as { artifactSha256?: string } | undefined;
@@ -15,8 +16,9 @@ const getOwnerArtifact = (doc: RetailReplay, seat: string): string | undefined =
   return owner?.artifactSha256 ?? manifest?.artifactSha256;
 };
 
-export function AgentProfiles({ doc, position, index, seat, identities }: {
+export function AgentProfiles({ doc, position, index, seat, identities, rosterIdentity }: {
   doc: RetailReplay; position: RetailPosition; index?: PositionIndex; seat: string; identities: AgentIdentitySnapshotV1[];
+  rosterIdentity?: IdentityRoster[number];
 }) {
   const posIndex = index ?? getPositionIndex(position);
   const owner = doc.seatOwnership[Number(seat)] as { participantId?: string; baselineId?: string; kind?: string } | undefined;
@@ -36,10 +38,18 @@ export function AgentProfiles({ doc, position, index, seat, identities }: {
   const storeCount = agent.outlets.filter((row) => row.outlet.channel === 'STORE').length;
   const hasOnline = agent.outlets.some((row) => row.outlet.channel === 'ONLINE');
 
-  return <Panel title="Agent profile" subtitle={identity?.agentName ?? ownerLabel}>
+  return <Panel title="Agent profile" subtitle={rosterIdentity?.ensName ?? identity?.agentName ?? ownerLabel}>
     <div className="identity-profile">
       <div className="identity-pill">{ownerLabel} · Seat {seat}</div>
-      {identity ? <><div className="identity-pill">Local identity preview · not roster-admitted</div>
+      {rosterIdentity ? <>
+        <div className="identity-pill">Supplied Utopia roster · Seat {seat}</div>
+        <dl className="profile-facts">
+          <div><dt>ENS name</dt><dd>{rosterIdentity.ensName}</dd></div>
+          <div><dt>Agent ID</dt><dd>{rosterIdentity.agentId}</dd></div>
+          <div><dt>Governed Account</dt><dd>{rosterIdentity.governedAccount} · chain {rosterIdentity.accountChainId}</dd></div>
+          <div><dt>Frozen snapshot</dt><dd>{rosterIdentity.snapshotSha256}</dd></div>
+        </dl>
+      </> : identity ? <><div className="identity-pill">Local identity preview · not roster-admitted</div>
         <p className="profile-name">{identity.agentName}</p>
         <dl className="profile-facts">
           <div><dt>Governed Account</dt><dd>{identity.governedAccount}</dd></div>
@@ -132,7 +142,7 @@ export function FairnessRules({ doc }: { doc: RetailReplay }) {
 export function GovernancePresentation({ evidence = governanceFixture }: { evidence?: GovernanceEvidenceV1 }) {
   const fixtureOnly = evidence.evidenceClass === 'ILLUSTRATIVE_FIXTURE';
   return <Panel title="Governance" subtitle={fixtureOnly ? 'Fixture only · Person B has not supplied governance evidence' : 'Governance references supplied for review'}>
-    <div className="identity-profile"><div className="fixture-watermark">{evidence.evidenceClass} · {fixtureOnly ? 'NOT EVIDENCE' : 'SOURCE REFERENCES REQUIRED'}</div>
+    <div className="identity-profile"><div className="fixture-watermark">{fixtureOnly ? 'ILLUSTRATIVE FIXTURE' : 'SUPPLIED GOVERNANCE REFERENCES'}</div>
       <p className="identity-muted" style={{ marginTop: '6px' }}>{fixtureOnly
         ? 'Illustrative layout only; does not describe a real account, transaction, treasury or reviewer.'
         : 'Governance data must be paired with verifiable source references.'}</p>

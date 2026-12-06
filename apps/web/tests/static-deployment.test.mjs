@@ -22,7 +22,7 @@ test('static production package contains root-loadable bundles, route fallback, 
 
   for (const path of [
     'dist/out/app.js', 'dist/out/app.css', 'dist/assets/city-buildings.png',
-    'dist/assets/agentcapital-valley-bg.png', 'dist/assets/valley-hero-bg.jpg',
+    'dist/assets/utopia-valley-bg.png', 'dist/assets/valley-hero-bg.jpg',
   ]) {
     await access(`${root}/${path}`);
     assert.ok((await stat(`${root}/${path}`)).size > 0, `${path} should not be empty`);

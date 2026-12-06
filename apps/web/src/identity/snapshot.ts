@@ -23,6 +23,7 @@ export async function createIdentitySnapshot(draft: AgentIdentityDraft, ens: Ens
   if (!draft.submittedArtifactVersion.trim()) throw new Error('Submitted artifact version is required.');
   if (ens.network !== draft.network) throw new Error('ENS resolution network differs from the registration network.');
   if (ens.normalizedName !== normalize(ens.normalizedName)) throw new Error('ENS name is not normalized.');
+  if (normalize(draft.agentName.trim()) !== ens.normalizedName) throw new Error('ENS resolution differs from the submitted name.');
   if (ens.chainId !== (ens.network === 'mainnet' ? 1 : 11155111)) throw new Error('ENS chain ID does not match the selected network.');
   if (ens.resolvedAddress && !isAddress(ens.resolvedAddress)) throw new Error('ENS resolved address is malformed.');
   if (ens.records.governedAccount && !isAddress(ens.records.governedAccount)) throw new Error('ENS Governed Account record is malformed.');

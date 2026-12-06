@@ -1,23 +1,11 @@
-# Authoritative admission service interface
+# Utopia authoritative admission
 
-`src/identity/admission-v2.ts` defines the signed client proof. `src/identity/admission-service.ts` defines the versioned request and response contract for the existing competition roster service. Neither browser storage nor `validateAdmissionRosterV2()` is authoritative.
+The Node 22 service in `server/admission.mjs` stores issued challenges and immutable submissions in SQLite. Use a persistent volume that supports SQLite locking. Nonce consumption, the three-submission competition limit, participant-to-Account consistency and Match Seat uniqueness share one transaction. A failure leaves the challenge available for a corrected submission until its expiry.
 
-## Required verification and atomic write
+Mount `createAdmissionHandler(service, { authenticate, origin })` from `server/admission-http.mjs` for the two same-origin POST routes under `/api/admission/`. The browser uses the host's authenticated session. `authenticate(request)` must validate that session and obtain `participantId`, `competitionId`, `matchId`, `agentId`, `seatId` (decimal string from 0–5), `chainId` and `governedAccount` from trusted intake and scheduler data. The service accepts the browser's snapshot, declared controller and proof. It binds the challenge to the complete authenticated context and snapshot digest. Configure `clientForChain(chainId)` with an operator-approved viem client and set `ccipRead: false` for this on-chain admission policy. Configure `approvedRegistries` per chain with the reviewed ENSv2 registries the competition accepts.
 
-The service receives the participant identity from its authenticated session, not from a client-supplied claim. It must:
+The ENS reader follows the ENSv2 hierarchy to the parent registry, reads live token ownership from the current token ID, verifies expiry and direct resolver association, and checks the five identity records at capture and admission. It permits the token owner or a controller with the name's delegated resolver-management role. Resolver text write permissions remain separate. Wildcard-only names require a separate policy. The Governed Account verifier calls ERC-1271 on deployed account code and checks the magic value. Person B's BasicAccount implementation and deployed address are needed to qualify that path or agree an equivalent authenticated method.
 
-1. Match the proof's participant, competition, Match, and Seat to the authenticated session and a server-issued challenge.
-2. Check the challenge expiry, bind its 32-byte nonce to the full context, and consume it exactly once in the same transaction that writes the admission.
-3. Verify the snapshot digest, record comparisons, chain, block number, and block hash.
-4. At the captured ENSv2 block, identify the relevant registry and resolver for the normalized name. Confirm that the signing controller was the token owner or had the required scoped permissions to update the AgentCapital identity text records. A resolved address or matching text record alone is not ownership proof.
-5. Verify both the ENS controller and Governed Account signatures over the domain-separated proof. The verifier uses viem's Public Client `verifyMessage` action, which supports EOAs and ERC-1271 smart-contract accounts.
-6. Enforce the maximum of three submissions per authenticated participant, one participant per Match, one participant per Seat, and the competition's Seat assignment. These checks require global, transactional storage.
-7. Store the admitted artifact commitment and snapshot digest immutably, then calculate and return the roster commitment.
+The service emits `utopia.admitted-submission.v1` receipts and exports `utopia-identity-roster/v1` with six complete Seats in scheduler order. The envelope uses `{format,seats}`. Digest fields in the roster have lowercase `0x` prefixes, and the ENS namehash is ENSIP-1 over the ENSIP-15 normalized name. Hand the export to Person A as `match/identity-roster.json` for inclusion and hashing in the U4 bundle. Confirm the envelope against the first real artifact because the supplied team document specifies the row fields and format. Utopia admission stores the identity and a proof reference independently of future ENS changes.
 
-Concurrent submissions must be protected by database uniqueness constraints or an equivalent serializable transaction. Checking a client-side list before insertion does not prevent races or cross-device duplicates. Distinct participants may submit identical artifact hashes unless the competition's approved rules explicitly prohibit it.
-
-## Current boundary
-
-The repository contains the browser-side proof format and verifier adapter interfaces, but no authenticated admission endpoint, ENSv2 registry-permission reader, challenge issuer, durable nonce store, or runner integration. Therefore the service interface is prepared for handoff; it does not claim authoritative admissions, Seat assignment, the three-submission limit, or a roster commitment. The existing `agentcapital.identity-admission.v1` proof remains a local verification primitive and must not be submitted as an authoritative admission.
-
-The interface is ready for reconciliation with Person A's `TEAM_INTEGRATION_INTERFACE.md`. That file and the U3/U4 evidence are not present in this checkout; no alternate Match runner is introduced here.
+The service and REST handler are implemented. The host must supply authentication, scheduler context, approved chain configuration and the actual Governed Account before enabling live intake. Existing `agentcapital.identity.v1` snapshot bytes and `agentcapital.identity-admission.v2` signed messages retain their original encoding.

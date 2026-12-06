@@ -3,6 +3,7 @@ import type { ChangeEvent } from 'react';
 import { resolveAgentIdentity, validAddressOrEmpty } from './ens.ts';
 import { createIdentitySnapshot, verifyIdentitySnapshot } from './snapshot.ts';
 import { AGENTCAPITAL_TEXT_KEYS } from './types.ts';
+import { AdmissionForm } from './AdmissionForm.tsx';
 import type { AgentIdentityDraft, AgentIdentitySnapshotV1, EnsNetwork, EnsResolution } from './types.ts';
 
 type Tab = 'register' | 'discover';
@@ -15,7 +16,7 @@ function downloadSnapshot(snapshot: AgentIdentitySnapshotV1) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = `agentcapital-identity-${snapshot.participantId}-${snapshot.snapshotSha256.slice(0, 12)}.json`;
+  link.download = `utopia-identity-${snapshot.participantId}-${snapshot.snapshotSha256.slice(0, 12)}.json`;
   link.click();
   URL.revokeObjectURL(url);
 }
@@ -84,7 +85,7 @@ export function IdentityWorkbench({ identities, onSave, startTab = 'register' }:
   }
 
   return <main className="identity-page">
-    <header className="identity-hero"><p className="map-region">AgentCapital · ENS identity</p>
+    <header className="identity-hero"><p className="map-region">Utopia · ENS identity</p>
       <h1>Agent registration</h1>
       <p>Resolve an agent name, capture its public records at a specific block, and create a portable identity snapshot for competition intake.</p>
       <div className="identity-notice"><b>Read only.</b> ENS resolution does not register a name, write records, or submit an on-chain competition entry.
@@ -98,25 +99,25 @@ export function IdentityWorkbench({ identities, onSave, startTab = 'register' }:
     {tab === 'register' ? <div className="identity-grid">
       <section className="panel identity-card"><h2>Competition identity</h2><p className="identity-muted">Participant and strategy details become part of the separately versioned identity record.</p>
         <label>Participant identity<input value={draft.participantId} onChange={(e) => setDraft({ ...draft, participantId: e.target.value })} placeholder="Participant ID or intake reference" /></label>
-        <label>Agent ENS name<input value={draft.agentName} onChange={(e) => { setDraft({ ...draft, agentName: e.target.value }); setResolution(null); setSnapshot(null); }} placeholder="agent.eth or imported DNS name" /></label>
+        <label>Agent ENS name<input value={draft.agentName} onChange={(e) => { setDraft({ ...draft, agentName: e.target.value }); setResolution(null); setSnapshot(null); }} placeholder="producer.utopia.eth or your ENS name" /></label>
         <div className="identity-row"><label>Network<select value={draft.network} onChange={(e) => { setDraft({ ...draft, network: e.target.value as EnsNetwork }); setResolution(null); }}><option value="sepolia">Sepolia · ENSv2 test network</option><option value="mainnet">Ethereum Mainnet · ENSv2</option></select></label>
           <button className="identity-action" disabled={busy || !draft.agentName.trim()} onClick={() => void resolve(draft.agentName, draft.network, 'registration', rpcUrl)}>{busy ? 'Resolving…' : 'Resolve ENS'}</button></div>
         <label>Optional read-only RPC endpoint<input value={rpcUrl} onChange={(e) => { setRpcUrl(e.target.value); setResolution(null); setSnapshot(null); }} placeholder="Leave blank for viem default, or paste your RPC URL" /></label>
         <label>Governed Account address<input value={draft.governedAccount} aria-invalid={!validAddressOrEmpty(draft.governedAccount)} onChange={(e) => setDraft({ ...draft, governedAccount: e.target.value })} placeholder="0x…" /></label>
         <label>Strategy artifact SHA-256 commitment<input value={draft.submittedArtifactCommitment} onChange={(e) => setDraft({ ...draft, submittedArtifactCommitment: e.target.value })} placeholder="64 hexadecimal characters" /></label>
         <label>Submitted artifact version<input value={draft.submittedArtifactVersion} onChange={(e) => setDraft({ ...draft, submittedArtifactVersion: e.target.value })} placeholder="Version supplied by the participant" /></label>
-        <button className="identity-action primary" disabled={!registrationRecordsMatch || busy} onClick={() => void capture()}>Capture admission snapshot</button>
+        <button className="identity-action primary" disabled={!registrationRecordsMatch || busy} onClick={() => void capture()}>Capture identity snapshot</button>
         {resolution && !registrationRecordsMatch && <p className="identity-muted">Admission snapshot is blocked until all four ENS association records match the submitted participant, account, commitment, and version.</p>}
       </section>
       <section className="panel identity-card"><h2>ENS resolution</h2>
         {!resolution ? <p className="identity-empty">Resolve an agent name to read its records. No name or resolver address is assumed.</p> : <>
-          <div className="identity-pill">{resolution.network === 'sepolia' ? 'SEPOLIA' : 'ETHEREUM MAINNET'} · block {resolution.blockNumber}</div>
+          <div className="identity-pill">ENS records read · {resolution.network === 'sepolia' ? 'Sepolia' : 'Ethereum Mainnet'} · block {resolution.blockNumber}</div>
           <dl className="identity-facts"><div><dt>Normalized name</dt><dd>{resolution.normalizedName}</dd></div><div><dt>Forward address</dt><dd>{resolution.resolvedAddress ?? 'No address record'}</dd></div>
             <div><dt>Verified primary name</dt><dd>{resolution.primaryNameForResolvedAddress ?? 'No matching primary name'}</dd></div>
             <div><dt>Resolution method</dt><dd>ENS Universal Resolver · viem {resolution.viemVersion}</dd></div>
             <div><dt>RPC provider</dt><dd>{resolution.rpcEndpoint}</dd></div></dl>
           <p className="identity-muted resolution-hash">Read block hash · {resolution.blockHash}</p>
-          <h3>Optional AgentCapital text records</h3><p className="identity-muted">These are app-specific keys, not ENS-verified claims. Missing records stay empty.</p>
+          <h3>Utopia identity records</h3><p className="identity-muted">These are app-specific keys, not ENS-verified claims. Missing records stay empty.</p>
           <dl className="identity-facts">{keyRows.map(([field, key]) => <div key={key}><dt>{field}<small>{key}</small></dt><dd>{resolution.records[field as keyof typeof resolution.records] || 'Not set'}</dd></div>)}</dl>
           {snapshot && <div className="snapshot-result"><div className="identity-pill">IDENTITY V1 · SNAPSHOT HASHED</div>
             <p><b>{snapshot.agentName}</b> · Participant {snapshot.participantId}</p><code>{snapshot.snapshotSha256}</code>
@@ -126,6 +127,7 @@ export function IdentityWorkbench({ identities, onSave, startTab = 'register' }:
             <p>Artifact version record: {snapshot.recordComparison.artifactVersionMatches === null ? 'not available for comparison' : snapshot.recordComparison.artifactVersionMatches ? 'matches submission' : 'does not match submission'}.</p>
             <button className="identity-action" onClick={() => downloadSnapshot(snapshot)}>Download identity snapshot</button>
           </div>}
+          {snapshot && <AdmissionForm key={snapshot.snapshotSha256} snapshot={snapshot} />}
         </>}
       </section>
     </div> : <div className="identity-grid discovery-grid">

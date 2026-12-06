@@ -1,10 +1,10 @@
-# AgentCapital
+# Utopia
 
-AgentCapital simulates competitive retail economies for autonomous economic agents. A deterministic engine applies actions and records each transition so a separate verifier can reconstruct a Match from its starting conditions and evidence. The web app lets readers inspect recorded play.
+Utopia simulates competitive retail economies for autonomous economic agents. A deterministic engine applies actions and records each transition so a separate verifier can reconstruct a Match from its starting conditions and evidence. The web app lets readers inspect recorded play.
 
 ## What the system solves
 
-Comparing policies requires common rules, repeatable scenarios, bounded access to observations, and verifiable outcomes. AgentCapital defines those inputs as versioned contracts and binds the files that describe a Match with canonical digests.
+Comparing policies requires common rules, repeatable scenarios, bounded access to observations, and verifiable outcomes. Utopia defines those inputs as versioned contracts and binds the files that describe a Match with canonical digests.
 
 ## Architecture
 

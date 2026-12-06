@@ -1,39 +1,20 @@
-# ENSv2 identity provisioning on Sepolia
+# Utopia ENSv2 provisioning on Sepolia
 
-ENS's official deployment table lists ENSv2 on Sepolia (chain ID `11155111`) and Ethereum Mainnet. Applications should select the chain and use the Universal Resolver through viem; they should not pin a resolver deployment address. New `.eth` names are registered through the ENSv2 ETH Registrar.
+The proposed parent is `utopia.eth`. Run `node scripts/ensv2/check-namespace.mjs utopia.eth` from `apps/web` with an approved `UTOPIA_SEPOLIA_RPC_URL`. This reads ownership, expiry, resolver, subregistry, registrar availability and a one-year MockUSDC quote, including draft ERC-20 approval calldata. See the recorded results in [Utopia ENSv2 qualification](UTOPIA_ENS_QUALIFICATION.md).
 
-## Safe record-write preparation
+## Owner-approved setup
 
-The script `scripts/ensv2/prepare-record-calls.mjs` prepares resolver calls for one through six Agent names. It uses ENSv2's documented Permissioned Resolver `setText(bytes,string,string)` interface with DNS-encoded, normalized names and the five AgentCapital keys. It only produces calldata; it does not query ENS, sign, register, deploy, or broadcast.
+1. Register the parent through the official Sepolia ENS interface or the ENSv2 ETH Registrar. Use test ETH for gas and the supported MockUSDC token for the fee. Requote immediately before registering. For direct calls, privately generate and retain a random 32-byte secret, call `makeCommitment` over the final name, owner, resolver, child registry, duration and referrer, submit `commit`, wait the registrar's required commitment age, approve the registrar for the quoted amount, and reveal the identical inputs with the payment token. Use the registrar's on-chain commitment age limits.
+2. Deploy and initialize the reviewed ENSv2 UserRegistry proxy using the official factory. Assign a registrar account with `ROLE_REGISTRAR`, and review which root roles the operator retains. Use separate Permissioned Resolvers with explicitly authorized record writers for the independently owned names.
+3. Run `node scripts/ensv2/prepare-subnames.mjs ownership.json`. The manifest supplies `parentName`, `userRegistry`, `parentController`, `registrar` and an `identities` array of objects with `label`, `owner`, `resolver` and `expiry` (decimal Unix seconds). The script reads live registry state and simulates attachment or individual registrations. Once the registry is attached, rerun to prepare registration calldata. The new owners receive the name-level resolver management and transfer roles.
+4. Start with one of the proposed labels: `idle`, `holder`, `producer`, `manufacturer`, `trader` or `adaptive`. Once that identity qualifies, repeat for up to six. Future participants can bring authorized names. Recheck the resolved name, resolver and records after each write.
 
-Use it only after the name owner has selected an existing parent name, confirmed its current resolver from an approved Sepolia RPC, and confirmed the signing account has the required resolver roles for all five text keys. The parent must be controlled by the project owner; no parent name or resolver is assumed by this repository. For separately owned Agent subnames, use an ENSv2 UserRegistry and separately approve its role and subregistry configuration; the script deliberately does not deploy or configure those contracts.
+The scripts prepare and simulate calls. Public registration, deployment and record updates require owner authorization. [ENSv2 registrar](https://docs.ens.domains/ensv2/eth-registrar/) · [UserRegistry](https://docs.ens.domains/ensv2/registry-template/) · [Subnames](https://docs.ens.domains/ensv2/subnames/)
 
-Create an owner-reviewed JSON manifest with this shape (values are supplied by the owner; no example identity is registered):
+## Record configuration
 
-```json
-{
-  "chainId": 11155111,
-  "parentName": "<owner-controlled-parent>.eth",
-  "resolver": "<resolver-address-read-from-ENS>",
-  "identities": [
-    {
-      "label": "<agent-label>",
-      "participant": "<participant-id>",
-      "governedAccount": "0x<40-hex-address>",
-      "artifactCommitment": "<64-hex-sha256>",
-      "artifactVersion": "<submitted-version>",
-      "competitionHistory": ""
-    }
-  ]
-}
-```
+Run `node scripts/ensv2/prepare-record-calls.mjs records.json --check-live`. The manifest supplies `chainId` (11155111), `parentName`, `recordWriter`, and one to six `identities` with `label`, `participant`, `governedAccount`, `artifactCommitment`, `artifactVersion` and `competitionHistory`. It discovers each resolver through the Universal Resolver and simulates the DNS-encoded text setters from the declared writer. The offline mode takes an explicit `resolver` and labels its output as draft calldata. Pass the live plan back through the check immediately before authorizing a transaction, since resolver pointers can change. Configure forward addresses through the ENS App where needed. [Permissioned Resolver](https://docs.ens.domains/ensv2/permissioned-resolver/)
 
-Then run from `apps/web`:
+## Staged record-key migration
 
-```sh
-node scripts/ensv2/prepare-record-calls.mjs ./owner-reviewed-manifest.json > ./ensv2-record-write-plan.json
-```
-
-Review every normalized name, record value, target resolver, and calldata before handing the plan to an authorized signer. Never put keys or signing credentials in the static app or manifest. Broadcasting, registration, resolver deployment, and parent/subregistry changes require separate owner approval. ENS records are declarations; their presence does not establish ownership or competition admission.
-
-Official references: [ENSv2 deployments](https://docs.ens.domains/learn/deployments/), [ENSv2 app developer guide](https://docs.ens.domains/ensv2/tutorial-app-developers/), [Issuing subnames in ENSv2](https://docs.ens.domains/ensv2/subnames/), and [ENSv2 Permissioned Resolver](https://docs.ens.domains/ensv2/permissioned-resolver/).
+The team interface still specifies `agentcapital.*` for all five keys. The current readers, writers and signed admission proofs use that contract. The proposed transition is to agree a versioned `utopia.*` profile with Person A and Person B, read it by explicit version, preserve legacy reads, and introduce dual writes only once the team has agreed on equality checks and precedence. Bind the profile version in any new proof format. Keep existing snapshots and signed bytes verifiable with their original rules.

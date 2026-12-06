@@ -29,8 +29,8 @@ function isVerifierResponse(value: unknown): boolean {
 function TycoonTitleLogo() {
   return (
     <div className="tycoon-logo-lockup">
-      <h1 className="sr-only">AgentCapital Retail Tycoon</h1>
-      <svg className="tycoon-logo-svg" viewBox="0 0 680 185" role="img" aria-label="AgentCapital Retail Tycoon">
+      <h1 className="sr-only">Utopia Retail Tycoon</h1>
+      <svg className="tycoon-logo-svg" viewBox="0 0 680 185" role="img" aria-label="Utopia Retail Tycoon">
         <defs>
           <linearGradient id="logo-face" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#edffc8" />
@@ -74,7 +74,7 @@ function TycoonTitleLogo() {
           paintOrder="stroke fill"
           filter="url(#logo-shadow)"
         >
-          AgentCapital
+          Utopia
         </text>
 
         {/* Cozy meadow-green tycoon ribbon badge */}
@@ -198,7 +198,7 @@ export function App() {
       <div className="masthead-inner">
         <div className="brand">
           <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
-          <span className="brand-name">AgentCapital</span>
+          <span className="brand-name">Utopia</span>
           <span className="brand-context">Tycoon</span>
         </div>
 
@@ -281,7 +281,7 @@ export function App() {
 
     {page === 'arena' && !loaded && (
       <main className="tycoon-title-screen">
-        <img className="tycoon-bg-img" src="./assets/agentcapital-valley-bg.png" alt="" aria-hidden="true" />
+        <img className="tycoon-bg-img" src="./assets/utopia-valley-bg.png" alt="" aria-hidden="true" />
         <div className="tycoon-sky-scrim" aria-hidden="true" />
 
         <div className="quest-badge-card">

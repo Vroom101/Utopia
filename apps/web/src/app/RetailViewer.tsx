@@ -15,6 +15,9 @@ import { buildMap } from './town/layout.ts';
 import type { Selection } from './town/scene.ts';
 import { Town } from './town/Town.tsx';
 import { AgentProfiles, FairnessRules, GovernancePresentation, MarketDashboard } from './SpectatorPanels.tsx';
+import { TeamEvidencePanel } from './TeamEvidencePanel.tsx';
+import type { IdentityRoster } from './TeamEvidencePanel.tsx';
+import type { GovernanceEvidenceV1 } from '../identity/governance.ts';
 import type { AgentIdentitySnapshotV1 } from '../identity/types.ts';
 
 const clock = {
@@ -42,6 +45,8 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
   const [reduced, reduce] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [showCatchment, setCatchment] = useState(() => initialPrefs.showCatchment ?? false);
   const [seat, setSeat] = useState('0');
+  const [roster, setRoster] = useState<IdentityRoster>();
+  const [governance, setGovernance] = useState<GovernanceEvidenceV1>();
   const [selected, select] = useState<Selection | null>(null);
   const [focus, setFocus] = useState<{ selection: Selection } | null>(null);
   const [nativeFullscreen, setNativeFullscreen] = useState(false);
@@ -250,7 +255,7 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
         <div className="dock-content">
           {dockTab === 'agents' && <>
             <Competition doc={doc} position={position} index={posIndex} seat={seat} select={setSeat} />
-            <AgentProfiles doc={doc} position={position} index={posIndex} seat={seat} identities={identities} />
+            <AgentProfiles doc={doc} position={position} index={posIndex} seat={seat} identities={identities} rosterIdentity={roster?.[Number(seat)]} />
           </>}
           {dockTab === 'inspect' && <>
             <Inspection doc={doc} position={position} index={posIndex} selected={selected} select={selectMap} focus={(selection) => setFocus({ selection })} completed={completed} />
@@ -260,7 +265,8 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
           {dockTab === 'integrity' && <>
             <FairnessRules doc={doc} />
             <Evidence doc={doc} fixture={fixture} standaloneReport={standaloneReport} />
-            <GovernancePresentation />
+            <TeamEvidencePanel replay={doc} turn={cursor.turn} onRoster={setRoster} onGovernance={setGovernance} />
+            <GovernancePresentation evidence={governance} />
           </>}
         </div>
       )}
