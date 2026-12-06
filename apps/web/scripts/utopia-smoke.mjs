@@ -38,7 +38,7 @@ try {
     results.push('route ' + route + ' OK');
   }
   await page.goto(origin + '#/home'); await page.reload();
-  await page.getByText('Real replay data').waitFor();
+  await page.getByText('Genuine Qual2 replay loads automatically').waitFor();
   const metrics = await page.locator('.home-metrics').innerText();
   assert.ok(metrics.includes(expected.events.toLocaleString('en-US')) && metrics.includes(String(expected.swaps)), 'home metrics come from the Qual2 replay');
 

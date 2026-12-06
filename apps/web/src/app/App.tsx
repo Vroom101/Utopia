@@ -192,7 +192,7 @@ export function App() {
   const strategyNames = activeStrategy?.roster?.names ?? NO_NAMES;
   const activeContract = loaded && contract && contract.loadId === loaded.id ? contract : undefined;
   return <StrategyNamesProvider value={strategyNames}>
-    <header className={'masthead' + (route === 'arena' ? '' : ' identity-masthead')}>
+    <header className={'masthead' + (route === 'arena' ? '' : ' identity-masthead') + (route === 'home' ? ' valley-masthead' : '')}>
       <div className="masthead-inner">
         <a className="brand" href={routeHref('home')} aria-label="Utopia home">
           <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>

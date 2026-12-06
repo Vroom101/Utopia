@@ -2659,5 +2659,52 @@ table.data th{text-align:left;border-bottom:2px solid #244B36;padding:6px}table.
 .ens-label{position:absolute;left:0;top:0;background:#F2EDDF;color:#173426;border:2px solid;padding:1px 6px;font:700 11px var(--font-mono);border-radius:3px;white-space:nowrap}
 .btn.small{padding:4px 10px;font-size:12px;margin:6px 10px 0}
 @media (max-width:860px){.minimap{left:auto;right:10px;bottom:10px}.minimap canvas{width:130px;height:74px}}
-@media (min-width:861px){.minimap{left:14px;bottom:auto;top:212px}}
+@media (min-width:861px){.minimap{left:14px;bottom:196px;top:auto}}
 .masthead .synthetic-badge{background:transparent!important;border:1px solid #C4A15A;padding:3px 8px;border-radius:3px}
+
+/* City renderer chrome (district selector, scenery note) */
+.city-district-nav{position:absolute;left:14px;top:204px;z-index:21;display:flex;flex-direction:column;gap:5px;padding:10px 12px;border:1px solid #ffffff50;border-radius:10px;color:#edf3f5;background:#173426ed;font:12px/1.4 system-ui,sans-serif}
+.city-district-nav label{color:#c5d4dc;font-size:10px;text-transform:uppercase;letter-spacing:.12em}
+.city-district-nav select{color:#fff;background:#244636;padding:6px 8px;border:1px solid #ffffff30;border-radius:5px}
+.city-evidence-note{position:absolute;bottom:0;left:0;right:0;padding:3px 14px;color:#edf2e8;background:#22343f88;font-size:9px;z-index:21;pointer-events:none}
+@media (max-width:960px){.city-district-nav{top:62px;left:10px}}
+
+/* Landing: Retail Valley */
+.home:has(.valley){max-width:none;margin:0;padding:0}
+.valley{position:relative;height:100vh;min-height:620px;overflow:hidden;background:linear-gradient(#5fa8dd 0%,#a9d4ee 45%,#cfe6d0 62%,#6aa24a 62%,#4f8f3a 100%)}
+.valley.has-image{background-size:cover;background-position:center;background-repeat:no-repeat}
+.valley.has-image .valley-sky,.valley.has-image .valley-river{display:none}
+.valley-sky{position:absolute;left:0;right:0;bottom:38%;height:34%}.valley-sky svg{width:100%;height:100%;display:block}
+.valley-river{position:absolute;left:50%;bottom:6%;width:62%;height:44%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,#8fd0e8 0 62%,#5fb0d4 78%,transparent 79%);opacity:.9}
+.valley-city{position:absolute;left:50%;bottom:4%;width:min(78%,1000px);height:52%;transform:translateX(-50%)}
+.valley-city .map-surface{position:absolute;inset:0}
+.valley-city .map-tools,.valley-city .city-district-nav,.valley-city .minimap,.valley-city .city-evidence-note{display:none}
+.valley-title{position:absolute;top:84px;left:0;right:0;text-align:center;z-index:5}
+.valley-title h1{margin:0;font-family:var(--font-display);font-size:92px;line-height:1;color:#8cc83c;text-shadow:0 4px 0 #2d6a2a,0 8px 18px #0006;letter-spacing:.02em}
+.valley-sub{display:inline-block;margin-top:6px;padding:6px 26px;border-radius:30px;background:#f2f3d6;border:2px solid #cdd7a5;color:#244B36;font-weight:700;letter-spacing:.3em;font-size:14px}
+.valley-actions{display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.valley-actions .btn{background:#173426dd;color:#f2eddf;border:2px solid #C4A15A;border-radius:30px;padding:10px 22px;font-weight:700;text-decoration:none}
+.valley-actions .btn.primary{background:#244B36;font-size:17px;padding:12px 30px}
+.valley-note{margin:12px 0 0;color:#fff;font-size:13px;text-shadow:0 1px 3px #0008}.valley-note a{color:#ffe6a0!important}
+.valley-status{position:absolute;left:24px;bottom:20px;display:flex;gap:10px;list-style:none;margin:0;padding:0;z-index:6;flex-wrap:wrap}
+.valley-status li{background:#173426d9;color:#f2eddf;border:1px solid #C4A15A80;border-radius:20px;padding:6px 14px;font-size:12px}.valley-status b{color:#e6c26e}
+.valley ~ .home-metrics,.valley ~ .home-grid{max-width:1240px;margin-inline:auto;padding-inline:20px}
+.valley ~ .home-grid{padding-bottom:30px}
+.masthead.valley-masthead{background:linear-gradient(#173426cc,transparent)!important;border-bottom:0}
+@media (max-width:860px){.valley-title{top:70px}.valley-title h1{font-size:56px}.valley-city{width:96%;height:42%}.valley-status{left:10px;right:10px}}
+
+/* Arena dock: dark forest-green management panel (matches the approved visual reference) */
+.arena-dock .window,.arena-dock .window *{--ink:#e9efe6}
+.arena-dock{background:#14291fe6!important;color:#e9efe6!important}
+.arena-dock .window{background:#1b3828;border-color:#C4A15A66;box-shadow:0 4px 14px #0006;color:#e9efe6}
+.arena-dock .window,.arena-dock .window *:not(.window-title *):not(.tabs button[aria-selected=true]){color:#e9efe6}
+.arena-dock .window h3{color:#e6c26e}
+.arena-dock .window .muted,.arena-dock .window small,.arena-dock .window dt{color:#b9c9bd!important}
+.arena-dock .window .neg{color:#f0a198!important}.arena-dock .window .pos{color:#9fd8ae!important}
+.arena-dock .window button:not([aria-selected=true]),.arena-dock .window select,.arena-dock .window .tabs button{background:#244636;border-color:#C4A15A55}
+.arena-dock .window table th,.arena-dock .window table td{border-color:#ffffff22}
+.arena-dock .window a{color:#e6c26e!important}
+.tycoon-arena .map-tools .ownership-toggle{width:auto;padding-inline:9px;font-size:10px}
+.tycoon-arena .ownership-toggle[aria-pressed=true]{color:#f0d6a0;background:#ffffff0e}
+.tycoon-arena .tycoon-left-tools{width:auto}
+.valley-city{-webkit-mask-image:radial-gradient(ellipse at center,#000 52%,transparent 74%);mask-image:radial-gradient(ellipse at center,#000 52%,transparent 74%)}

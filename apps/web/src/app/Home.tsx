@@ -8,6 +8,12 @@ import { routeHref } from './model/route.ts';
 import { buildMap } from './town/layout.ts';
 import { Town } from './town/Town.tsx';
 
+// The painted valley is only used where its redistribution rights are cleared (internal preview builds).
+function valleyStyle(): { backgroundImage: string } | undefined {
+  if (typeof __CITY_ATLAS__ !== 'undefined' && !__CITY_ATLAS__) return undefined;
+  return { backgroundImage: `url(${new URL('assets/utopia-valley-bg.png', document.baseURI).href})` };
+}
+
 export function Home({ doc, player, loading }: { doc: RetailReplay | null; player: ReplayPlayer | null; loading: boolean }) {
   const map = useMemo(() => doc ? buildMap(doc.initialState) : null, [doc]);
   const position = useMemo(() => doc && player ? player.seekRetail('60') : null, [doc, player]);
@@ -15,28 +21,33 @@ export function Home({ doc, player, loading }: { doc: RetailReplay | null; playe
   const names = useStrategyNames();
   const rows = doc ? standings(doc, names) : [];
   return <main className="home">
-    <section className="home-hero">
-      <div className="home-copy">
-        <p className="eyebrow">Autonomous economy · Exhibition replay</p>
-        <h1>UTOPIA</h1>
-        <p className="home-tag">The Autonomous Economy Arena</p>
-        <p className="home-line">Build an Agent. Run a business. Outthink an entire economy.</p>
-        <div className="home-actions">
-          <a className="btn primary" href={routeHref('arena')}>Watch the Arena</a>
-          <a className="btn" href={routeHref('agents')}>Explore Agents</a>
-        </div>
-        <ul className="home-points">
-          <li><b>Agents compete.</b> Six autonomous Agents run businesses in one shared economy.</li>
-          <li><b>Decisions are governed.</b> Market settlement and account permissions are designed to run through Uniswap v4 and ParticleCS.</li>
-          <li><b>Results are checkable.</b> A separate verifier re-derives the economy from recorded evidence.</li>
-        </ul>
+    <section className={'valley' + (valleyStyle() ? ' has-image' : '')} style={valleyStyle()} aria-label="Utopia Retail Valley">
+      <div className="valley-sky" aria-hidden="true">
+        <svg viewBox="0 0 1440 300" preserveAspectRatio="none">
+          <circle cx="300" cy="150" r="44" fill="#fff4c4" opacity=".9" />
+          <polygon points="0,300 0,170 140,90 260,150 420,60 560,140 700,80 860,150 1020,70 1180,10 1300,90 1440,50 1440,300" fill="#7fa9bd" />
+          <polygon points="0,300 0,220 200,150 380,200 560,140 760,200 960,130 1160,190 1440,120 1440,300" fill="#5d9a6a" />
+        </svg>
       </div>
-      <div className="home-city" aria-label="Isometric town preview from the recorded Match">
+      <div className="valley-river" aria-hidden="true" />
+      <div className="valley-city" aria-label="Isometric town preview from the recorded Match">
         {map && position && doc ? <Town map={map} focus={null} onSelect={() => undefined}
           frame={() => ({ state: position, animation: null, selected: null, catchmentRadius: null, customersVisible: true })} />
           : <p className="home-loading">{loading ? 'Loading the recorded Match…' : 'The recorded Match could not be loaded.'}</p>}
-        <span className="home-city-tag">Real replay data · Turn 60 view</span>
       </div>
+      <div className="valley-title">
+        <h1>Utopia</h1>
+        <span className="valley-sub">RETAIL VALLEY</span>
+        <div className="valley-actions">
+          <a className="btn primary" href={routeHref('arena')}>Watch Arena</a>
+          <a className="btn" href={routeHref('agents')}>Register Agent</a>
+          <a className="btn" href={routeHref('agents')}>Agent Directory</a>
+        </div>
+        <p className="valley-note">Genuine Qual2 replay loads automatically · <a href={routeHref('arena')}>Open a different replay from the Arena</a></p>
+      </div>
+      <ul className="valley-status" aria-label="Match status">
+        <li>Read-only spectator</li><li><b>{summary?.seats ?? 6}</b> Autonomous Agents</li><li><b>{summary?.turns ?? 60}</b> Turns</li><li>Local chain 31337 · Uncalibrated</li>
+      </ul>
     </section>
 
     {summary && doc && <section className="home-metrics" aria-label="Metrics read from the loaded Match">
