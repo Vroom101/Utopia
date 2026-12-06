@@ -41,6 +41,8 @@ function asTexture(surface: HTMLCanvasElement) {
 
 // OpenGFX2 (GPL-2.0) sprite subset, see assets/opengfx2/. Builds define __OPENGFX__ as false to use the procedural fallback.
 const openGfxEnabled = () => typeof __OPENGFX__ !== 'undefined' && __OPENGFX__;
+const isoCityEnabled = () => typeof __ISOCITY__ !== 'undefined' && __ISOCITY__;
+export const usingIsoCity = isoCityEnabled;
 const kenneyEnabled = () => typeof __KENNEY__ === 'undefined' || __KENNEY__;
 interface GfxManifest { terrain: { roads: Record<string, number>; roadColumns: number; grass: number }; trees: unknown[] }
 interface OpenGfx { terrain: HTMLImageElement; van: HTMLImageElement; trees: HTMLImageElement | null; manifest: GfxManifest }
@@ -67,6 +69,7 @@ export async function loadOpenGfx(): Promise<OpenGfx | null> {
 /** Loads the building sprite atlas (4x4 cells) as display textures: OpenGFX2 when enabled, else the internal atlas preview. */
 function atlasUrl(): string | null {
   if (openGfxEnabled()) return new URL('../assets/opengfx2/buildings.png', import.meta.url).href;
+  if (isoCityEnabled()) return new URL('../assets/isocity/buildings.png', import.meta.url).href;
   if (kenneyEnabled()) return new URL('../assets/kenney-city/buildings.png', import.meta.url).href;
   // Public procedural builds define __CITY_ATLAS__ as false: no atlas is requested.
   if (typeof __CITY_ATLAS__ !== 'undefined' && !__CITY_ATLAS__) return null;
