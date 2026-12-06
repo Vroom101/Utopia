@@ -39,13 +39,43 @@ function asTexture(surface: HTMLCanvasElement) {
   return texture;
 }
 
-/** Loads the original isometric city-builder sprite atlas as downsampled display textures. */
-export async function cityBuildingTextures(): Promise<Texture[]> {
-  // Public builds define __CITY_ATLAS__ as false: the atlas is never requested and procedural art is used.
-  if (typeof __CITY_ATLAS__ !== 'undefined' && !__CITY_ATLAS__) return [];
+// OpenGFX2 (GPL-2.0) sprite subset, see assets/opengfx2/. Builds define __OPENGFX__ as false to use the procedural fallback.
+const openGfxEnabled = () => typeof __OPENGFX__ === 'undefined' || __OPENGFX__;
+interface GfxManifest { terrain: { roads: Record<string, number>; roadColumns: number; grass: number }; trees: unknown[] }
+interface OpenGfx { terrain: HTMLImageElement; van: HTMLImageElement; trees: HTMLImageElement | null; manifest: GfxManifest }
+let gfx: OpenGfx | null = null;
+export const usingOpenGfx = () => gfx !== null;
+async function loadImage(name: string) {
   const image = new Image();
   image.decoding = 'async';
-  image.src = new URL('../assets/city-buildings.png', import.meta.url).href;
+  image.src = new URL('../assets/opengfx2/' + name, import.meta.url).href;
+  await image.decode();
+  return image;
+}
+/** Loads the OpenGFX2 terrain, road, van and tree sprites. Resolves to null (procedural art) when disabled or unavailable. */
+export async function loadOpenGfx(): Promise<OpenGfx | null> {
+  if (!openGfxEnabled()) return gfx = null;
+  try {
+    const manifest = await (await fetch(new URL('../assets/opengfx2/manifest.json', import.meta.url).href)).json() as GfxManifest;
+    const [terrain, van, trees] = await Promise.all([loadImage('terrain.png'), loadImage('van.png'),
+      manifest.trees.length ? loadImage('trees.png') : Promise.resolve(null)]);
+    return gfx = { terrain, van, trees, manifest };
+  } catch { return gfx = null; }
+}
+
+/** Loads the building sprite atlas (4x4 cells) as display textures: OpenGFX2 when enabled, else the internal atlas preview. */
+function atlasUrl(): string | null {
+  if (typeof __OPENGFX__ === 'undefined' || __OPENGFX__) return new URL('../assets/opengfx2/buildings.png', import.meta.url).href;
+  // Public procedural builds define __CITY_ATLAS__ as false: no atlas is requested.
+  if (typeof __CITY_ATLAS__ !== 'undefined' && !__CITY_ATLAS__) return null;
+  return new URL('../assets/city-buildings.png', import.meta.url).href;
+}
+export async function cityBuildingTextures(): Promise<Texture[]> {
+  const url = atlasUrl();
+  if (!url) return [];
+  const image = new Image();
+  image.decoding = 'async';
+  image.src = url;
   await image.decode();
   const cellWidth = image.naturalWidth / 4;
   const cellHeight = image.naturalHeight / 4;
@@ -86,8 +116,11 @@ export function cityBuildingIndex(kind: BuildingKind, style: number): number | u
 export function terrainTexture(map: TownMap) {
   const offsetX = map.height * 20;
   const offsetY = 12;
-  const surface = canvas((map.width + map.height) * 20, (map.width + map.height) * 10 + 27);
+  const S = gfx ? 2 : 1;
+  const surface = canvas((map.width + map.height) * 20 * S, ((map.width + map.height) * 10 + 27) * S);
   const ctx = surface.getContext('2d')!;
+  ctx.scale(S, S);
+  ctx.imageSmoothingQuality = 'high';
   ctx.translate(offsetX, offsetY);
   const terrain = new Map(map.tiles.map(tile => [tile.x + ',' + tile.y, tile.terrain]));
   for (const tile of map.tiles) {
@@ -98,6 +131,23 @@ export function terrainTexture(map: TownMap) {
     const color = tile.terrain === 'grass' ? '#81966f' : tile.terrain === 'road' ? '#aeb4af'
       : tile.terrain === 'yard' ? '#949b96' : tile.terrain === 'parking' ? '#687678'
         : tile.terrain === 'plaza' ? '#c6c3b6' : '#b5bab3';
+    const g = gfx;
+    if (g && (tile.terrain === 'yard' || tile.terrain === 'parking')) {
+      ctx.drawImage(g.terrain, 2 * 128, 0, 128, 64, x - 20.3, y - 10.2, 40.6, 20.4);
+      continue;
+    }
+    if (g && tile.terrain !== 'yard' && tile.terrain !== 'parking') {
+      // OpenGFX2 ground tile (128x64 cells), then the matching town-road overlay for road tiles.
+      const draw = (column: number, row: number) => ctx.drawImage(g.terrain, column * 128, row * 64, 128, 64, x - 20.3, y - 10.2, 40.6, 20.4);
+      draw(tile.variant % 7 === 0 ? 1 : 0, 0);
+      if (tile.terrain === 'road') {
+        const has = (dx: number, dy: number) => terrain.get((tile.x + dx) + ',' + (tile.y + dy)) === 'road';
+        const mask = (has(0, -1) ? 1 : 0) | (has(1, 0) ? 2 : 0) | (has(0, 1) ? 4 : 0) | (has(-1, 0) ? 8 : 0);
+        const index = g.manifest.terrain.roads[String(mask || 10)];
+        if (index !== undefined) draw(index % g.manifest.terrain.roadColumns, 1 + Math.floor(index / g.manifest.terrain.roadColumns));
+      }
+      continue;
+    }
     patch(-0.51, -0.51, 0.51, 0.51, tint(color, tile.variant % 3 - 1));
     if (tile.terrain === 'road') {
       const dirs = [[1,0], [0,1], [-1,0], [0,-1]] as const;
@@ -135,7 +185,8 @@ export function terrainTexture(map: TownMap) {
       {x:x+half,y:y+half+0.14},{x:x-half,y:y+half+0.14}].map(project);
     polygon(ctx, corners, '#d6d5c9');
   }
-  return { texture: asTexture(surface), x: -offsetX, y: -offsetY };
+  const texture = asTexture(surface);
+  return { texture, x: -offsetX, y: -offsetY, scale: 1 / S };
 }
 
 interface BuildingOptions { kind: BuildingKind | 'home' | 'construction'; style: number; owner?: string }
@@ -378,6 +429,12 @@ export function buildingCanvas({ kind, style, owner }: BuildingOptions) {
 export const buildingTexture = (options: BuildingOptions) => asTexture(buildingCanvas(options));
 
 export function treeTexture(variant: number) {
+  if (gfx?.trees) {
+    const count = gfx.manifest.trees.length, cell = gfx.trees.naturalWidth / count;
+    const sprite = canvas(cell, gfx.trees.naturalHeight);
+    sprite.getContext('2d')!.drawImage(gfx.trees, (variant % count) * cell, 0, cell, gfx.trees.naturalHeight, 0, 0, cell, gfx.trees.naturalHeight);
+    return asTexture(sprite);
+  }
   const surface = canvas(34, 44);
   const ctx = surface.getContext('2d')!;
   const colors = ['#4a7848', '#4b8158', '#648b4b', '#537048', '#7d9250'];
@@ -418,6 +475,14 @@ export function personTexture(outfit: number, pose: number) {
 }
 
 export function vanTexture(owner: string) {
+  if (gfx) {
+    const sprite = canvas(gfx.van.naturalWidth, gfx.van.naturalHeight);
+    const c = sprite.getContext('2d')!;
+    c.drawImage(gfx.van, 0, 0);
+    c.globalCompositeOperation = 'source-atop';
+    c.globalAlpha = 0.42; c.fillStyle = owner; c.fillRect(0, 0, sprite.width, sprite.height);
+    return asTexture(sprite);
+  }
   const surface = canvas(42, 28);
   const ctx = surface.getContext('2d')!;
   polygon(ctx, [[3, 17], [27, 11], [41, 20], [17, 26]], '#4c5a50');

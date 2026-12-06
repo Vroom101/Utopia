@@ -24,14 +24,16 @@ export function Home({ doc, player, loading }: { doc: RetailReplay | null; playe
     <section className={'valley' + (valleyStyle() ? ' has-image' : '')} style={valleyStyle()} aria-label="Utopia Retail Valley">
       <div className="valley-sky" aria-hidden="true">
         <svg viewBox="0 0 1440 300" preserveAspectRatio="none">
-          <circle cx="300" cy="150" r="44" fill="#fff4c4" opacity=".9" />
-          <polygon points="0,300 0,170 140,90 260,150 420,60 560,140 700,80 860,150 1020,70 1180,10 1300,90 1440,50 1440,300" fill="#7fa9bd" />
-          <polygon points="0,300 0,220 200,150 380,200 560,140 760,200 960,130 1160,190 1440,120 1440,300" fill="#5d9a6a" />
+          <circle cx="1120" cy="120" r="46" fill="#ffe9a8" opacity=".95" />
+          <polygon points="0,300 0,150 120,70 240,130 380,40 520,120 660,60 820,130 980,30 1140,110 1300,50 1440,100 1440,300" fill="#9db8cf" />
+          <polygon points="0,300 0,190 160,120 330,180 520,110 720,175 920,100 1120,170 1300,115 1440,160 1440,300" fill="#6f9fb0" />
+          <polygon points="0,300 0,235 220,175 420,225 640,170 860,225 1080,175 1260,220 1440,190 1440,300" fill="#4f8a55" />
+          <g fill="#2f6a3c">{Array.from({ length: 46 }, (_, i) => <polygon key={i} points={`${i * 32 + 10},${250 - (i * 7) % 30} ${i * 32 + 2},${278 - (i * 7) % 30} ${i * 32 + 18},${278 - (i * 7) % 30}`} />)}</g>
         </svg>
       </div>
       <div className="valley-river" aria-hidden="true" />
       <div className="valley-city" aria-label="Isometric town preview from the recorded Match">
-        {map && position && doc ? <Town map={map} focus={null} onSelect={() => undefined}
+        {map && position && doc ? <Town map={map} focus={null} autoFit onSelect={() => undefined}
           frame={() => ({ state: position, animation: null, selected: null, catchmentRadius: null, customersVisible: true })} />
           : <p className="home-loading">{loading ? 'Loading the recorded Match…' : 'The recorded Match could not be loaded.'}</p>}
       </div>

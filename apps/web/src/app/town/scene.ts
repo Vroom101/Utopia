@@ -3,7 +3,7 @@ import type { PurchaseFrame, Point } from '../../replay/purchase-animation.ts';
 import type { RetailPosition } from '../../replay/retail-position.ts';
 import { economicPoint, seatColors, storeKey, visualPoint } from './layout.ts';
 import type { TownMap } from './layout.ts';
-import { buildingTexture, cityBuildingIndex, cityBuildingTextures, ownershipTexture, personTexture, project, terrainTexture, treeTexture, vanTexture } from './art.ts';
+import { usingOpenGfx, loadOpenGfx, buildingTexture, cityBuildingIndex, cityBuildingTextures, ownershipTexture, personTexture, project, terrainTexture, treeTexture, vanTexture } from './art.ts';
 
 export type Selection = { kind: 'store' | 'npc' | 'site' | 'hub'; id: string };
 export interface SceneFrame {
@@ -72,6 +72,7 @@ export async function initScene(
     app.destroy({ removeView: true });
     return;
   }
+  await loadOpenGfx();
   const cityArt = await cityBuildingTextures().catch(() => []);
   if (signal.aborted) {
     for (const texture of cityArt) texture.destroy(true);
@@ -99,6 +100,7 @@ export async function initScene(
   textures.set('terrain', terrain.texture);
   const floor = new Sprite(terrain.texture);
   floor.position.set(terrain.x, terrain.y);
+  floor.scale.set(terrain.scale);
   ground.addChild(floor);
 
   function texture(key: string, create: () => Texture) {
@@ -130,7 +132,9 @@ export async function initScene(
     return (index === undefined ? undefined : cityArt[index]) ?? texture(kind + ':' + style, () => buildingTexture({ kind, style }));
   }
   function sizeBuilding(item: Renderable, art: Texture, size: number) {
-    const width = size * 40 * 0.94;
+    // OpenGFX2 sprites keep their native scale (256px = one tile) so a one-tile building is not blown up to fill a large lot.
+    const native = usingOpenGfx() && cityArt.length ? Math.max(1, art.width / 192 * 76 * 1.7) : Infinity;
+    const width = Math.min(size * 40 * 0.94, native);
     const height = width * art.height / art.width;
     item.sprite.texture = art;
     item.sprite.width = width; item.sprite.height = height;

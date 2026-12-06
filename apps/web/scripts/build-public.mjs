@@ -6,5 +6,6 @@ import { resolve } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 await build({
   entryPoints: [resolve(root, 'src/app/main.tsx')], bundle: true, outfile: resolve(root, 'out/app.js'), format: 'esm',
-  define: { __CITY_ATLAS__: 'false' }, minifySyntax: true,
+  // OpenGFX2 sprites (GPL-2.0, see assets/opengfx2/NOTICE.md) are on by default; OPENGFX=0 builds the procedural fallback.
+  define: { __CITY_ATLAS__: 'false', __OPENGFX__: process.env.OPENGFX === '0' ? 'false' : 'true' }, minifySyntax: true,
 });

@@ -1,0 +1,155 @@
+{
+ "upstream": "https://github.com/OpenTTD/OpenGFX2",
+ "commit": "e51dbe9556ca028356a01fb1848c34671daf91ae",
+ "license": "GPL-2.0",
+ "buildings": {
+  "cell": [
+   384,
+   320
+  ],
+  "scale": 0.75,
+  "slots": [
+   {
+    "slot": 0,
+    "source": "towns/temperate/256/shopsandoffices_32bpp.png",
+    "cell": 5,
+    "role": "glass skyscraper"
+   },
+   {
+    "slot": 1,
+    "source": "towns/temperate/256/shopsandoffices_32bpp.png",
+    "cell": 3,
+    "role": "white tower"
+   },
+   {
+    "slot": 2,
+    "source": "towns/temperate/256/flats_32bpp.png",
+    "cell": 2,
+    "role": "apartment block"
+   },
+   {
+    "slot": 3,
+    "source": "towns/temperate/256/flats_32bpp.png",
+    "cell": 1,
+    "role": "apartment"
+   },
+   {
+    "slot": 4,
+    "source": "towns/temperate/256/shopsandoffices_32bpp.png",
+    "cell": 0,
+    "role": "brick tower"
+   },
+   {
+    "slot": 5,
+    "source": "towns/temperate/256/2x1_hotel_32bpp.png",
+    "cell": 0,
+    "role": "hotel tower"
+   },
+   {
+    "slot": 6,
+    "source": "towns/temperate/256/shopsandoffices_32bpp.png",
+    "cell": 4,
+    "role": "shop"
+   },
+   {
+    "slot": 7,
+    "source": "towns/temperate/256/flats_32bpp.png",
+    "cell": 0,
+    "role": "apartment"
+   },
+   {
+    "slot": 8,
+    "source": "industries/temperate/256/bank_32bpp.png",
+    "cell": 0,
+    "role": "civic exchange"
+   },
+   {
+    "slot": 9,
+    "source": "industries/temperate/256/coalmine_32bpp.png",
+    "cell": 3,
+    "role": "warehouse"
+   },
+   {
+    "slot": 10,
+    "source": "industries/temperate/256/factory_32bpp.png",
+    "cell": 0,
+    "role": "factory"
+   },
+   {
+    "slot": 11,
+    "source": "industries/temperate/256/coalmine_32bpp.png",
+    "cell": 4,
+    "role": "logistics"
+   },
+   {
+    "slot": 12,
+    "source": "towns/temperate/256/shopsandoffices_32bpp.png",
+    "cell": 2,
+    "role": "commercial"
+   },
+   {
+    "slot": 13,
+    "source": "towns/temperate/256/shopsandoffices_32bpp.png",
+    "cell": 1,
+    "role": "commercial"
+   },
+   {
+    "slot": 14,
+    "source": "towns/temperate/256/theatreandcinema_32bpp.png",
+    "cell": 0,
+    "role": "office"
+   },
+   {
+    "slot": 15,
+    "source": "towns/temperate/256/churches_32bpp.png",
+    "cell": 0,
+    "role": "chapel"
+   }
+  ]
+ },
+ "terrain": {
+  "tile": [
+   128,
+   64
+  ],
+  "grass": 3,
+  "roads": {
+   "10": 0,
+   "5": 1,
+   "15": 2,
+   "11": 3,
+   "13": 4,
+   "14": 5,
+   "7": 6,
+   "12": 7,
+   "9": 8,
+   "3": 9,
+   "6": 10,
+   "4": 11,
+   "8": 12,
+   "1": 13,
+   "2": 14
+  },
+  "roadColumns": 8
+ },
+ "van": {
+  "size": [
+   42,
+   30
+  ]
+ },
+ "trees": [
+  {
+   "i": 0
+  },
+  {
+   "i": 1
+  },
+  {
+   "i": 2
+  },
+  {
+   "i": 3
+  }
+ ]
+}

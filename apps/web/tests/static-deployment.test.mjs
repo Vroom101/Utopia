@@ -39,3 +39,14 @@ test('public bundle never requests the withheld atlas', async () => {
   assert.ok(!/city-buildings\.png/.test(js), 'public bundle must not reference city-buildings.png');
   assert.ok(!/valley-bg|valley-hero/.test(js));
 });
+
+test('OpenGFX2 sprites ship with licence, credits, pinned upstream commit and a notice', async () => {
+  const dir = `${root}/dist/assets/opengfx2`;
+  for (const name of ['buildings.png', 'terrain.png', 'van.png', 'trees.png', 'LICENSE-GPL-2.0.txt', 'CREDITS.md', 'NOTICE.md']) {
+    await readFile(`${dir}/${name}`);
+  }
+  const manifest = JSON.parse(await readFile(`${dir}/manifest.json`, 'utf8'));
+  assert.equal(manifest.commit, 'e51dbe9556ca028356a01fb1848c34671daf91ae');
+  assert.equal(manifest.license, 'GPL-2.0');
+  assert.match(await readFile(`${dir}/LICENSE-GPL-2.0.txt`, 'utf8'), /GNU GENERAL PUBLIC LICENSE\s+Version 2/);
+});

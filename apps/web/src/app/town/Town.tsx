@@ -5,7 +5,8 @@ import type { SceneFrame, Selection } from './scene.ts';
 import type { ReactNode } from 'react';
 export type CameraApi = { camera: () => { x: number; y: number; scale: number; w: number; h: number }; centerOn: (p: { x: number; y: number }) => void };
 
-export function Town({ map, frame, onSelect, focus, overlay }: {
+export function Town({ map, frame, onSelect, focus, overlay, autoFit }: {
+  autoFit?: boolean;
   map: TownMap; frame: () => SceneFrame; overlay?: (api: CameraApi | null) => ReactNode;
   onSelect: (selection: Selection | null) => void; focus: { selection: Selection } | null;
 }) {
@@ -26,7 +27,7 @@ export function Town({ map, frame, onSelect, focus, overlay }: {
     const target = host.current!;
     void initScene(target, map, () => ({ ...frameRef.current.frame(), ownershipVisible: ownershipRef.current }),
       (selection) => frameRef.current.onSelect(selection), setZoom, controller.signal)
-      .then((next) => { if (controller.signal.aborted) next?.destroy(); else { camera.current = next; setApi(next ?? null); } })
+      .then((next) => { if (controller.signal.aborted) next?.destroy(); else { camera.current = next; setApi(next ?? null); if (autoFit) next?.fitCity(); } })
       .catch((reason: unknown) => {
         if (!controller.signal.aborted) setError(reason instanceof Error ? reason.message : String(reason));
       });
