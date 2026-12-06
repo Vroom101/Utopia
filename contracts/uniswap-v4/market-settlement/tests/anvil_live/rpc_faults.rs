@@ -134,6 +134,17 @@ fn live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce(
     assert_eq!(port.head_block().unwrap(), head);
     assert_eq!(port.last_ordinal().unwrap(), 0);
     port.broadcast(&tx, &op).unwrap();
+    // Anvil automine seals the block after eth_sendRawTransaction has returned. Wait (bounded) until the port's own
+    // chain lookup confirms the settlement; only Pending/NotSeen are waited on, anything else fails the test here.
+    let mut confirmed = false;
+    for _ in 0..100 {
+        match port.lookup(&op.id).unwrap() {
+            Lookup::Confirmed(_) => { confirmed = true; break; }
+            Lookup::Pending | Lookup::NotSeen => std::thread::sleep(Duration::from_millis(50)),
+            _ => panic!("unexpected lookup outcome right after broadcast"),
+        }
+    }
+    assert!(confirmed, "settlement not confirmed within the bounded 100 x 50 ms wait");
     let operation = port.operation_evidence(&op.id).unwrap();
     let head = port.head_block().unwrap();
     let hash = hex32(&tx.tx_hash);
