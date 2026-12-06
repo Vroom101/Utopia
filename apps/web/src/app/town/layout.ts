@@ -3,7 +3,7 @@ import { defaultWorld, validateWorld, expansionDistricts } from './world.ts';
 import type { WorldConfig } from './world.ts';
 import type { Point } from '../../replay/purchase-animation.ts';
 import type { Cell, RetailReplay } from '../../replay/retail.ts';
-export type BuildingKind = 'raw' | 'part' | 'factory' | 'warehouse' | 'store' | 'fulfilment' | 'tower' | 'office' | 'apartment' | 'civic' | 'townhouse' | 'hospital' | 'school' | 'museum' | 'campus' | 'parking';
+export type BuildingKind = 'raw' | 'part' | 'factory' | 'warehouse' | 'store' | 'fulfilment' | 'tower' | 'office' | 'apartment' | 'civic' | 'townhouse' | 'hospital' | 'school' | 'museum' | 'campus' | 'parking' | 'mixeduse' | 'skyscraper' | 'rowhouse' | 'university';
 export const CITY_SIZE = 72;
 // Continuous display mapping reserves a central civic belt between economic rows 5 and 6.
 const axis = (n: number, offset: number, gap: number) => offset + n * 3 + Math.max(0, Math.min(1, n - 5)) * gap;

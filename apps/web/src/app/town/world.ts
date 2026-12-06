@@ -51,13 +51,15 @@ function clusterOffsets(district: DistrictTemplate): [number, number][] {
 }
 export function generateChunk(cx: number, cy: number, config: WorldConfig) {
   const { chunkSize: side, seed } = config;
-  const tiles: { x: number; y: number; road: boolean; tree: boolean }[] = [];
+  const tiles: { x: number; y: number; road: boolean; tree: boolean; park: boolean; variant: number }[] = [];
   const parcels: WorldParcel[] = [];
   for (let y = cy * side; y < Math.min(config.height, (cy + 1) * side); y++) {
     for (let x = cx * side; x < Math.min(config.width, (cx + 1) * side); x++) {
       if (x < 0 || y < 0 || isCore(x, y)) continue;
       const road = roadAt(x, y), district = districtAt(x, y);
-      tiles.push({ x, y, road, tree: !road && district.id === 'park' && hash(x, y, seed) % 7 === 0 });
+      const grove = hash(Math.floor(x / 3), Math.floor(y / 3), seed);
+      tiles.push({ x, y, road, park: district.id === 'park', tree: !road && ((district.id === 'park' && grove % 5 < 4) ||
+        (district.id === 'residential' && grove % 29 === 0)), variant: grove % 5 });
       // Parcel centers come from the district's block pattern, independent of
       // chunk boundaries. This makes clusters and shopping streets stable.
       const regionX = Math.floor(x / 32) * 32, regionY = Math.floor(y / 32) * 32;

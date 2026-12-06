@@ -175,9 +175,10 @@ export async function initScene(
       ground.addChild(graphic);
       for (const tile of data.tiles) {
         const [x, y] = project(tile);
-        graphic.poly([x-20,y,x,y-10,x+20,y,x,y+10]).fill(tile.road ? 0x66747a : 0x8c9f7b);
+        graphic.poly([x-20,y,x,y-10,x+20,y,x,y+10]).fill(tile.road ? 0x66747a : tile.park ? 0x6f9b68 : 0x8c9f7b);
         if (tile.road) graphic.rect(x-1,y-1,3,1).fill(0xc6c9b7);
-        if (tile.tree) items.push(add(texture('tree-0', () => treeTexture(0)), tile, 42, 30, 38/44, undefined, true));
+        else if (tile.park && (tile.x + tile.y) % 7 === 0) graphic.poly([x-20,y,x,y-10,x+20,y,x,y+10]).stroke({ color: 0xc4bd91, width: 2, alpha: 0.8 });
+        if (tile.tree) items.push(add(texture('tree-' + tile.variant, () => treeTexture(tile.variant)), tile, 42, 30, 38/44, undefined, true));
       }
       for (const lot of data.parcels) {
         const item = addBuilding(lot.kind, lot.style, lot, lot.size - 0.2);

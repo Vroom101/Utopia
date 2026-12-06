@@ -200,18 +200,18 @@ export function buildingCanvas({ kind, style, owner }: BuildingOptions) {
     return surface;
   }
 
-  if (kind === 'tower' || kind === 'office' || kind === 'apartment' || kind === 'civic' || kind === 'townhouse' || kind === 'hospital' || kind === 'school' || kind === 'museum' || kind === 'campus') {
+  if (kind === 'tower' || kind === 'office' || kind === 'apartment' || kind === 'civic' || kind === 'townhouse' || kind === 'hospital' || kind === 'school' || kind === 'museum' || kind === 'campus' || kind === 'mixeduse' || kind === 'skyscraper' || kind === 'rowhouse' || kind === 'university') {
     const palette = ['#91a9aa', '#b5b09b', '#90a8a4', '#c39c79', '#9b9eab', '#81a59a', '#d0ba8c', '#8797aa'];
     const wall = palette[style % palette.length]!;
-    const civic = kind === 'civic' || kind === 'hospital' || kind === 'school' || kind === 'museum';
-    const highRise = kind === 'office' || kind === 'tower' || kind === 'campus';
-    const height = civic ? 32 + style % 3 * 3 : kind === 'townhouse' ? 20 + style % 4 * 2 : highRise ? [42, 52, 46, 57, 49, 39, 54, 44][style % 8]! : 29 + style % 5 * 3;
-    const wide = civic ? 0.42 : kind === 'townhouse' ? 0.38 : 0.34 + style % 3 * 0.025;
+    const civic = kind === 'civic' || kind === 'hospital' || kind === 'school' || kind === 'museum' || kind === 'university';
+    const highRise = kind === 'office' || kind === 'tower' || kind === 'campus' || kind === 'skyscraper';
+    const height = civic ? 32 + style % 3 * 3 : kind === 'townhouse' || kind === 'rowhouse' ? 20 + style % 4 * 2 : kind === 'mixeduse' ? 34 + style % 4 * 3 : highRise ? (kind === 'skyscraper' ? 58 + style % 5 * 5 : [42, 52, 46, 57, 49, 39, 54, 44][style % 8]!) : 29 + style % 5 * 3;
+    const wide = civic ? 0.42 : kind === 'townhouse' || kind === 'rowhouse' ? 0.38 : kind === 'mixeduse' ? 0.40 : 0.34 + style % 3 * 0.025;
     const depth = civic ? 0.39 : 0.32 + style % 2 * 0.025;
-    const glass = kind === 'office' || kind === 'campus' || kind === 'tower' && style % 3 === 0;
+    const glass = kind === 'office' || kind === 'campus' || kind === 'skyscraper' || kind === 'tower' && style % 3 === 0;
     box(-wide, -depth, wide, depth, 0, height, glass ? '#66878a' : wall);
     for (let z = 5; z < height - 3; z += kind === 'apartment' ? 6 : 7) {
-      if (kind === 'apartment' || kind === 'townhouse') {
+      if (kind === 'apartment' || kind === 'townhouse' || kind === 'rowhouse') {
         for (const x of [-0.25, -0.05, 0.15]) {
           window(x, 0.10, depth, z, z + 3);
           if ((z / 6 + style) % 2 === 0) front(x - 0.015, x + 0.115, depth + 0.018, z - 1, z, '#807f73');
@@ -225,14 +225,14 @@ export function buildingCanvas({ kind, style, owner }: BuildingOptions) {
         }
       }
       side(wide, -depth + 0.06, depth - 0.08, z, z + 3, '#5b7c7e');
-      if ((kind === 'tower' || kind === 'campus') && style % 4 === 1) front(-wide, wide, depth + 0.016, z - 1, z, '#e3d6b2');
+      if ((kind === 'tower' || kind === 'campus' || kind === 'skyscraper') && style % 4 === 1) front(-wide, wide, depth + 0.016, z - 1, z, '#e3d6b2');
     }
     if (civic) {
       box(-0.34, -0.30, 0.34, 0.32, height, height + 3, tint(wall, -13));
       for (const x of [-0.26, -0.09, 0.08, 0.25]) front(x, x + 0.045, depth + 0.025, 2, height - 2, '#e4d9b9');
       box(-0.14, -0.12, 0.14, 0.12, height + 3, height + 10, '#b7aa8d');
     } else {
-      const roof = kind === 'office' || kind === 'campus' ? '#657b76' : '#788776';
+      const roof = kind === 'office' || kind === 'campus' || kind === 'skyscraper' ? '#657b76' : '#788776';
       box(-wide - 0.035, -depth - 0.03, wide + 0.035, depth + 0.03, height, height + 2, roof);
       if (style % 3 === 0) box(-0.13, -0.12, 0.12, 0.10, height + 2, height + 8, tint(wall, 13));
       if (style % 4 === 2) {
