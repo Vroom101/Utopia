@@ -2993,3 +2993,17 @@ main.player-page,main.duel-page{padding-top:78px}
 @media (max-width:860px){main.player-page,main.duel-page{padding-top:72px}}
 .evidence-side .ev-links a{color:#f3ead2!important}
 .duel-main>.muted a{color:#173426}
+
+/* ---- Duel map: anchor the camera bar and district picker to the duel map's own corners ---- */
+.duel-city .map-tools{top:10px;right:10px;left:auto;bottom:auto;height:34px}
+.duel-city .map-tools .ownership-toggle{width:auto;padding-inline:10px;font-size:11px;border-right:0}
+.duel-city .city-district-nav{top:10px;left:10px;bottom:auto;flex-direction:row;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-radius:11px}
+.duel-city .city-evidence-note{font-size:10px;padding:4px 12px}
+.duel-city-note{bottom:28px}
+@media (max-width:640px){
+  .duel-city .city-district-nav{display:none}
+  .duel-city .map-tools{top:8px;right:8px;height:32px}
+  .duel-city .map-tools button{width:30px}
+  .duel-city .city-evidence-note{display:none}
+  .duel-city-note{bottom:8px;left:8px;right:8px}
+}
