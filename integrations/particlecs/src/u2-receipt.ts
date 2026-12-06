@@ -1,5 +1,6 @@
 import { ABIS, TxAction } from '@bloxchain/sdk';
-import { decodeEventLog, decodeFunctionData, keccak256, stringToHex, toFunctionSelector } from 'viem';
+import { decodeEventLog, decodeFunctionData, hashTypedData, keccak256, stringToHex, toFunctionSelector } from 'viem';
+import { authorizationTypedData, type CustodianOp } from './canonical-authorization.js';
 import type { Abi, Address, Hex, TransactionReceipt } from 'viem';
 
 export const u2Directions = ['buyRaw', 'sellRaw', 'buyPart', 'sellPart'] as const;
@@ -11,6 +12,8 @@ export type U2ReceiptRow = {
   attemptId: Hex; bindingDigest: Hex; logicalKey: Hex; payloadCommitment: Hex;
   seat: number; seatCustodyAddress: Address; direction: U2Direction;
   ordinal: string; amountIn: string; amountOut: string;
+  signerEpoch?: string; authorizationDigest?: Hex; engineSignature?: Hex;
+  accountMetaDigest?: Hex; accountSignerNonce?: string;
 };
 
 export type U2ReceiptScope = {
@@ -80,8 +83,9 @@ export function verifyU2Receipt(
   const outer = decodeFunctionData({ abi: ABIS.GuardController, data: tx.input });
   if (outer.functionName !== 'requestAndApproveExecution') throw new Error('Unexpected Account handler');
   const meta = outer.args?.[0] as {
-    params: { signer: Address; chainId: bigint; handlerContract: Address; handlerSelector: Hex; action: number };
-    txRecord: { params: { requester: Address; target: Address; executionSelector: Hex; executionParams: Hex; operationType: Hex; value: bigint } };
+    params: { signer: Address; chainId: bigint; handlerContract: Address; handlerSelector: Hex; action: number; nonce: bigint };
+    message: Hex;
+    txRecord: { txId: bigint; params: { requester: Address; target: Address; executionSelector: Hex; executionParams: Hex; operationType: Hex; value: bigint } };
   };
   const call = meta.txRecord.params;
   const operationType = keccak256(stringToHex(`PARTICLECS_U2_${row.direction.toUpperCase()}`));
@@ -96,10 +100,10 @@ export function verifyU2Receipt(
   equal(call.operationType, operationType, 'signed operation type');
   equal(call.value, 0n, 'signed call value');
   const inner = decodeFunctionData({ abi: [selector], data: `${call.executionSelector}${call.executionParams.slice(2)}` });
-  const [attempt, digest, operation] = inner.args as unknown as [Hex, Hex, {
-    ordinal: bigint; expectedAmountIn: bigint; expectedAmountOut: bigint;
-    swap: { logicalKey: Hex; payloadCommitment: Hex; seat: number; turn: number; intentIndex: number };
-  }];
+  const canonical = selector.inputs[2]?.type === 'uint64';
+  const args = inner.args as readonly unknown[];
+  const [attempt, digest] = args as [Hex, Hex];
+  const operation = args[canonical ? 3 : 2] as CustodianOp;
   equal(attempt, scope.attemptId, 'signed attempt');
   equal(digest, scope.bindingDigest, 'signed binding');
   equal(operation.ordinal, row.ordinal, 'signed ordinal');
@@ -134,8 +138,25 @@ export function verifyU2Receipt(
   equal(governed.bindingDigest, scope.bindingDigest, 'adapter binding');
   equal(governed.attemptId, scope.attemptId, 'adapter attempt');
   equal(governed.direction, directionIndex, 'adapter direction');
+  let engineAuthorization: { epoch: bigint; signature: Hex; digest: Hex } | undefined;
+  if (canonical) {
+    const epoch = args[2] as bigint;
+    const signature = args[4] as Hex;
+    const authorizationDigest = hashTypedData(authorizationTypedData(scope.chainId, scope.adapter, {
+      attemptId: attempt, bindingDigest: digest, governedAccount: scope.account, seat: operation.swap.seat, signerEpoch: epoch, op: operation,
+    }));
+    equal(governed.signerEpoch, epoch, 'adapter signer epoch');
+    equal(governed.authorizationDigest, authorizationDigest, 'adapter authorization digest');
+    equal(row.signerEpoch, epoch, 'recorded signer epoch');
+    equal(row.authorizationDigest, authorizationDigest, 'recorded authorization digest');
+    equal(row.engineSignature, signature, 'recorded Engine signature');
+    equal(row.accountMetaDigest, meta.message, 'recorded Account meta digest');
+    equal(row.accountSignerNonce, meta.params.nonce, 'recorded Account signer nonce');
+    equal(meta.txRecord.txId, 0n, 'new Account txId');
+    engineAuthorization = { epoch, signature, digest: authorizationDigest };
+  }
 
   return { transactionHash: receipt.transactionHash, blockNumber: receipt.blockNumber, blockHash: canonicalBlockHash,
-    gasUsed: receipt.gasUsed, accountOutcome: outcome, governedOperation: governed,
+    gasUsed: receipt.gasUsed, accountOutcome: outcome, governedOperation: governed, engineAuthorization,
     settlementEvent: settled, operationSettledEvent: hooked, sameTransaction: true };
 }

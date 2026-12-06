@@ -11,11 +11,12 @@ import {
 import type { Abi, Address, Chain, Hex } from 'viem';
 import { createPublicClient, decodeEventLog, defineChain, http, keccak256, stringToBytes, toFunctionSelector } from 'viem';
 import { formatAbiItem } from 'viem/utils';
+import { canonicalEvidenceDirectory } from './canonical-authorization.js';
 import { configurationOnlyU2Status } from './u2-configuration-status.js';
 import { localActors, localWallet } from './local-actors.js';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)), '../..');
-const evidenceDir = process.env.PARTICLECS_EVIDENCE_DIR ?? resolve(root, 'evidence/particlecs');
+const evidenceDir = canonicalEvidenceDirectory(root, process.env.PARTICLECS_EVIDENCE_DIR);
 const rpcUrl = process.env.PARTICLECS_RPC_URL ?? 'http://127.0.0.1:18562';
 const chainId = 31337;
 const chain: Chain = defineChain({ id: chainId, name: 'ParticleCS six-Agent U2 local config', nativeCurrency: { name: 'Anvil Ether', symbol: 'ETH', decimals: 18 }, rpcUrls: { default: { http: [rpcUrl] } } });
@@ -26,7 +27,7 @@ const adminWallet = localWallet(admin, chain, rpcUrl); const broadcasterWallet =
 const seed = JSON.parse(readFileSync(resolve(evidenceDir, 'basic-account.json'), 'utf8')) as any;
 const manifest = JSON.parse(readFileSync(resolve(evidenceDir, 'agent-provisioning.json'), 'utf8')) as any;
 const deployment = JSON.parse(readFileSync(resolve(evidenceDir, 'u2-deployment.json'), 'utf8')) as any;
-const adapter = JSON.parse(readFileSync(resolve(root, 'contracts/particlecs/u2/governed-adapter.address.json'), 'utf8')) as Address;
+const adapter = deployment.binding.swapOperator as Address;
 const adapterAbi = JSON.parse(readFileSync(resolve(root, 'contracts/particlecs/out-u2/GovernedU2MarketAdapter.sol/GovernedU2MarketAdapter.json'), 'utf8')).abi as Abi;
 const routerAbi = JSON.parse(readFileSync(resolve(root, 'contracts/particlecs/out-u2/AgentCapitalSwapRouter.sol/AgentCapitalSwapRouter.json'), 'utf8')).abi as Abi;
 const functions = ['buyRaw', 'sellRaw', 'buyPart', 'sellPart'].map((name) => {
@@ -35,6 +36,7 @@ const functions = ['buyRaw', 'sellRaw', 'buyPart', 'sellPart'].map((name) => {
   return { name, item, signature: formatAbiItem(item), selector: toFunctionSelector(item) };
 });
 const roleHash = keccak256(stringToBytes('AGENT_U2_MARKET_OPERATOR'));
+const legacySelectors = ['0x90bf7ee4', '0xe209c36e', '0x9579b8a8', '0xfe175c0e'] as const;
 const serialize = (_key: string, value: unknown) => typeof value === 'bigint' ? value.toString() : value;
 const wallet = (address: Address) => localWallet(address, chain, rpcUrl);
 
@@ -95,17 +97,34 @@ async function configure(agent: any) {
     txs.push(roleReceipt.transactionHash);
   }
   const operators = await rbac.getAuthorizedWallets(roleHash);
-  if (!operators.some((item) => item.toLowerCase() === agent.operator.toLowerCase())) throw new Error(`Operator readback failed ${agent.agentId}`);
+  if (operators.length !== 1 || operators[0]!.toLowerCase() !== agent.operator.toLowerCase()) throw new Error(`Operator readback failed ${agent.agentId}`);
+  const legacySchema = keccak256(stringToBytes('ResourceNotFound(bytes32)')).slice(0, 10);
+  for (const selector of legacySelectors) {
+    try {
+      await rbac.getFunctionSchema(selector, agent.owner);
+      throw new Error(`Legacy U2 selector ${selector} is registered. Use a fresh canonical Account instead of mutating live permissions.`);
+    } catch (error) {
+      if (!(error instanceof Error) || (!error.message.includes('ResourceNotFound') && !error.message.includes(legacySchema))) throw error;
+    }
+  }
   const targets = await Promise.all(functions.map((fn) => ownerGuard.getFunctionWhitelistTargets(fn.selector, agent.owner)));
   if (targets.some((row) => row.length !== 1 || row[0]!.toLowerCase() !== adapter.toLowerCase())) throw new Error(`Guard target scope mismatch ${agent.agentId}`);
   const ownable = new SecureOwnable(client, undefined, agent.account, chain, agent.owner);
   const ownerReadback = await ownable.owner();
   if (ownerReadback.toLowerCase() !== agent.owner.toLowerCase()) throw new Error(`Owner mismatch ${agent.agentId}`);
-  return { roleHash, operatorReadback: operators, selectorTargetsReadback: targets, transactionHashes: txs, ownerReadback };
+  return { roleHash, operatorReadback: operators, selectorTargetsReadback: targets, legacySelectorsUnregistered: legacySelectors,
+    transactionHashes: txs, ownerReadback };
 }
 
 async function main() {
   if (await client.getChainId() !== chainId || manifest.requestedCount !== 6 || deployment.binding.chainId !== chainId) throw new Error('Expected six-agent manifest and local U2 chain');
+  const readAnchor = () => client.readContract({ address: adapter, abi: adapterAbi, functionName: 'anchoredBinding',
+    args: [deployment.attemptId] }) as Promise<Hex>;
+  let bindingAnchorTransaction: Hex | null = null;
+  if (BigInt(await readAnchor()) === 0n) {
+    bindingAnchorTransaction = (await write(adapter, adapterAbi, 'anchorBinding', [deployment.binding])).transactionHash;
+  }
+  if ((await readAnchor()).toLowerCase() !== deployment.bindingDigest.toLowerCase()) throw new Error('Canonical attempt is missing its admitted binding anchor');
   const factory = new BasicFactory(client, undefined, seed.deployments.BasicFactory.address, chain, 16_777_216n);
   const configured: any[] = [];
   for (let i = 0; i < 6; i++) {
@@ -126,7 +145,8 @@ async function main() {
     const u2Record = { ...qualification, attemptId: deployment.attemptId,
       bindingDigest: deployment.bindingDigest, seatIndex: i, u2KeylessSeatCustody: seatCustody, operator: agent.operator,
       owner: config.ownerReadback, factory: seed.deployments.BasicFactory.address, guardTargetSelectors: functions.map((fn) => fn.selector),
-      guardTargetReadback: config.selectorTargetsReadback, operatorReadback: config.operatorReadback, configurationTransactions: config.transactionHashes,
+      guardTargetReadback: config.selectorTargetsReadback, legacySelectorsUnregistered: config.legacySelectorsUnregistered,
+      operatorReadback: config.operatorReadback, configurationTransactions: config.transactionHashes,
       associationTransaction: associationTx, associationReadback: { account: agent.account, seatCustody, operator: association.operator, configured: association.configured },
       treasuryPermissions: 'NONE' };
     agent.u2Governance = u2Record;
@@ -180,7 +200,7 @@ async function main() {
     };
   }
   manifest.environment = 'LOCAL_ANVIL_ONLY; SIX_OFFICIAL_ACCOUNTS_ASSOCIATED_TO_DISTINCT_U2_SEATS; CONFIGURATION_ONLY';
-  manifest.u2Governance = { attemptId: deployment.attemptId, bindingDigest: deployment.bindingDigest, adapter, configuredAccountCount: configured.length,
+  manifest.u2Governance = { attemptId: deployment.attemptId, bindingDigest: deployment.bindingDigest, adapter, bindingAnchorTransaction, configuredAccountCount: configured.length,
     uniqueAccountCount: new Set(configured.map((item) => item.account.toLowerCase())).size,
     uniqueOperatorCount: new Set(configured.map((item) => item.operator.toLowerCase())).size,
     uniqueSeatCount: new Set(configured.map((item) => item.u2KeylessSeatCustody.toLowerCase())).size,

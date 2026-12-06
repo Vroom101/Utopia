@@ -6,6 +6,8 @@
   "scripts": {
     "build": "tsc --noEmit",
     "test:u2-evidence": "tsx --test src/u2-receipt.test.ts",
+    "test:u2-canonical": "tsx --test src/canonical-authorization.test.ts",
+    "export:u2-canonical": "tsx src/export-canonical-vectors.ts",
     "provision:account": "tsx src/provision-account.ts",
     "demo:governance": "tsx src/demo-governance.ts",
     "demo:treasury": "tsx src/demo-treasury.ts",
