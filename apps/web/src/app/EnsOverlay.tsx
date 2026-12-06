@@ -68,5 +68,5 @@ export function HallLabel({ api, onOpen }: { api: CameraApi | null; onOpen: () =
     draw();
     return () => cancelAnimationFrame(raf);
   }, [api]);
-  return <button ref={node} type="button" className="hall-label" onClick={onOpen} aria-label="Open ENS City Hall">⌂ ENS City Hall</button>;
+  return <button ref={node} type="button" className="hall-label" onClick={onOpen} aria-label="Open ENS City Hall">ENS City Hall · utopia.eth</button>;
 }

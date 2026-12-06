@@ -571,20 +571,30 @@ export function heroGroundTexture(map: TownMap, ext = 52) {
     ctx.fillStyle = gradient; ctx.fillRect(px - r, py - r, r * 2, r * 2);
   }
   ctx.restore();
-  // river with banks
-  for (const [x, y] of tiles) {
-    const k = kind(x, y);
-    if (k === 'bank') diamond(x, y, 1.0, tint('#a99a62', ((x * 7 + y * 3) % 5) * 3));
+  // River: smooth banks traced along the centre line instead of stepped tiles, so it matches the illustrated building art.
+  const band = (half: number) => {
+    const left: Pair[] = [], right: Pair[] = [];
+    for (let y = -ext; y <= H + ext; y += 0.25) { left.push(at(riverX(y) - half, y)); right.push(at(riverX(y) + half, y)); }
+    ctx.beginPath(); [...left, ...right.reverse()].forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)); ctx.closePath();
+  };
+  ctx.save();
+  ctx.beginPath(); outer.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.clip();
+  band(3.1); ctx.fillStyle = '#4f8f43'; ctx.fill();            // lush reeds along the banks
+  band(2.55); ctx.fillStyle = '#c9b98a'; ctx.fill();           // sandy shore
+  band(2.15); ctx.fillStyle = '#3f86ad'; ctx.fill();           // deep water edge
+  band(1.6);
+  const [wx0, wy0] = at(riverX(0) - 1.6, 0), [wx1, wy1] = at(riverX(0) + 1.6, 0);
+  const water = ctx.createLinearGradient(wx0, wy0, wx1, wy1);
+  water.addColorStop(0, '#5aa7cf'); water.addColorStop(0.5, '#79c0e0'); water.addColorStop(1, '#4f9bc4');
+  ctx.fillStyle = water; ctx.fill();
+  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+  for (let y = -ext + 1; y < H + ext; y += 2.3) {        // gentle current ripples
+    const offset = Math.round(y * 7) % 3 - 1;
+    const [ax, ay] = at(riverX(y) + offset * 0.5, y), [bx, by] = at(riverX(y + 0.8) + offset * 0.5, y + 0.8);
+    ctx.globalAlpha = 0.3 + (Math.round(y * 13) % 5) / 14;
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
   }
-  for (const [x, y] of tiles) {
-    if (kind(x, y) !== 'water') continue;
-    diamond(x, y, 1.04, tint('#4f9bc0', ((x * 5 + y * 11) % 7) * 2 - 6));
-    if ((x * 3 + y * 5) % 4 === 0) {
-      const [cx, cy] = at(x, y);
-      ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.moveTo(cx - 9, cy + 1); ctx.lineTo(cx + 4, cy - 4); ctx.stroke();
-    }
-  }
+  ctx.restore();
   // extended road and bridge on the map's own road row
   for (let x = W; x < W + ext; x++) {
     const water = kind(x, roadRow) !== 'land';

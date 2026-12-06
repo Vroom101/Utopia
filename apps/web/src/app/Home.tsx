@@ -27,26 +27,33 @@ function ridge(seed: number, base: number, amp: number, rough: number): string {
 }
 const CLOUDS: Array<[number, number, number]> = [[160, 90, 1], [620, 60, 0.7], [980, 130, 1.2], [1290, 70, 0.8]];
 function Scenery() {
-  return <svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3d86cc" /><stop offset=".7" stopColor="#9ccbec" /><stop offset="1" stopColor="#dcebdc" /></linearGradient>
-      <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#e9f1dd" stopOpacity=".6" /></linearGradient>
-      <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stopColor="#fff6cf" stopOpacity=".9" /><stop offset="1" stopColor="#fff6cf" stopOpacity="0" /></radialGradient>
-    </defs>
-    <rect width="1440" height="420" fill="url(#sky)" />
-    <circle cx="1180" cy="110" r="150" fill="url(#sun)" />
-    <g className="valley-clouds" fill="#fff" opacity=".85">{CLOUDS.map(([x, y, k], i) => <g key={i} transform={`translate(${x} ${y}) scale(${k})`} className={'cloud c' + i}>
-      <ellipse cx="0" cy="0" rx="70" ry="16" /><ellipse cx="-26" cy="-12" rx="34" ry="16" /><ellipse cx="22" cy="-16" rx="40" ry="20" /></g>)}</g>
-    <g className="valley-birds" fill="none" stroke="#2c4a3a" strokeWidth="1.6" strokeLinecap="round">{[[0, 150, 1], [1, 190, 0.8], [2, 130, 0.7]].map(([i, y, k]) =>
-      <path key={i} className={'bird b' + i} d="M0 0 q6 -7 12 0 q6 -7 12 0" transform={`translate(0 ${y}) scale(${k})`} />)}</g>
-    <path d={ridge(11, 250, 70, 0.16)} fill="#a9bfd6" />
-    <path d={ridge(23, 290, 60, 0.12)} fill="#86a6bb" />
-    <path d={ridge(37, 325, 44, 0.1)} fill="#6a9a8b" />
-    <path d={ridge(51, 360, 30, 0.08)} fill="#4e8a55" />
-    <path d={ridge(67, 392, 22, 0.1)} fill="#3f7d3c" />
-    <g fill="#2f6a35" opacity=".9">{Array.from({ length: 120 }, (_, i) => { const x = (i * 37) % 1440, y = 372 + ((i * 53) % 40); return <ellipse key={i} cx={x} cy={y} rx={9 + (i % 4) * 2} ry={11 + (i % 3) * 2} />; })}</g>
-    <rect y="260" width="1440" height="160" fill="url(#haze)" />
-  </svg>;
+  // Static landscape and animated sky are separate SVGs: CSS animation on SVG children repaints its whole SVG every frame,
+  // so the heavy ridges and 120 tree shapes live in a layer that never animates.
+  return <>
+    <svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3d86cc" /><stop offset=".7" stopColor="#9ccbec" /><stop offset="1" stopColor="#dcebdc" /></linearGradient>
+        <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#e9f1dd" stopOpacity=".6" /></linearGradient>
+      </defs>
+      <rect width="1440" height="420" fill="url(#sky)" />
+      <path d={ridge(11, 250, 70, 0.16)} fill="#a9bfd6" />
+      <path d={ridge(23, 290, 60, 0.12)} fill="#86a6bb" />
+      <path d={ridge(37, 325, 44, 0.1)} fill="#6a9a8b" />
+      <path d={ridge(51, 360, 30, 0.08)} fill="#4e8a55" />
+      <path d={ridge(67, 392, 22, 0.1)} fill="#3f7d3c" />
+      <g fill="#2f6a35" opacity=".9">{Array.from({ length: 120 }, (_, i) => { const x = (i * 37) % 1440, y = 372 + ((i * 53) % 40); return <ellipse key={i} cx={x} cy={y} rx={9 + (i % 4) * 2} ry={11 + (i % 3) * 2} />; })}</g>
+      <rect y="260" width="1440" height="160" fill="url(#haze)" />
+    </svg>
+    <span className="valley-sun" />
+    <div className="valley-sky-motion">
+      {CLOUDS.map(([x, y, k], i) => <svg key={'c' + i} className={'cloud c' + i} viewBox="-110 -40 200 60"
+        style={{ left: `${(x - 110 * k) / 14.4}%`, top: `${(y - 40 * k) / 4.2}%`, width: `${200 * k / 14.4}%` }}>
+        <g fill="#fff" opacity=".85"><ellipse cx="0" cy="0" rx="70" ry="16" /><ellipse cx="-26" cy="-12" rx="34" ry="16" /><ellipse cx="22" cy="-16" rx="40" ry="20" /></g></svg>)}
+      {[[0, 150, 1], [1, 190, 0.8], [2, 130, 0.7]].map(([i, y, k]) => <svg key={'b' + i} className={'bird b' + i} viewBox="0 -9 24 11"
+        style={{ top: `${(y! - 9 * k!) / 4.2}%`, width: `${24 * k! / 14.4}%` }}>
+        <path d="M0 0 q6 -7 12 0 q6 -7 12 0" fill="none" stroke="#2c4a3a" strokeWidth="1.6" strokeLinecap="round" /></svg>)}
+    </div>
+  </>;
 }
 function Skyline() {
   return <svg className="valley-skyline" viewBox="0 0 220 44" aria-hidden="true">

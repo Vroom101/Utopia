@@ -2815,3 +2815,34 @@ dialog,.window,.drawer,.menu,[role=dialog],[role=menu],.arena-dock .window-body,
 .valley-sky circle[fill="url(#sun)"]{animation:sun-glow 6s ease-in-out infinite alternate;transform-origin:1180px 110px}
 @keyframes sun-glow{from{opacity:.75;transform:scale(.96)}to{opacity:1;transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.valley-birds .bird,.valley-sky circle{animation:none}}
+
+/* ---- IsoCity refinement: hero city sits below the title; one status strip; equal actions ---- */
+.valley-city{top:clamp(400px,51vh,470px);bottom:0;height:auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%)!important;mask-image:linear-gradient(to bottom,transparent 0,#000 7%)!important}
+.valley-actions{align-items:center}
+.valley-actions .btn,.valley-actions .btn.primary{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;font-size:15px;line-height:1;box-sizing:border-box}
+.valley-actions .btn.primary{padding:0 28px}
+.valley-actions .btn:focus-visible{outline:2px solid #e6c26e;outline-offset:3px}
+.valley-status{left:0;right:0;bottom:0;justify-content:center;flex-wrap:nowrap;overflow-x:auto;padding:28px 20px 14px;background:linear-gradient(to bottom,transparent,#0f2419b3 55%);scrollbar-width:none;overscroll-behavior-x:contain}
+.valley-status::-webkit-scrollbar{display:none}
+.valley-status li{white-space:nowrap;flex:none}
+@media (max-width:860px){
+  .valley{background:#4e8f45!important}
+  .valley-city{top:clamp(380px,50vh,450px);height:auto}
+  .valley-status{justify-content:flex-start;padding:24px 10px 10px}
+  .valley-actions .btn,.valley-actions .btn.primary{min-height:44px;padding:0 18px;font-size:14px}
+}
+.hall-label{box-shadow:0 0 0 1px #5298ff,0 4px 10px #0a1f1599}
+.hall-label::before{content:'';display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#5298ff;vertical-align:1px}
+/* Sky motion layer: clouds and birds animate in their own light SVG; the sun glow is an HTML layer animating only
+   composited properties (opacity, transform). The static landscape SVG beneath never repaints. */
+.valley-sky{overflow:hidden}
+.valley-sky .valley-sky-motion{position:absolute;inset:0}
+.valley-sun{position:absolute;left:81.9%;top:26%;width:clamp(220px,21vw,360px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(circle,#fff6cfe6 0,#fff6cf00 70%);opacity:.75;animation:sun-pulse 6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes sun-pulse{from{opacity:.75;transform:scale(.96)}to{opacity:1;transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.valley-sun{animation:none}}
+/* Clouds and birds are individual HTML-positioned SVG boxes, so their translate animation is composited off the main thread. */
+.valley-sky .valley-sky-motion{position:absolute;inset:0;pointer-events:none}
+.valley-sky .valley-sky-motion svg{position:absolute;height:auto;display:block;overflow:visible}
+.valley-sky .valley-sky-motion .bird{left:0}
+@keyframes bird-fly{from{translate:-8vw 0}to{translate:105vw -30px}}

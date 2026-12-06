@@ -27,7 +27,7 @@ export function Town({ map, frame, onSelect, focus, overlay, autoFit, hero }: {
     const target = host.current!;
     void initScene(target, map, () => ({ ...frameRef.current.frame(), ownershipVisible: ownershipRef.current }),
       (selection) => frameRef.current.onSelect(selection), setZoom, controller.signal, { hero })
-      .then((next) => { if (controller.signal.aborted) next?.destroy(); else { camera.current = next; setApi(next ?? null); if (hero) next?.focusPoint({ x: map.width / 2 - 3, y: map.height / 2 - 9 }, 1.2); else if (autoFit) next?.fitCity(); } })
+      .then((next) => { if (controller.signal.aborted) next?.destroy(); else { camera.current = next; setApi(next ?? null); if (hero) next?.focusPoint({ x: map.width / 2 - 1, y: map.height / 2 - 5 }, target.clientWidth < 520 ? 1.55 : 1.3); else if (autoFit) next?.fitCity(); } })
       .catch((reason: unknown) => {
         if (!controller.signal.aborted) setError(reason instanceof Error ? reason.message : String(reason));
       });
@@ -67,7 +67,7 @@ export function Town({ map, frame, onSelect, focus, overlay, autoFit, hero }: {
       </select>
     </div>
     {overlay?.(api)}
-    <p className="city-evidence-note">City scenery · numbered badges identify recorded businesses</p>
+    <p className="city-evidence-note">City scenery · numbered badges identify recorded businesses · industrial plots rise with recorded facilities (positions illustrative)</p>
   </>;
 }
 

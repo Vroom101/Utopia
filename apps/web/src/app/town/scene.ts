@@ -3,10 +3,12 @@ import type { PurchaseFrame, Point } from '../../replay/purchase-animation.ts';
 import type { RetailPosition } from '../../replay/retail-position.ts';
 import { economicPoint, seatColors, storeKey, visualPoint } from './layout.ts';
 import type { TownMap } from './layout.ts';
+import { facilityPlotStates, FACILITY_ROLES as ROLES } from './facility-plots.ts';
+import type { FacilityRole as Role, PlotState } from './facility-plots.ts';
+import { createSmoke, createTrain, easeInOut, easeOut, puffTexture, reduceMotion } from './ambient.ts';
 import { usingIsoCity, loadCars, heroGroundTexture, usingOpenGfx, loadOpenGfx, buildingTexture, cityBuildingIndex, cityBuildingTextures, ownershipTexture, personTexture, project, terrainTexture, treeTexture, vanTexture } from './art.ts';
 
 const TINTS = [0xffd9c7, 0xc9e8ff, 0xfff0b8, 0xd6f0c2, 0xffc7d9, 0xe0d2ff, 0xffe0b0, 0xbff0e6, 0xffffff, 0xf4d3a8];
-const reduceMotion = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 export type Selection = { kind: 'store' | 'npc' | 'site' | 'hub' | 'hall'; id: string };
 export interface SceneFrame {
   state: RetailPosition; animation: PurchaseFrame | null; selected: Selection | null; catchmentRadius: number | null; customersVisible: boolean;
@@ -165,17 +167,129 @@ export async function initScene(
     return item;
   }
   for (const tile of map.tiles) {
-    if (tile.tree) add(texture('tree-' + tile.variant % 4, () => treeTexture(tile.variant % 4)), tile, 42, 30, 38 / 44, undefined, true);
+    if (tile.tree && tile.y > 1) add(texture('tree-' + tile.variant % 4, () => treeTexture(tile.variant % 4)), tile, 42, 30, 38 / 44, undefined, true);
   }
   for (const home of map.homes) {
     addBuilding('apartment', home.style, home, 2.7);
   }
+  // ENS City Hall forecourt (IsoCity art): towers crowding the capitol give way to lawns and trees so the civic landmark reads
+  // at a glance. Decorative only; scenery lots are presentation parcels with no economic binding.
+  const HALL = { x: 39, y: 36 };
+  const forecourt = (lot: { x: number; y: number; kind: string; id: string }) => usingIsoCity() && lot.id !== 'exchange' &&
+    (lot.kind === 'tower' || lot.kind === 'office') && Math.abs(lot.x - HALL.x) <= 6 && Math.abs(lot.y - HALL.y) <= 5;
+  const civic = new Graphics();
+  // Recorded businesses sit on a ground pad in the owning Agent's colour (redrawn from replay state only).
+  const pads = new Graphics();
+  ground.addChild(civic, pads);
+  const cell = (x: number, y: number, inset: number) => [
+    project({ x: x - 0.5 + inset, y: y - 0.5 + inset }), project({ x: x + 0.5 - inset, y: y - 0.5 + inset }),
+    project({ x: x + 0.5 - inset, y: y + 0.5 - inset }), project({ x: x - 0.5 + inset, y: y + 0.5 - inset })].flat();
   for (const lot of map.scenery) {
+    if (!forecourt(lot)) continue;
+    const low = -Math.floor(lot.size / 2);
+    for (let dy = 0; dy < lot.size; dy++) for (let dx = 0; dx < lot.size; dx++) {
+      const x = lot.x + low + dx, y = lot.y + low + dy;
+      civic.poly(cell(x, y, -0.01)).fill(0x72b552);
+      if ((x * 7 + y * 13) % 6 === 0) add(texture('tree-' + (x + y) % 4, () => treeTexture((x + y) % 4)), { x, y }, 42, 30, 38 / 44, undefined, true);
+    }
+  }
+  if (usingIsoCity()) {
+    // ENS-blue banners flank the capitol steps.
+    for (const [dx, dy] of [[3.1, -1.4], [-1.4, 3.1]] as const) {
+      const [x, y] = project({ x: HALL.x + dx, y: HALL.y + dy });
+      const banner = new Graphics();
+      banner.rect(-0.8, -34, 1.6, 34).fill(0xd8d4c6);
+      banner.poly([0.8, -34, 13, -30, 0.8, -25]).fill(0x5298ff).stroke({ color: 0x1f4f9a, width: 0.6 });
+      banner.position.set(x, y); banner.zIndex = y + 60;
+      objects.addChild(banner);
+    }
+  }
+  for (const lot of map.scenery) {
+    if (forecourt(lot)) continue;
     const halfCell = lot.size % 2 === 0 ? 0.5 : 0;
     // The civic exchange parcel is decorative; it is selectable only as the ENS City Hall landmark and carries no economic binding.
     addBuilding(lot.kind, lot.style, { x: lot.x - halfCell, y: lot.y - halfCell }, lot.size - 0.2, lot.id === 'exchange' ? { kind: 'hall', id: 'city-hall' } : undefined);
   }
+  // Service yards are cut into 3x3 plots. The plots nearest the city centre are facility plots that grow with the recorded
+  // FACILITY_BUILT / FACILITY_ACTIVATED totals per role (RAW/PART industry west, logistics east). The replay records no location
+  // for a facility, so plots carry no Agent colour or selection: the count is genuine, the position is illustrative.
+  const yard = new Set(map.tiles.filter((t) => t.terrain === 'yard' || t.terrain === 'parking').map((t) => t.x + ',' + t.y));
+  const used = new Set<string>();
+  const blocks: Point[] = [];
+  for (let y = 0; y < map.height; y++) for (let x = 0; x < map.width; x++) {
+    const block = [0, 1, 2].flatMap((dy) => [0, 1, 2].map((dx) => (x + dx) + ',' + (y + dy)));
+    if (!block.every((key) => yard.has(key) && !used.has(key))) continue;
+    block.forEach((key) => used.add(key));
+    blocks.push({ x: x + 1, y: y + 1 });
+  }
+  const centre = { x: map.width / 2, y: map.height / 2 };
+  blocks.sort((a, b) => Math.hypot(a.x - centre.x, a.y - centre.y) - Math.hypot(b.x - centre.x, b.y - centre.y));
+  const PLOTS_PER_ROLE = 4;
+  const plots = new Map<Role, Renderable[]>(ROLES.map((role) => [role, []]));
+  const roleArt = (role: Role) => usingIsoCity() && cityArt.length
+    ? cityArt[role === 'Producer' ? 10 : role === 'Manufacturer' ? 11 : 9]!
+    : buildingArt(role === 'Producer' ? 'raw' : role === 'Manufacturer' ? 'factory' : 'warehouse', 0);
+  const reserved = new Set<Point>();
+  for (const role of ROLES) {
+    const west = role !== 'Trader';
+    for (const block of blocks.filter((b) => (b.x < centre.x) === west && !reserved.has(b)).slice(0, PLOTS_PER_ROLE)) {
+      reserved.add(block);
+      const item = add(roleArt(role), block, 76, 76, 0.8);
+      sizeBuilding(item, roleArt(role), 2.8);
+      item.sprite.zIndex += 28;
+      item.sprite.visible = false;
+      plots.get(role)!.push(item);
+    }
+  }
+  // Remaining yard plots (IsoCity art only) hold the town's background industry, present from turn 0.
+  if (usingIsoCity() && cityArt.length) {
+    let n = 0;
+    for (const block of blocks) {
+      if (reserved.has(block)) continue;
+      const choices = block.x < centre.x ? [10, 11, 9] : [9, 14, 11];
+      const art = cityArt[choices[n++ % choices.length]!]!;
+      const item = add(art, block, 76, 76, 0.8);
+      sizeBuilding(item, art, 2.8);
+      item.sprite.zIndex += 28;
+    }
+  }
   const scaffold = texture('scaffold', () => buildingTexture({ kind: 'construction', style: 0 }));
+  // Construction animation: a building rises out of its plot when the replay opens it (skipped for reduced motion).
+  const rising = new Map<Sprite, { start: number; scaleY: number; alpha: number }>();
+  function rise(item: Renderable) {
+    rising.set(item.sprite, { start: performance.now(), scaleY: item.sprite.scale.y, alpha: item.sprite.alpha });
+  }
+  function animateRising() {
+    const now = performance.now();
+    for (const [sprite, a] of rising) {
+      // A building rises from its foundation (strong ease-out, 600ms); reduced motion keeps only the opacity fade.
+      const t = Math.min(1, (now - a.start) / (reduceMotion ? 300 : 600)), ease = easeOut(t);
+      sprite.scale.y = reduceMotion ? a.scaleY : a.scaleY * (0.3 + 0.7 * ease);
+      sprite.alpha = a.alpha * (reduceMotion ? t : Math.min(1, t * 3));
+      if (t >= 1) { sprite.scale.y = a.scaleY; sprite.alpha = a.alpha; rising.delete(sprite); }
+    }
+  }
+  const plotState = new Map<Renderable, PlotState>();
+  function growFacilities(state: RetailPosition, animate: boolean) {
+    const states = facilityPlotStates(state.seats, PLOTS_PER_ROLE);
+    for (const role of ROLES) {
+      plots.get(role)!.forEach((item, index) => {
+        const next = states[role][index]!;
+        if (plotState.get(item) === next) return;
+        plotState.set(item, next);
+        item.sprite.visible = next !== 'empty';
+        if (next === 'empty') return;
+        rising.delete(item.sprite);
+        // IsoCity: a facility under construction is a pale outline of the building it will become.
+        const ghost = next === 'pending' && usingIsoCity() && cityArt.length > 0;
+        sizeBuilding(item, next === 'active' || ghost ? roleArt(role) : scaffold, 2.8);
+        item.sprite.tint = ghost ? 0xb8c4c8 : 0xffffff;
+        item.sprite.alpha = ghost ? 0.5 : 1;
+        if (animate) rise(item);
+      });
+    }
+    host.dataset.facilityPlots = ROLES.map((role) => role + ':' + plots.get(role)!.filter((p) => plotState.get(p) === 'active').length).join(',');
+  }
   const siteMarker = new Graphics();
   for (const site of map.sites) {
     siteMarker.clear().poly([-48, 0, 0, -24, 48, 0, 0, 24]).fill(0xaaa18a).stroke({ color: 0xdfc48d, width: 1.5 });
@@ -209,7 +323,8 @@ export async function initScene(
   const roads = new Set(map.tiles.filter((tile) => tile.terrain === 'road').map((tile) => tile.x + ',' + tile.y));
   const isRoad = (x: number, y: number) => roads.has(x + ',' + y);
   const STEPS: Array<[number, number]> = [[0, -1], [1, 0], [0, 1], [-1, 0]]; // ne, se, sw, nw on screen
-  const cars: Array<{ item: Renderable; x: number; y: number; dir: number; variant: number; t: number; speed: number }> = [];
+  const cars: Array<{ item: Renderable; x: number; y: number; dir: number; variant: number; t: number; speed: number; ox: number; oy: number; fromOx: number; fromOy: number }> = [];
+  const junction = (x: number, y: number) => STEPS.filter(([dx, dy]) => isRoad(x + dx, y + dy)).length > 2;
   if (carArt.length && roads.size) {
     const list = [...roads].map((key) => key.split(',').map(Number) as [number, number]);
     let seed = 7;
@@ -220,14 +335,18 @@ export async function initScene(
       if (dir < 0) continue;
       const variant = i % 4;
       const item = add(carArt[variant]![dir]!, { x, y }, 40, 46, 0.62, undefined, true);
-      cars.push({ item, x, y, dir, variant, t: rnd(), speed: 0.9 + rnd() * 0.8 });
+      const [sx, sy] = STEPS[dir]!;
+      cars.push({ item, x, y, dir, variant, t: rnd(), speed: 0.9 + rnd() * 0.8, ox: -sy * 0.16, oy: sx * 0.16, fromOx: -sy * 0.16, fromOy: sx * 0.16 });
     }
   }
   function driveCars(dt: number) {
     for (const car of cars) {
-      car.t += car.speed * dt;
+      // Ease off approaching a junction and pull away after it, instead of a constant speed through crossings.
+      const near = junction(car.x + STEPS[car.dir]![0], car.y + STEPS[car.dir]![1]) ? car.t : junction(car.x, car.y) ? 1 - car.t : 0;
+      car.t += car.speed * dt * (1 - 0.45 * near);
       while (car.t >= 1) {
         car.t -= 1;
+        car.fromOx = car.ox; car.fromOy = car.oy;
         const [dx, dy] = STEPS[car.dir]!;
         car.x += dx; car.y += dy;
         const options = [car.dir, (car.dir + 1) % 4, (car.dir + 3) % 4].filter((d) => isRoad(car.x + STEPS[d]![0], car.y + STEPS[d]![1]));
@@ -237,10 +356,58 @@ export async function initScene(
         car.item.sprite.width = 46; car.item.sprite.height = 40;
       }
       const [dx, dy] = STEPS[car.dir]!;
-      // Drive on the right-hand side of the road.
-      const lane = 0.16, ox = -dy * lane, oy = dx * lane;
-      place(car.item, { x: car.x + dx * car.t + ox, y: car.y + dy * car.t + oy }, 2);
+      // Drive on the right-hand side of the road; after a turn, glide into the new lane rather than jumping.
+      const lane = 0.16, blend = easeInOut(Math.min(1, car.t / 0.6));
+      car.ox = car.fromOx + (-dy * lane - car.fromOx) * blend; car.oy = car.fromOy + (dx * lane - car.fromOy) * blend;
+      place(car.item, { x: car.x + dx * car.t + car.ox, y: car.y + dy * car.t + car.oy }, 2);
     }
+  }
+  // Ambient pedestrians stroll the pavements beside roads. They are not the recorded customers (those stay at their homes
+  // and are selectable); walkers carry no selection and no economic meaning.
+  const sidewalk = new Set(map.tiles.filter((t) => t.terrain === 'pavement' && STEPS.some(([dx, dy]) => isRoad(t.x + dx, t.y + dy))).map((t) => t.x + ',' + t.y));
+  const onWalk = (x: number, y: number) => sidewalk.has(x + ',' + y);
+  const walkers: Array<{ item: Renderable; x: number; y: number; dir: number; t: number; speed: number; outfit: number; stride: number; side: number; pose: number }> = [];
+  {
+    const list = [...sidewalk].map((key) => key.split(',').map(Number) as [number, number]);
+    let seed = 41;
+    const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+    for (let i = 0; i < Math.min(60, Math.floor(list.length / 25)); i++) {
+      const [x, y] = list[Math.floor(rnd() * list.length)]!;
+      const dir = STEPS.findIndex(([dx, dy]) => onWalk(x + dx, y + dy));
+      if (dir < 0) continue;
+      const outfit = Math.floor(rnd() * 12);
+      const item = add(texture('person-' + outfit + ':0', () => personTexture(outfit, 0)), { x, y }, 10, 7, 14 / 17, undefined, true);
+      walkers.push({ item, x, y, dir, t: rnd(), speed: 0.35 + rnd() * 0.25, outfit, stride: rnd(), side: rnd() * 0.5 - 0.25, pose: 0 });
+    }
+  }
+  function walk(dt: number) {
+    for (const w of walkers) {
+      w.t += w.speed * dt;
+      w.stride += w.speed * dt * 4;                    // two steps per tile
+      while (w.t >= 1) {
+        w.t -= 1;
+        const [dx, dy] = STEPS[w.dir]!;
+        w.x += dx; w.y += dy;
+        const options = [w.dir, (w.dir + 1) % 4, (w.dir + 3) % 4].filter((d) => onWalk(w.x + STEPS[d]![0], w.y + STEPS[d]![1]));
+        w.dir = options.length === 0 ? (w.dir + 2) % 4 : options.includes(w.dir) && Math.random() > 0.25 ? w.dir : options[Math.floor(Math.random() * options.length)]!;
+      }
+      const [dx, dy] = STEPS[w.dir]!;
+      const pose = 1 + Math.floor(w.stride) % 2;
+      if (pose !== w.pose) { w.pose = pose; w.item.sprite.texture = texture('person-' + w.outfit + ':' + pose, () => personTexture(w.outfit, pose)); }
+      w.item.sprite.scale.x = (dx - dy < 0 ? -1 : 1) * w.item.width / w.item.sprite.texture.width;
+      w.item.sprite.scale.y = w.item.height / w.item.sprite.texture.height;
+      place(w.item, { x: w.x + dx * w.t - dy * w.side, y: w.y + dy * w.t + dx * w.side }, 1);
+    }
+  }
+  const rail = new Graphics();
+  ground.addChild(rail);
+  const train = createTrain(rail, objects, map.width);
+  textures.set('smoke-puff', puffTexture());
+  const smoke = createSmoke(objects, textures.get('smoke-puff')!);
+  if (usingIsoCity() && cityArt.length) {
+    // Chimney tips per illustrated industry sprite (fractions of the drawn sprite): refinery (10) and part works (11).
+    const chimneys = new Map<Texture, Array<[number, number]>>([[cityArt[10]!, [[0.74, 0.03], [0.8, 0.05]]], [cityArt[11]!, [[0.83, 0.03]]]]);
+    for (const item of layers) for (const [fx, fy] of chimneys.get(item.sprite.texture) ?? []) smoke.attach(item.sprite, fx, fy);
   }
   const vehicle = add(texture('van:0', () => vanTexture(seatColors[0])), map.hub, 16, 26, 20 / 28, undefined, true);
   vehicle.sprite.visible = false;
@@ -394,8 +561,13 @@ export async function initScene(
       case 'hall': return undefined;
     }
   }
+  const siteState = new Map<string, string>();
   function draw() {
-    if (cars.length && !reduceMotion) driveCars(Math.min(app.ticker.deltaMS, 80) / 1000);
+    animateRising();
+    const dt = Math.min(app.ticker.deltaMS, 80) / 1000;
+    // Reduced motion: traffic, walkers and the train hold still; smoke fades in place and buildings fade rather than rise.
+    if (!reduceMotion) { if (cars.length) driveCars(dt); walk(dt); train.tick(dt); }
+    smoke.tick(dt);
     const frame = current();
     host.dataset.cameraX = String(Math.round(world.x));
     host.dataset.cameraY = String(Math.round(world.y));
@@ -413,9 +585,12 @@ export async function initScene(
     host.dataset.occupiedSites = String(map.sites.filter(site => state.seats.some(s =>
       s.outlets.some(o => o.outlet.channel === 'STORE' && o.outlet.siteId === site.id))).length);
     host.dataset.ownershipVisible = String(frame.ownershipVisible !== false);
+    pads.visible = frame.ownershipVisible !== false;
     if (last?.state !== state) {
       for (const item of companies.values()) item.sprite.visible = false;
-      for (const item of sites.values()) { item.sprite.visible = true; item.sprite.texture = textures.get('site-marker')!;
+      pads.clear();
+      growFacilities(state, last !== undefined);
+      for (const item of sites.values()) { rising.delete(item.sprite); item.sprite.alpha = 1; item.sprite.visible = true; item.sprite.texture = textures.get('site-marker')!;
         item.sprite.width = 96; item.sprite.height = 48; item.sprite.anchor.set(0.5); item.width = 96; item.height = 48; }
       for (const site of map.sites) {
         const merchants = state.seats.flatMap((s) => s.outlets
@@ -424,9 +599,15 @@ export async function initScene(
         if (merchants.length) {
           const shell = sites.get(site.id)!;
           const pending = merchants.every(({ merchant }) => !state.activatedStores.includes(storeKey(merchant.seatId, site.id)));
+          const shellState = pending ? 'pending' : 'open';
+          rising.delete(shell.sprite); shell.sprite.alpha = 1;
           sizeBuilding(shell, pending ? scaffold : buildingArt('store', Number(site.id)), 2.7);
+          if (last !== undefined && siteState.get(site.id) !== shellState) rise(shell);
+          siteState.set(site.id, shellState);
           shell.sprite.tint = merchants.every(({ merchant }) => merchant.status !== 'ACTIVE') ? 0x929b9e : 0xffffff;
-        }
+          const [px, py] = project(site), colour = Number.parseInt(seatColors[Number(merchants[0]!.merchant.seatId)]!.slice(1), 16);
+          pads.poly([px - 60, py, px, py - 30, px + 60, py, px, py + 30]).fill({ color: colour, alpha: 0.32 }).stroke({ color: colour, width: 2.5, alpha: 0.9 });
+        } else siteState.delete(site.id);
         merchants.forEach(({ merchant, listing }, index) => {
           const id = storeKey(merchant.seatId, site.id);
           const item = companies.get(id)!;
@@ -517,6 +698,12 @@ export async function initScene(
   }
   draw();
   app.ticker.add(draw);
+  // Performance: no frames are rendered while the map is scrolled out of view or the tab is hidden.
+  let onScreen = true;
+  const syncTicker = () => { if (onScreen && !document.hidden) app.ticker.start(); else app.ticker.stop(); };
+  const visibility = new IntersectionObserver(([entry]) => { onScreen = entry?.isIntersecting ?? true; syncTicker(); });
+  visibility.observe(host);
+  document.addEventListener('visibilitychange', syncTicker, { signal });
   host.dataset.mapReady = 'true';
   return {
     zoomIn: () => setZoom(zoom * 1.2),
@@ -538,6 +725,7 @@ export async function initScene(
     },
     destroy() {
       observer.disconnect();
+      visibility.disconnect();
       delete host.dataset.mapReady;
       app.destroy({ removeView: true }, { children: true });
       for (const entry of textures.values()) entry.destroy(true);
