@@ -1,0 +1,14 @@
+[build]
+  base = "apps/web"
+  command = "corepack enable && corepack pnpm install --frozen-lockfile && corepack pnpm build:public && corepack pnpm deploy:prepare"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22.20.0"
+  # IsoCity city art (MIT repository licence; per-asset provenance not separately verified).
+  ISOCITY = "1"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
