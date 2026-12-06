@@ -4,7 +4,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { privateKeyToAccount } from 'viem/accounts';
-import { recoverMessageAddress } from 'viem';
+import { recoverMessageAddress, keccak256, stringToHex } from 'viem';
 import { namehash, normalize } from 'viem/ens';
 import { openAdmissionService, verifyGovernedAccount } from '../server/admission.mjs';
 import { createAdmissionHandler } from '../server/admission-http.mjs';
@@ -20,21 +20,23 @@ const registry = '0x' + '33'.repeat(20);
 const resolver = '0x' + '44'.repeat(20);
 const blockHash = '0x' + 'ab'.repeat(32);
 const signed = async (input) => (await recoverMessageAddress(input)).toLowerCase() === input.address.toLowerCase();
+const accountFor = (participant) => participant === 'p1' ? account : '0x' + keccak256(stringToHex(participant)).slice(-40);
 const session = (participantId, matchId, seatId = '0') => ({
   participantId, competitionId: 'exhibition-test', matchId, seatId, agentId: participantId,
-  chainId: 11155111, governedAccount: account,
+  ensChainId: 11155111, accountChainId: 11155111, governedAccount: accountFor(participantId),
 });
 
 async function snapshot(participantId = 'p1') {
-  const agentName = 'idle.utopia.eth';
+  const agentName = participantId === 'p1' ? 'idle.utopia.eth' : normalize(participantId + '.utopia.eth');
+  const governedAccount = accountFor(participantId);
   const draft = {
-    participantId, agentName, governedAccount: account, submittedArtifactCommitment: 'ff'.repeat(32),
+    participantId, agentName, governedAccount, submittedArtifactCommitment: 'ff'.repeat(32),
     submittedArtifactVersion: 'v1', network: 'sepolia',
   };
   return createIdentitySnapshot(draft, {
     network: 'sepolia', chainId: 11155111, blockNumber: '123', blockHash, rpcEndpoint: 'https://rpc.example',
     normalizedName: agentName, resolvedAddress: null, primaryNameForResolvedAddress: null,
-    records: { participant: participantId, governedAccount: account, artifactCommitment: 'ff'.repeat(32),
+    records: { participant: participantId, governedAccount, artifactCommitment: 'ff'.repeat(32),
       artifactVersion: 'v1', competitionHistory: null },
     source: 'ENS_UNIVERSAL_RESOLVER_V2_VIEM', viemVersion: '2.35.0',
   });
@@ -147,7 +149,10 @@ test('ENS authority reads token ownership, delegated roles, expiry and records a
       const actualOwner = mode === 'owner' || mode === 'changed' ? owner : other;
       switch (functionName) {
         case 'findParentRegistry': return registry;
-        case 'getState': return { status: 2, expiry: mode === 'expired' ? 100n : 999n, latestOwner: actualOwner, tokenId: 2n };
+        case 'getState': {
+          const canonical = BigInt(keccak256(stringToHex('idle'))) & ~0xffffffffn;
+          return { status: 2, expiry: mode === 'expired' ? 100n : 999n, latestOwner: actualOwner, tokenId: canonical | 2n, resource: canonical | 1n };
+        }
         case 'getResolver': return resolver;
         case 'ownerOf': return actualOwner;
         case 'roles': return mode === 'delegated' ? 1n << 24n : 0n;

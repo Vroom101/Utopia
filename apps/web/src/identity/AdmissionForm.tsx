@@ -54,6 +54,11 @@ export function AdmissionForm({ snapshot }: { snapshot: AgentIdentitySnapshotV1 
           ? 'Authentication pending. Sign in through the competition host.'
           : 'Admission rejected · ' + result.reason.replaceAll('_', ' ').toLowerCase());
       } else if (result.status === 'CHALLENGE_ISSUED') {
+        if (result.message.ensChainId !== snapshot.ens.chainId || result.message.chainId !== snapshot.ens.chainId ||
+            result.message.accountChainId !== snapshot.accountChainId || result.message.identitySnapshotSha256 !== snapshot.snapshotSha256) {
+          setStatus('Admission rejected · service challenge has a different network or identity binding.');
+          return;
+        }
         setChallenge(result.message);
         setStatus('Authenticated · awaiting signatures');
       } else {
@@ -67,6 +72,8 @@ export function AdmissionForm({ snapshot }: { snapshot: AgentIdentitySnapshotV1 
 
   return <form className="snapshot-result identity-admission-form" onSubmit={submit}>
     <h3>Competition admission</h3>
+    <p>ENS · {snapshot.ens.network} ({snapshot.ens.chainId}) · Account · {snapshot.accountChainId === 31337 ? 'Local Anvil' : snapshot.accountChainId === 11155111 ? 'Sepolia' : 'Unspecified legacy snapshot'} ({snapshot.accountChainId ?? 'pending'})</p>
+    <p>Account authorization must use the competition host’s supported Account authentication mechanism.</p>
     <p role="status">{status}</p>
     {receipt ? <p>Roster assignment · Seat {receipt.seatId} · Submission {receipt.submissionId}</p> : <>
       {!challenge ? <label>ENS controller address<input required value={controller}
@@ -83,7 +90,8 @@ export function AdmissionForm({ snapshot }: { snapshot: AgentIdentitySnapshotV1 
           setStatus('Local identity preview');
         }}>Request a new challenge</button>
       </>}
-      <button className="identity-action primary" disabled={busy}>{challenge ? 'Submit admission' : 'Request admission challenge'}</button>
+      {!snapshot.accountChainId && <p>Recapture this legacy preview with an explicit Account network before requesting admission.</p>}
+      <button className="identity-action primary" disabled={busy || !snapshot.accountChainId}>{challenge ? 'Submit admission' : 'Request admission challenge'}</button>
     </>}
   </form>;
 }

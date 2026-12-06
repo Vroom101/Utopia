@@ -1,4 +1,5 @@
 export type EnsNetwork = 'mainnet' | 'sepolia';
+export type AccountChainId = 31337 | 11155111;
 
 export const AGENTCAPITAL_TEXT_KEYS = {
   participant: 'agentcapital.participant',
@@ -28,6 +29,10 @@ export interface EnsResolution {
   records: EnsProfileRecords;
   source: 'ENS_UNIVERSAL_RESOLVER_V2_VIEM';
   viemVersion: '2.35.0';
+  registration?: {
+    registry: `0x${string}`; resolver: `0x${string}`; owner: `0x${string}`;
+    expiry: string; tokenId: string; resource: string;
+  } | null;
 }
 
 export interface AgentIdentitySnapshotV1 {
@@ -36,6 +41,8 @@ export interface AgentIdentitySnapshotV1 {
   participantId: string;
   agentName: string;
   governedAccount: string;
+  /** Absent only in imported legacy previews; admission must bind this explicitly. */
+  accountChainId?: AccountChainId;
   submittedArtifactCommitment: string;
   submittedArtifactVersion: string;
   ens: EnsResolution;
@@ -52,6 +59,7 @@ export interface AgentIdentityDraft {
   participantId: string;
   agentName: string;
   governedAccount: string;
+  accountChainId?: AccountChainId;
   submittedArtifactCommitment: string;
   submittedArtifactVersion: string;
   network: EnsNetwork;

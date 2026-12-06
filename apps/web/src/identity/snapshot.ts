@@ -19,6 +19,8 @@ export async function createIdentitySnapshot(draft: AgentIdentityDraft, ens: Ens
   const commitment = draft.submittedArtifactCommitment.trim().replace(/^0x/i, '').toLowerCase();
   if (!draft.participantId.trim()) throw new Error('Participant identity is required.');
   if (!isAddress(account)) throw new Error('Governed Account must be a valid EVM address.');
+  const accountChainId = draft.accountChainId ?? 11155111;
+  if (accountChainId !== 31337 && accountChainId !== 11155111) throw new Error('Account chain must be Local Anvil or Sepolia.');
   if (!SHA256.test(commitment)) throw new Error('Artifact commitment must be a 32-byte SHA-256 digest.');
   if (!draft.submittedArtifactVersion.trim()) throw new Error('Submitted artifact version is required.');
   if (ens.network !== draft.network) throw new Error('ENS resolution network differs from the registration network.');
@@ -48,6 +50,7 @@ export async function createIdentitySnapshot(draft: AgentIdentityDraft, ens: Ens
     participantId: draft.participantId.trim(),
     agentName: ens.normalizedName,
     governedAccount: account,
+    accountChainId,
     submittedArtifactCommitment: commitment,
     submittedArtifactVersion: draft.submittedArtifactVersion.trim(),
     ens,
@@ -65,7 +68,8 @@ export function validateIdentitySnapshot(value: unknown): value is AgentIdentity
     Object.keys(input).length === expected.length && expected.every((key) => Object.hasOwn(input, key));
   const nullableString = (input: unknown): input is string | null => input === null || typeof input === 'string';
   if (!object(value) || !hasKeys(value, ['schemaVersion','capturedAt','participantId','agentName','governedAccount',
-    'submittedArtifactCommitment','submittedArtifactVersion','ens','recordComparison','snapshotSha256'])) return false;
+    'submittedArtifactCommitment','submittedArtifactVersion','ens','recordComparison','snapshotSha256',
+    ...(Object.hasOwn(value, 'accountChainId') ? ['accountChainId'] : [])])) return false;
   const row = value as unknown as AgentIdentitySnapshotV1;
   if (row.schemaVersion !== 'agentcapital.identity.v1' || !/^[\da-f]{64}$/.test(row.snapshotSha256) ||
       typeof row.capturedAt !== 'string' || !Number.isFinite(Date.parse(row.capturedAt)) ||
@@ -73,11 +77,13 @@ export function validateIdentitySnapshot(value: unknown): value is AgentIdentity
       typeof row.submittedArtifactVersion !== 'string' || !row.submittedArtifactVersion.trim() ||
       typeof row.submittedArtifactCommitment !== 'string' || !/^[\da-f]{64}$/.test(row.submittedArtifactCommitment) ||
       typeof row.governedAccount !== 'string' || !isAddress(row.governedAccount) ||
+      row.accountChainId !== undefined && row.accountChainId !== 31337 && row.accountChainId !== 11155111 ||
       typeof row.agentName !== 'string') return false;
   try { if (normalize(row.agentName) !== row.agentName) return false; } catch { return false; }
   const ens = row.ens as unknown;
   if (!object(ens) || !hasKeys(ens, ['network','chainId','blockNumber','blockHash','rpcEndpoint','normalizedName',
-    'resolvedAddress','primaryNameForResolvedAddress','records','source','viemVersion'])) return false;
+    'resolvedAddress','primaryNameForResolvedAddress','records','source','viemVersion',
+    ...(Object.hasOwn(ens, 'registration') ? ['registration'] : [])])) return false;
   if (!(['mainnet','sepolia'].includes(String(ens.network))) ||
       ens.chainId !== (ens.network === 'mainnet' ? 1 : 11155111) ||
       typeof ens.blockNumber !== 'string' || !/^(0|[1-9]\d*)$/.test(ens.blockNumber) ||
@@ -90,6 +96,12 @@ export function validateIdentitySnapshot(value: unknown): value is AgentIdentity
   if (ens.rpcEndpoint !== 'Viem chain-default public RPC') {
     try { const url = new URL(ens.rpcEndpoint); if (!['http:','https:'].includes(url.protocol) || url.origin !== ens.rpcEndpoint) return false; }
     catch { return false; }
+  }
+  if (ens.registration !== undefined && ens.registration !== null) {
+    const registration = ens.registration;
+    if (!object(registration) || !hasKeys(registration, ['registry','resolver','owner','expiry','tokenId','resource']) ||
+        !['registry','resolver','owner'].every(key => typeof registration[key] === 'string' && isAddress(registration[key] as string)) ||
+        !['expiry','tokenId','resource'].every(key => typeof registration[key] === 'string' && /^(0|[1-9]\d*)$/.test(registration[key] as string))) return false;
   }
   if (!object(ens.records) || !hasKeys(ens.records, ['participant','governedAccount','artifactCommitment','artifactVersion','competitionHistory']) ||
       !Object.values(ens.records).every(nullableString) ||

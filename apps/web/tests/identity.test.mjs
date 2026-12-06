@@ -152,13 +152,13 @@ test('admission v2 requires controller and Governed Account signatures plus ENSv
     return true;
   } };
   const context = { participantId: 'p-7', competitionId: 'competition-1', matchId: 'match-4', seatId: '2' };
-  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, proof, snapshot, context, 1_900_000_000, ensReader, replayGuard), true);
+  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, proof, snapshot, context, 1_900_000_000, ensReader, replayGuard, { client, verify: client.verifyMessage }), true);
   assert.equal(authorityCalls[0].normalizedName, 'agent.eth');
   assert.equal(authorityCalls[0].requiredTextKeys.length, 5);
-  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, proof, snapshot, context, 1_900_000_000, ensReader, replayGuard), false, 'consumed nonce cannot be reused');
-  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, proof, snapshot, { ...context, competitionId: 'other' }, 1_900_000_000, ensReader, replayGuard), false);
-  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2({ ...client, getChainId: async () => 1 }, proof, snapshot, context, 1_900_000_000, ensReader, replayGuard), false);
-  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, { ...proof, expiresAtUnixSeconds: 1_800_000_000 }, snapshot, context, 1_900_000_000, ensReader, replayGuard), false);
+  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, proof, snapshot, context, 1_900_000_000, ensReader, replayGuard, { client, verify: client.verifyMessage }), false, 'consumed nonce cannot be reused');
+  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, proof, snapshot, { ...context, competitionId: 'other' }, 1_900_000_000, ensReader, replayGuard, { client, verify: client.verifyMessage }), false);
+  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2({ ...client, getChainId: async () => 1 }, proof, snapshot, context, 1_900_000_000, ensReader, replayGuard, { client, verify: client.verifyMessage }), false);
+  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, { ...proof, expiresAtUnixSeconds: 1_800_000_000 }, snapshot, context, 1_900_000_000, ensReader, replayGuard, { client, verify: client.verifyMessage }), false);
 });
 
 test('admission v2 rejects invalid signatures, unauthorized ENS controllers, wrong accounts, and post-capture record changes', async () => {
@@ -180,9 +180,9 @@ test('admission v2 rejects invalid signatures, unauthorized ENS controllers, wro
     (await recoverMessageAddress({ message, signature })).toLowerCase() === address.toLowerCase() };
   const neverReplay = { consume: async () => true };
   const context = { participantId: 'p-7', competitionId: 'competition-1', matchId: 'match-4', seatId: '2' };
-  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, { ...proof, ensControllerSignature: '0x1234' }, snapshot, context, 1_900_000_000, { isAuthorizedController: async () => true }, neverReplay), false);
-  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, proof, snapshot, context, 1_900_000_000, { isAuthorizedController: async () => false }, neverReplay), false);
-  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, { ...proof, governedAccount: '0x0000000000000000000000000000000000000008' }, snapshot, context, 1_900_000_000, { isAuthorizedController: async () => true }, neverReplay), false);
+  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, { ...proof, ensControllerSignature: '0x1234' }, snapshot, context, 1_900_000_000, { isAuthorizedController: async () => true }, neverReplay, { client, verify: client.verifyMessage }), false);
+  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, proof, snapshot, context, 1_900_000_000, { isAuthorizedController: async () => false }, neverReplay, { client, verify: client.verifyMessage }), false);
+  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, { ...proof, governedAccount: '0x0000000000000000000000000000000000000008' }, snapshot, context, 1_900_000_000, { isAuthorizedController: async () => true }, neverReplay, { client, verify: client.verifyMessage }), false);
 
   const changed = structuredClone(snapshot);
   changed.ens.records.artifactVersion = 'v4';
@@ -191,12 +191,14 @@ test('admission v2 rejects invalid signatures, unauthorized ENS controllers, wro
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(snapshotApi.canonicalJson(body)));
   changed.snapshotSha256 = [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
   assert.equal(await snapshotApi.verifyIdentitySnapshot(changed), true, 'the recomputed digest is internally consistent');
-  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, proof, changed, context, 1_900_000_000, { isAuthorizedController: async () => true }, neverReplay), false);
+  assert.equal(await admissionV2Api.verifyAdmissionAuthorizationV2(client, proof, changed, context, 1_900_000_000, { isAuthorizedController: async () => true }, neverReplay, { client, verify: client.verifyMessage }), false);
 });
 
 test('admission v2 roster detects Seat conflicts but permits shared artifacts across participants', () => {
-  const row = { schemaVersion: 'agentcapital.identity-admission.v2', competitionId: 'c', matchId: 'm', participantId: 'p1', seatId: '1' };
-  assert.equal(admissionV2Api.validateAdmissionRosterV2([row, { ...row, participantId: 'p2', seatId: '2' }]), true);
+  const row = { schemaVersion: 'agentcapital.identity-admission.v2', competitionId: 'c', matchId: 'm', participantId: 'p1', seatId: '1',
+    network: 'sepolia', ensChainId: 11155111, accountChainId: 31337, governedAccount: '0x' + '11'.repeat(20), agentName: 'a.utopia.eth' };
+  const other = { ...row, participantId: 'p2', seatId: '2', agentName: 'b.utopia.eth', governedAccount: '0x' + '22'.repeat(20) };
+  assert.equal(admissionV2Api.validateAdmissionRosterV2([row, other]), true);
   assert.equal(admissionV2Api.validateAdmissionRosterV2([row, { ...row, participantId: 'p2', seatId: '1' }]), false);
 });
 

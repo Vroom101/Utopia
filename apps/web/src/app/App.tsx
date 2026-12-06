@@ -16,6 +16,7 @@ import { ROUTES, parseRoute, routeHref } from './model/route.ts';
 import type { Route } from './model/route.ts';
 import type { IdentityRoster } from './TeamEvidencePanel.tsx';
 import type { GovernanceEvidenceV1 } from '../identity/governance.ts';
+import { loadPublishedQual2 } from '../replay/published-match.ts';
 import { verifyStrategyRoster, type StrategyRoster } from './model/strategy-roster.ts';
 import { StrategyNamesProvider } from './StrategyNames.tsx';
 import './styles/tokens.css';
@@ -67,10 +68,12 @@ export function App() {
     (async () => {
       const base = new URL('assets/matches/qual2/', document.baseURI).href;
       try {
-        const get = (name: string, mb = 8) => fetchReplayJson(base + name, mb * 1024 * 1024, controller.signal);
-        const [replay, report, ref, verification, operations] = await Promise.all([
-          get('replay-viewer-input.json', 32), get('viewer-report.json'), get('contract-evidence-ref.json'), get('report.json'), get('operations.json'),
-        ]);
+        // One byte-pinned load: every file is checked against the publication manifest (pinned SHA-256) and parsed by the
+        // shared evidence readers; the viewer's own adapter below must then agree with them.
+        const published = await loadPublishedQual2();
+        const { raw } = published;
+        const replay = raw['replay-viewer-input.json'], report = raw['viewer-report.json'], ref = raw['contract-evidence-ref.json'];
+        const verification = raw['report.json'], operations = raw['operations.json'];
         if (id !== loadId.current) return;
         await loadInputs([replay, report], 'BUNDLED', id);
         try {

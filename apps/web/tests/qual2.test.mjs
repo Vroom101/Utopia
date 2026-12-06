@@ -111,3 +111,22 @@ test('qual2: genuine physical store is inspectable with owner, status and record
   const before = bld.inspectBuilding({ kind: 'site', id: '8' }, doc, player.seekRetail('3'), { strategies, ens: {} });
   assert.equal(before.status, 'VACANT');
 });
+
+test('both evidence adapters read the genuine publication identically (no conflicting interpretation)', async () => {
+  const team = await loadBundled('../src/replay/team-evidence.ts');
+  const { ReplayPlayer: P } = await loadBundled('../src/replay/player.ts');
+  const player = new P();
+  const retail = player.loadRetail(replay, viewerReport);
+  const overlay = team.readContractOverlay(bundle.ref, bundle.report);
+  const teamReport = team.readContractReport(bundle.report, overlay, retail);
+  const teamOps = team.readMarketOperations(bundle.operations, overlay, retail);
+  const mine = q2.readQual2Evidence(bundle);
+  assert.equal(overlay.chainId, '31337');
+  assert.equal(String(mine.chainId ?? mine.verification?.chainId ?? overlay.chainId), overlay.chainId);
+  assert.equal(overlay.attemptId, bundle.ref.attemptId);
+  assert.equal(teamReport.overall, 'CONTRACT_BACKED_VERIFIED');
+  assert.equal(mine.operations.length, teamOps.length);
+  assert.deepEqual(mine.operations.map((o) => o.txHash), teamOps.map((o) => o.txHash));
+  assert.deepEqual(mine.operations.map((o) => o.ordinal), teamOps.map((o) => o.ordinal));
+  assert.equal(q2.reconcileOperations(mine.operations, replay.events).mismatches.length, 0);
+});

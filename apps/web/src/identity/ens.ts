@@ -1,17 +1,19 @@
 import { createPublicClient, http, isAddress } from 'viem';
+import type { PublicClient } from 'viem';
 import { mainnet, sepolia } from 'viem/chains';
 import { normalize } from 'viem/ens';
 import { AGENTCAPITAL_TEXT_KEYS } from './types.ts';
 import type { EnsNetwork, EnsProfileRecords, EnsResolution } from './types.ts';
+import { readEnsRegistration } from './ens-authority.ts';
 
 const networks = { mainnet, sepolia } as const;
-const clientCache = new Map<string, ReturnType<typeof createPublicClient>>();
+const clientCache = new Map<string, PublicClient>();
 
 export function ensClient(network: EnsNetwork, rpcUrl?: string) {
   const key = network + '|' + (rpcUrl ?? 'chain-default');
   let client = clientCache.get(key);
   if (!client) {
-    client = createPublicClient({ chain: networks[network], transport: rpcUrl ? http(rpcUrl) : http() });
+    client = createPublicClient({ chain: networks[network], transport: rpcUrl ? http(rpcUrl) : http() }) as PublicClient;
     clientCache.set(key, client);
   }
   return client;
@@ -34,7 +36,7 @@ export function normalizeAgentName(value: string): string {
 }
 
 const readRecords = async (
-  client: ReturnType<typeof createPublicClient>, name: string, blockNumber: bigint,
+  client: PublicClient, name: string, blockNumber: bigint,
 ): Promise<EnsProfileRecords> => {
   const [participant, governedAccount, artifactCommitment, artifactVersion, competitionHistory] = await Promise.all(
     Object.values(AGENTCAPITAL_TEXT_KEYS).map((key) => client.getEnsText({ name, key, blockNumber })),
@@ -62,10 +64,11 @@ export async function resolveAgentIdentity(nameInput: string, network: EnsNetwor
   const actualChainId = await client.getChainId();
   const expectedChainId = assertSupportedRpcChain(network, actualChainId);
   const blockNumber = await client.getBlockNumber();
-  const [block, resolvedAddress, records] = await Promise.all([
+  const [block, resolvedAddress, records, registration] = await Promise.all([
     client.getBlock({ blockNumber }),
     client.getEnsAddress({ name: normalizedName, blockNumber }),
     readRecords(client, normalizedName, blockNumber),
+    readEnsRegistration(client, normalizedName, blockNumber),
   ]);
   const primaryNameForResolvedAddress = resolvedAddress
     ? await client.getEnsName({ address: resolvedAddress, blockNumber })
@@ -79,6 +82,7 @@ export async function resolveAgentIdentity(nameInput: string, network: EnsNetwor
     network, chainId, blockNumber: blockNumber.toString(), blockHash: block.hash, rpcEndpoint, normalizedName,
     resolvedAddress, primaryNameForResolvedAddress, records,
     source: 'ENS_UNIVERSAL_RESOLVER_V2_VIEM', viemVersion: '2.35.0',
+    registration,
   };
 }
 
