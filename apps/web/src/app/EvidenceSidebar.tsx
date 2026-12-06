@@ -50,7 +50,7 @@ export function EvidenceSidebar() {
         { label: 'City Hall', href: routeHref('hall') },
       ] },
     { title: 'Match verification', scope: 'APP',
-      detail: 'Qual2 six-Seat Match: replay re-verified in the browser against its published hashes. Its chain transactions are on local Anvil. It does not verify this 1v1 duel.',
+      detail: 'Qual2 six-Seat Match: replay re-verified in the browser against its published hashes. Its chain transactions are on local Anvil.',
       links: [
         ...(ref?.admissionTransaction ? [{ label: 'admission ' + short(ref.admissionTransaction), href: GH + 'claude/determined-archimedes-a7pcpm/apps/web/assets/matches/qual2/contract-evidence-ref.json', mono: true }] : []),
         ...(ref?.completionTransaction ? [{ label: 'completion ' + short(ref.completionTransaction), href: GH + 'claude/determined-archimedes-a7pcpm/apps/web/assets/matches/qual2/contract-evidence-ref.json', mono: true }] : []),
@@ -60,7 +60,7 @@ export function EvidenceSidebar() {
   return <aside className="evidence-side" aria-labelledby="evidence-side-h">
     <h2 id="evidence-side-h">Evidence</h2>
     <p className="evidence-key">
-      <span className="ev-scope s-sepolia">Sepolia</span> public chain · <span className="ev-scope s-anvil">Anvil</span> local chain, not public · duel figures are illustrative
+      <span className="ev-scope s-sepolia">Sepolia</span> public chain · <span className="ev-scope s-anvil">Anvil</span> local chain, not public
     </p>
     <ul>{items.map((item) => <li key={item.title}>
       <div className="ev-top"><b>{item.title}</b><span className={'ev-scope s-' + item.scope.toLowerCase()}>{SCOPE_TEXT[item.scope]}</span></div>

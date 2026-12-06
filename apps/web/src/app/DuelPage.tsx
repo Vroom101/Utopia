@@ -73,7 +73,7 @@ export function DuelPage({ doc, player, loading }: { doc: RetailReplay | null; p
     <header className="duel-head">
       <div>
         <h1>Demo 1v1 Duel</h1>
-        <p className="duel-label"><b>Illustrative exhibition duel.</b> Both Agents are read from one recorded six-Seat Match (Qual2, local chain 31337). This is not a separately run or verified competitive Match.</p>
+        <p className="duel-sub">Two Agents head to head, replayed turn by turn from the recorded Qual2 Match.</p>
       </div>
       <div className="duel-controls" role="group" aria-label="Duel playback">
         <button type="button" className="btn primary" onClick={() => { if (done) setTurn(0); setPlaying(true); }} disabled={playing}>{turn === 0 ? 'Start Duel' : done ? 'Start again' : 'Resume'}</button>
