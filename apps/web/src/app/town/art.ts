@@ -212,6 +212,20 @@ export function terrainTexture(map: TownMap) {
 
 interface BuildingOptions { kind: BuildingKind | 'home' | 'construction'; style: number; owner?: string }
 
+/** Map pin marking a recorded business: Agent colour, white rim, Seat number (0-5, as in the Agent panels). 2x resolution. */
+export function pinTexture(color: string, seat: number) {
+  const surface = canvas(48, 66), ctx = surface.getContext('2d')!;
+  ctx.scale(2, 2);
+  const pin = () => { ctx.beginPath(); ctx.moveTo(12, 31); ctx.bezierCurveTo(9, 25, 2, 19, 2, 12); ctx.arc(12, 12, 10, Math.PI, 0); ctx.bezierCurveTo(22, 19, 15, 25, 12, 31); ctx.closePath(); };
+  ctx.shadowColor = 'rgba(10,31,21,0.45)'; ctx.shadowBlur = 3; ctx.shadowOffsetY = 1.5;
+  pin(); ctx.fillStyle = '#ffffff'; ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.save(); ctx.translate(12, 13.5); ctx.scale(0.8, 0.8); ctx.translate(-12, -13.5); pin(); ctx.fillStyle = color; ctx.fill(); ctx.restore();
+  ctx.beginPath(); ctx.arc(12, 12, 6.2, 0, Math.PI * 2); ctx.fillStyle = '#ffffff'; ctx.fill();
+  ctx.fillStyle = '#173426'; ctx.font = '700 9px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(String(seat), 12, 12.5);
+  return asTexture(surface);
+}
 export function ownershipTexture(color: string, seat: number) {
   const surface = canvas(28, 16), ctx = surface.getContext('2d')!;
   ctx.fillStyle = '#1e2b34'; ctx.fillRect(0, 0, 28, 16);

@@ -44,8 +44,10 @@ export function Town({ map, frame, onSelect, focus, overlay, autoFit, hero }: {
   }, [focus]);
 
   return <>
-    <div className="map-surface" ref={host} tabIndex={0} role="region" aria-label="Interactive town map"
-      aria-describedby="map-controls-help" />
+    {hero
+      ? <div className="map-surface" ref={host} aria-hidden="true" />
+      : <div className="map-surface" ref={host} tabIndex={0} role="region" aria-label="Interactive town map"
+        aria-describedby="map-controls-help" />}
     {error && <p className="map-error" role="alert">The town renderer could not start. {error}</p>}
     <div className="map-tools" aria-label="Map camera controls">
       <button type="button" onClick={() => camera.current?.zoomIn()} aria-label="Zoom in" title="Zoom in (+)">+</button>

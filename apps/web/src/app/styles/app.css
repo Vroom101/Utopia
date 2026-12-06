@@ -2849,3 +2849,16 @@ dialog,.window,.drawer,.menu,[role=dialog],[role=menu],.arena-dock .window-body,
 /* better-ui: City Hall controls take the game windows' 3px radius (window 3px, tabs 3px), so no inner corner is rounder
    than the window that holds it. */
 .city-hall-agents button,.city-hall .btn,.city-hall .ens-status{border-radius:3px}
+/* Hero map is a fixed illustration: pointer input passes through to the page. */
+.valley-city{pointer-events:none!important}
+/* Hero legend for the Agent pins. Shadow ring for elevation over the scene, transparent border for forced colours. */
+.valley-legend{position:absolute;right:20px;bottom:64px;z-index:6;display:block;padding:10px 12px 8px;border-radius:6px;border:1px solid transparent;
+  background:#173426e6;color:#f3ead2;text-decoration:none;box-shadow:0 0 0 1px #C4A15A80,0 6px 16px #0a1f1566;-webkit-tap-highlight-color:transparent}
+.valley-legend-title{display:block;margin-bottom:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e6c26e}
+.valley-legend ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto auto;gap:4px 14px}
+.valley-legend li{display:flex;align-items:center;gap:6px;font:500 12px var(--font-mono);white-space:nowrap}
+.valley-legend i{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;font:700 10px system-ui,sans-serif;font-style:normal;color:#173426;box-shadow:0 0 0 1.5px #fff}
+@media (hover:hover){.valley-legend:hover{background:#244B36}}
+.valley-legend:focus-visible{outline:2px solid #e6c26e;outline-offset:2px}
+@media (max-width:860px){.valley-legend{display:none}}
+.valley-legend,.valley-legend li,.valley-legend li span{color:#f3ead2!important}

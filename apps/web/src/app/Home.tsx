@@ -5,7 +5,8 @@ import { formatGc } from '../replay/presentation.ts';
 import { useStrategyNames } from './StrategyNames.tsx';
 import { summarizeMatch, standings } from './model/match-summary.ts';
 import { routeHref } from './model/route.ts';
-import { buildMap } from './town/layout.ts';
+import { buildMap, seatColors } from './town/layout.ts';
+import { EXPECTED_LABELS, PARENT_NAME } from './model/ens-city.ts';
 import { Town } from './town/Town.tsx';
 
 // The painted valley is only used where its redistribution rights are cleared (internal preview builds).
@@ -79,6 +80,11 @@ export function Home({ doc, player, loading }: { doc: RetailReplay | null; playe
           frame={() => ({ state: position, animation: null, selected: null, catchmentRadius: null, customersVisible: true })} />
           : <p className="home-loading">{loading ? 'Loading the recorded Match…' : 'The recorded Match could not be loaded.'}</p>}
       </div>
+      {map && <a className="valley-legend" href={routeHref('agents')}>
+        <span className="valley-legend-title">Agent businesses <span aria-hidden="true">→</span></span>
+        <ul>{EXPECTED_LABELS.map((label, seat) => <li key={label}>
+          <i style={{ background: seatColors[seat] }} aria-hidden="true">{seat}</i><span>{label}.{PARENT_NAME}</span></li>)}</ul>
+      </a>}
       <div className="valley-title">
         <Skyline />
         <h1 aria-label="Utopia"><span>Utopia</span></h1>

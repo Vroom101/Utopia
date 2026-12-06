@@ -6,7 +6,7 @@ import type { TownMap } from './layout.ts';
 import { facilityPlotStates, FACILITY_ROLES as ROLES } from './facility-plots.ts';
 import type { FacilityRole as Role, PlotState } from './facility-plots.ts';
 import { createSmoke, createTrain, easeInOut, easeOut, puffTexture, reduceMotion } from './ambient.ts';
-import { usingIsoCity, loadCars, heroGroundTexture, usingOpenGfx, loadOpenGfx, buildingTexture, cityBuildingIndex, cityBuildingTextures, ownershipTexture, personTexture, project, terrainTexture, treeTexture, vanTexture } from './art.ts';
+import { usingIsoCity, loadCars, heroGroundTexture, usingOpenGfx, loadOpenGfx, buildingTexture, cityBuildingIndex, cityBuildingTextures, pinTexture, personTexture, project, terrainTexture, treeTexture, vanTexture } from './art.ts';
 
 const TINTS = [0xffd9c7, 0xc9e8ff, 0xfff0b8, 0xd6f0c2, 0xffc7d9, 0xe0d2ff, 0xffe0b0, 0xbff0e6, 0xffffff, 0xf4d3a8];
 export type Selection = { kind: 'store' | 'npc' | 'site' | 'hub' | 'hall'; id: string };
@@ -253,6 +253,8 @@ export async function initScene(
       item.sprite.zIndex += 28;
     }
   }
+  const PIN_SCALE = options.hero ? 3.2 : 1.3, PIN_W = 24 * PIN_SCALE, PIN_H = 33 * PIN_SCALE;
+  const PIN_ANCHOR = (PIN_H + 62) / PIN_H, PIN_Z = 4000;   // tip 62px above the parcel anchor, over the roof
   const scaffold = texture('scaffold', () => buildingTexture({ kind: 'construction', style: 0 }));
   // Construction animation: a building rises out of its plot when the replay opens it (skipped for reduced motion).
   const rising = new Map<Sprite, { start: number; scaleY: number; alpha: number }>();
@@ -297,8 +299,7 @@ export async function initScene(
     sites.set(site.id, add(marker, site, 48, 96, 0.5, { kind: 'site', id: site.id }));
     seatColors.forEach((color, seat) => {
       const id = storeKey(String(seat), site.id);
-      const plaque = texture('owner:' + seat, () => ownershipTexture(color, seat));
-      const store = add(plaque, site, 16, 28, 0.5, { kind: 'store', id });
+      const store = add(texture('pin:' + seat, () => pinTexture(color, seat)), site, PIN_H, PIN_W, PIN_ANCHOR, { kind: 'store', id }, true);
       store.sprite.visible = false;
       companies.set(id, store);
     });
@@ -306,10 +307,9 @@ export async function initScene(
   siteMarker.destroy();
   const hub = addBuilding('fulfilment', 1, map.hub, 2.7, { kind: 'hub', id: 'ONLINE' });
   const onlineOwners = seatColors.map((color, seat) => {
-    const item = add(texture('owner:' + seat, () => ownershipTexture(color, seat)), map.hub, 16, 28, 0.5, { kind: 'hub', id: 'ONLINE' });
-    const offset = (seat % 3 - 1) * 0.75;
-    place(item, { x: map.hub.x + offset + 1.1 + Math.floor(seat / 3) * 0.45,
-      y: map.hub.y - offset + 1.1 + Math.floor(seat / 3) * 0.45 }, 100);
+    const item = add(texture('pin:' + seat, () => pinTexture(color, seat)), map.hub, PIN_H, PIN_W, PIN_ANCHOR, { kind: 'hub', id: 'ONLINE' }, true);
+    const offset = (seat - 2.5) * 0.42;
+    place(item, { x: map.hub.x + offset, y: map.hub.y - offset }, PIN_Z);
     item.sprite.visible = false;
     return item;
   });
@@ -479,7 +479,9 @@ export async function initScene(
     if (press?.id === event.pointerId) press = undefined;
     if (!pointers.size) delete host.dataset.dragging;
   }
-  host.addEventListener('pointerdown', (event) => {
+  // The hero map is a fixed illustration: no pan, zoom, wheel capture or keyboard camera, so the page scrolls normally over it.
+  const listen: HTMLElement['addEventListener'] = options.hero ? () => undefined : host.addEventListener.bind(host);
+  listen('pointerdown', (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     host.focus({ preventScroll: true });
     host.setPointerCapture(event.pointerId);
@@ -492,7 +494,7 @@ export async function initScene(
       host.dataset.dragging = 'true';
     }
   }, { signal });
-  host.addEventListener('pointermove', (event) => {
+  listen('pointermove', (event) => {
     if (!pointers.has(event.pointerId)) return;
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     if (pinch && pointers.size >= 2) {
@@ -511,7 +513,7 @@ export async function initScene(
     host.dataset.dragging = 'true';
     world.position.set(press.mapX + dx, press.mapY + dy);
   }, { signal });
-  host.addEventListener('pointerup', (event) => {
+  listen('pointerup', (event) => {
     if (press && event.pointerId === press.id && !press.moved && pointers.size === 1) {
       const bounds = host.getBoundingClientRect();
       const x = (event.clientX - bounds.left - world.x) / world.scale.x;
@@ -525,14 +527,14 @@ export async function initScene(
     }
     endPointer(event);
   }, { signal });
-  host.addEventListener('pointercancel', endPointer, { signal });
-  host.addEventListener('lostpointercapture', endPointer, { signal });
-  host.addEventListener('wheel', (event) => {
+  listen('pointercancel', endPointer, { signal });
+  listen('lostpointercapture', endPointer, { signal });
+  listen('wheel', (event) => {
     event.preventDefault();
     const bounds = host.getBoundingClientRect();
     setZoom(zoom * Math.exp(-Math.sign(event.deltaY) * 0.16), event.clientX - bounds.left, event.clientY - bounds.top);
   }, { signal, passive: false });
-  host.addEventListener('keydown', (event) => {
+  listen('keydown', (event) => {
     const movement: Record<string, [number, number]> = { ArrowLeft: [42, 0], ArrowRight: [-42, 0], ArrowUp: [0, 42], ArrowDown: [0, -42] };
     const pan = movement[event.key];
     if (pan) world.position.set(world.x + pan[0], world.y + pan[1]);
@@ -613,8 +615,9 @@ export async function initScene(
           const item = companies.get(id)!;
           item.sprite.visible = frame.ownershipVisible !== false;
           item.sprite.tint = merchant.status !== 'ACTIVE' || listing.stockTargetQty === '0' ? 0xc2c3b5 : 0xffffff;
-          const offset = (index - (merchants.length - 1) / 2) * 0.72;
-          place(item, { x: site.x + offset + 1.1, y: site.y - offset + 1.1 }, 100);
+          // Side by side above the building (screen-horizontal spread), drawn over the skyline.
+          const offset = (index - (merchants.length - 1) / 2) * 0.42;
+          place(item, { x: site.x + offset, y: site.y - offset }, PIN_Z);
         });
       }
     }
