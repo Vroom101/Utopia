@@ -1,10 +1,10 @@
 [
-  {"id":"corporate","name":"Corporate campuses","kind":"office","density":0.85,"size":5,"palette":16777215},
-  {"id":"residential","name":"Garden neighbourhoods","kind":"apartment","density":0.75,"size":4,"palette":15792363},
-  {"id":"commercial","name":"Shopping streets","kind":"store","density":0.8,"size":4,"palette":16775144},
-  {"id":"raw","name":"RAW industrial district","kind":"raw","density":0.7,"size":5,"palette":15198158},
-  {"id":"manufacturing","name":"PART manufacturing district","kind":"part","density":0.8,"size":5,"palette":14806771},
-  {"id":"logistics","name":"Regional logistics","kind":"fulfilment","density":0.65,"size":5,"palette":15790320},
-  {"id":"civic","name":"Civic quarter","kind":"civic","density":0.5,"size":5,"palette":16775144},
-  {"id":"park","name":"Metropolitan gardens","kind":"apartment","density":0,"size":3,"palette":16777215}
+  {"id":"corporate","name":"Corporate campuses","kinds":["office","tower","campus"],"density":0.92,"size":5,"palette":16777215},
+  {"id":"residential","name":"Garden neighbourhoods","kinds":["apartment","townhouse","apartment"],"density":0.9,"size":4,"palette":15792363},
+  {"id":"commercial","name":"Shopping streets","kinds":["store","store","office"],"density":0.92,"size":4,"palette":16775144},
+  {"id":"raw","name":"RAW industrial district","kinds":["raw","factory","warehouse"],"density":0.88,"size":5,"palette":15198158},
+  {"id":"manufacturing","name":"PART manufacturing district","kinds":["part","factory","warehouse"],"density":0.9,"size":5,"palette":14806771},
+  {"id":"logistics","name":"Regional logistics","kinds":["fulfilment","warehouse","parking"],"density":0.82,"size":5,"palette":15790320},
+  {"id":"civic","name":"Civic quarter","kinds":["civic","hospital","school","museum"],"density":0.72,"size":5,"palette":16775144},
+  {"id":"park","name":"Metropolitan gardens","kinds":[],"density":0,"size":3,"palette":16777215}
 ]

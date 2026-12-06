@@ -36,16 +36,16 @@ export function generateChunk(cx: number, cy: number, config: WorldConfig) {
       const road = roadAt(x, y), district = districtAt(x, y);
       tiles.push({ x, y, road, tree: !road && district.id === 'park' && hash(x, y, seed) % 7 === 0 });
       // Parcel ownership follows a global 8-tile lattice, independent of chunks.
-      if (x % 8 !== 4 || y % 8 !== 4 || x < 76 && y < 76) continue;
+      if (x % 6 !== 3 || y % 6 !== 3 || x < 76 && y < 76) continue;
       const value = hash(x, y, seed);
-      if (value % 100 >= district.density * 100) continue;
+      if (!district.kinds.length || value % 100 >= district.density * 100) continue;
       const size = district.size;
       let fits = true;
       for (let py = y - Math.floor(size / 2); py <= y + Math.floor(size / 2); py++)
         for (let px = x - Math.floor(size / 2); px <= x + Math.floor(size / 2); px++)
           if (isCore(px, py) || roadAt(px, py) || px >= config.width || py >= config.height) fits = false;
-      if (fits) parcels.push({ id: `decor:${seed}:${x}:${y}`, x, y, size, kind: district.kind as BuildingKind,
-        style: value % 16, districtId: `${district.id}:${Math.floor(x / 32)}:${Math.floor(y / 32)}`, decorative: true, tint: district.palette });
+      if (fits) parcels.push({ id: `decor:${seed}:${x}:${y}`, x, y, size, kind: district.kinds[value % district.kinds.length] as BuildingKind,
+        style: value % 32, districtId: `${district.id}:${Math.floor(x / 32)}:${Math.floor(y / 32)}`, decorative: true, tint: district.palette });
     }
   }
   return { id: `${cx},${cy}`, tiles, parcels };
