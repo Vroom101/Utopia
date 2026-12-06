@@ -58,6 +58,8 @@ export function App() {
   const [remoteReportUrl, setRemoteReportUrl] = useState('');
   const [remoteBusy, setRemoteBusy] = useState(false);
   const [showRemoteModal, setShowRemoteModal] = useState(false);
+  const [matchScenario, setMatchScenario] = useState('1');
+  const matchApi = (document.querySelector('meta[name="utopia-match-api"]')?.getAttribute('content') ?? '').replace(/[/]+$/, '');
   const loadId = useRef(0);
   const remoteRequest = useRef<AbortController | null>(null);
 
@@ -166,19 +168,31 @@ export function App() {
 
   async function loadRemote(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!remoteReplayUrl.trim() || remoteBusy) return;
+    await fetchRemote(remoteReplayUrl, remoteReportUrl, 30_000);
+  }
+
+  async function runNativeMatch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const scenario = /^d{1,6}$/.test(matchScenario.trim()) ? matchScenario.trim() : '1';
+    const query = '?scenario=' + scenario;
+    await fetchRemote(matchApi + '/api/match/replay' + query, matchApi + '/api/match/report' + query, 180_000);
+  }
+
+  async function fetchRemote(replayUrl: string, reportUrl: string, timeoutMs: number) {
+    if (!replayUrl.trim() || remoteBusy) return;
     remoteRequest.current?.abort();
     const controller = new AbortController();
     remoteRequest.current = controller;
-    const timeout = window.setTimeout(() => controller.abort(), 30_000);
+    const timeout = window.setTimeout(() => controller.abort(), timeoutMs);
     const id = ++loadId.current;
     setRemoteBusy(true);
     setError(null);
     try {
-      const replay = await fetchReplayJson(remoteReplayUrl, 32 * 1024 * 1024, controller.signal);
+      const replay = await fetchReplayJson(replayUrl, 32 * 1024 * 1024, controller.signal);
       const inputs: unknown[] = [replay];
-      if (remoteReportUrl.trim()) inputs.push(await fetchReplayJson(remoteReportUrl, 8 * 1024 * 1024, controller.signal));
+      if (reportUrl.trim()) inputs.push(await fetchReplayJson(reportUrl, 8 * 1024 * 1024, controller.signal));
       await loadInputs(inputs, 'REMOTE', id);
+      if (id === loadId.current) setShowRemoteModal(false);
     } catch (e) {
       if (id === loadId.current) setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -242,6 +256,16 @@ export function App() {
             <h2 id="remote-modal-title">Load Remote Match Replay</h2>
             <button type="button" className="round-icon-btn" aria-label="Close modal" onClick={() => setShowRemoteModal(false)}>×</button>
           </div>
+          {matchApi && (
+            <form onSubmit={(event) => void runNativeMatch(event)} className="native-match-form">
+              <label>
+                <span>Run a new Match · Scenario number <i>0–999999</i></span>
+                <input type="number" min="0" max="999999" step="1" value={matchScenario} onChange={(event) => setMatchScenario(event.target.value)} />
+              </label>
+              <p className="launcher-note">Runs the Rust Engine with the six native Agents on the server, verifies the result with the independent verifier, then plays it here. Native economy only: no Uniswap or ParticleCS settlement, ranked competition not authorized. May take up to a minute.</p>
+              <button className="identity-action primary" disabled={remoteBusy}>{remoteBusy ? 'Running Match…' : 'Run Match →'}</button>
+            </form>
+          )}
           <form onSubmit={(event) => void loadRemote(event)}>
             <label>
               <span>Replay JSON URL <b>Required</b></span>
@@ -280,6 +304,7 @@ export function App() {
     {route === 'me' && <MyAgentsPage doc={doc} />}
     {route === 'duel' && <DuelPage doc={doc} player={loaded?.player ?? null} loading={bundledState === 'loading'} />}
     {route === 'arena' && <a className="duel-fab" href={routeHref('duel')}>⚔ Demo 1v1 Duel</a>}
+    {route === 'arena' && matchApi && <button type="button" className="duel-fab" style={{ bottom: '4.5rem' }} onClick={() => setShowRemoteModal(true)}>▶ Run a new Match</button>}
     {route === 'compare' && <HeadToHeadPage doc={doc} />}
     {route === 'evidence' && <EvidencePage doc={doc} fixture={loaded?.fixture ?? false} roster={roster} contract={activeContract} strategy={activeStrategy}
       onRoster={setRoster} onGovernance={setGovernance} />}
