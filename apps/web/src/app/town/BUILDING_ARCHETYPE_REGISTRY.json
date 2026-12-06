@@ -1,4 +1,6 @@
 {
-  "tower":[0,1,4,5],"office":[5,13,14,0],"apartment":[3,2,7],"civic":[8],
+  "tower":[0,1,4,5],"skyscraper":[0,1,4,5],"office":[5,13,14,0],"campus":[5,13,14,0],
+  "apartment":[3,2,7],"townhouse":[3,2,7],"rowhouse":[3,2,7],"mixeduse":[6,12,13,14],
+  "civic":[8],"hospital":[8],"school":[8],"museum":[8],"university":[8],
   "warehouse":[9,11],"factory":[10],"fulfilment":[11],"store":[6,12,13,14],"raw":[10],"part":[9]
 }

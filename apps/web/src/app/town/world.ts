@@ -8,6 +8,7 @@ export function worldFromSearch(search: string): WorldConfig {
   return value === null ? defaultWorld : validateWorld({ ...defaultWorld, width: Number(value), height: Number(value) });
 }
 export interface WorldParcel { id: string; x: number; y: number; size: number; kind: BuildingKind; style: number; districtId: string; decorative: true; tint: number }
+export interface WorldPark { id: string; x: number; y: number; size: number; districtId: string }
 type DistrictTemplate = { id: string; name: string; kinds: string[]; density: number; size: number; palette: number };
 const districtTemplates = templates as DistrictTemplate[];
 export function validateWorld(config: WorldConfig) {
@@ -37,6 +38,10 @@ export function roadAt(x: number, y: number) {
   if (id === 'civic') return lx === 15 || lx === 16 || ly === 15 || ly === 16;
   return false;
 }
+export function residentialParkAt(x: number, y: number) {
+  const district = districtAt(x, y), lx = local(x), ly = local(y);
+  return district.id === 'residential' && lx >= 12 && lx <= 20 && ly >= 12 && ly <= 20;
+}
 function districtCenters(x0: number, y0: number, district: DistrictTemplate) {
   const positions: [number, number][] = district.id === 'commercial' ? [[5, 5], [13, 5], [21, 5], [26, 5], [5, 13], [13, 13], [21, 13], [26, 13], [5, 25], [13, 25], [21, 25], [26, 25]]
     : district.id === 'raw' || district.id === 'manufacturing' || district.id === 'logistics' ? [[5, 5], [13, 5], [21, 5], [26, 5], [5, 13], [21, 13], [5, 25], [13, 25], [21, 25], [26, 25]]
@@ -53,20 +58,25 @@ export function generateChunk(cx: number, cy: number, config: WorldConfig) {
   const { chunkSize: side, seed } = config;
   const tiles: { x: number; y: number; road: boolean; tree: boolean; park: boolean; variant: number }[] = [];
   const parcels: WorldParcel[] = [];
+  const parks: WorldPark[] = [];
   for (let y = cy * side; y < Math.min(config.height, (cy + 1) * side); y++) {
     for (let x = cx * side; x < Math.min(config.width, (cx + 1) * side); x++) {
       if (x < 0 || y < 0 || isCore(x, y)) continue;
       const road = roadAt(x, y), district = districtAt(x, y);
       const grove = hash(Math.floor(x / 3), Math.floor(y / 3), seed);
-      tiles.push({ x, y, road, park: district.id === 'park', tree: !road && ((district.id === 'park' && grove % 5 < 4) ||
+      const park = district.id === 'park' || residentialParkAt(x, y);
+      tiles.push({ x, y, road, park, tree: !road && ((park && grove % 5 < 4) ||
         (district.id === 'residential' && grove % 29 === 0)), variant: grove % 5 });
+      const regionX = Math.floor(x / 32) * 32, regionY = Math.floor(y / 32) * 32;
+      if (park && local(x) === 16 && local(y) === 16 && !parks.some(item => item.x === x && item.y === y)) {
+        parks.push({ id: `park:${seed}:${regionX}:${regionY}`, x, y, size: 16, districtId: `residential:${regionX}:${regionY}` });
+      }
       // Parcel centers come from the district's block pattern, independent of
       // chunk boundaries. This makes clusters and shopping streets stable.
-      const regionX = Math.floor(x / 32) * 32, regionY = Math.floor(y / 32) * 32;
       const centers = districtCenters(regionX, regionY, district);
       const cluster = clusterOffsets(district).map(([dx, dy], index) => ({ x: x - dx, y: y - dy, index }))
         .find(candidate => centers.some(center => center.x === candidate.x && center.y === candidate.y));
-      if (isCore(x, y) || !cluster) continue;
+      if (isCore(x, y) || !cluster || residentialParkAt(x, y)) continue;
       const value = hash(x, y, seed), centerValue = hash(cluster.x, cluster.y, seed);
       if (!district.kinds.length || value % 100 >= district.density * 100) continue;
       // A block has a primary building and smaller supporting structures. The
@@ -80,7 +90,7 @@ export function generateChunk(cx: number, cy: number, config: WorldConfig) {
         style: value % 32, districtId: `${district.id}:${Math.floor(x / 32)}:${Math.floor(y / 32)}`, decorative: true, tint: district.palette });
     }
   }
-  return { id: `${cx},${cy}`, tiles, parcels };
+  return { id: `${cx},${cy}`, tiles, parcels, parks };
 }
 export function visibleChunks(bounds: { minX: number; minY: number; maxX: number; maxY: number }, config: WorldConfig) {
   const chunks: [number, number][] = [], side = config.chunkSize;

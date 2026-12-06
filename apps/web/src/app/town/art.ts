@@ -34,7 +34,7 @@ function tint(hex: string, amount: number) {
     Math.max(0, Math.min(255, ((value >> shift) & 255) + amount)).toString(16).padStart(2, '0')).join('');
 }
 
-function asTexture(surface: HTMLCanvasElement) {
+function asTexture(surface: HTMLCanvasElement | HTMLImageElement) {
   const texture = Texture.from(surface);
   texture.source.scaleMode = 'linear';
   return texture;
@@ -71,6 +71,15 @@ export async function cityBuildingTextures(): Promise<Texture[]> {
     trimmed.getContext('2d')!.drawImage(surface, left, top, trimmed.width, trimmed.height, 0, 0, trimmed.width, trimmed.height);
     return asTexture(trimmed);
   });
+}
+
+/** A supplied high-detail isometric landmark used by the residential park template. */
+export async function fountainParkTexture(): Promise<Texture> {
+  const image = new Image();
+  image.decoding = 'async';
+  image.src = new URL('../assets/fountain-park.png', import.meta.url).href;
+  await image.decode();
+  return asTexture(image);
 }
 
 export function cityBuildingIndex(kind: BuildingKind, style: number): number | undefined {

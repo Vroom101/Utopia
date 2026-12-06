@@ -4,7 +4,7 @@ import type { RetailPosition } from '../../replay/retail-position.ts';
 import { economicPoint, seatColors, storeKey, visualPoint } from './layout.ts';
 import type { TownMap } from './layout.ts';
 import { generateChunk, visibleChunks } from './world.ts';
-import { buildingTexture, cityBuildingIndex, cityBuildingTextures, ownershipTexture, personTexture, project, terrainTexture, treeTexture, vanTexture } from './art.ts';
+import { buildingTexture, cityBuildingIndex, cityBuildingTextures, fountainParkTexture, ownershipTexture, personTexture, project, terrainTexture, treeTexture, vanTexture } from './art.ts';
 
 export type Selection = { kind: 'store' | 'npc' | 'site' | 'hub'; id: string };
 export interface SceneFrame {
@@ -74,6 +74,7 @@ export async function initScene(
     return;
   }
   const cityArt = await cityBuildingTextures().catch(() => []);
+  const parkArt = await fountainParkTexture().catch(() => undefined);
   if (signal.aborted) {
     for (const texture of cityArt) texture.destroy(true);
     app.destroy({ removeView: true });
@@ -183,6 +184,14 @@ export async function initScene(
       for (const lot of data.parcels) {
         const item = addBuilding(lot.kind, lot.style, lot, lot.size - 0.2);
         item.sprite.tint = lot.tint; items.push(item);
+      }
+      if (parkArt) for (const park of data.parks) {
+        const item = add(parkArt, park, 76, 76, 0.78);
+        item.sprite.width = park.size * 40;
+        item.sprite.height = item.sprite.width * parkArt.height / parkArt.width;
+        item.sprite.anchor.set(0.5, 0.78);
+        item.width = item.sprite.width; item.height = item.sprite.height;
+        item.sprite.zIndex += 20; items.push(item);
       }
       chunks.set(id, { ground: graphic, items });
     }
