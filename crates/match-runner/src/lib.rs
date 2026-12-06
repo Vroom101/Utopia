@@ -367,3 +367,14 @@ pub fn verification_request(run_dir: &Path) -> Result<Value> {
     Ok(json!({"schemaVersion": if retail { "0.9" } else { "0.8" }, "op": "verifyEvidence",
         "input": {"bundle": bundle, "chain": chain}}))
 }
+
+/// Retail replay for one Match of a retail `run` bundle, anchored to that run's own evidence manifest.
+///
+/// The manifest digest is derived from the same bundle, so this is an exhibition export: it proves internal
+/// consistency of the run and the supplied independent verification report, not an externally authenticated
+/// Season commitment. The caller supplies the verifier's report; this function never claims a verdict.
+pub fn to_replay_retail_from_run(run_dir: &Path, match_index: usize, report: &Value) -> Result<Value> {
+    let manifest = codec::parse_json(&std::fs::read(run_dir.join("bundle/stages/qualification-evidence-manifest.json"))?)?;
+    let anchor = util::typed_for(true, "evidence-manifest", "EVIDENCE_MANIFEST", &manifest)?;
+    to_replay_retail(run_dir, 0, match_index, &manifest, &anchor, report)
+}

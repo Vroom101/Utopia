@@ -262,7 +262,7 @@ export function App() {
                 <span>Run a new Match · Scenario number <i>0–999999</i></span>
                 <input type="number" min="0" max="999999" step="1" value={matchScenario} onChange={(event) => setMatchScenario(event.target.value)} />
               </label>
-              <p className="launcher-note">Runs the Rust Engine with the six native Agents on the server, verifies the result with the independent verifier, then plays it here. Native economy only: no Uniswap or ParticleCS settlement, ranked competition not authorized. May take up to a minute.</p>
+              <p className="launcher-note">Runs the Rust Engine (P20 retail economy) with the six native Agents on the server, verifies the result with the independent verifier, then plays it here. Native economy only: no Uniswap or ParticleCS settlement, ranked competition not authorized. May take up to a minute.</p>
               <button className="identity-action primary" disabled={remoteBusy}>{remoteBusy ? 'Running Match…' : 'Run Match →'}</button>
             </form>
           )}

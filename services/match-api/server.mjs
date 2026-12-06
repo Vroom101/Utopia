@@ -12,8 +12,9 @@ const EXE = process.platform === 'win32' ? '.exe' : '';
 const MATCH_RUNNER = join(BIN, 'match-runner' + EXE);
 const NATIVE_AGENT = join(BIN, 'native-agent' + EXE);
 const VERIFIER = join(BIN, 'verifier' + EXE);
+const RULESET = process.env.RULESET_FILE ?? '/app/ruleset-0.9.p20.json';
 const ORIGIN = process.env.ALLOWED_ORIGIN ?? '*';
-const STEP_TIMEOUT_MS = Number(process.env.STEP_TIMEOUT_MS ?? 120_000);
+const STEP_TIMEOUT_MS = Number(process.env.STEP_TIMEOUT_MS ?? 240_000);
 const MAX_SCENARIO = 999_999;
 const CACHE_LIMIT = 25;
 
@@ -35,7 +36,7 @@ async function produce(scenario) {
   const started = Date.now();
   const dir = await mkdtemp(join(tmpdir(), 'utopia-match-'));
   try {
-    await run(MATCH_RUNNER, ['run', '--out', dir, '--scenario', String(scenario), '--agent-bin', NATIVE_AGENT]);
+    await run(MATCH_RUNNER, ['run', '--out', dir, '--scenario', String(scenario), '--agent-bin', NATIVE_AGENT, '--ruleset', RULESET, '--economy', '0.9']);
     const request = await run(MATCH_RUNNER, ['verification-request', '--run', dir]);
     const report = await run(VERIFIER, [], request);
     await writeFile(join(dir, 'verification-report.json'), report);

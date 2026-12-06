@@ -8,7 +8,7 @@
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-use match_runner::{Economy, RunDefinition, RunnerError, coordinate_qualification, run, run_from_chain, season_inputs, to_replay, verification_request, write_run};
+use match_runner::{Economy, RunDefinition, RunnerError, coordinate_qualification, run, run_from_chain, season_inputs, to_replay, to_replay_retail_from_run, verification_request, write_run};
 
 fn usage() -> RunnerError {
     RunnerError::new("USAGE", "run --out <dir> [--scenario <n> | --chain-evidence <file>] [--agent-bin <path>] [--ruleset <file>] \
@@ -105,7 +105,9 @@ fn execute(args: Vec<String>) -> Result<(), RunnerError> {
                 report = report["output"].take();
             }
             let index = get("--match").map(|text| text.parse()).transpose().map_err(|_| usage())?.unwrap_or(0);
-            std::fs::write(out, serde_json::to_vec(&to_replay(&run_dir, index, &report)?)?)?;
+            let retail = canonical_codec::parse_json(&std::fs::read(run_dir.join("bundle/ruleset.json"))?)?["schemaVersion"] == "0.9";
+            let replay = if retail { to_replay_retail_from_run(&run_dir, index, &report)? } else { to_replay(&run_dir, index, &report)? };
+            std::fs::write(out, serde_json::to_vec(&replay)?)?;
         }
         _ => return Err(usage()),
     }
