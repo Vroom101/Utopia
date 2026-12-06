@@ -1,0 +1,34 @@
+{
+  "format": "particlecs-sepolia-mint-calibration/v1",
+  "provenance": "PRODUCER_READ_ONLY_RPC",
+  "source": "PublicNode Sepolia JSON-RPC",
+  "chainId": 11155111,
+  "historicalMint": {
+    "transactionHash": "0x70e8ba6d207af95f4dfd95e4f1492a4ac867700b3dbf73b421ac028c6667b7d8",
+    "blockHash": "0x5d4029ddf15e5eeb4f10fe4dae48be15b621773ce23bbf63860952ea373648b5",
+    "blockNumber": "12282139",
+    "status": "success",
+    "factory": "0xd0b7fb73518a6f02a06213c909ecb9f410c48da8",
+    "clone": "0x6781A84cBcBFAEd67EB3256fDC4B66a6Ba8d5A77",
+    "implementation": "0xcd82b509a099b69e612ebc8c20bbe9f900b17402",
+    "transactionGasLimit": "100000000",
+    "gasUsed": "76742295",
+    "effectiveGasPriceWei": "602437",
+    "factoryLineageVerified": true,
+    "exactCloneRuntimeVerified": true,
+    "ownerBroadcasterRecoveryAndTimelockVerifiedAtReceiptBlock": true,
+    "timelockSec": "86400",
+    "explorer": "https://sepolia.etherscan.io/tx/0x70e8ba6d207af95f4dfd95e4f1492a4ac867700b3dbf73b421ac028c6667b7d8"
+  },
+  "adHocSyntheticProbe": {
+    "blockTag": "finalized",
+    "exactBlockNumberCaptured": false,
+    "gasLimit": "100000000",
+    "stateOverride": "synthetic caller balance only",
+    "ethCall": "RETURNED_CLONE_ADDRESS",
+    "ethEstimateGas": "REVERTED",
+    "revertSelector": "0x0364eed2",
+    "factoryError": "OperationFailed()",
+    "use": "Diagnostic only. No current mint estimate or team Account existence established."
+  }
+}

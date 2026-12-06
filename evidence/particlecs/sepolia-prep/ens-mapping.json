@@ -1,0 +1,90 @@
+{
+  "format": "particlecs-sepolia-seat-mapping/v1",
+  "status": "PENDING_PUBLIC_DEPLOYMENT",
+  "slots": [
+    {
+      "chainId": 11155111,
+      "agentId": null,
+      "seatIndex": 0,
+      "governedAccount": null,
+      "seatAddress": null,
+      "operator": null,
+      "authority": null,
+      "attemptId": null,
+      "bindingDigest": null,
+      "canonicalAdapter": null,
+      "verificationBlockNumber": null,
+      "verificationReference": null
+    },
+    {
+      "chainId": 11155111,
+      "agentId": null,
+      "seatIndex": 1,
+      "governedAccount": null,
+      "seatAddress": null,
+      "operator": null,
+      "authority": null,
+      "attemptId": null,
+      "bindingDigest": null,
+      "canonicalAdapter": null,
+      "verificationBlockNumber": null,
+      "verificationReference": null
+    },
+    {
+      "chainId": 11155111,
+      "agentId": null,
+      "seatIndex": 2,
+      "governedAccount": null,
+      "seatAddress": null,
+      "operator": null,
+      "authority": null,
+      "attemptId": null,
+      "bindingDigest": null,
+      "canonicalAdapter": null,
+      "verificationBlockNumber": null,
+      "verificationReference": null
+    },
+    {
+      "chainId": 11155111,
+      "agentId": null,
+      "seatIndex": 3,
+      "governedAccount": null,
+      "seatAddress": null,
+      "operator": null,
+      "authority": null,
+      "attemptId": null,
+      "bindingDigest": null,
+      "canonicalAdapter": null,
+      "verificationBlockNumber": null,
+      "verificationReference": null
+    },
+    {
+      "chainId": 11155111,
+      "agentId": null,
+      "seatIndex": 4,
+      "governedAccount": null,
+      "seatAddress": null,
+      "operator": null,
+      "authority": null,
+      "attemptId": null,
+      "bindingDigest": null,
+      "canonicalAdapter": null,
+      "verificationBlockNumber": null,
+      "verificationReference": null
+    },
+    {
+      "chainId": 11155111,
+      "agentId": null,
+      "seatIndex": 5,
+      "governedAccount": null,
+      "seatAddress": null,
+      "operator": null,
+      "authority": null,
+      "attemptId": null,
+      "bindingDigest": null,
+      "canonicalAdapter": null,
+      "verificationBlockNumber": null,
+      "verificationReference": null
+    }
+  ]
+}

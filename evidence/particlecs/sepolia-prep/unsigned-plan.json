@@ -1,0 +1,2256 @@
+{
+  "approval": "PUBLIC_BROADCAST_NOT_AUTHORIZED",
+  "abiStatus": "ABI_PENDING",
+  "readiness": "SEPOLIA_PREPARATION_BLOCKED_BY_UNRESOLVED_APPROVAL_INPUTS",
+  "feeAssumptions": {
+    "expectedEffectiveFeePerGasWei": "231289",
+    "maximumFeePerGasWei": "462576",
+    "priorityFeeCapWei": "2",
+    "source": "Observed 2 × base + suggested tip proposal; never authorization"
+  },
+  "budget": {
+    "A": {
+      "scenario": "A",
+      "estimatedGas": "539244553",
+      "gasLimit": "698613501",
+      "expectedGasFeeWei": "124721333418817",
+      "maximumGasFeeWei": "323161838838576",
+      "grossInternalFundingTransfersWei": null,
+      "knownGrossFundingTransfersWei": "0",
+      "externalProtocolValueWei": "0",
+      "maximumNetTeamExpenditureWei": "323161838838576",
+      "maximumFundingPrincipalOutflowWei": null,
+      "breakEvenMaximumFeePerGasWei": "500992321",
+      "ceilingWei": "350000000000000000",
+      "teamTotals": {
+        "A": {
+          "estimatedGas": "16994642",
+          "gasLimit": "21243315"
+        },
+        "B": {
+          "estimatedGas": "522249911",
+          "gasLimit": "677370186"
+        },
+        "Funding": {
+          "estimatedGas": "0",
+          "gasLimit": "0"
+        }
+      },
+      "payerBalances": [
+        {
+          "payer": "UNSET:sharedU2Deployer",
+          "gasLimit": "19243762",
+          "maximumGasFeeWei": "8901702450912",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:adapterDeployer",
+          "gasLimit": "4500000",
+          "maximumGasFeeWei": "2081592000000",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:sharedAdmissionOwner",
+          "gasLimit": "1999553",
+          "maximumGasFeeWei": "924945228528",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:deploymentOwner",
+          "gasLimit": "1218774",
+          "maximumGasFeeWei": "563775601824",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:seat-0 initial owner",
+          "gasLimit": "100000000",
+          "maximumGasFeeWei": "46257600000000",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:broadcaster",
+          "gasLimit": "71651412",
+          "maximumGasFeeWei": "33144223557312",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:seat-1 initial owner",
+          "gasLimit": "100000000",
+          "maximumGasFeeWei": "46257600000000",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:seat-2 initial owner",
+          "gasLimit": "100000000",
+          "maximumGasFeeWei": "46257600000000",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:seat-3 initial owner",
+          "gasLimit": "100000000",
+          "maximumGasFeeWei": "46257600000000",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:seat-4 initial owner",
+          "gasLimit": "100000000",
+          "maximumGasFeeWei": "46257600000000",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:seat-5 initial owner",
+          "gasLimit": "100000000",
+          "maximumGasFeeWei": "46257600000000",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        }
+      ],
+      "overBlock": [],
+      "feeCeilingResult": "WITHIN_CEILING_CONDITIONAL_ON_FUNDING_AND_PREFLIGHT",
+      "executionApproved": false
+    },
+    "B": {
+      "scenario": "B",
+      "estimatedGas": "543227839",
+      "gasLimit": "703592610",
+      "expectedGasFeeWei": "125642623654471",
+      "maximumGasFeeWei": "325465055163360",
+      "grossInternalFundingTransfersWei": null,
+      "knownGrossFundingTransfersWei": "0",
+      "externalProtocolValueWei": "0",
+      "maximumNetTeamExpenditureWei": "325465055163360",
+      "maximumFundingPrincipalOutflowWei": null,
+      "breakEvenMaximumFeePerGasWei": "497446953",
+      "ceilingWei": "350000000000000000",
+      "teamTotals": {
+        "A": {
+          "estimatedGas": "16994642",
+          "gasLimit": "21243315"
+        },
+        "B": {
+          "estimatedGas": "526233197",
+          "gasLimit": "682349295"
+        },
+        "Funding": {
+          "estimatedGas": "0",
+          "gasLimit": "0"
+        }
+      },
+      "payerBalances": [
+        {
+          "payer": "UNSET:sharedU2Deployer",
+          "gasLimit": "19243762",
+          "maximumGasFeeWei": "8901702450912",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:adapterDeployer",
+          "gasLimit": "4500000",
+          "maximumGasFeeWei": "2081592000000",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:sharedAdmissionOwner",
+          "gasLimit": "1999553",
+          "maximumGasFeeWei": "924945228528",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:deploymentOwner",
+          "gasLimit": "1218774",
+          "maximumGasFeeWei": "563775601824",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:seat-0 initial owner",
+          "gasLimit": "100000000",
+          "maximumGasFeeWei": "46257600000000",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:broadcaster",
+          "gasLimit": "76630521",
+          "maximumGasFeeWei": "35447439882096",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:seat-1 initial owner",
+          "gasLimit": "100000000",
+          "maximumGasFeeWei": "46257600000000",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:seat-2 initial owner",
+          "gasLimit": "100000000",
+          "maximumGasFeeWei": "46257600000000",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:seat-3 initial owner",
+          "gasLimit": "100000000",
+          "maximumGasFeeWei": "46257600000000",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:seat-4 initial owner",
+          "gasLimit": "100000000",
+          "maximumGasFeeWei": "46257600000000",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:seat-5 initial owner",
+          "gasLimit": "100000000",
+          "maximumGasFeeWei": "46257600000000",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        }
+      ],
+      "overBlock": [],
+      "feeCeilingResult": "WITHIN_CEILING_CONDITIONAL_ON_FUNDING_AND_PREFLIGHT",
+      "executionApproved": false
+    },
+    "C": {
+      "scenario": "C",
+      "estimatedGas": "607568403",
+      "gasLimit": "784018351",
+      "expectedGasFeeWei": "140523888361467",
+      "maximumGasFeeWei": "362668072732176",
+      "grossInternalFundingTransfersWei": null,
+      "knownGrossFundingTransfersWei": "0",
+      "externalProtocolValueWei": "0",
+      "maximumNetTeamExpenditureWei": "362668072732176",
+      "maximumFundingPrincipalOutflowWei": null,
+      "breakEvenMaximumFeePerGasWei": "446418122",
+      "ceilingWei": "350000000000000000",
+      "teamTotals": {
+        "A": {
+          "estimatedGas": "29905232",
+          "gasLimit": "37381568"
+        },
+        "B": {
+          "estimatedGas": "577663171",
+          "gasLimit": "746636783"
+        },
+        "Funding": {
+          "estimatedGas": "0",
+          "gasLimit": "0"
+        }
+      },
+      "payerBalances": [
+        {
+          "payer": "UNSET:sharedU2Deployer",
+          "gasLimit": "32547697",
+          "maximumGasFeeWei": "15055783487472",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:adapterDeployer",
+          "gasLimit": "4500000",
+          "maximumGasFeeWei": "2081592000000",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:sharedAdmissionOwner",
+          "gasLimit": "4066143",
+          "maximumGasFeeWei": "1880900164368",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:deploymentOwner",
+          "gasLimit": "2437548",
+          "maximumGasFeeWei": "1127551203648",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:seat-0 initial owner",
+          "gasLimit": "100000000",
+          "maximumGasFeeWei": "46257600000000",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:broadcaster",
+          "gasLimit": "139699235",
+          "maximumGasFeeWei": "64621513329360",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:seat-1 initial owner",
+          "gasLimit": "100000000",
+          "maximumGasFeeWei": "46257600000000",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:seat-2 initial owner",
+          "gasLimit": "100000000",
+          "maximumGasFeeWei": "46257600000000",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:seat-3 initial owner",
+          "gasLimit": "100000000",
+          "maximumGasFeeWei": "46257600000000",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:seat-4 initial owner",
+          "gasLimit": "100000000",
+          "maximumGasFeeWei": "46257600000000",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:seat-5 initial owner",
+          "gasLimit": "100000000",
+          "maximumGasFeeWei": "46257600000000",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        },
+        {
+          "payer": "UNSET:shockOperator",
+          "gasLimit": "767728",
+          "maximumGasFeeWei": "355132547328",
+          "openingBalanceWei": null,
+          "creditsWei": "0",
+          "debitsWei": "0",
+          "remainingAfterMaxExposureWei": null,
+          "unfundedWei": null
+        }
+      ],
+      "overBlock": [],
+      "feeCeilingResult": "WITHIN_CEILING_CONDITIONAL_ON_FUNDING_AND_PREFLIGHT",
+      "executionApproved": false,
+      "status": "CONDITIONAL_TRACE_MODEL",
+      "requestedTurns": 60,
+      "swaps": 41,
+      "shocks": 4,
+      "fullMatchTraceReference": "c46be96382f00ad2e92c144de39d9c715bfa38ae:docs/integrations/uniswap/evidence/U3U4_QUAL/qual2-final/contract-match-v1",
+      "additionalEstimatedGas": "68323850",
+      "note": "Includes A and a separate Match attempt; assumes reuse of the Authority, adapter, six Accounts and permissions. Actual trace operations remain under Person A journal."
+    }
+  },
+  "scenarioA": [
+    {
+      "id": "u2-authority",
+      "team": "A",
+      "purpose": "Deploy qualified DeploymentAuthority",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": true,
+      "calldataReference": "Person A manifest / DeploymentAuthority(owner)",
+      "dependencies": [],
+      "estimatedGas": "4751861",
+      "limit": "5939827",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "1099053178829",
+      "maximumGasFeeWei": "2747621414352"
+    },
+    {
+      "id": "canonical-adapter",
+      "team": "B",
+      "purpose": "Deploy accepted canonical adapter",
+      "sender": null,
+      "senderRole": "adapterDeployer",
+      "target": null,
+      "creation": true,
+      "calldataReference": "GovernedU2MarketAdapter(deploymentOwner, sharedU2.authority, canonical.governanceAuthority, canonical.engineSigner)",
+      "dependencies": [
+        "u2-authority"
+      ],
+      "estimatedGas": "3500000",
+      "limit": "4500000",
+      "source": "Provisional 2567387 gas local receipt plus allowance for canonical bytecode/lifecycle; current public state creation repricing may materially change this.",
+      "events": [
+        "SignerRotated(1,zero,initialEngineSigner,block)"
+      ],
+      "readback": "Runtime code hash; owner; Authority; immutable governance; active signer; currentEpoch=1.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "809511500000",
+      "maximumGasFeeWei": "2081592000000"
+    },
+    {
+      "id": "u2-controller",
+      "team": "A",
+      "purpose": "Deploy attempt controller",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": true,
+      "calldataReference": "Person A manifest / U2AttemptController CREATE2",
+      "dependencies": [
+        "u2-authority"
+      ],
+      "estimatedGas": "270820",
+      "limit": "338525",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "62637686980",
+      "maximumGasFeeWei": "156593540400"
+    },
+    {
+      "id": "u2-deploy-custodian",
+      "team": "A",
+      "purpose": "Deploy fresh custodian",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / controller.deploy custodian",
+      "dependencies": [
+        "u2-controller"
+      ],
+      "estimatedGas": "1017962",
+      "limit": "1272453",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "235443413018",
+      "maximumGasFeeWei": "588606218928"
+    },
+    {
+      "id": "u2-deploy-gc",
+      "team": "A",
+      "purpose": "Deploy fresh gc",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / controller.deploy gc",
+      "dependencies": [
+        "u2-deploy-custodian"
+      ],
+      "estimatedGas": "730231",
+      "limit": "912789",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "168894397759",
+      "maximumGasFeeWei": "422234284464"
+    },
+    {
+      "id": "u2-deploy-raw",
+      "team": "A",
+      "purpose": "Deploy fresh raw",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / controller.deploy raw",
+      "dependencies": [
+        "u2-deploy-gc"
+      ],
+      "estimatedGas": "730243",
+      "limit": "912804",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "168897173227",
+      "maximumGasFeeWei": "422241223104"
+    },
+    {
+      "id": "u2-deploy-part",
+      "team": "A",
+      "purpose": "Deploy fresh part",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / controller.deploy part",
+      "dependencies": [
+        "u2-deploy-raw"
+      ],
+      "estimatedGas": "730159",
+      "limit": "912699",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "168877744951",
+      "maximumGasFeeWei": "422192652624"
+    },
+    {
+      "id": "u2-deploy-router",
+      "team": "A",
+      "purpose": "Deploy fresh router",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / controller.deploy router",
+      "dependencies": [
+        "u2-deploy-part"
+      ],
+      "estimatedGas": "1040738",
+      "limit": "1300923",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "240711251282",
+      "maximumGasFeeWei": "601775757648"
+    },
+    {
+      "id": "u2-deploy-hook",
+      "team": "A",
+      "purpose": "Deploy fresh hook",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / controller.deploy hook",
+      "dependencies": [
+        "u2-deploy-router"
+      ],
+      "estimatedGas": "2414414",
+      "limit": "3018018",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "558427399646",
+      "maximumGasFeeWei": "1396062694368"
+    },
+    {
+      "id": "u2-bind-router-hook",
+      "team": "A",
+      "purpose": "bind-router-hook",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / controller setup: bind-router-hook",
+      "dependencies": [
+        "u2-deploy-hook"
+      ],
+      "estimatedGas": "56255",
+      "limit": "70319",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "13011162695",
+      "maximumGasFeeWei": "32527881744"
+    },
+    {
+      "id": "u2-register-seat-0",
+      "team": "A",
+      "purpose": "register-seat-0",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / controller setup: register-seat-0",
+      "dependencies": [
+        "u2-bind-router-hook"
+      ],
+      "estimatedGas": "82641",
+      "limit": "103302",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "19113954249",
+      "maximumGasFeeWei": "47785025952"
+    },
+    {
+      "id": "u2-register-seat-1",
+      "team": "A",
+      "purpose": "register-seat-1",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / controller setup: register-seat-1",
+      "dependencies": [
+        "u2-register-seat-0"
+      ],
+      "estimatedGas": "82641",
+      "limit": "103302",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "19113954249",
+      "maximumGasFeeWei": "47785025952"
+    },
+    {
+      "id": "u2-register-seat-2",
+      "team": "A",
+      "purpose": "register-seat-2",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / controller setup: register-seat-2",
+      "dependencies": [
+        "u2-register-seat-1"
+      ],
+      "estimatedGas": "82641",
+      "limit": "103302",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "19113954249",
+      "maximumGasFeeWei": "47785025952"
+    },
+    {
+      "id": "u2-register-seat-3",
+      "team": "A",
+      "purpose": "register-seat-3",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / controller setup: register-seat-3",
+      "dependencies": [
+        "u2-register-seat-2"
+      ],
+      "estimatedGas": "82641",
+      "limit": "103302",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "19113954249",
+      "maximumGasFeeWei": "47785025952"
+    },
+    {
+      "id": "u2-register-seat-4",
+      "team": "A",
+      "purpose": "register-seat-4",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / controller setup: register-seat-4",
+      "dependencies": [
+        "u2-register-seat-3"
+      ],
+      "estimatedGas": "82641",
+      "limit": "103302",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "19113954249",
+      "maximumGasFeeWei": "47785025952"
+    },
+    {
+      "id": "u2-register-seat-5",
+      "team": "A",
+      "purpose": "register-seat-5",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / controller setup: register-seat-5",
+      "dependencies": [
+        "u2-register-seat-4"
+      ],
+      "estimatedGas": "82641",
+      "limit": "103302",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "19113954249",
+      "maximumGasFeeWei": "47785025952"
+    },
+    {
+      "id": "u2-freeze-seats",
+      "team": "A",
+      "purpose": "freeze-seats",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / controller setup: freeze-seats",
+      "dependencies": [
+        "u2-register-seat-5"
+      ],
+      "estimatedGas": "50306",
+      "limit": "62883",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "11635224434",
+      "maximumGasFeeWei": "29088166608"
+    },
+    {
+      "id": "u2-bind-vault",
+      "team": "A",
+      "purpose": "bind-vault",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / controller setup: bind-vault",
+      "dependencies": [
+        "u2-freeze-seats"
+      ],
+      "estimatedGas": "142813",
+      "limit": "178517",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "33031075957",
+      "maximumGasFeeWei": "82577679792"
+    },
+    {
+      "id": "u2-finalize-gc",
+      "team": "A",
+      "purpose": "finalize-gc",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / controller setup: finalize-gc",
+      "dependencies": [
+        "u2-bind-vault"
+      ],
+      "estimatedGas": "766611",
+      "limit": "958264",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "177308691579",
+      "maximumGasFeeWei": "443269928064"
+    },
+    {
+      "id": "u2-finalize-raw",
+      "team": "A",
+      "purpose": "finalize-raw",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / controller setup: finalize-raw",
+      "dependencies": [
+        "u2-finalize-gc"
+      ],
+      "estimatedGas": "811990",
+      "limit": "1014988",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "187804355110",
+      "maximumGasFeeWei": "469509089088"
+    },
+    {
+      "id": "u2-finalize-part",
+      "team": "A",
+      "purpose": "finalize-part",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / controller setup: finalize-part",
+      "dependencies": [
+        "u2-finalize-raw"
+      ],
+      "estimatedGas": "762865",
+      "limit": "953582",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "176442282985",
+      "maximumGasFeeWei": "441104147232"
+    },
+    {
+      "id": "u2-initialize-raw-pool",
+      "team": "A",
+      "purpose": "initialize-raw-pool",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / controller setup: initialize-raw-pool",
+      "dependencies": [
+        "u2-finalize-part"
+      ],
+      "estimatedGas": "88851",
+      "limit": "111064",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "20550258939",
+      "maximumGasFeeWei": "51375540864"
+    },
+    {
+      "id": "u2-seed-raw",
+      "team": "A",
+      "purpose": "seed-raw",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / controller setup: seed-raw",
+      "dependencies": [
+        "u2-initialize-raw-pool"
+      ],
+      "estimatedGas": "219800",
+      "limit": "274750",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "50837322200",
+      "maximumGasFeeWei": "127092756000"
+    },
+    {
+      "id": "u2-initialize-part-pool",
+      "team": "A",
+      "purpose": "initialize-part-pool",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / controller setup: initialize-part-pool",
+      "dependencies": [
+        "u2-seed-raw"
+      ],
+      "estimatedGas": "88886",
+      "limit": "111108",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "20558354054",
+      "maximumGasFeeWei": "51395894208"
+    },
+    {
+      "id": "u2-seed-part",
+      "team": "A",
+      "purpose": "seed-part",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / controller setup: seed-part",
+      "dependencies": [
+        "u2-initialize-part-pool"
+      ],
+      "estimatedGas": "180800",
+      "limit": "226000",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "41817051200",
+      "maximumGasFeeWei": "104542176000"
+    },
+    {
+      "id": "u2-seal-controller",
+      "team": "A",
+      "purpose": "seal-controller",
+      "sender": null,
+      "senderRole": "sharedU2Deployer",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / controller setup: seal-controller",
+      "dependencies": [
+        "u2-seed-part"
+      ],
+      "estimatedGas": "43549",
+      "limit": "54437",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "10072404661",
+      "maximumGasFeeWei": "25181249712"
+    },
+    {
+      "id": "u2-admit",
+      "team": "A",
+      "purpose": "Admit fresh binding including canonical adapter and official PoolManager",
+      "sender": null,
+      "senderRole": "sharedAdmissionOwner",
+      "target": null,
+      "creation": false,
+      "calldataReference": "Person A manifest / DeploymentAuthority.admit(bindingV2, authRef)",
+      "dependencies": [
+        "u2-seal-controller",
+        "canonical-adapter"
+      ],
+      "estimatedGas": "1599642",
+      "limit": "1999553",
+      "source": "Actual retained da6b5df local Anvil receipts, provisional fixture. Equivalent Person A Sepolia manifest/simulation must replace these proxies.",
+      "events": [
+        "AttemptAdmitted"
+      ],
+      "readback": "Contract, roles and complete ordered admission wiring from Person A manifest.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "369979598538",
+      "maximumGasFeeWei": "924945228528"
+    },
+    {
+      "id": "anchor-binding",
+      "team": "B",
+      "purpose": "Anchor original admitted ExecutionBindingV2",
+      "sender": null,
+      "senderRole": "deploymentOwner",
+      "target": null,
+      "calldataReference": "anchorBinding(approved shared manifest binding)",
+      "dependencies": [
+        "u2-admit"
+      ],
+      "estimatedGas": "180000",
+      "limit": "225000",
+      "source": "Conservative planning allowance; estimate after actual admission.",
+      "events": [
+        "BindingAnchored"
+      ],
+      "readback": "Original digest matches authority.attempt and adapter.anchoredBinding; initial ordinal remains zero.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "41632020000",
+      "maximumGasFeeWei": "104079600000"
+    },
+    {
+      "id": "seat-0-mint",
+      "team": "B",
+      "purpose": "Deterministic official BasicAccount mint and atomic initialization",
+      "sender": null,
+      "senderRole": "seat-0 initial owner",
+      "target": "0xd0b7fb73518a6f02a06213c909ecb9f410c48da8",
+      "calldataReference": "cloneBloxDeterministic(owner,broadcaster,recovery,timeLockPeriodSec,mintIndex,mintSalt)",
+      "dependencies": [],
+      "estimatedGas": "76742295",
+      "limit": "100000000",
+      "source": "Pinned official Sepolia catalog observed deterministic mint; SDK send limit.",
+      "events": [
+        "BloxCloned"
+      ],
+      "readback": "Recompute predicted address, check isClone, exact EIP-1167 runtime, owner, broadcaster, recovery and timelock. A missing local receipt never triggers a new mint if code exists.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "17749648668255",
+      "maximumGasFeeWei": "46257600000000"
+    },
+    {
+      "id": "seat-0-guard",
+      "team": "B",
+      "purpose": "Register four canonical selectors and whitelist exact adapter",
+      "sender": null,
+      "senderRole": "broadcaster",
+      "target": null,
+      "calldataReference": "Official guardConfigBatchRequestAndApprove; owner signs unsigned GuardController batch from permission payload builder.",
+      "dependencies": [
+        "anchor-binding",
+        "seat-0-mint"
+      ],
+      "estimatedGas": "4608498",
+      "limit": "5760623",
+      "source": "Actual retained local official Account guard batch maximum 4608498, matched SDK batch structure.",
+      "events": [
+        "Account TransactionEvent COMPLETED=5",
+        "TxExecutionResult"
+      ],
+      "readback": "All four schemas and exact single adapter targets; no legacy schemas or targets. Owner signature, official handler and nonce required.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "1065894893922",
+      "maximumGasFeeWei": "2664725944848"
+    },
+    {
+      "id": "seat-0-rbac",
+      "team": "B",
+      "purpose": "Grant exact operator and broadcaster permissions",
+      "sender": null,
+      "senderRole": "broadcaster",
+      "target": null,
+      "calldataReference": "Official roleConfigBatchRequestAndApprove; owner signs unsigned RuntimeRBAC batch from permission payload builder.",
+      "dependencies": [
+        "seat-0-guard"
+      ],
+      "estimatedGas": "4507945",
+      "limit": "5634932",
+      "source": "Actual retained local official Account RBAC batch maximum 4507945, matched SDK batch structure.",
+      "events": [
+        "Account TransactionEvent COMPLETED=5",
+        "TxExecutionResult"
+      ],
+      "readback": "Operator member count=1; correct broadcaster; exact selector action bits and official handlers; separate treasury policy.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "1042638091105",
+      "maximumGasFeeWei": "2606584304832"
+    },
+    {
+      "id": "seat-0-associate",
+      "team": "B",
+      "purpose": "Freeze the Account to its admitted keyless Seat",
+      "sender": null,
+      "senderRole": "deploymentOwner",
+      "target": null,
+      "calldataReference": "associate(attemptId,bindingDigest,seatIndex,actualAccount,operator)",
+      "dependencies": [
+        "anchor-binding",
+        "seat-0-mint"
+      ],
+      "estimatedGas": "132503",
+      "limit": "165629",
+      "source": "Actual retained local association maximum 132503; canonical anchor read may add gas.",
+      "events": [
+        "SeatAssociated"
+      ],
+      "readback": "Both adapter mappings agree with official Account and router.seatAccount; compare owner-supplied roster.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "30646486367",
+      "maximumGasFeeWei": "76616000304"
+    },
+    {
+      "id": "seat-1-mint",
+      "team": "B",
+      "purpose": "Deterministic official BasicAccount mint and atomic initialization",
+      "sender": null,
+      "senderRole": "seat-1 initial owner",
+      "target": "0xd0b7fb73518a6f02a06213c909ecb9f410c48da8",
+      "calldataReference": "cloneBloxDeterministic(owner,broadcaster,recovery,timeLockPeriodSec,mintIndex,mintSalt)",
+      "dependencies": [],
+      "estimatedGas": "76742295",
+      "limit": "100000000",
+      "source": "Pinned official Sepolia catalog observed deterministic mint; SDK send limit.",
+      "events": [
+        "BloxCloned"
+      ],
+      "readback": "Recompute predicted address, check isClone, exact EIP-1167 runtime, owner, broadcaster, recovery and timelock. A missing local receipt never triggers a new mint if code exists.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "17749648668255",
+      "maximumGasFeeWei": "46257600000000"
+    },
+    {
+      "id": "seat-1-guard",
+      "team": "B",
+      "purpose": "Register four canonical selectors and whitelist exact adapter",
+      "sender": null,
+      "senderRole": "broadcaster",
+      "target": null,
+      "calldataReference": "Official guardConfigBatchRequestAndApprove; owner signs unsigned GuardController batch from permission payload builder.",
+      "dependencies": [
+        "anchor-binding",
+        "seat-1-mint"
+      ],
+      "estimatedGas": "4608498",
+      "limit": "5760623",
+      "source": "Actual retained local official Account guard batch maximum 4608498, matched SDK batch structure.",
+      "events": [
+        "Account TransactionEvent COMPLETED=5",
+        "TxExecutionResult"
+      ],
+      "readback": "All four schemas and exact single adapter targets; no legacy schemas or targets. Owner signature, official handler and nonce required.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "1065894893922",
+      "maximumGasFeeWei": "2664725944848"
+    },
+    {
+      "id": "seat-1-rbac",
+      "team": "B",
+      "purpose": "Grant exact operator and broadcaster permissions",
+      "sender": null,
+      "senderRole": "broadcaster",
+      "target": null,
+      "calldataReference": "Official roleConfigBatchRequestAndApprove; owner signs unsigned RuntimeRBAC batch from permission payload builder.",
+      "dependencies": [
+        "seat-1-guard"
+      ],
+      "estimatedGas": "4507945",
+      "limit": "5634932",
+      "source": "Actual retained local official Account RBAC batch maximum 4507945, matched SDK batch structure.",
+      "events": [
+        "Account TransactionEvent COMPLETED=5",
+        "TxExecutionResult"
+      ],
+      "readback": "Operator member count=1; correct broadcaster; exact selector action bits and official handlers; separate treasury policy.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "1042638091105",
+      "maximumGasFeeWei": "2606584304832"
+    },
+    {
+      "id": "seat-1-associate",
+      "team": "B",
+      "purpose": "Freeze the Account to its admitted keyless Seat",
+      "sender": null,
+      "senderRole": "deploymentOwner",
+      "target": null,
+      "calldataReference": "associate(attemptId,bindingDigest,seatIndex,actualAccount,operator)",
+      "dependencies": [
+        "anchor-binding",
+        "seat-1-mint"
+      ],
+      "estimatedGas": "132503",
+      "limit": "165629",
+      "source": "Actual retained local association maximum 132503; canonical anchor read may add gas.",
+      "events": [
+        "SeatAssociated"
+      ],
+      "readback": "Both adapter mappings agree with official Account and router.seatAccount; compare owner-supplied roster.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "30646486367",
+      "maximumGasFeeWei": "76616000304"
+    },
+    {
+      "id": "seat-2-mint",
+      "team": "B",
+      "purpose": "Deterministic official BasicAccount mint and atomic initialization",
+      "sender": null,
+      "senderRole": "seat-2 initial owner",
+      "target": "0xd0b7fb73518a6f02a06213c909ecb9f410c48da8",
+      "calldataReference": "cloneBloxDeterministic(owner,broadcaster,recovery,timeLockPeriodSec,mintIndex,mintSalt)",
+      "dependencies": [],
+      "estimatedGas": "76742295",
+      "limit": "100000000",
+      "source": "Pinned official Sepolia catalog observed deterministic mint; SDK send limit.",
+      "events": [
+        "BloxCloned"
+      ],
+      "readback": "Recompute predicted address, check isClone, exact EIP-1167 runtime, owner, broadcaster, recovery and timelock. A missing local receipt never triggers a new mint if code exists.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "17749648668255",
+      "maximumGasFeeWei": "46257600000000"
+    },
+    {
+      "id": "seat-2-guard",
+      "team": "B",
+      "purpose": "Register four canonical selectors and whitelist exact adapter",
+      "sender": null,
+      "senderRole": "broadcaster",
+      "target": null,
+      "calldataReference": "Official guardConfigBatchRequestAndApprove; owner signs unsigned GuardController batch from permission payload builder.",
+      "dependencies": [
+        "anchor-binding",
+        "seat-2-mint"
+      ],
+      "estimatedGas": "4608498",
+      "limit": "5760623",
+      "source": "Actual retained local official Account guard batch maximum 4608498, matched SDK batch structure.",
+      "events": [
+        "Account TransactionEvent COMPLETED=5",
+        "TxExecutionResult"
+      ],
+      "readback": "All four schemas and exact single adapter targets; no legacy schemas or targets. Owner signature, official handler and nonce required.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "1065894893922",
+      "maximumGasFeeWei": "2664725944848"
+    },
+    {
+      "id": "seat-2-rbac",
+      "team": "B",
+      "purpose": "Grant exact operator and broadcaster permissions",
+      "sender": null,
+      "senderRole": "broadcaster",
+      "target": null,
+      "calldataReference": "Official roleConfigBatchRequestAndApprove; owner signs unsigned RuntimeRBAC batch from permission payload builder.",
+      "dependencies": [
+        "seat-2-guard"
+      ],
+      "estimatedGas": "4507945",
+      "limit": "5634932",
+      "source": "Actual retained local official Account RBAC batch maximum 4507945, matched SDK batch structure.",
+      "events": [
+        "Account TransactionEvent COMPLETED=5",
+        "TxExecutionResult"
+      ],
+      "readback": "Operator member count=1; correct broadcaster; exact selector action bits and official handlers; separate treasury policy.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "1042638091105",
+      "maximumGasFeeWei": "2606584304832"
+    },
+    {
+      "id": "seat-2-associate",
+      "team": "B",
+      "purpose": "Freeze the Account to its admitted keyless Seat",
+      "sender": null,
+      "senderRole": "deploymentOwner",
+      "target": null,
+      "calldataReference": "associate(attemptId,bindingDigest,seatIndex,actualAccount,operator)",
+      "dependencies": [
+        "anchor-binding",
+        "seat-2-mint"
+      ],
+      "estimatedGas": "132503",
+      "limit": "165629",
+      "source": "Actual retained local association maximum 132503; canonical anchor read may add gas.",
+      "events": [
+        "SeatAssociated"
+      ],
+      "readback": "Both adapter mappings agree with official Account and router.seatAccount; compare owner-supplied roster.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "30646486367",
+      "maximumGasFeeWei": "76616000304"
+    },
+    {
+      "id": "seat-3-mint",
+      "team": "B",
+      "purpose": "Deterministic official BasicAccount mint and atomic initialization",
+      "sender": null,
+      "senderRole": "seat-3 initial owner",
+      "target": "0xd0b7fb73518a6f02a06213c909ecb9f410c48da8",
+      "calldataReference": "cloneBloxDeterministic(owner,broadcaster,recovery,timeLockPeriodSec,mintIndex,mintSalt)",
+      "dependencies": [],
+      "estimatedGas": "76742295",
+      "limit": "100000000",
+      "source": "Pinned official Sepolia catalog observed deterministic mint; SDK send limit.",
+      "events": [
+        "BloxCloned"
+      ],
+      "readback": "Recompute predicted address, check isClone, exact EIP-1167 runtime, owner, broadcaster, recovery and timelock. A missing local receipt never triggers a new mint if code exists.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "17749648668255",
+      "maximumGasFeeWei": "46257600000000"
+    },
+    {
+      "id": "seat-3-guard",
+      "team": "B",
+      "purpose": "Register four canonical selectors and whitelist exact adapter",
+      "sender": null,
+      "senderRole": "broadcaster",
+      "target": null,
+      "calldataReference": "Official guardConfigBatchRequestAndApprove; owner signs unsigned GuardController batch from permission payload builder.",
+      "dependencies": [
+        "anchor-binding",
+        "seat-3-mint"
+      ],
+      "estimatedGas": "4608498",
+      "limit": "5760623",
+      "source": "Actual retained local official Account guard batch maximum 4608498, matched SDK batch structure.",
+      "events": [
+        "Account TransactionEvent COMPLETED=5",
+        "TxExecutionResult"
+      ],
+      "readback": "All four schemas and exact single adapter targets; no legacy schemas or targets. Owner signature, official handler and nonce required.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "1065894893922",
+      "maximumGasFeeWei": "2664725944848"
+    },
+    {
+      "id": "seat-3-rbac",
+      "team": "B",
+      "purpose": "Grant exact operator and broadcaster permissions",
+      "sender": null,
+      "senderRole": "broadcaster",
+      "target": null,
+      "calldataReference": "Official roleConfigBatchRequestAndApprove; owner signs unsigned RuntimeRBAC batch from permission payload builder.",
+      "dependencies": [
+        "seat-3-guard"
+      ],
+      "estimatedGas": "4507945",
+      "limit": "5634932",
+      "source": "Actual retained local official Account RBAC batch maximum 4507945, matched SDK batch structure.",
+      "events": [
+        "Account TransactionEvent COMPLETED=5",
+        "TxExecutionResult"
+      ],
+      "readback": "Operator member count=1; correct broadcaster; exact selector action bits and official handlers; separate treasury policy.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "1042638091105",
+      "maximumGasFeeWei": "2606584304832"
+    },
+    {
+      "id": "seat-3-associate",
+      "team": "B",
+      "purpose": "Freeze the Account to its admitted keyless Seat",
+      "sender": null,
+      "senderRole": "deploymentOwner",
+      "target": null,
+      "calldataReference": "associate(attemptId,bindingDigest,seatIndex,actualAccount,operator)",
+      "dependencies": [
+        "anchor-binding",
+        "seat-3-mint"
+      ],
+      "estimatedGas": "132503",
+      "limit": "165629",
+      "source": "Actual retained local association maximum 132503; canonical anchor read may add gas.",
+      "events": [
+        "SeatAssociated"
+      ],
+      "readback": "Both adapter mappings agree with official Account and router.seatAccount; compare owner-supplied roster.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "30646486367",
+      "maximumGasFeeWei": "76616000304"
+    },
+    {
+      "id": "seat-4-mint",
+      "team": "B",
+      "purpose": "Deterministic official BasicAccount mint and atomic initialization",
+      "sender": null,
+      "senderRole": "seat-4 initial owner",
+      "target": "0xd0b7fb73518a6f02a06213c909ecb9f410c48da8",
+      "calldataReference": "cloneBloxDeterministic(owner,broadcaster,recovery,timeLockPeriodSec,mintIndex,mintSalt)",
+      "dependencies": [],
+      "estimatedGas": "76742295",
+      "limit": "100000000",
+      "source": "Pinned official Sepolia catalog observed deterministic mint; SDK send limit.",
+      "events": [
+        "BloxCloned"
+      ],
+      "readback": "Recompute predicted address, check isClone, exact EIP-1167 runtime, owner, broadcaster, recovery and timelock. A missing local receipt never triggers a new mint if code exists.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "17749648668255",
+      "maximumGasFeeWei": "46257600000000"
+    },
+    {
+      "id": "seat-4-guard",
+      "team": "B",
+      "purpose": "Register four canonical selectors and whitelist exact adapter",
+      "sender": null,
+      "senderRole": "broadcaster",
+      "target": null,
+      "calldataReference": "Official guardConfigBatchRequestAndApprove; owner signs unsigned GuardController batch from permission payload builder.",
+      "dependencies": [
+        "anchor-binding",
+        "seat-4-mint"
+      ],
+      "estimatedGas": "4608498",
+      "limit": "5760623",
+      "source": "Actual retained local official Account guard batch maximum 4608498, matched SDK batch structure.",
+      "events": [
+        "Account TransactionEvent COMPLETED=5",
+        "TxExecutionResult"
+      ],
+      "readback": "All four schemas and exact single adapter targets; no legacy schemas or targets. Owner signature, official handler and nonce required.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "1065894893922",
+      "maximumGasFeeWei": "2664725944848"
+    },
+    {
+      "id": "seat-4-rbac",
+      "team": "B",
+      "purpose": "Grant exact operator and broadcaster permissions",
+      "sender": null,
+      "senderRole": "broadcaster",
+      "target": null,
+      "calldataReference": "Official roleConfigBatchRequestAndApprove; owner signs unsigned RuntimeRBAC batch from permission payload builder.",
+      "dependencies": [
+        "seat-4-guard"
+      ],
+      "estimatedGas": "4507945",
+      "limit": "5634932",
+      "source": "Actual retained local official Account RBAC batch maximum 4507945, matched SDK batch structure.",
+      "events": [
+        "Account TransactionEvent COMPLETED=5",
+        "TxExecutionResult"
+      ],
+      "readback": "Operator member count=1; correct broadcaster; exact selector action bits and official handlers; separate treasury policy.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "1042638091105",
+      "maximumGasFeeWei": "2606584304832"
+    },
+    {
+      "id": "seat-4-associate",
+      "team": "B",
+      "purpose": "Freeze the Account to its admitted keyless Seat",
+      "sender": null,
+      "senderRole": "deploymentOwner",
+      "target": null,
+      "calldataReference": "associate(attemptId,bindingDigest,seatIndex,actualAccount,operator)",
+      "dependencies": [
+        "anchor-binding",
+        "seat-4-mint"
+      ],
+      "estimatedGas": "132503",
+      "limit": "165629",
+      "source": "Actual retained local association maximum 132503; canonical anchor read may add gas.",
+      "events": [
+        "SeatAssociated"
+      ],
+      "readback": "Both adapter mappings agree with official Account and router.seatAccount; compare owner-supplied roster.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "30646486367",
+      "maximumGasFeeWei": "76616000304"
+    },
+    {
+      "id": "seat-5-mint",
+      "team": "B",
+      "purpose": "Deterministic official BasicAccount mint and atomic initialization",
+      "sender": null,
+      "senderRole": "seat-5 initial owner",
+      "target": "0xd0b7fb73518a6f02a06213c909ecb9f410c48da8",
+      "calldataReference": "cloneBloxDeterministic(owner,broadcaster,recovery,timeLockPeriodSec,mintIndex,mintSalt)",
+      "dependencies": [],
+      "estimatedGas": "76742295",
+      "limit": "100000000",
+      "source": "Pinned official Sepolia catalog observed deterministic mint; SDK send limit.",
+      "events": [
+        "BloxCloned"
+      ],
+      "readback": "Recompute predicted address, check isClone, exact EIP-1167 runtime, owner, broadcaster, recovery and timelock. A missing local receipt never triggers a new mint if code exists.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "17749648668255",
+      "maximumGasFeeWei": "46257600000000"
+    },
+    {
+      "id": "seat-5-guard",
+      "team": "B",
+      "purpose": "Register four canonical selectors and whitelist exact adapter",
+      "sender": null,
+      "senderRole": "broadcaster",
+      "target": null,
+      "calldataReference": "Official guardConfigBatchRequestAndApprove; owner signs unsigned GuardController batch from permission payload builder.",
+      "dependencies": [
+        "anchor-binding",
+        "seat-5-mint"
+      ],
+      "estimatedGas": "4608498",
+      "limit": "5760623",
+      "source": "Actual retained local official Account guard batch maximum 4608498, matched SDK batch structure.",
+      "events": [
+        "Account TransactionEvent COMPLETED=5",
+        "TxExecutionResult"
+      ],
+      "readback": "All four schemas and exact single adapter targets; no legacy schemas or targets. Owner signature, official handler and nonce required.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "1065894893922",
+      "maximumGasFeeWei": "2664725944848"
+    },
+    {
+      "id": "seat-5-rbac",
+      "team": "B",
+      "purpose": "Grant exact operator and broadcaster permissions",
+      "sender": null,
+      "senderRole": "broadcaster",
+      "target": null,
+      "calldataReference": "Official roleConfigBatchRequestAndApprove; owner signs unsigned RuntimeRBAC batch from permission payload builder.",
+      "dependencies": [
+        "seat-5-guard"
+      ],
+      "estimatedGas": "4507945",
+      "limit": "5634932",
+      "source": "Actual retained local official Account RBAC batch maximum 4507945, matched SDK batch structure.",
+      "events": [
+        "Account TransactionEvent COMPLETED=5",
+        "TxExecutionResult"
+      ],
+      "readback": "Operator member count=1; correct broadcaster; exact selector action bits and official handlers; separate treasury policy.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "1042638091105",
+      "maximumGasFeeWei": "2606584304832"
+    },
+    {
+      "id": "seat-5-associate",
+      "team": "B",
+      "purpose": "Freeze the Account to its admitted keyless Seat",
+      "sender": null,
+      "senderRole": "deploymentOwner",
+      "target": null,
+      "calldataReference": "associate(attemptId,bindingDigest,seatIndex,actualAccount,operator)",
+      "dependencies": [
+        "anchor-binding",
+        "seat-5-mint"
+      ],
+      "estimatedGas": "132503",
+      "limit": "165629",
+      "source": "Actual retained local association maximum 132503; canonical anchor read may add gas.",
+      "events": [
+        "SeatAssociated"
+      ],
+      "readback": "Both adapter mappings agree with official Account and router.seatAccount; compare owner-supplied roster.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "30646486367",
+      "maximumGasFeeWei": "76616000304"
+    },
+    {
+      "id": "demo-success",
+      "team": "B",
+      "purpose": "One actual coordinated governed settlement",
+      "sender": null,
+      "senderRole": "broadcaster",
+      "target": null,
+      "calldataReference": "Person A reserves exact canonical operation; prepare Account new meta tx (signed txId 0), journal raw signed outer bytes before later broadcast.",
+      "dependencies": [
+        "seat-0-rbac",
+        "seat-0-associate",
+        "seat-1-rbac",
+        "seat-1-associate",
+        "seat-2-rbac",
+        "seat-2-associate",
+        "seat-3-rbac",
+        "seat-3-associate",
+        "seat-4-rbac",
+        "seat-4-associate",
+        "seat-5-rbac",
+        "seat-5-associate"
+      ],
+      "estimatedGas": "1327762",
+      "limit": "1659703",
+      "source": "Accepted canonical Anvil receipt measured gas; estimate with actual public calldata after prerequisites.",
+      "events": [
+        "COMPLETED=5",
+        "GovernedOperation",
+        "Settled",
+        "OperationSettled"
+      ],
+      "readback": "Verify receipt outcome, matched operation identity, ordinal and protected reserves/supplies.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "307096745218",
+      "maximumGasFeeWei": "767738774928"
+    },
+    {
+      "id": "demo-refusal",
+      "team": "B",
+      "purpose": "One actual coordinated canonical terminal refusal",
+      "sender": null,
+      "senderRole": "broadcaster",
+      "target": null,
+      "calldataReference": "Person A approves a separate disposable operation with a valid Account/Engine authorization and deliberately mismatched expected output.",
+      "dependencies": [
+        "demo-success"
+      ],
+      "estimatedGas": "1294703",
+      "limit": "1618379",
+      "source": "Accepted canonical Anvil receipt measured gas; estimate with actual public calldata after prerequisites.",
+      "events": [
+        "FAILED=6",
+        "TxExecutionResult with revert selector"
+      ],
+      "readback": "D6: Account nonce may advance while both replay keys, ordinal and protected balances/reserves remain unchanged.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "299450562167",
+      "maximumGasFeeWei": "748623284304"
+    }
+  ],
+  "scenarioBAdditional": [
+    {
+      "id": "expanded-1",
+      "team": "B",
+      "purpose": "Additional authorized sellRaw",
+      "sender": null,
+      "senderRole": "broadcaster",
+      "target": null,
+      "calldataReference": "Person A reserves exact canonical operation; prepare Account new meta tx (signed txId 0), journal raw signed outer bytes before later broadcast.",
+      "dependencies": [
+        "demo-refusal"
+      ],
+      "estimatedGas": "1327762",
+      "limit": "1659703",
+      "source": "Accepted canonical Anvil receipt measured gas; estimate with actual public calldata after prerequisites.",
+      "events": [
+        "COMPLETED=5",
+        "GovernedOperation",
+        "Settled",
+        "OperationSettled"
+      ],
+      "readback": "Verify receipt outcome, matched operation identity, ordinal and protected reserves/supplies.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "307096745218",
+      "maximumGasFeeWei": "767738774928"
+    },
+    {
+      "id": "expanded-2",
+      "team": "B",
+      "purpose": "Additional authorized buyPart",
+      "sender": null,
+      "senderRole": "broadcaster",
+      "target": null,
+      "calldataReference": "Person A reserves exact canonical operation; prepare Account new meta tx (signed txId 0), journal raw signed outer bytes before later broadcast.",
+      "dependencies": [
+        "expanded-1"
+      ],
+      "estimatedGas": "1327762",
+      "limit": "1659703",
+      "source": "Accepted canonical Anvil receipt measured gas; estimate with actual public calldata after prerequisites.",
+      "events": [
+        "COMPLETED=5",
+        "GovernedOperation",
+        "Settled",
+        "OperationSettled"
+      ],
+      "readback": "Verify receipt outcome, matched operation identity, ordinal and protected reserves/supplies.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "307096745218",
+      "maximumGasFeeWei": "767738774928"
+    },
+    {
+      "id": "expanded-3",
+      "team": "B",
+      "purpose": "Additional authorized sellPart",
+      "sender": null,
+      "senderRole": "broadcaster",
+      "target": null,
+      "calldataReference": "Person A reserves exact canonical operation; prepare Account new meta tx (signed txId 0), journal raw signed outer bytes before later broadcast.",
+      "dependencies": [
+        "expanded-2"
+      ],
+      "estimatedGas": "1327762",
+      "limit": "1659703",
+      "source": "Accepted canonical Anvil receipt measured gas; estimate with actual public calldata after prerequisites.",
+      "events": [
+        "COMPLETED=5",
+        "GovernedOperation",
+        "Settled",
+        "OperationSettled"
+      ],
+      "readback": "Verify receipt outcome, matched operation identity, ordinal and protected reserves/supplies.",
+      "valueWei": "0",
+      "externalProtocolValueWei": "0",
+      "confirmationGate": {
+        "dependentConfirmations": 3,
+        "publication": "finalized and canonical block hash matched"
+      },
+      "failureHandling": "Stop dependent work; reconcile canonical receipt, nonce and state before any replacement. No automatic retry or signature renewal.",
+      "preparationStatus": "AWAITING_ADDRESSES",
+      "maximumFeePerGasWei": "462576",
+      "priorityFeeCapWei": "2",
+      "expectedGasFeeWei": "307096745218",
+      "maximumGasFeeWei": "767738774928"
+    }
+  ],
+  "controls": {
+    "dependentConfirmations": 3,
+    "publication": "finalized and canonical block hash matched",
+    "beforeSigning": [
+      "chain ID and genesis",
+      "approved configuration hash",
+      "transaction sender and nonce",
+      "target runtime code hash",
+      "payer balance and full aggregate ceiling",
+      "on-chain readback of dependencies",
+      "explicit per-transaction approval"
+    ],
+    "funding": "Net team expenditure is gas plus external value. Internal principal is reported as gross transfer and as payer credits/debits. It is counted once for sponsor disbursement, never again as net expenditure."
+  }
+}
