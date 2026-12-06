@@ -6,7 +6,6 @@ contracts
 integrations
 deployment
 tools
-tests
 docs/integrations
 docs/deployment
 **/node_modules

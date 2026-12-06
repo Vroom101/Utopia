@@ -5,6 +5,7 @@ COPY Cargo.toml Cargo.lock rust-toolchain.toml ./
 COPY crates ./crates
 COPY fixtures ./fixtures
 COPY schemas ./schemas
+COPY tests ./tests
 COPY docs/CALIBRATION_SPECIFICATION.md ./docs/CALIBRATION_SPECIFICATION.md
 RUN cargo build --release --locked -p match-runner -p native-agent -p verifier
 
