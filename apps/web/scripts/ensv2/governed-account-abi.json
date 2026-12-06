@@ -1,0 +1,95 @@
+{
+ "adapter": [
+  {
+   "type": "function",
+   "name": "anchoredBinding",
+   "inputs": [
+    {
+     "name": "",
+     "type": "bytes32",
+     "internalType": "bytes32"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "",
+     "type": "bytes32",
+     "internalType": "bytes32"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "type": "function",
+   "name": "association",
+   "inputs": [
+    {
+     "name": "attemptId",
+     "type": "bytes32",
+     "internalType": "bytes32"
+    },
+    {
+     "name": "account",
+     "type": "address",
+     "internalType": "address"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "",
+     "type": "tuple",
+     "internalType": "struct GovernedU2MarketAdapter.Association",
+     "components": [
+      {
+       "name": "seatAccount",
+       "type": "address",
+       "internalType": "address"
+      },
+      {
+       "name": "operator",
+       "type": "address",
+       "internalType": "address"
+      },
+      {
+       "name": "configured",
+       "type": "bool",
+       "internalType": "bool"
+      }
+     ]
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "type": "event",
+   "name": "SeatAssociated",
+   "inputs": [
+    {
+     "name": "attemptId",
+     "type": "bytes32",
+     "indexed": true,
+     "internalType": "bytes32"
+    },
+    {
+     "name": "seat",
+     "type": "uint8",
+     "indexed": true,
+     "internalType": "uint8"
+    },
+    {
+     "name": "account",
+     "type": "address",
+     "indexed": true,
+     "internalType": "address"
+    },
+    {
+     "name": "operator",
+     "type": "address",
+     "indexed": false,
+     "internalType": "address"
+    }
+   ],
+   "anonymous": false
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 import { Texture } from 'pixi.js';
 import type { BuildingKind, TownMap } from './layout.ts';
 import type { Point } from '../../replay/purchase-animation.ts';
+import archetypes from './BUILDING_ARCHETYPE_REGISTRY.json';
 
 type Pair = [number, number];
 const grass = ['#5fb34a', '#68b94f', '#62b04a', '#6ec054', '#5aab47'];
@@ -126,10 +127,7 @@ export async function loadCars(): Promise<Texture[][]> {
 }
 
 export function cityBuildingIndex(kind: BuildingKind, style: number): number | undefined {
-  const variants: Partial<Record<BuildingKind, number[]>> = {
-    tower: [0, 1, 4, 5], office: [5, 13, 14, 0], apartment: [3, 2, 7], civic: [8],
-    warehouse: [9, 11], factory: [10], fulfilment: [11], store: [6, 12, 13, 14], raw: [10], part: [9],
-  };
+  const variants: Partial<Record<BuildingKind, number[]>> = archetypes;
   const choices = variants[kind];
   return choices?.[Math.abs(style) % choices.length];
 }
@@ -290,17 +288,18 @@ export function buildingCanvas({ kind, style, owner }: BuildingOptions) {
     return surface;
   }
 
-  if (kind === 'tower' || kind === 'office' || kind === 'apartment' || kind === 'civic') {
+  if (kind === 'tower' || kind === 'office' || kind === 'apartment' || kind === 'civic' || kind === 'townhouse' || kind === 'hospital' || kind === 'school' || kind === 'museum' || kind === 'campus') {
     const palette = ['#91a9aa', '#b5b09b', '#90a8a4', '#c39c79', '#9b9eab', '#81a59a', '#d0ba8c', '#8797aa'];
     const wall = palette[style % palette.length]!;
-    const highRise = kind === 'office' || kind === 'tower';
-    const height = kind === 'civic' ? 32 : highRise ? [42, 52, 46, 57, 49, 39, 54, 44][style % 8]! : 29 + style % 5 * 3;
-    const wide = kind === 'civic' ? 0.42 : 0.34 + style % 3 * 0.025;
-    const depth = kind === 'civic' ? 0.39 : 0.32 + style % 2 * 0.025;
-    const glass = kind === 'office' || kind === 'tower' && style % 3 === 0;
+    const civic = kind === 'civic' || kind === 'hospital' || kind === 'school' || kind === 'museum';
+    const highRise = kind === 'office' || kind === 'tower' || kind === 'campus';
+    const height = civic ? 32 + style % 3 * 3 : kind === 'townhouse' ? 20 + style % 4 * 2 : highRise ? [42, 52, 46, 57, 49, 39, 54, 44][style % 8]! : 29 + style % 5 * 3;
+    const wide = civic ? 0.42 : kind === 'townhouse' ? 0.38 : 0.34 + style % 3 * 0.025;
+    const depth = civic ? 0.39 : 0.32 + style % 2 * 0.025;
+    const glass = kind === 'office' || kind === 'campus' || kind === 'tower' && style % 3 === 0;
     box(-wide, -depth, wide, depth, 0, height, glass ? '#66878a' : wall);
     for (let z = 5; z < height - 3; z += kind === 'apartment' ? 6 : 7) {
-      if (kind === 'apartment') {
+      if (kind === 'apartment' || kind === 'townhouse') {
         for (const x of [-0.25, -0.05, 0.15]) {
           window(x, 0.10, depth, z, z + 3);
           if ((z / 6 + style) % 2 === 0) front(x - 0.015, x + 0.115, depth + 0.018, z - 1, z, '#807f73');
@@ -314,14 +313,14 @@ export function buildingCanvas({ kind, style, owner }: BuildingOptions) {
         }
       }
       side(wide, -depth + 0.06, depth - 0.08, z, z + 3, '#5b7c7e');
-      if (kind === 'tower' && style % 4 === 1) front(-wide, wide, depth + 0.016, z - 1, z, '#e3d6b2');
+      if ((kind === 'tower' || kind === 'campus') && style % 4 === 1) front(-wide, wide, depth + 0.016, z - 1, z, '#e3d6b2');
     }
-    if (kind === 'civic') {
+    if (civic) {
       box(-0.34, -0.30, 0.34, 0.32, height, height + 3, tint(wall, -13));
       for (const x of [-0.26, -0.09, 0.08, 0.25]) front(x, x + 0.045, depth + 0.025, 2, height - 2, '#e4d9b9');
       box(-0.14, -0.12, 0.14, 0.12, height + 3, height + 10, '#b7aa8d');
     } else {
-      const roof = kind === 'office' ? '#657b76' : '#788776';
+      const roof = kind === 'office' || kind === 'campus' ? '#657b76' : '#788776';
       box(-wide - 0.035, -depth - 0.03, wide + 0.035, depth + 0.03, height, height + 2, roof);
       if (style % 3 === 0) box(-0.13, -0.12, 0.12, 0.10, height + 2, height + 8, tint(wall, 13));
       if (style % 4 === 2) {
@@ -437,6 +436,18 @@ export function buildingCanvas({ kind, style, owner }: BuildingOptions) {
     rect(ctx, gx - 4, gy - 3, 9, 3, '#f4e4b0');
     rect(ctx, gx - 1, gy - 6, 3, 9, '#f4e4b0');
     rect(ctx, gx - 2, gy - 2, 5, 1, color);
+    return surface;
+  }
+
+  if (kind === 'parking') {
+    floor(0.46, 0.44, 1, '#5d696b');
+    for (const lane of [-0.30, -0.10, 0.10, 0.30]) {
+      front(lane, lane + 0.025, 0.43, 2, 3, '#e8d9a7');
+      front(lane, lane + 0.025, -0.43, 2, 3, '#e8d9a7');
+    }
+    box(-0.12, -0.16, 0.12, 0.16, 1, 8, '#71827e');
+    box(-0.16, -0.19, 0.16, 0.19, 8, 10, '#8fa69d');
+    for (const x of [-0.08, 0.03]) box(x, 0.20, x + 0.06, 0.27, 1, 4, '#c9d1ba');
     return surface;
   }
 

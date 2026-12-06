@@ -1,0 +1,4 @@
+{
+  "tower":[0,1,4,5],"office":[5,13,14,0],"apartment":[3,2,7],"civic":[8],
+  "warehouse":[9,11],"factory":[10],"fulfilment":[11],"store":[6,12,13,14],"raw":[10],"part":[9]
+}

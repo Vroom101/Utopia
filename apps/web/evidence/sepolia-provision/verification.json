@@ -1,0 +1,262 @@
+{
+  "chainId": 11155111,
+  "network": "Sepolia (ENSv2)",
+  "blockNumber": "12281936",
+  "blockHash": "0x164819c10d2fde3c9b3bc8287f6aa70f27442f120bb8c1286ba6f87cc75746e0",
+  "registry": "0xd4ebcbbdf463c9c45784603db0ddd499bc44a8b4",
+  "resolver": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d",
+  "userRegistry": "0x2C89Dceb9F23826267f8e1e5Fda3eE9206F7fF5B",
+  "transactions": [
+    {
+      "step": "S1_DEPLOY_RESOLVER",
+      "hash": "0xad4ac8ae4322624cecb3377d054299aba12ad9c3f978f0826eecffbad00b8b2d",
+      "block": "12281904",
+      "blockHash": "0xb364bacea0ecb95a9b524452f5f3842fb11d6adec38ee54f4c3d7230edd94eb6",
+      "gasUsed": "791010",
+      "explorer": "https://sepolia.etherscan.io/tx/0xad4ac8ae4322624cecb3377d054299aba12ad9c3f978f0826eecffbad00b8b2d"
+    },
+    {
+      "step": "S2_MINT_MOCKUSDC",
+      "hash": "0x3838b977eb06faf5fa0b56ebcd95f94338c06305b905a30aace3994fe9ae45e5",
+      "block": "12281905",
+      "blockHash": "0x9aabc25cbaffe5bd467ed0a941edf8446e0807cad660456af4644a66c881ea53",
+      "gasUsed": "140589",
+      "explorer": "https://sepolia.etherscan.io/tx/0x3838b977eb06faf5fa0b56ebcd95f94338c06305b905a30aace3994fe9ae45e5"
+    },
+    {
+      "step": "S3_APPROVE",
+      "hash": "0x201c0ce6f7cf55e36273e14e348acfc9b0a5ce3cedd59d8ff11044bd4d4b13c4",
+      "block": "12281906",
+      "gasUsed": "128274",
+      "explorer": "https://sepolia.etherscan.io/tx/0x201c0ce6f7cf55e36273e14e348acfc9b0a5ce3cedd59d8ff11044bd4d4b13c4"
+    },
+    {
+      "step": "S4_COMMIT",
+      "hash": "0xcd1557395df6fefee27ac4a7ebd1beba3f4245920ca6117d5766cde4d2285b11",
+      "block": "12281907",
+      "blockHash": "0xd5c9935e44ab7ff980db46d135c873b2aaa08cda47db5baf4aaa31c8c46dcc74",
+      "gasUsed": "127458",
+      "explorer": "https://sepolia.etherscan.io/tx/0xcd1557395df6fefee27ac4a7ebd1beba3f4245920ca6117d5766cde4d2285b11"
+    },
+    {
+      "step": "S6_REGISTER_PARENT",
+      "hash": "0x9dc297828f09700b4f35a372fb3dd9fde480132b109bd51624a7a9c0d45104ca",
+      "block": "12281913",
+      "blockHash": "0x91c644864d18cde2ab90fb0041704afa1f388395f40ace1b8159aad7a8e5af1e",
+      "gasUsed": "666361",
+      "explorer": "https://sepolia.etherscan.io/tx/0x9dc297828f09700b4f35a372fb3dd9fde480132b109bd51624a7a9c0d45104ca"
+    },
+    {
+      "step": "S7_DEPLOY_USER_REGISTRY",
+      "hash": "0xd181081f80fb14ef82eaea7a74bc2147c8c9426bbb7ebbd01e272bbc1bced849",
+      "block": "12281914",
+      "blockHash": "0xf86b97f58e5eb6043ff49422b3faf6383b132bc8a40aa8c1f2b59caec43c38b5",
+      "gasUsed": "902998",
+      "explorer": "https://sepolia.etherscan.io/tx/0xd181081f80fb14ef82eaea7a74bc2147c8c9426bbb7ebbd01e272bbc1bced849"
+    },
+    {
+      "step": "S8_ATTACH_SUBREGISTRY",
+      "hash": "0x6bc35d0310f50bce53bcda1a2cd05d647b120f771f499fd0556a2a4f35ad88bc",
+      "block": "12281915",
+      "blockHash": "0xb5f0fda6273acf5c6069598ef35436b69f20558970a23958599e2eaad794c871",
+      "gasUsed": "139552",
+      "explorer": "https://sepolia.etherscan.io/tx/0x6bc35d0310f50bce53bcda1a2cd05d647b120f771f499fd0556a2a4f35ad88bc"
+    },
+    {
+      "step": "S9_REGISTER_IDLE",
+      "hash": "0xf3ebc12649a26e89ce3201289beb41fa1cde3e32122f8ea17f7df80ba24b1108",
+      "block": "12281916",
+      "blockHash": "0x85b4d70f137e88784b5e2863a44c004c3151f852502085f00dfe3d8b605057fc",
+      "gasUsed": "605771",
+      "explorer": "https://sepolia.etherscan.io/tx/0xf3ebc12649a26e89ce3201289beb41fa1cde3e32122f8ea17f7df80ba24b1108"
+    },
+    {
+      "step": "S9_REGISTER_HOLDER",
+      "hash": "0x9afd8ceb242f54f78f5c4a155896670ff29f02cf846a8bf097614e2846c459a1",
+      "block": "12281917",
+      "blockHash": "0xecaaaa9742496e32829a855c673c8e92ba8ff36206184e1ada2827c085855fbb",
+      "gasUsed": "605795",
+      "explorer": "https://sepolia.etherscan.io/tx/0x9afd8ceb242f54f78f5c4a155896670ff29f02cf846a8bf097614e2846c459a1"
+    },
+    {
+      "step": "S9_REGISTER_PRODUCER",
+      "hash": "0xe85bf9dfced1ce3bd1d3b55cdf43383d522f20572366ca5cf8733bb2b96bca25",
+      "block": "12281918",
+      "blockHash": "0x2352e116a4f3d20494b8eb4d1da87266317233493f51d5d3cfafde517fac8efb",
+      "gasUsed": "605819",
+      "explorer": "https://sepolia.etherscan.io/tx/0xe85bf9dfced1ce3bd1d3b55cdf43383d522f20572366ca5cf8733bb2b96bca25"
+    },
+    {
+      "step": "S9_REGISTER_MANUFACTURER",
+      "hash": "0x62229e2a021951ef97b2f5091e75e1d048f5f855a1d8657a5bef75d5e88fb987",
+      "block": "12281919",
+      "blockHash": "0xb66ee574421d58e54b9eabd4060c1be460b164f4a85fe96e5c9d5ccbc5799fa2",
+      "gasUsed": "605867",
+      "explorer": "https://sepolia.etherscan.io/tx/0x62229e2a021951ef97b2f5091e75e1d048f5f855a1d8657a5bef75d5e88fb987"
+    },
+    {
+      "step": "S9_REGISTER_TRADER",
+      "hash": "0x9ab864876d69ca36d40a64bc45c7324595f9c98d0c74036dd034b9ddb5be93f5",
+      "block": "12281920",
+      "blockHash": "0x1bf858b855463327952a20d6a3dd3c44da3f6bcee00e158b4d83b3d9e1f1876e",
+      "gasUsed": "495136",
+      "explorer": "https://sepolia.etherscan.io/tx/0x9ab864876d69ca36d40a64bc45c7324595f9c98d0c74036dd034b9ddb5be93f5"
+    },
+    {
+      "step": "S9_REGISTER_ADAPTIVE",
+      "hash": "0x1bf671b88d8d628d9ed68f98a2feeb69216d366f833d1592a0d5b97adff8c753",
+      "block": "12281921",
+      "blockHash": "0xbd9006c1aeae5bb7d1a89c3ebfb729a35adca521c10696a599fd088621ab82c4",
+      "gasUsed": "605819",
+      "explorer": "https://sepolia.etherscan.io/tx/0x1bf671b88d8d628d9ed68f98a2feeb69216d366f833d1592a0d5b97adff8c753"
+    },
+    {
+      "step": "S10_RECORDS_IDLE",
+      "hash": "0x40449258407dc206e8eb2711529d76f6f2c6a0fa78282df1dbefacb8ce367c80",
+      "block": "12281922",
+      "blockHash": "0xe69d4cb0a68e2abf72a0e7fafa58e1571990312d868d1f0cbe45439590e3a98c",
+      "gasUsed": "1525166",
+      "explorer": "https://sepolia.etherscan.io/tx/0x40449258407dc206e8eb2711529d76f6f2c6a0fa78282df1dbefacb8ce367c80"
+    },
+    {
+      "step": "S10_RECORDS_HOLDER",
+      "hash": "0x9dd93f9b06afbe12a18bb614b3b739f5f3d4cb77009a3fdd66a052114622511e",
+      "block": "12281923",
+      "blockHash": "0xf49baf293f8d4af0be6f4637d503bf18e2de7e0d0c7b46f44573749302aae30e",
+      "gasUsed": "1427342",
+      "explorer": "https://sepolia.etherscan.io/tx/0x9dd93f9b06afbe12a18bb614b3b739f5f3d4cb77009a3fdd66a052114622511e"
+    },
+    {
+      "step": "S10_RECORDS_PRODUCER",
+      "hash": "0x8c38402a316b06f604df0a55b83460bf6941f9ad562eed55aa72531fd81dff14",
+      "block": "12281924",
+      "blockHash": "0xd985d65954c34de937006c9ce345401f7712c711827d5d10b4ad8ebd349a8001",
+      "gasUsed": "1427438",
+      "explorer": "https://sepolia.etherscan.io/tx/0x8c38402a316b06f604df0a55b83460bf6941f9ad562eed55aa72531fd81dff14"
+    },
+    {
+      "step": "S10_RECORDS_MANUFACTURER",
+      "hash": "0xa3340819ab6379d3fadaa3c7c990a01d887e607f5d181fdc8004fcde3a5c37b3",
+      "block": "12281925",
+      "blockHash": "0x5ad27dc314f96a828ce5219cb5d98361006e81152848e69874e5242d5e552a62",
+      "gasUsed": "1427630",
+      "explorer": "https://sepolia.etherscan.io/tx/0xa3340819ab6379d3fadaa3c7c990a01d887e607f5d181fdc8004fcde3a5c37b3"
+    },
+    {
+      "step": "S10_RECORDS_TRADER",
+      "hash": "0xedf30036a63e897c60e4590df39d71a3771f822df57f5129fccb2cb614cf9d54",
+      "block": "12281926",
+      "blockHash": "0x64aa010d368ad95587c1999d980efaea0c48de3fcf90edf3087474c789af9ccd",
+      "gasUsed": "1427342",
+      "explorer": "https://sepolia.etherscan.io/tx/0xedf30036a63e897c60e4590df39d71a3771f822df57f5129fccb2cb614cf9d54"
+    },
+    {
+      "step": "S10_RECORDS_ADAPTIVE",
+      "hash": "0xa90598d87d771bbe95e4c7dd84bf50b31598b46a099ed01997cd727e1ffc0d2b",
+      "block": "12281927",
+      "blockHash": "0xfc4c075e2f17702934098a17f8d7116f64b244e8c5d80958260efd47ae8d89a1",
+      "gasUsed": "1427438",
+      "explorer": "https://sepolia.etherscan.io/tx/0xa90598d87d771bbe95e4c7dd84bf50b31598b46a099ed01997cd727e1ffc0d2b"
+    }
+  ],
+  "names": [
+    {
+      "name": "utopia.eth",
+      "owner": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+      "status": 2,
+      "expiry": "1828091268",
+      "resolver": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d",
+      "subregistry": "0x2C89Dceb9F23826267f8e1e5Fda3eE9206F7fF5B"
+    },
+    {
+      "name": "idle.utopia.eth",
+      "owner": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+      "status": 2,
+      "expiry": "1828091268",
+      "resolverInRegistry": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d",
+      "records": {
+        "agentcapital.participant": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+        "agentcapital.governedAccount": null,
+        "agentcapital.artifactCommitment": "0x0ace102556fee1d63a04de2ea1e276f3b17d232f174d79e4f1b6db31d763e0ea",
+        "agentcapital.artifactVersion": "w3-dev-2",
+        "agentcapital.competitionHistory": "qual2-local-exhibition:seat0:LOCAL_ANVIL_NOT_PUBLIC"
+      },
+      "universalResolverResolver": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d"
+    },
+    {
+      "name": "holder.utopia.eth",
+      "owner": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+      "status": 2,
+      "expiry": "1828091268",
+      "resolverInRegistry": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d",
+      "records": {
+        "agentcapital.participant": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+        "agentcapital.governedAccount": null,
+        "agentcapital.artifactCommitment": "0x32ff33bca9f738778e0e7bd5f3f0a9d93b1641b44d591c792ee646528fad19ba",
+        "agentcapital.artifactVersion": "w3-dev-2",
+        "agentcapital.competitionHistory": "qual2-local-exhibition:seat1:LOCAL_ANVIL_NOT_PUBLIC"
+      },
+      "universalResolverResolver": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d"
+    },
+    {
+      "name": "producer.utopia.eth",
+      "owner": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+      "status": 2,
+      "expiry": "1828091268",
+      "resolverInRegistry": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d",
+      "records": {
+        "agentcapital.participant": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+        "agentcapital.governedAccount": null,
+        "agentcapital.artifactCommitment": "0x6da6299c54028361a2d81da4151d0e90c96258e70702430ab428b61bc96c90bc",
+        "agentcapital.artifactVersion": "w3-dev-2",
+        "agentcapital.competitionHistory": "qual2-local-exhibition:seat2:LOCAL_ANVIL_NOT_PUBLIC"
+      },
+      "universalResolverResolver": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d"
+    },
+    {
+      "name": "manufacturer.utopia.eth",
+      "owner": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+      "status": 2,
+      "expiry": "1828091268",
+      "resolverInRegistry": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d",
+      "records": {
+        "agentcapital.participant": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+        "agentcapital.governedAccount": null,
+        "agentcapital.artifactCommitment": "0x04f35e10bde42d354fd5ab7c8086c50d66de707002d385dfd04ef20e8b533671",
+        "agentcapital.artifactVersion": "w3-dev-2",
+        "agentcapital.competitionHistory": "qual2-local-exhibition:seat3:LOCAL_ANVIL_NOT_PUBLIC"
+      },
+      "universalResolverResolver": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d"
+    },
+    {
+      "name": "trader.utopia.eth",
+      "owner": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+      "status": 2,
+      "expiry": "1828091268",
+      "resolverInRegistry": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d",
+      "records": {
+        "agentcapital.participant": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+        "agentcapital.governedAccount": null,
+        "agentcapital.artifactCommitment": "0xe160b03ee9c4c85a6ecdc53c9b51b117adf15b5b710beb9c9d2ffeacfba68415",
+        "agentcapital.artifactVersion": "w3-dev-2",
+        "agentcapital.competitionHistory": "qual2-local-exhibition:seat4:LOCAL_ANVIL_NOT_PUBLIC"
+      },
+      "universalResolverResolver": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d"
+    },
+    {
+      "name": "adaptive.utopia.eth",
+      "owner": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+      "status": 2,
+      "expiry": "1828091268",
+      "resolverInRegistry": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d",
+      "records": {
+        "agentcapital.participant": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+        "agentcapital.governedAccount": null,
+        "agentcapital.artifactCommitment": "0x6ae4baea5e6328fc64b959687c8ade5b2d1697fcd16697f263fa076e4852528e",
+        "agentcapital.artifactVersion": "w3-dev-2",
+        "agentcapital.competitionHistory": "qual2-local-exhibition:seat5:LOCAL_ANVIL_NOT_PUBLIC"
+      },
+      "universalResolverResolver": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d"
+    }
+  ]
+}

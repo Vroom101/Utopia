@@ -12,6 +12,7 @@ import { loadViewerPrefs, saveViewerPrefs } from '../identity/storage.ts';
 import ruleset from '../../../../fixtures/golden/retail/ruleset-0.9.p20.json' with { type: 'json' };
 import { Competition, Evidence, Inspection, Merchant, Ticker } from './RetailPanels.tsx';
 import { buildMap } from './town/layout.ts';
+import { worldFromSearch } from './town/world.ts';
 import type { Selection } from './town/scene.ts';
 import { Town } from './town/Town.tsx';
 import { FairnessRules } from './SpectatorPanels.tsx';
@@ -70,7 +71,7 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
   const completed = doc.events.at(-1)?.type === 'MATCH_END';
   const rawTravel = doc.matchManifest.rulesetSha256 === p20RulesetDigest
     ? Number(ruleset.npc.retail.physicalTravelLimit) : null;
-  const map = useMemo(() => buildMap(doc.initialState), [doc]);
+  const map = useMemo(() => buildMap(doc.initialState, worldFromSearch(window.location.search)), [doc]);
   const position = useMemo(() => player.seekRetail(cursor.turn, cursor.sequence), [player, cursor]);
   const posIndex = useMemo(() => getPositionIndex(position), [position]);
   const positionRef = useRef(position);

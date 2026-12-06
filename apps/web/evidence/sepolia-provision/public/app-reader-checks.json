@@ -1,0 +1,154 @@
+{
+  "reader": "apps/web/src/identity/ens.ts resolveAgentIdentity + ens-authority.ts readEnsAuthority",
+  "rpc": "public RPC (no credentials)",
+  "checks": [
+    {
+      "name": "utopia.eth: registered, owned by approved wallet, resolver set",
+      "pass": true
+    },
+    {
+      "name": "idle.utopia.eth: registered, owned by approved wallet, resolver set",
+      "pass": true
+    },
+    {
+      "name": "idle.utopia.eth: participant/artifactCommitment/artifactVersion/competitionHistory published",
+      "pass": true
+    },
+    {
+      "name": "idle.utopia.eth: governedAccount remains PENDING (empty)",
+      "pass": true
+    },
+    {
+      "name": "idle.utopia.eth: snapshot/admission REFUSED while governedAccount is pending",
+      "pass": true
+    },
+    {
+      "name": "idle.utopia.eth: authority reader accepts the owner",
+      "pass": true
+    },
+    {
+      "name": "idle.utopia.eth: authority reader rejects an unauthorised controller",
+      "pass": true
+    },
+    {
+      "name": "holder.utopia.eth: registered, owned by approved wallet, resolver set",
+      "pass": true
+    },
+    {
+      "name": "holder.utopia.eth: participant/artifactCommitment/artifactVersion/competitionHistory published",
+      "pass": true
+    },
+    {
+      "name": "holder.utopia.eth: governedAccount remains PENDING (empty)",
+      "pass": true
+    },
+    {
+      "name": "holder.utopia.eth: snapshot/admission REFUSED while governedAccount is pending",
+      "pass": true
+    },
+    {
+      "name": "holder.utopia.eth: authority reader accepts the owner",
+      "pass": true
+    },
+    {
+      "name": "holder.utopia.eth: authority reader rejects an unauthorised controller",
+      "pass": true
+    },
+    {
+      "name": "producer.utopia.eth: registered, owned by approved wallet, resolver set",
+      "pass": true
+    },
+    {
+      "name": "producer.utopia.eth: participant/artifactCommitment/artifactVersion/competitionHistory published",
+      "pass": true
+    },
+    {
+      "name": "producer.utopia.eth: governedAccount remains PENDING (empty)",
+      "pass": true
+    },
+    {
+      "name": "producer.utopia.eth: snapshot/admission REFUSED while governedAccount is pending",
+      "pass": true
+    },
+    {
+      "name": "producer.utopia.eth: authority reader accepts the owner",
+      "pass": true
+    },
+    {
+      "name": "producer.utopia.eth: authority reader rejects an unauthorised controller",
+      "pass": true
+    },
+    {
+      "name": "manufacturer.utopia.eth: registered, owned by approved wallet, resolver set",
+      "pass": true
+    },
+    {
+      "name": "manufacturer.utopia.eth: participant/artifactCommitment/artifactVersion/competitionHistory published",
+      "pass": true
+    },
+    {
+      "name": "manufacturer.utopia.eth: governedAccount remains PENDING (empty)",
+      "pass": true
+    },
+    {
+      "name": "manufacturer.utopia.eth: snapshot/admission REFUSED while governedAccount is pending",
+      "pass": true
+    },
+    {
+      "name": "manufacturer.utopia.eth: authority reader accepts the owner",
+      "pass": true
+    },
+    {
+      "name": "manufacturer.utopia.eth: authority reader rejects an unauthorised controller",
+      "pass": true
+    },
+    {
+      "name": "trader.utopia.eth: registered, owned by approved wallet, resolver set",
+      "pass": true
+    },
+    {
+      "name": "trader.utopia.eth: participant/artifactCommitment/artifactVersion/competitionHistory published",
+      "pass": true
+    },
+    {
+      "name": "trader.utopia.eth: governedAccount remains PENDING (empty)",
+      "pass": true
+    },
+    {
+      "name": "trader.utopia.eth: snapshot/admission REFUSED while governedAccount is pending",
+      "pass": true
+    },
+    {
+      "name": "trader.utopia.eth: authority reader accepts the owner",
+      "pass": true
+    },
+    {
+      "name": "trader.utopia.eth: authority reader rejects an unauthorised controller",
+      "pass": true
+    },
+    {
+      "name": "adaptive.utopia.eth: registered, owned by approved wallet, resolver set",
+      "pass": true
+    },
+    {
+      "name": "adaptive.utopia.eth: participant/artifactCommitment/artifactVersion/competitionHistory published",
+      "pass": true
+    },
+    {
+      "name": "adaptive.utopia.eth: governedAccount remains PENDING (empty)",
+      "pass": true
+    },
+    {
+      "name": "adaptive.utopia.eth: snapshot/admission REFUSED while governedAccount is pending",
+      "pass": true
+    },
+    {
+      "name": "adaptive.utopia.eth: authority reader accepts the owner",
+      "pass": true
+    },
+    {
+      "name": "adaptive.utopia.eth: authority reader rejects an unauthorised controller",
+      "pass": true
+    }
+  ]
+}
