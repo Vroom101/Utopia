@@ -1,5 +1,10 @@
 mod evidence;
+#[path = "market/acknowledgement.rs"]
+mod anchor_wire;
+#[path = "market/trust.rs"]
+mod contract_anchor;
 mod lifecycle;
+mod market;
 mod offline;
 mod replay;
 mod retail_scenario;
@@ -18,10 +23,23 @@ pub type EvidenceFiles = BTreeMap<String, Vec<u8>>;
 type Result<T> = std::result::Result<T, &'static str>;
 
 pub use offline::{verify_offline, verify_offline_directory};
+pub use market::{CONTRACT_EVIDENCE_REQUIRES_CONTRACT_VERIFIER, capture_contract_chain, issue_expectation_stage1,
+    issue_expectation_stage2, read_contract_bundle, seal_expectation};
+pub use contract_anchor::{issue_ack, issue_signed_stage1, project_authorized_viewer_directory, project_viewer_directory,
+    seal_signed_expectation, verify_ack, verify_authorized_contract_directory, verify_authorized_contract_match,
+    verify_contract_directory, verify_contract_match};
+
+/// Whether evidence files hold a `utopia-contract-match/v1` bundle, which only the contract verifier accepts.
+pub fn is_contract_bundle(bundle: &EvidenceFiles) -> bool {
+    market::is_contract_bundle(bundle)
+}
 
 pub fn dispatch(request: &[u8]) -> Value {
     let result: Result<Value> = (|| {
         let request = codec::parse_json(request).map_err(|error| error.code)?;
+        if request["op"] == "verifyContractBackedMatch" {
+            return contract_request(&request);
+        }
         check(matches!(request["schemaVersion"].as_str(), Some("0.8" | "0.9"))
             && matches!(request["op"].as_str(), Some("verifyEvidence" | "verifyOfflineCalibration")), "INVALID_REQUEST")?;
         let input = &request["input"];
@@ -31,6 +49,7 @@ pub fn dispatch(request: &[u8]) -> Value {
             let bytes = bytes.as_str().and_then(decode_base64).ok_or("INVALID_BASE64")?;
             Ok((path.clone(), bytes))
         }).collect::<Result<EvidenceFiles>>()?;
+        check(!market::is_contract_bundle(&bundle), market::CONTRACT_EVIDENCE_REQUIRES_CONTRACT_VERIFIER)?;
         if request["op"] == "verifyOfflineCalibration" {
             // A separate evidence class: only the 0.9 economy, and only against an out-of-band plan anchor.
             check(request["schemaVersion"] == "0.9", "INVALID_REQUEST")?;
@@ -47,6 +66,20 @@ pub fn dispatch(request: &[u8]) -> Value {
         Ok(output) => json!({"ok": true, "output": output}),
         Err(code) => json!({"ok": false, "error": {"code": code, "reason": "Invalid verifier request"}}),
     }
+}
+
+/// `verifyContractBackedMatch` (schema 0.9): `{bundle: {path: base64}, capture: base64, expectation: {...}}`.
+fn contract_request(request: &Value) -> Result<Value> {
+    check(request["schemaVersion"] == "0.9", "INVALID_REQUEST")?;
+    let input = &request["input"];
+    let files = input["bundle"].as_object().ok_or("INVALID_REQUEST")?;
+    let bundle = files.iter().map(|(path, bytes)| {
+        check(relative_path(path), "INVALID_PATH")?;
+        let bytes = bytes.as_str().and_then(decode_base64).ok_or("INVALID_BASE64")?;
+        Ok((path.clone(), bytes))
+    }).collect::<Result<EvidenceFiles>>()?;
+    let capture = input["capture"].as_str().and_then(decode_base64).ok_or("INVALID_BASE64")?;
+    Ok(verify_authorized_contract_match(&bundle, &capture, &input["expectation"], input["stage1Sha256"].as_str()))
 }
 
 pub fn verify_evidence(bundle: &EvidenceFiles, chain: &Value) -> Value {
@@ -89,6 +122,10 @@ fn verify_versioned(bundle: &EvidenceFiles, chain: &Value, retail_requested: boo
             "Shared specification errors may affect both implementations"
         ]
     });
+    if market::is_contract_bundle(bundle) {
+        report["transitions"] = json!("VERIFICATION_FAILED");
+        report["failedChecks"] = json!([market::CONTRACT_EVIDENCE_REQUIRES_CONTRACT_VERIFIER]);
+    }
     if retail {
         report["trustedFacts"].as_array_mut().expect("constructed report").push(
             json!("Offline replay cannot detect substitution of a recorded Agent action followed by consistent transitions and commitments."));

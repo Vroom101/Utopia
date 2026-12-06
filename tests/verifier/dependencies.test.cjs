@@ -21,7 +21,9 @@ test('independent verifier has no transitive producer package in Cargo metadata'
   const packages = new Map(metadata.packages.map(pkg => [pkg.id, pkg]));
   const dependencies = new Map(metadata.resolve.nodes.map(node => [node.id, node.dependencies]));
   const allowedLocal = new Set(['verifier', 'canonical-codec', 'shared-schema']);
-  const forbidden = new Set(['economy-engine', 'agent-runtime', 'match-runner', 'tournament-runner', 'native-agent']);
+  const forbidden = new Set(['economy-engine', 'agent-runtime', 'match-runner', 'tournament-runner', 'native-agent',
+    // Contract-backed evidence: the producer's settlement, identity and integration crates.
+    'market-settlement', 'agent-capital-identity', 'match-integration']);
   const allowed = name => !forbidden.has(name) && !/calibration.*polic|polic.*calibration/i.test(name);
   for (const pkg of localDeclarations.filter(pkg => allowedLocal.has(pkg.name))) {
     for (const dep of pkg.dependencies) {
