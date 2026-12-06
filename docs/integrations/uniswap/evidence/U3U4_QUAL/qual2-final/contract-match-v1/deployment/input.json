@@ -1,0 +1,41 @@
+{
+  "authorizedFirstTurn": 1,
+  "authorizedLastTurn": 60,
+  "chainId": 31337,
+  "controllerDeployer": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+  "firstTurn": 1,
+  "gcSupply": 229000000,
+  "matchIndex": 0,
+  "owner": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+  "partMgc": 43200000,
+  "partQty": 1500,
+  "rawMgc": 40000000,
+  "rawQty": 4000,
+  "rulesetSha256": "0xbe40ebe16b9adff3fba42a3f1861b07dfd0754813a476b0c83f0197fa87e1efb",
+  "scenarioId": "0x0f612c9df0ea1b7df0f9aacb84bd7e17a799ea932dec170724c07de6e0573e52",
+  "scenarioTurns": 60,
+  "seasonId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+  "seatCount": 6,
+  "shockInject": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "shockMagnitudePercent": [
+    6,
+    5,
+    8,
+    10
+  ],
+  "shockOperator": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+  "shockScheduleRoot": "0xa8a738348dbfed6dee7a88f50cadb8d2e2f3621bc48e565685d44e9ebb34572b",
+  "shockTurns": [
+    9,
+    34,
+    36,
+    57
+  ],
+  "stage": 0,
+  "swapOperator": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc"
+}

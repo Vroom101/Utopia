@@ -1,0 +1,33 @@
+﻿Working directory: repository root
+Command: node --no-warnings docs/integrations/uniswap/evidence/U3U4_VIEWER/check-smoke.mjs C:/Users/avane/Desktop/Utopia/apps/web/package.json
+Exit code: 0
+
+Node v23.8.0, Ajv 8.17.1 from C:\Users\avane\Desktop\Utopia\apps\web\package.json
+Input: contracts/uniswap-v4/script/u4/runs/smoke1/out/contract-match-v1/replay/replay-viewer-input.json
+PASS bundle-index raw digest and length: replay/replay-viewer-input.json 4be83ad2aa30ad1ebf92238b60be3fe9d9aec70c2931fad83b264f96a90cc635 834322 bytes
+PASS bundle-index raw digest and length: replay/contract-evidence-ref.json 492498386db23a83b74534d023a024a0d672d850abc2d1471f631e910b003a96 5814 bytes
+PASS bundle-index raw digest and length: replay/calibration-report.json f24ae6a77f26fa1fb6dec8f099c6d6e642fa45f8baab9e843abd2a8403c57548 1294 bytes
+PASS recorded calibration reference agrees: 754aba14e12d04c2426d6546fa1263eef38b6749764dedf79e6216fbd8b7914a
+Smoke classification: LEGACY_RUN_TURN_NOT_QUALIFYING, qualifying=false, parity=NO_DIFFERENCE
+PASS viewer Ajv retail replay and embedded report schemas
+PASS ReplayPlayer.loadRetail and seekRetail(0/60): 2805 events, 944 financial updates, 6 final marks matching run-summary.json
+PASS negative controls: missing calibration digest, extra settlement field, and reference as retail report rejected
+{
+  "commitment": "COMMITMENT_UNVERIFIED",
+  "evidence": "INCOMPLETE",
+  "execution": "EXECUTION_NOT_VERIFIED",
+  "failedChecks": [
+    "CONTRACT_VERIFICATION_PENDING"
+  ],
+  "mode": "EXHIBITION",
+  "ruleset": "NOT_CALIBRATED",
+  "schemaVersion": "0.9",
+  "transitions": "VERIFICATION_FAILED",
+  "trustedFacts": [
+    "Producer-time export: no independent verification has been performed (CONTRACT_VERIFICATION_PENDING).",
+    "execution: EXECUTION_NOT_VERIFIED",
+    "calibration: UNCALIBRATED",
+    "ranked: RANKED_NOT_AUTHORIZED"
+  ],
+  "validity": "NOT_INVALIDATED"
+}

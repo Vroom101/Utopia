@@ -1,0 +1,8 @@
+{
+  "anvilPid": 50976,
+  "chainId": "31337",
+  "detached": true,
+  "host": "127.0.0.1",
+  "rpcPort": 8605,
+  "stop": "Stop-Process -Id 50976"
+}

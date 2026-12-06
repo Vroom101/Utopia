@@ -1,0 +1,25 @@
+PROPOSED ONLY - NOT APPLIED. Test-only change; no production code is touched.
+Rationale: rpc_faults.rs:137 reads settlement evidence immediately after eth_sendRawTransaction returns. Anvil automine
+seals the block asynchronously, so under suite load the port can briefly see the tx as Pending/NotSeen. The bounded
+wait below polls only the port's own chain lookup (same provenance path), waits only on Pending/NotSeen, fails on any
+other outcome, and leaves every existing assertion (including M21 at :132 and operation_evidence/receiptStatus at
+:137-141) unchanged. If the bound (100 x 50 ms) expires, the original unwrap at :137 fails exactly as today.
+
+--- a/contracts/uniswap-v4/market-settlement/tests/anvil_live/rpc_faults.rs
++++ b/contracts/uniswap-v4/market-settlement/tests/anvil_live/rpc_faults.rs
+@@ -134,6 +134,17 @@ fn live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce() {
+     assert_eq!(port.head_block().unwrap(), head);
+     assert_eq!(port.last_ordinal().unwrap(), 0);
+     port.broadcast(&tx, &op).unwrap();
++    // Anvil automine seals the block after eth_sendRawTransaction has returned. Wait (bounded) until the port's own
++    // chain lookup confirms the settlement; only Pending/NotSeen are waited on, anything else fails the test here.
++    for _ in 0..100 {
++        match port.lookup(&op.id).unwrap() {
++            Lookup::Confirmed(_) => break,
++            Lookup::Pending | Lookup::NotSeen => std::thread::sleep(Duration::from_millis(50)),
++            other => panic!("unexpected lookup right after broadcast: {other:?}"),
++        }
++    }
+     let operation = port.operation_evidence(&op.id).unwrap();
+     let head = port.head_block().unwrap();
+     let hash = hex32(&tx.tx_hash);

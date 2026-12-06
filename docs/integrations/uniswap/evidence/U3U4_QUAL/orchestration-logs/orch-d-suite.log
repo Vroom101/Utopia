@@ -1,0 +1,103 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.19s
+     Running unittests src\lib.rs (target\debug\build\market-settlement/41451d8dabcd6af1\out\market_settlement-41451d8dabcd6af1.exe)
+
+running 8 tests
+test chain::tests::only_chain_provenance_becomes_a_confirmed_receipt ... ok
+test chain::tests::a_chain_receipt_read_from_another_chain_view_is_quarantined ... ok
+test chain::tests::rejects_a_receipt_relabelled_with_another_operations_chain_provenance ... ok
+test chain::tests::chain_provenance_with_the_deployment_identity_passes_the_contract_backed_gate ... ok
+test chain::tests::rejects_another_attempt_or_binding_even_if_the_hash_is_journaled_for_this_op ... ok
+test chain::tests::a_chain_receipt_from_another_chain_id_or_emitter_is_quarantined_and_never_published ... ok
+test chain::tests::fixture_configurations_refuse_chain_provenance_even_with_verified_start ... ok
+test chain::tests::rejects_another_turn_hash_even_if_a_port_journals_it_twice ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.02s
+
+     Running tests\anvil_live.rs (target\debug\build\market-settlement/78122a8d78f9742c\out\anvil_live-78122a8d78f9742c.exe)
+
+running 22 tests
+test live_insufficient_capital_and_no_fee_cash_preserve_native_accounting ... ok
+test live_missing_foundry_requires_an_explicit_skip_opt_out ... ok
+test c4b2::live_recovery_keeps_pending_entitlement_and_reconciles_original_transaction has been running for over 60 seconds
+test c4b2::live_recovery_mined_but_unrecorded_single_swap_keeps_original_ordinal has been running for over 60 seconds
+test c4b2::live_recovery_rejects_modified_payload_and_duplicate_logical_operation has been running for over 60 seconds
+test c4b2::live_recovery_reopens_every_interruption_boundary_without_resettling has been running for over 60 seconds
+test c4b2::live_stateful_production_retail_and_shocks_reconcile_every_turn has been running for over 60 seconds
+test c4b2::live_unknown_outcome_adopts_original_hash_before_economic_application has been running for over 60 seconds
+test live_authority_rejects_unauthorized_re_admission_and_port_refuses_altered_fenced_or_missing_binding has been running for over 60 seconds
+test live_engine_swaps_shocks_and_economic_rejections has been running for over 60 seconds
+test live_expired_transaction_is_infrastructure_and_retries_the_same_ordinal has been running for over 60 seconds
+test live_later_first_turn_requires_verified_engine_start_for_every_constructor_and_policy has been running for over 60 seconds
+test live_later_first_turn_zero_realized_consecutive_shocks_and_duplicate_revert has been running for over 60 seconds
+test c4b2::live_recovery_keeps_pending_entitlement_and_reconciles_original_transaction ... ok
+test c4b2::live_unknown_outcome_adopts_original_hash_before_economic_application ... ok
+test c4b2::live_recovery_mined_but_unrecorded_single_swap_keeps_original_ordinal ... ok
+test live_pending_transaction_is_outcome_unknown_and_keeps_the_ledger_uncommitted has been running for over 60 seconds
+test live_expired_transaction_is_infrastructure_and_retries_the_same_ordinal ... ok
+test live_pre_admission_rejects_duplicate_schedule_and_invalid_turn_or_genesis has been running for over 60 seconds
+test live_pre_state_drift_fences_before_orchestrator_signs has been running for over 60 seconds
+test live_refuses_missing_early_and_late_out_of_order_shocks_and_unjournaled_ordinals has been running for over 60 seconds
+test rpc_faults::live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce has been running for over 60 seconds
+test c4b2::live_recovery_reopens_every_interruption_boundary_without_resettling ... ok
+test c4b2::live_recovery_rejects_modified_payload_and_duplicate_logical_operation ... ok
+test live_authority_rejects_unauthorized_re_admission_and_port_refuses_altered_fenced_or_missing_binding ... ok
+test start_gate::live_start_gate_settles_and_reconciles_the_shock_before_frames_then_swaps has been running for over 60 seconds
+test live_engine_swaps_shocks_and_economic_rejections ... ok
+test start_recovery::live_quarantines_shock_sent_outside_start_without_a_seal has been running for over 60 seconds
+test live_later_first_turn_zero_realized_consecutive_shocks_and_duplicate_revert ... ok
+test start_recovery::live_reopens_confirmed_start_before_observations has been running for over 60 seconds
+test start_recovery::live_reopens_pending_start_before_observations has been running for over 60 seconds
+test c4b2::live_stateful_production_retail_and_shocks_reconcile_every_turn ... FAILED
+test live_later_first_turn_requires_verified_engine_start_for_every_constructor_and_policy ... FAILED
+test live_pending_transaction_is_outcome_unknown_and_keeps_the_ledger_uncommitted ... FAILED
+test live_pre_admission_rejects_duplicate_schedule_and_invalid_turn_or_genesis ... ok
+test live_pre_state_drift_fences_before_orchestrator_signs ... ok
+test live_refuses_missing_early_and_late_out_of_order_shocks_and_unjournaled_ordinals ... FAILED
+test rpc_faults::live_mutation_receipt_guards_refuse_inconsistent_readbacks_and_unspent_nonce ... ok
+test start_gate::live_start_gate_settles_and_reconciles_the_shock_before_frames_then_swaps ... ok
+test start_recovery::live_quarantines_shock_sent_outside_start_without_a_seal ... ok
+test start_recovery::live_reopens_confirmed_start_before_observations ... ok
+test start_recovery::live_reopens_pending_start_before_observations ... ok
+
+failures:
+
+---- c4b2::live_stateful_production_retail_and_shocks_reconcile_every_turn stdout ----
+
+thread 'c4b2::live_stateful_production_retail_and_shocks_reconcile_every_turn' (57248) panicked at tests\anvil_live\c4b2.rs:418:56:
+called `Result::unwrap()` on an `Err` value: Unavailable("connection timed out")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- live_later_first_turn_requires_verified_engine_start_for_every_constructor_and_policy stdout ----
+
+thread 'live_later_first_turn_requires_verified_engine_start_for_every_constructor_and_policy' (56496) panicked at tests\anvil_live.rs:118:9:
+cast ["block-number"]: Error: MPP HTTP request to http://127.0.0.1:8545/ failed: HTTP request failed: error sending request: error sending request: client error (Connect): tcp connect error: A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond. (os error 10060)
+
+
+---- live_pending_transaction_is_outcome_unknown_and_keeps_the_ledger_uncommitted stdout ----
+
+thread 'live_pending_transaction_is_outcome_unknown_and_keeps_the_ledger_uncommitted' (972) panicked at tests\anvil_live.rs:118:9:
+cast ["block-number"]: Error: MPP HTTP request to http://127.0.0.1:8545/ failed: HTTP request failed: error sending request: error sending request: client error (Connect): tcp connect error: A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond. (os error 10060)
+
+
+---- live_refuses_missing_early_and_late_out_of_order_shocks_and_unjournaled_ordinals stdout ----
+
+thread 'live_refuses_missing_early_and_late_out_of_order_shocks_and_unjournaled_ordinals' (41096) panicked at tests\anvil_live.rs:214:9:
+forge exit=exit code: 1
+
+Error: failed to retrieve chain ID from fork endpoint
+
+Context:
+- MPP HTTP request to http://127.0.0.1:8545/ failed: HTTP request failed: error sending request: error sending request: client error (Connect): tcp connect error: A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond. (os error 10060)
+
+
+
+failures:
+    c4b2::live_stateful_production_retail_and_shocks_reconcile_every_turn
+    live_later_first_turn_requires_verified_engine_start_for_every_constructor_and_policy
+    live_pending_transaction_is_outcome_unknown_and_keeps_the_ledger_uncommitted
+    live_refuses_missing_early_and_late_out_of_order_shocks_and_unjournaled_ordinals
+
+test result: FAILED. 18 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 600.98s
+
+error: test failed, to rerun pass `--test anvil_live`
+SUITE_EXIT=101

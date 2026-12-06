@@ -1,0 +1,11 @@
+{
+  "admissionBlock": "27",
+  "admissionTransaction": "0xf54d14fca5a3439b849a597f8fc72469dd55c9e6668afbfe58ad99245a1eb177",
+  "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+  "authority": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+  "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+  "deploymentManifest": "runs/qual2/out\\admission\\deployment-manifest.json",
+  "phase": "admitted",
+  "rpcPort": "8606",
+  "turnsPlayed": 0
+}
