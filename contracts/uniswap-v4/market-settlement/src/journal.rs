@@ -10,7 +10,9 @@ use std::path::{Path, PathBuf};
 use serde_json::{json, Value};
 
 use crate::canon::{canon, hex32, parse_hex32, sha256};
-use crate::core::{addr_hex, DeploymentIdentity, OperationId, Word};
+use crate::core::{addr_hex, DeploymentIdentity, Direction, OperationId, Pool, Word};
+use crate::port::governed::{account_signing_digest, decimal_u64, fixed, parse_bytes, result_hash,
+    AdapterAbi, MarketMethod, SwapRequest, AUTH_SCHEME, REQUEST_SCHEME};
 use crate::storage;
 
 pub const VERSION: &str = "market-journal/v1";
@@ -399,6 +401,8 @@ pub struct OpView {
 #[derive(Clone, Default)]
 struct Model {
     ops: BTreeMap<OperationId, OpView>,
+    attempt_header: Value,
+    governed_reservations: BTreeMap<OperationId, Value>,
     order: Vec<OperationId>,
     turn_records: BTreeMap<(RecordKind, u32), Value>,
     closed: bool,
@@ -422,6 +426,182 @@ fn require(kind: &'static str, body: &Value, fields: &[&'static str]) -> Result<
 
 fn op_key(id: &str) -> Result<OperationId, JournalError> {
     parse_hex32(id).map(OperationId).ok_or_else(|| JournalError::Corrupt(format!("bad operation id {id}")))
+}
+
+fn check_governed_transition(header: &Value, reservation: Option<&Value>, view: Option<&OpView>, rec: &Record)
+    -> Result<(), &'static str>
+{
+    let body = &rec.body;
+    // Older v1 journals treated authorizationRef as opaque. Only the versioned
+    // Engine request activates the governed transition checks.
+    if rec.to == Some(State::Reserved) && body["authorizationRef"]["scheme"] == REQUEST_SCHEME {
+        let request = &body["authorizationRef"];
+        let plan = &view.expect("checked existing operation").op;
+        if fixed::<32>(&request["requestDigest"]).is_none()
+            || fixed::<20>(&request["governedAccount"]).is_none() || fixed::<20>(&request["adapter"]).is_none()
+            || plan["opType"].as_u64() != Some(agent_capital_identity::OP_SWAP)
+            || !request["seat"].as_u64().is_some_and(|seat| seat < 16 && Some(seat) == plan["seat"].as_u64())
+            || decimal_u64(&body["ordinal"]).filter(|o| *o > 0).is_none()
+        {
+            return Err("invalid governed request commitment");
+        }
+    }
+    let Some(reservation) = reservation else {
+        if rec.to == Some(State::Submitted) && (body.get("authorization").is_some() || body.get("accountMeta").is_some()) {
+            return Err("direct reservation cannot carry governed submission material");
+        }
+        return Ok(());
+    };
+    let request = &reservation["authorizationRef"];
+    let view = view.expect("reserved operation exists");
+    if rec.to == Some(State::Submitted) {
+        let auth = &body["authorization"];
+        let meta = &body["accountMeta"];
+        let op = &auth["custodianOp"];
+        let swap = &op["swap"];
+        let plan = &view.op;
+        let raw = parse_bytes(&body["rawTx"]).filter(|bytes| !bytes.is_empty()).ok_or("missing governed outer bytes")?;
+        if auth["scheme"] != AUTH_SCHEME || auth["requestDigest"] != request["requestDigest"]
+            || !matches!(auth["abi"].as_str(), Some("ABI_PENDING" | "LEGACY_EIP191_FIXTURE"))
+            || auth["deadlineBlock"] != body["deadlineBlock"] || decimal_u64(&auth["deadlineBlock"]).is_none()
+            || auth["deadlineBlock"] != op["deadlineBlock"]
+            || fixed::<20>(&auth["signer"]).filter(|signer| *signer != [0; 20]).is_none()
+            || decimal_u64(&auth["signerEpoch"]).filter(|epoch| *epoch > 0).is_none()
+            || auth.get("renewalOf").is_none()
+            || meta["account"] != request["governedAccount"] || meta["target"] != request["adapter"]
+            || meta["signedTxId"] != "0" || meta["handlerSelector"] != "0xde0df793"
+            || decimal_u64(&meta["nonce"]).is_none() || decimal_u64(&meta["deadline"]).is_none()
+            || !fixed(&meta["message"]).is_some_and(|message| fixed(&meta["digest"]) == Some(account_signing_digest(message)))
+            || fixed::<65>(&meta["signature"]).is_none()
+            || fixed::<20>(&meta["operator"]).is_none() || fixed::<4>(&meta["selector"]).is_none()
+            || fixed::<32>(&meta["operationType"]).is_none()
+            || !parse_bytes(&meta["signedBytes"]).is_some_and(|bytes| bytes.starts_with(&[0xde, 0x0d, 0xf7, 0x93]))
+            || Some(agent_capital_identity::keccak256(&raw)) != fixed(&body["txHash"])
+            || fixed::<32>(&body["chainViewId"]).is_none() || fixed::<20>(&body["signer"]).is_none()
+            || decimal_u64(&body["nonce"]).is_none()
+            || decimal_u64(&body["gasLimit"]).filter(|gas| *gas > 0).is_none()
+            || body["maxFeePerGas"].as_str().and_then(|fee| fee.parse::<u128>().ok()).is_none()
+            || op["ordinal"] != reservation["ordinal"]
+            || swap["logicalKey"] != plan["opId"] || swap["payloadCommitment"] != plan["payloadCommitment"]
+            || swap["zeroForOne"] != plan["zeroForOne"] || swap["minOut"] != plan["minOut"]
+            || swap["amountSpecified"] != plan["amountSpecified"]
+            || op["expectedAmountIn"] != plan["expectedAmountIn"] || op["expectedAmountOut"] != plan["expectedAmountOut"]
+            || op["expectedPrevQty"] != plan["expectedPreReserves"]["reserveQty"]
+            || op["expectedPrevMgc"] != plan["expectedPreReserves"]["reserveMgc"]
+            || decimal_u64(&swap["seat"]) != plan["seat"].as_u64()
+            || decimal_u64(&swap["turn"]) != plan["turn"].as_u64()
+            || decimal_u64(&swap["intentIndex"]) != plan["intentIndex"].as_u64()
+        {
+            return Err("governed submission differs from its reservation, plan, or signed material");
+        }
+        let request_data = SwapRequest::from_journal(header, request, op).ok_or("invalid governed CustodianOp encoding")?;
+        let method = MarketMethod::for_swap(
+            match plan["pool"].as_str() {
+                Some("RAW") => Pool::Raw,
+                Some("PART") => Pool::Part,
+                _ => return Err("invalid planned governed pool"),
+            },
+            match plan["direction"].as_str() {
+                Some("buy") => Direction::Buy,
+                Some("sell") => Direction::Sell,
+                _ => return Err("invalid planned governed direction"),
+            },
+        );
+        let deadline = decimal_u64(&auth["deadlineBlock"]).expect("validated deadline");
+        let epoch = decimal_u64(&auth["signerEpoch"]).expect("validated epoch");
+        let (abi, digest) = if auth["abi"] == "ABI_PENDING" {
+            (AdapterAbi::CanonicalCandidate, request_data.authorization_digest(deadline, epoch))
+        } else {
+            if epoch != 1 { return Err("legacy fixture signer has no epoch rotation"); }
+            (AdapterAbi::LegacyFixture, request_data.legacy_digest(method, deadline))
+        };
+        let signature = fixed::<65>(&auth["signature"]).ok_or("missing Engine signature")?;
+        if request["requestDigest"] != hex32(&request_data.digest()) || auth["authorizationDigest"] != hex32(&digest)
+            || fixed(&meta["selector"]) != Some(method.selector(abi))
+            || fixed(&meta["operationType"]) != Some(method.operation_type())
+            || parse_bytes(&meta["adapterCalldata"]) != Some(request_data.adapter_calldata(abi, method, deadline, epoch, &signature))
+        {
+            return Err("governed digest or adapter calldata differs from the reserved request");
+        }
+        if let Some(previous) = &view.last_submitted {
+            let old = &previous["authorization"];
+            if body["rawTx"] == previous["rawTx"] {
+                for key in ["authorization", "accountMeta", "txHash", "chainViewId", "signer", "nonce",
+                    "deadlineBlock", "gasLimit", "maxFeePerGas"]
+                {
+                    if body[key] != previous[key] { return Err("governed rebroadcast changed signed material"); }
+                }
+            } else {
+                let mut fixed_op = op.clone();
+                fixed_op["deadlineBlock"] = old["deadlineBlock"].clone();
+                if view.state != State::ConfirmedFailure || view.failure_class != Some(FailureClass::B)
+                    || (view.last_body["evidence"]["kind"] == "RevokedUnmined" && auth["signerEpoch"] == old["signerEpoch"])
+                    || auth["renewalOf"] != old["authorizationDigest"] || fixed_op != old["custodianOp"]
+                    || auth["abi"] != old["abi"] || body["chainViewId"] != previous["chainViewId"]
+                    || auth["authorizationDigest"] == old["authorizationDigest"]
+                {
+                    return Err("governed renewal needs reconciled expiry or revocation and the identical economic request");
+                }
+            }
+        } else if !auth["renewalOf"].is_null() {
+            return Err("the first authorization has no predecessor");
+        }
+    }
+    if rec.to == Some(State::ConfirmedSuccess) {
+        let submitted = view.last_submitted.as_ref().expect("failure/success requires a submission");
+        let receipt = &body["receipt"];
+        let governance = &receipt["governance"];
+        if receipt["authorizationDigest"] != submitted["authorization"]["authorizationDigest"]
+            || (receipt["provenance"]["kind"] == "Chain" && receipt["txHash"] != submitted["txHash"])
+            || !governed_terminal(submitted, governance, 5)
+            || governance["adapterEvent"]["address"] != submitted["accountMeta"]["target"]
+        {
+            return Err("governed confirmation requires the matching completed Account and adapter evidence");
+        }
+    }
+    if rec.to == Some(State::ConfirmedFailure) && body["failureClass"] == "B" {
+        let submitted = view.last_submitted.as_ref().expect("failure requires a submission");
+        let evidence = &body["evidence"];
+        let invalidated = match evidence["kind"].as_str() {
+            Some("ExpiredUnmined") => decimal_u64(&evidence["headBlock"]).zip(decimal_u64(&submitted["deadlineBlock"]))
+                .is_some_and(|(head, deadline)| head > deadline),
+            Some("RevokedUnmined") => decimal_u64(&evidence["headBlock"]).is_some()
+                && submitted["authorization"]["abi"] == "ABI_PENDING"
+                && evidence["revokedEpoch"] == submitted["authorization"]["signerEpoch"],
+            _ => false,
+        };
+        if !invalidated || evidence["txHash"] != submitted["txHash"]
+            || !decimal_u64(&evidence["broadcasterNonce"]).zip(decimal_u64(&submitted["nonce"]))
+                .is_some_and(|(current, signed)| current > signed)
+        {
+            return Err("governed class B failure requires reconciled expiry or revocation and a superseded outer nonce");
+        }
+    }
+    if rec.to == Some(State::ConfirmedFailure) && body["failureClass"] == "D" {
+        let submitted = view.last_submitted.as_ref().expect("failure requires a submission");
+        let evidence = &body["evidence"];
+        let failed = match evidence["kind"].as_str() {
+            Some("InnerFailed") => governed_terminal(submitted, evidence, 6),
+            Some("OuterRevert") => evidence["txHash"] == submitted["txHash"]
+                && evidence["metaDigest"] == submitted["accountMeta"]["digest"] && evidence["outerStatus"] == 0
+                && evidence["accountNonceSpent"] == false
+                && decimal_u64(&evidence["accountNonceBefore"]).is_some()
+                && evidence["accountNonceBefore"] == evidence["accountNonceAfter"],
+            _ => false,
+        };
+        if !failed { return Err("governed class D failure requires a matching canonical outer or inner failure"); }
+    }
+    Ok(())
+}
+
+fn governed_terminal(submitted: &Value, evidence: &Value, status: u8) -> bool {
+    evidence["txHash"] == submitted["txHash"] && evidence["metaDigest"] == submitted["accountMeta"]["digest"]
+        && evidence["outerStatus"] == 1 && evidence["status"] == status && evidence["accountNonceSpent"] == true
+        && evidence["accountNonceBefore"] == submitted["accountMeta"]["nonce"]
+        && decimal_u64(&evidence["accountNonceBefore"]).and_then(|nonce| nonce.checked_add(1))
+            == decimal_u64(&evidence["accountNonceAfter"])
+        && fixed::<32>(&evidence["ledgerId"]).is_some_and(|id| id != [0; 32])
+        && parse_bytes(&evidence["result"]).is_some_and(|bytes| fixed(&evidence["resultHash"]) == Some(result_hash(&bytes)))
 }
 
 /// ATTEMPT_OPEN's optional `firstTurn` (a canonical decimal string).
@@ -672,6 +852,10 @@ impl Model {
                 check_transition(rec.from, to, &ctx).map_err(|reason| JournalError::IllegalTransition {
                     op: id_text.to_string(), from: rec.from, to, reason,
                 })?;
+                check_governed_transition(&self.attempt_header, self.governed_reservations.get(&id), view, rec)
+                    .map_err(|reason| JournalError::IllegalTransition {
+                        op: id_text.to_string(), from: rec.from, to, reason,
+                    })?;
                 // APPLIED follows from the Turn's publication: the Turn's TURN_COMMITTED must already be
                 // journaled, for the same application and the same checkpoint file digest.
                 if to == State::Applied {
@@ -695,7 +879,10 @@ impl Model {
             self.fenced = true;
         }
         match rec.kind {
-            RecordKind::AttemptOpen => self.first_turn = declared_first_turn(&rec.body).ok().flatten(),
+            RecordKind::AttemptOpen => {
+                self.first_turn = declared_first_turn(&rec.body).ok().flatten();
+                self.attempt_header = rec.body.clone();
+            }
             RecordKind::AttemptClosed => self.closed = true,
             RecordKind::StartSealed | RecordKind::FramesSealed | RecordKind::PlanComputed | RecordKind::TurnCommitted => {
                 self.turn_records.insert((rec.kind, rec.turn.unwrap_or(0)), rec.body.clone());
@@ -718,6 +905,9 @@ impl Model {
                 view.history.push(to);
                 view.last_body = rec.body.clone();
                 match to {
+                    State::Reserved if rec.body["authorizationRef"]["scheme"] == REQUEST_SCHEME => {
+                        self.governed_reservations.insert(id, rec.body.clone());
+                    }
                     State::Submitted => {
                         view.has_submitted = true;
                         view.submissions += 1;
@@ -1116,6 +1306,19 @@ impl Journal {
 
     pub fn op_view(&self, op: &OperationId) -> Option<&OpView> {
         self.model.ops.get(op)
+    }
+
+    pub(crate) fn governed_reservation(&self, id: &OperationId) -> Option<&Value> {
+        self.model.governed_reservations.get(id).map(|record| &record["authorizationRef"])
+    }
+
+    /// Seal a local signing attempt before invoking any key. A crash during signing
+    /// leaves a fence even if no SUBMITTED record could be written.
+    pub(crate) fn begin_governed_signing(&self, id: &OperationId, sequence: u32, intent: &Value)
+        -> std::io::Result<()>
+    {
+        let path = self.evidence_dir().join(format!("governed-{}-{sequence}-signing.json", id.hex()));
+        storage::write_once(&path, canon(intent).as_bytes())
     }
 
     /// Operations of one Turn in plan order.

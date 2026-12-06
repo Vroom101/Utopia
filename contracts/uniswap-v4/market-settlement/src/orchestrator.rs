@@ -511,6 +511,9 @@ impl<P: SettlementPort> Orchestrator<P> {
     fn with_journal(cfg: Config, port: P, open: fn(&std::path::Path, &AttemptHeader) -> Result<Journal, JournalError>, fixture: bool)
         -> Result<Orchestrator<P>, SettleError> {
         let fixture_only = fixture || cfg.policy == ProvenancePolicy::AllowTestDouble;
+        if port.governs_swaps() && cfg.mode != MarketMode::UniswapV4Local {
+            return Err(SettleError::ExecutionAuthorization("governed swaps require contract settlement mode".into()));
+        }
         if cfg.first_turn != cfg.identity.first_turn {
             return Err(SettleError::FirstTurnMismatch { configured: cfg.first_turn, binding: cfg.identity.first_turn });
         }
@@ -556,16 +559,29 @@ impl<P: SettlementPort> Orchestrator<P> {
                     Err(e) => return Err(e.into()),
                 }
             }
+            for record in journal.records().iter().filter(|r| r.to == Some(State::Reserved)) {
+                let id = record.op_id.as_deref().and_then(parse_hex32).map(OperationId).expect("verified reservation");
+                let view = journal.op_view(&id).expect("verified operation");
+                if view.op["opType"].as_u64() == Some(agent_capital_identity::OP_SWAP)
+                    && port.governs_swaps() != journal.governed_reservation(&id).is_some()
+                {
+                    return Err(SettleError::ExecutionAuthorization("port differs from the journaled swap authorization mode".into()));
+                }
+            }
             for record in journal.records().iter().filter(|r| r.to == Some(State::Submitted)) {
                 if let (Some(id), Some(tx)) = (record.op_id.as_deref().and_then(parse_hex32), tx_from_journal(&record.body)) {
                     let id = OperationId(id);
                     port.track_submission(&id, &tx).map_err(infra(Some(&id)))?;
+                    if record.body.get("authorization").is_some() {
+                        port.track_governed_submission(&id, &tx, &record.body).map_err(infra(Some(&id)))?;
+                    }
                 }
             }
         }
+        let start_gate = port.governs_swaps() && !fixture_only;
         Ok(Orchestrator {
             cfg, port, journal, fixture_only, checkpoint: None, phase: TurnPhase::Committed, phases: Vec::new(), ops: BTreeMap::new(),
-            start_gate: false,
+            start_gate,
         })
     }
 
@@ -1263,18 +1279,31 @@ impl<P: SettlementPort> Orchestrator<P> {
                     self.reserve(op, turn)?;
                 }
                 State::Reserved => {
-                    if !self.adopt_existing(op)? {
+                    if self.port.governs_swaps() && !op.is_shock() {
+                        self.submit_governed(op, turn)?;
+                    } else if !self.adopt_existing(op)? {
                         self.submit(op, turn, true)?;
                     }
                     just_broadcast = true;
                 }
                 State::Submitted | State::OutcomeUnknown => {
-                    if let Resolved::Rebroadcast = self.resolve(op, turn, just_broadcast)? {
+                    let result = if self.jr().governed_reservation(&op.id).is_some() {
+                        self.resolve_governed(op, turn, just_broadcast)?
+                    } else {
+                        self.resolve(op, turn, just_broadcast)?
+                    };
+                    if let Resolved::Rebroadcast = result {
                         just_broadcast = true;
                     }
                 }
                 State::ConfirmedFailure => {
-                    self.after_failure(op, turn, false)?;
+                    if self.jr().governed_reservation(&op.id).is_some()
+                        && self.jr().op_view(&op.id).and_then(|view| view.failure_class) == Some(FailureClass::B)
+                    {
+                        self.submit_governed(op, turn)?;
+                    } else {
+                        self.after_failure(op, turn, false)?;
+                    }
                     just_broadcast = true;
                 }
             }
@@ -1310,10 +1339,15 @@ impl<P: SettlementPort> Orchestrator<P> {
         let chain = self.check_pre_state(op)?;
         let (asset, amount) = op.reservation();
         let ordinal = self.jr().settled_on_pool(op.pool().name());
+        let authorization = if self.port.governs_swaps() && !op.is_shock() {
+            self.port.governed_request(op).map_err(infra(Some(&op.id)))?.reservation()
+        } else {
+            Value::Null
+        };
         self.j().transition(&op.id, State::Reserved, json!({
             "reservedAsset": asset, "reservedAmount": amount.to_string(), "ordinal": op.ordinal.to_string(),
             "expectedReserveRevision": {"poolOrdinal": ordinal, "preReserves": chain.to_json()},
-            "fundingRef": format!("journal-only:{}", op.id.hex()), "authorizationRef": Value::Null,
+            "fundingRef": format!("journal-only:{}", op.id.hex()), "authorizationRef": authorization,
         }))?;
         self.cp(turn, Some(&op.id), MarketCheckpoint::AfterReserve)
     }
@@ -1447,10 +1481,17 @@ impl<P: SettlementPort> Orchestrator<P> {
             });
             if let Some(id) = outstanding {
                 let view = self.jr().op_view(&id).expect("outstanding operation");
-                let needs_plan = view.state == State::Reserved || view.last_submitted.as_ref().is_some_and(|sub|
+                let state = view.state;
+                let governed = self.jr().governed_reservation(&id).is_some();
+                let needs_plan = governed || view.state == State::Reserved || view.last_submitted.as_ref().is_some_and(|sub|
                     sub["recoveredByLookup"] == true && sub["rawTx"].is_null());
                 if needs_plan && !self.fixture_only {
                     self.track_recovery_operation(id, actual)?;
+                }
+                // A governed receipt can be mined and still be missing terminal evidence.
+                // Advance only to reconciliation of this outstanding operation.
+                if governed && matches!(state, State::Submitted | State::OutcomeUnknown) {
+                    return Ok(());
                 }
                 if matches!(self.port.lookup(&id).map_err(infra(Some(&id)))?,
                     Lookup::Confirmed(receipt) if receipt.metadata.ordinal == actual && receipt.op_id == id)
@@ -1555,6 +1596,156 @@ impl<P: SettlementPort> Orchestrator<P> {
         self.cp(turn, Some(&op.id), MarketCheckpoint::BeforeBroadcast)?;
         self.broadcast(op, &tx)?;
         self.cp(turn, Some(&op.id), MarketCheckpoint::AfterBroadcast)
+    }
+
+    fn submit_governed(&mut self, op: &MarketOperation, turn: u32) -> Result<(), SettleError> {
+        use crate::port::governed::GovernedOutcome;
+        let view = self.jr().op_view(&op.id).expect("governed operation is reserved");
+        let next = view.submissions + 1;
+        let previous = view.last_submitted.clone();
+        if next > MAX_RESUBMISSIONS + 1 {
+            return Err(self.quarantine(Some(&op.id), QuarantineReason::RetryExhausted, "retry budget exhausted"));
+        }
+        let outcome = self.port.governed_outcome(op).map_err(infra(Some(&op.id)))?;
+        let renewal = if let Some(previous) = &previous {
+            let reconciled = tx_from_journal(previous).is_some_and(|tx| outcome.renewal_evidence(tx.tx_hash).is_some());
+            if !reconciled {
+                return Err(self.unknown(op, "GOVERNED_RENEWAL_UNRESOLVED", json!({"details": format!("{outcome:?}")})));
+            }
+            previous["authorization"]["authorizationDigest"].clone()
+        } else if matches!(outcome, GovernedOutcome::Unseen) {
+            Value::Null
+        } else {
+            return Err(self.quarantine(Some(&op.id), QuarantineReason::UnjournaledSubmission,
+                "governed operation cannot adopt an outcome without durable signed Account bytes"));
+        };
+        self.check_pre_state(op)?;
+        self.check_shocks_before_signing(op)?;
+        self.require_ordinal(op.ordinal - 1, Some(&op.id))?;
+        let chain_view = self.fence_view(Some(&op.id))?;
+        let request = self.port.governed_request(op).map_err(infra(Some(&op.id)))?;
+        if self.jr().governed_reservation(&op.id) != Some(&request.reservation()) {
+            return Err(self.quarantine(Some(&op.id), QuarantineReason::PlanDigestMismatch,
+                "the governed request differs from the durable reservation"));
+        }
+        let deadline = self.port.head_block().map_err(infra(Some(&op.id)))?.checked_add(16)
+            .ok_or_else(|| self.unknown_before_submitted(op, PortError::Rejected("deadline overflow".into())))?;
+        match self.jr().begin_governed_signing(&op.id, next, &json!({
+            "requestDigest": hex32(&request.digest()), "deadlineBlock": deadline.to_string(),
+            "chainViewId": hex32(&chain_view), "renewalOf": renewal,
+        })) {
+            Ok(()) => {}
+            Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {
+                return Err(self.unknown(op, "GOVERNED_ISSUANCE_UNRESOLVED", json!({"submissionSeq": next})));
+            }
+            Err(error) => return Err(error.into()),
+        }
+        let prepared = match self.port.prepare_governed(op, &request, deadline) {
+            Ok(prepared) => prepared,
+            Err(PortError::Rejected(detail)) => return Err(self.quarantine(Some(&op.id),
+                QuarantineReason::ContractRejectedNativeValid, detail)),
+            Err(error) => return Err(self.unknown_before_submitted(op, error)),
+        };
+        if prepared.tx.deadline_block != deadline {
+            return Err(self.quarantine(Some(&op.id), QuarantineReason::ChainViewInconsistent,
+                "signed governed transaction differs from its selected deadline"));
+        }
+        self.require_attempt_view(op, &prepared.tx)?;
+        self.cp(turn, Some(&op.id), MarketCheckpoint::BeforeJournalSubmitted)?;
+        let mut body = submitted_body(next, &prepared.tx);
+        body["authorization"] = prepared.authorization;
+        body["authorization"]["renewalOf"] = renewal;
+        body["accountMeta"] = prepared.account_meta;
+        self.j().transition(&op.id, State::Submitted, body.clone())?;
+        self.cp(turn, Some(&op.id), MarketCheckpoint::BeforeBroadcast)?;
+        self.port.track_governed_submission(&op.id, &prepared.tx, &body).map_err(infra(Some(&op.id)))?;
+        self.broadcast(op, &prepared.tx)?;
+        self.cp(turn, Some(&op.id), MarketCheckpoint::AfterBroadcast)
+    }
+
+    fn resolve_governed(&mut self, op: &MarketOperation, turn: u32, just_broadcast: bool) -> Result<Resolved, SettleError> {
+        use crate::port::governed::GovernedOutcome;
+        let view = self.jr().op_view(&op.id).expect("submitted operation");
+        let mut sub = view.last_submitted.clone().expect("governed submission");
+        let next = view.submissions + 1;
+        let tx = tx_from_journal(&sub).expect("verified governed submission");
+        match self.port.chain_view_id() {
+            Err(error) => return Err(self.unknown(op, "RPC_ERROR", json!({"chainView": error.to_string()}))),
+            Ok(chain) if chain != tx.chain_view_id => return Err(self.quarantine(Some(&op.id),
+                QuarantineReason::ChainViewMismatch, "governed submission chain view changed")),
+            Ok(_) => {}
+        }
+        // Also restore tracking when execution was interrupted at BeforeBroadcast in this process.
+        self.port.track_governed_submission(&op.id, &tx, &sub).map_err(infra(Some(&op.id)))?;
+        match self.port.governed_outcome(op) {
+            Err(error) => Err(self.unknown(op, "RPC_ERROR", json!({"lookup": error.to_string()}))),
+            Ok(GovernedOutcome::Unknown(detail)) =>
+                Err(self.unknown(op, "GOVERNED_RECEIPT_UNRESOLVED", json!({"detail": detail}))),
+            Ok(GovernedOutcome::Confirmed { receipt, evidence }) => {
+                self.cp(turn, Some(&op.id), MarketCheckpoint::AfterMined)?;
+                self.check_receipt_provenance(op, &receipt)?;
+                let verified = self.verify_operation_receipt(op, receipt)?;
+                let body = self.confirmation_json(op, verified.receipt(), Some(evidence));
+                self.j().transition(&op.id, State::ConfirmedSuccess, json!({"receipt": body}))?;
+                Ok(Resolved::Confirmed)
+            }
+            Ok(GovernedOutcome::Failed { tx_hash, evidence, selector }) if tx_hash == tx.tx_hash => {
+                self.j().transition(&op.id, State::ConfirmedFailure, json!({
+                    "failureClass": "D", "revertSelector": selector, "evidence": evidence,
+                    "fenceProof": "canonical governed transaction failed with the logical key unconsumed",
+                }))?;
+                self.after_failure(op, turn, true)?;
+                Ok(Resolved::Rebroadcast)
+            }
+            Ok(outcome) if outcome.renewal_evidence(tx.tx_hash).is_some() => {
+                let evidence = outcome.renewal_evidence(tx.tx_hash).expect("reconciled prior authorization");
+                self.j().transition(&op.id, State::ConfirmedFailure, json!({
+                    "failureClass": "B", "revertSelector": Value::Null, "evidence": evidence,
+                    "fenceProof": "invalidated Engine authorization and superseded outer nonce on the same chain view",
+                }))?;
+                Ok(Resolved::Rebroadcast)
+            }
+            Ok(GovernedOutcome::Unseen) if !just_broadcast => {
+                if next > MAX_RESUBMISSIONS + 1 {
+                    return Err(self.quarantine(Some(&op.id), QuarantineReason::RetryExhausted, "retry budget exhausted"));
+                }
+                if self.port.head_block().map_err(infra(Some(&op.id)))? >= tx.deadline_block {
+                    return Err(self.unknown(op, "GOVERNED_AUTHORIZATION_EXPIRED", json!({"txHash": hex32(&tx.tx_hash)})));
+                }
+                self.check_pre_state(op)?;
+                self.require_ordinal(op.ordinal - 1, Some(&op.id))?;
+                self.check_shocks_before_signing(op)?;
+                self.require_attempt_view(op, &tx)?;
+                sub["submissionSeq"] = json!(next);
+                self.j().transition(&op.id, State::Submitted, sub)?;
+                self.cp(turn, Some(&op.id), MarketCheckpoint::BeforeBroadcast)?;
+                self.broadcast(op, &tx)?;
+                self.cp(turn, Some(&op.id), MarketCheckpoint::AfterBroadcast)?;
+                Ok(Resolved::Rebroadcast)
+            }
+            Ok(_) => Err(self.unknown(op, "GOVERNED_RECEIPT_UNRESOLVED", json!({"txHash": hex32(&tx.tx_hash)}))),
+        }
+    }
+
+    fn confirmation_json(&self, op: &MarketOperation, receipt: &Receipt, governance: Option<Value>) -> Value {
+        let mut body = receipt_json(receipt);
+        if let Some(governance) = governance {
+            let sub = self.jr().op_view(&op.id).and_then(|view| view.last_submitted.as_ref()).expect("governed submission");
+            body["authorizationDigest"] = sub["authorization"]["authorizationDigest"].clone();
+            body["governance"] = governance;
+        }
+        body
+    }
+
+    fn execution_lookup(&self, op: &MarketOperation) -> Result<(Lookup, Option<Value>), SettleError> {
+        use crate::port::governed::GovernedOutcome;
+        if self.jr().governed_reservation(&op.id).is_none() {
+            return Ok((self.port.lookup(&op.id).map_err(infra(Some(&op.id)))?, None));
+        }
+        match self.port.governed_outcome(op).map_err(infra(Some(&op.id)))? {
+            GovernedOutcome::Confirmed { receipt, evidence } => Ok((Lookup::Confirmed(receipt), Some(evidence))),
+            outcome => Ok((Lookup::Inconsistent(format!("{outcome:?}")), None)),
+        }
     }
 
     fn broadcast(&mut self, op: &MarketOperation, tx: &SignedTx) -> Result<(), SettleError> {
@@ -1830,14 +2021,15 @@ impl<P: SettlementPort> Orchestrator<P> {
         }
         let mut verified: Vec<VerifiedReceipt> = Vec::new();
         for op in ops {
-            match self.port.lookup(&op.id).map_err(infra(Some(&op.id)))? {
+            let (lookup, governance) = self.execution_lookup(op)?;
+            match lookup {
                 Lookup::Confirmed(receipt) => {
                     let verified_receipt = match verify_receipt(op, receipt) {
                         Ok(receipt) => receipt,
                         Err(error) => return Err(self.quarantine(Some(&op.id), QuarantineReason::ReceiptDivergence, format!("{error:?}"))),
                     };
                     let journaled = self.jr().op_view(&op.id).and_then(|view| view.receipt.as_ref()).map(normalized_receipt);
-                    if journaled != Some(receipt_json(verified_receipt.receipt())) {
+                    if journaled != Some(self.confirmation_json(op, verified_receipt.receipt(), governance)) {
                         return Err(self.quarantine(Some(&op.id), QuarantineReason::ChainViewInconsistent,
                             "the fresh receipt differs from the journaled confirmation"));
                     }

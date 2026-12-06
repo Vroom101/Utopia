@@ -3,6 +3,7 @@
 //! only after the orchestrator has durably journaled the signed bytes.
 mod rpc;
 mod receipt;
+pub mod governed;
 
 use std::collections::BTreeMap;
 use std::ops::Range;
@@ -50,12 +51,14 @@ pub struct AnvilPort {
     genesis: Word,
     admission: Value,
     tracked: Arc<Mutex<Tracked>>,
+    governance: Option<Arc<governed::GovernedConfig>>,
 }
 
 #[derive(Default)]
 struct Tracked {
     operations: BTreeMap<OperationId, MarketOperation>,
     submissions: BTreeMap<OperationId, Vec<SignedTx>>,
+    governed: BTreeMap<OperationId, Vec<governed::TrackedSubmission>>,
 }
 
 fn invalid(error: impl std::fmt::Display) -> PortError { PortError::Rejected(error.to_string()) }
@@ -109,6 +112,20 @@ impl AnvilPort {
         port: u16, cast: PathBuf, expected: DeploymentIdentity, schedule: ShockSchedule,
         authorized: &AttemptAuthorization,
     ) -> Result<Self, PortError> {
+        Self::connect_mode(port, cast, expected, schedule, authorized, None)
+    }
+
+    pub fn connect_governed(
+        port: u16, cast: PathBuf, expected: DeploymentIdentity, schedule: ShockSchedule,
+        authorized: &AttemptAuthorization, governance: governed::GovernedConfig,
+    ) -> Result<Self, PortError> {
+        Self::connect_mode(port, cast, expected, schedule, authorized, Some(Arc::new(governance)))
+    }
+
+    fn connect_mode(
+        port: u16, cast: PathBuf, expected: DeploymentIdentity, schedule: ShockSchedule,
+        authorized: &AttemptAuthorization, governance: Option<Arc<governed::GovernedConfig>>,
+    ) -> Result<Self, PortError> {
         let ty = typehashes();
         let logical = identity::logical_match_id(&ty, &authorized.season_id, authorized.stage, authorized.match_index);
         let attempt = identity::attempt_id(&ty, &logical, authorized.attempt);
@@ -117,7 +134,9 @@ impl AnvilPort {
             || expected.attempt != authorized.attempt || expected.first_turn != authorized.first_turn
             || expected.scenario_id != authorized.scenario_id || expected.ruleset_sha256 != authorized.ruleset_sha256
             || !expected.match_domain_is_derived()
-            || addr_hex(&expected.swap_operator) != SWAP_OPERATOR || addr_hex(&expected.shock_operator) != SHOCK_OPERATOR
+            || governance.as_ref().map_or_else(|| addr_hex(&expected.swap_operator) != SWAP_OPERATOR,
+                |config| config.adapter != expected.swap_operator)
+            || addr_hex(&expected.shock_operator) != SHOCK_OPERATOR
             || !schedule.contains_turn(expected.first_turn)
         {
             return Err(invalid("deployment differs from the independently authorized local attempt"));
@@ -130,7 +149,7 @@ impl AnvilPort {
         let genesis_block = rpc.call("eth_getBlockByNumber", json!(["0x0", false]))?;
         let genesis = word(&genesis_block["hash"], "genesis block").map_err(invalid)?;
         let mut this = Self { rpc, cast, identity: expected, schedule, genesis, admission: Value::Null,
-            tracked: Arc::new(Mutex::new(Tracked::default())) };
+            tracked: Arc::new(Mutex::new(Tracked::default())), governance };
         this.live_attempt()?;
         let logs = this.logs(this.identity.authority, json!([
             topic(AttemptAdmitted::SIGNATURE), hex32(&logical), hex32(&attempt)
@@ -170,6 +189,9 @@ impl AnvilPort {
         this.admission = json!({"chainId": chain_id, "chainViewId": hex32(&genesis),
             "bindingDigest": hex32(&digest), "admissionLog": log,
             "seats": this.identity.seat_accounts().iter().map(addr_hex).collect::<Vec<_>>()});
+        if let Some(config) = &this.governance {
+            this.admission["governance"] = this.validate_governance(config)?;
+        }
         Ok(this)
     }
 
@@ -307,6 +329,26 @@ impl AnvilPort {
 }
 
 impl SettlementPort for AnvilPort {
+    fn governs_swaps(&self) -> bool { self.governance.is_some() }
+
+    fn governed_request(&self, op: &MarketOperation) -> Result<crate::port::governed::SwapRequest, PortError> {
+        self.swap_request(op)
+    }
+
+    fn prepare_governed(&self, op: &MarketOperation, request: &crate::port::governed::SwapRequest, deadline: u64)
+        -> Result<crate::port::governed::GovernedSubmission, PortError>
+    {
+        self.prepare_account_swap(op, request, deadline)
+    }
+
+    fn track_governed_submission(&self, id: &OperationId, tx: &SignedTx, body: &Value) -> Result<(), PortError> {
+        self.track_account_swap(id, tx, body)
+    }
+
+    fn governed_outcome(&self, op: &MarketOperation) -> Result<crate::port::governed::GovernedOutcome, PortError> {
+        self.account_swap_outcome(op)
+    }
+
     fn validate_identity(&self, id: &DeploymentIdentity) -> Result<(), PortError> {
         if id.binding() != self.identity.binding() || id.seat_accounts() != self.identity.seat_accounts() {
             return Err(invalid("journal identity differs from the verified deployment"));
@@ -380,6 +422,7 @@ impl SettlementPort for AnvilPort {
     fn reserves(&self, pool: Pool) -> Result<Reserves, PortError> { self.reserves_at(pool, "latest") }
 
     fn preflight(&self, op: &MarketOperation, call: &ExecutionCall) -> Result<Preflight, PortError> {
+        if self.governs_swaps() && !op.is_shock() { return Err(invalid("governed swaps require an Account preflight")); }
         self.validate_identity(&self.identity)?;
         let response = self.rpc.call("eth_call", json!([{"from": addr_hex(&call.operator),
             "to": addr_hex(&call.authority), "data": format!("0x{}", hex::encode(&call.calldata))}, "latest"]));
@@ -405,6 +448,7 @@ impl SettlementPort for AnvilPort {
     }
 
     fn sign(&self, op: &MarketOperation, call: &ExecutionCall) -> Result<SignedTx, PortError> {
+        if self.governs_swaps() && !op.is_shock() { return Err(invalid("governed swaps require Account signing")); }
         self.validate_identity(&self.identity)?;
         if ExecutionCall::for_operation(&self.identity, &self.schedule, op, call.deadline_block)? != *call {
             return Err(invalid("refusing to sign altered calldata"));
@@ -429,6 +473,9 @@ impl SettlementPort for AnvilPort {
     }
 
     fn broadcast(&self, tx: &SignedTx, op: &MarketOperation) -> Result<(), PortError> {
+        if self.governs_swaps() && !op.is_shock() && !self.has_tracked_account_swap(&op.id, tx) {
+            return Err(invalid("governed transaction is missing durable Account correlation"));
+        }
         self.track_submission(&op.id, tx)?;
         let submitted = self.rpc.call("eth_sendRawTransaction", json!([format!("0x{}", hex::encode(&tx.raw_tx))]))?;
         if word(&submitted, "sent hash").map_err(invalid)? != tx.tx_hash { return Err(invalid("RPC returned a different transaction hash")); }
@@ -436,6 +483,17 @@ impl SettlementPort for AnvilPort {
     }
 
     fn lookup(&self, id: &OperationId) -> Result<Lookup, PortError> {
+        if self.governs_swaps() {
+            let op = self.tracked.lock().expect("Anvil tracking lock").operations.get(id).cloned();
+            if let Some(op) = op.filter(|op| !op.is_shock()) {
+                use crate::port::governed::GovernedOutcome;
+                return Ok(match self.governed_outcome(&op)? {
+                    GovernedOutcome::Unseen => Lookup::NotSeen,
+                    GovernedOutcome::Confirmed { receipt, .. } => Lookup::Confirmed(receipt),
+                    _ => Lookup::Pending,
+                });
+            }
+        }
         let hook = self.identity.hook;
         let consumed = self.amount_at(hook, "consumed(bytes32)", &[id.0], "latest")?;
         let swaps = self.logs(hook, json!([topic(OperationSettled::SIGNATURE), id.hex()]))?;

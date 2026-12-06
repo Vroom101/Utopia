@@ -13,6 +13,10 @@ use crate::core::{Address, DeploymentIdentity, MarketOperation, OpBody, Operatio
     Receipt, Reserves, SwapOp, Word};
 use crate::shocks::ShockSchedule;
 
+#[path = "governed.rs"]
+pub mod governed;
+use governed::{GovernedOutcome, GovernedSubmission, SwapRequest};
+
 const SWAP_SIGNATURE: &str = "executeSwap(bytes32,bytes32,(((address,address,uint24,int24,address),uint32,uint8,uint32,bytes32,bytes32,bool,int256,uint256),uint256,uint256,uint256,uint256,uint64,uint64))";
 const SHOCK_SIGNATURE: &str = "executeShock((bytes32,bytes32,bytes32,uint32,(address,address,uint24,int24,address),bool,uint256,uint256,uint256,uint256,uint64,uint64,bytes32[]))";
 
@@ -26,14 +30,14 @@ pub struct ExecutionCall {
     pub calldata: Vec<u8>,
 }
 
-fn key_words(key: PoolKey) -> [Word; 5] {
+pub(crate) fn key_words(key: PoolKey) -> [Word; 5] {
     [
         word_address(&key.currency0), word_address(&key.currency1), word_u64(key.fee.into()),
         word_i128(key.tick_spacing.into()), word_address(&key.hooks),
     ]
 }
 
-fn swap_words(op: &MarketOperation, swap: &SwapOp, deadline: u64) -> [Word; 14] {
+pub(crate) fn swap_words(op: &MarketOperation, swap: &SwapOp, deadline: u64) -> [Word; 14] {
     [
         word_u64(swap.turn.into()), word_u64(swap.seat.into()), word_u64(swap.intent_index.into()),
         op.id.0, op.payload_commitment, word_bool(swap.zero_for_one), swap.amount_specified.abi_word(),
@@ -156,6 +160,24 @@ pub struct ShockLog {
 }
 
 pub trait SettlementPort {
+    /// Governed swaps require both a reservation commitment and a signed Account submission.
+    fn governs_swaps(&self) -> bool { false }
+    fn governed_request(&self, _op: &MarketOperation) -> Result<SwapRequest, PortError> {
+        Err(PortError::Rejected("governed swaps are unavailable".into()))
+    }
+    fn prepare_governed(&self, _op: &MarketOperation, _request: &SwapRequest, _deadline: u64)
+        -> Result<GovernedSubmission, PortError>
+    {
+        Err(PortError::Rejected("governed signing is unavailable".into()))
+    }
+    fn track_governed_submission(&self, _id: &OperationId, _tx: &SignedTx, _body: &serde_json::Value)
+        -> Result<(), PortError>
+    {
+        Err(PortError::Rejected("governed tracking is unavailable".into()))
+    }
+    fn governed_outcome(&self, _op: &MarketOperation) -> Result<GovernedOutcome, PortError> {
+        Err(PortError::Rejected("governed reconciliation is unavailable".into()))
+    }
     /// Explicitly opt into fixture execution. This capability permits the fixture start-state
     /// bypass only when chain receipts and contract-backed evidence are disabled.
     fn is_test_double(&self) -> bool { false }

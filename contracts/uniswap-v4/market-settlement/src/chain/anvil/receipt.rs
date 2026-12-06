@@ -7,7 +7,7 @@ use crate::core::{addr_hex, hex32, verify_receipt, Address, Direction, MarketOpe
 use crate::manifest::{address, word};
 use crate::port::{ExecutionCall, Lookup, PortError, SettlementPort};
 
-fn event<'a>(logs: &'a [Value], emitter: Address, signature: &str) -> Result<&'a Value, PortError> {
+pub(super) fn event<'a>(logs: &'a [Value], emitter: Address, signature: &str) -> Result<&'a Value, PortError> {
     let signature = topic(signature);
     let address = addr_hex(&emitter);
     let mut matches = logs.iter().filter(|entry| entry["address"] == address && entry["topics"][0] == signature);
@@ -31,6 +31,12 @@ impl AnvilPort {
     }
 
     fn checked_receipt(&self, op: &MarketOperation, settlement: &Value) -> Result<Receipt, PortError> {
+        self.checked_settlement_receipt(op, settlement, None)
+    }
+
+    pub(super) fn checked_settlement_receipt(&self, op: &MarketOperation, settlement: &Value,
+        governed: Option<&ExecutionCall>) -> Result<Receipt, PortError>
+    {
         let id = &self.identity;
         let hash = word(&settlement["transactionHash"], "settlement tx hash").map_err(invalid)?;
         let receipt = self.raw_receipt(&hash)?;
@@ -55,11 +61,17 @@ impl AnvilPort {
         }
         let tx = self.rpc.call("eth_getTransactionByHash", json!([hex32(&hash)]))?;
         let input = data(&tx["input"])?;
-        let deadline = abi::uint64(tx_word(&input, if op.is_shock() { 16 } else { 19 })?).map_err(layout)?;
-        let expected = ExecutionCall::for_operation(id, &self.schedule, op, deadline)?;
+        let expected = match governed {
+            Some(call) => call.clone(),
+            None => {
+                let deadline = abi::uint64(tx_word(&input, if op.is_shock() { 16 } else { 19 })?).map_err(layout)?;
+                ExecutionCall::for_operation(id, &self.schedule, op, deadline)?
+            }
+        };
+        let deadline = expected.deadline_block;
         if input != expected.calldata || block > deadline || tx["hash"] != hex32(&hash)
             || address(&tx["from"], "transaction sender").map_err(invalid)? != expected.operator
-            || address(&tx["to"], "transaction destination").map_err(invalid)? != id.authority
+            || address(&tx["to"], "transaction destination").map_err(invalid)? != expected.authority
         {
             return Err(invalid("mined calldata or signer differs from the authorized operation"));
         }
