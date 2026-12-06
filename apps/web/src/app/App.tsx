@@ -26,6 +26,7 @@ import { StrategyNamesProvider } from './StrategyNames.tsx';
 import { EnsCityProvider } from './EnsCity.tsx';
 import './styles/tokens.css';
 import './styles/app.css';
+import './styles/arena-sunset.css';
 
 type Loaded = {
   id: number;
@@ -212,7 +213,7 @@ export function App() {
   const strategyNames = activeStrategy?.roster?.names ?? NO_NAMES;
   const activeContract = loaded && contract && contract.loadId === loaded.id ? contract : undefined;
   return <WalletProvider><StrategyNamesProvider value={strategyNames}><EnsCityProvider strategies={strategyNames} settled={bundledState !== 'loading'}>
-    <header className={'masthead' + (route === 'arena' ? '' : ' identity-masthead') + (route === 'home' ? ' valley-masthead' : '')}>
+    <header className={'masthead' + (route === 'arena' ? '' : ' identity-masthead') + (route === 'home' ? ' valley-masthead' : '') + (route === 'agents' || route === 'competitions' || route === 'leaderboard' || route === 'evidence' || route === 'hall' ? ' sunset-masthead' : '')}>
       <div className="masthead-inner">
         <a className="brand" href={routeHref('home')} aria-label="Utopia home">
           <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>

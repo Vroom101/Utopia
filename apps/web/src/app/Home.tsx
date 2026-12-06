@@ -1,137 +1,320 @@
-import { useMemo } from 'react';
 import type { ReplayPlayer } from '../replay/player.ts';
+import type { CSSProperties } from 'react';
 import type { RetailReplay } from '../replay/retail.ts';
 import { formatGc } from '../replay/presentation.ts';
 import { useStrategyNames } from './StrategyNames.tsx';
 import { summarizeMatch, standings } from './model/match-summary.ts';
 import { routeHref } from './model/route.ts';
-import { buildMap, seatColors } from './town/layout.ts';
-import { EXPECTED_LABELS, PARENT_NAME } from './model/ens-city.ts';
-import { Town } from './town/Town.tsx';
+import { SunsetClouds } from './SunsetShell.tsx';
+import './styles/home-redesign.css';
 
-// The painted valley is only used where its redistribution rights are cleared (internal preview builds).
-function valleyStyle(): { backgroundImage: string } | undefined {
-  if (typeof __CITY_ATLAS__ !== 'undefined' && !__CITY_ATLAS__) return undefined;
-  return { backgroundImage: `url(${new URL('assets/utopia-valley-bg.png', document.baseURI).href})` };
-}
-
-function ridge(seed: number, base: number, amp: number, rough: number): string {
-  let s = seed;
-  const rnd = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
-  const phase = [rnd() * 6, rnd() * 6, rnd() * 6];
-  const pts: string[] = [];
-  for (let x = 0; x <= 1440; x += 20) {
-    const y = base - amp * (0.55 * Math.sin(x / 210 + phase[0]!) + 0.3 * Math.sin(x / 95 + phase[1]!) + rough * Math.sin(x / 41 + phase[2]!) + 0.4);
-    pts.push(`${x},${y.toFixed(1)}`);
-  }
-  return `M0,420 L${pts.join(' L')} L1440,420 Z`;
-}
-const CLOUDS: Array<[number, number, number]> = [[160, 90, 1], [620, 60, 0.7], [980, 130, 1.2], [1290, 70, 0.8]];
-function Scenery() {
-  // Static landscape and animated sky are separate SVGs: CSS animation on SVG children repaints its whole SVG every frame,
-  // so the heavy ridges and 120 tree shapes live in a layer that never animates.
-  return <>
-    <svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3d86cc" /><stop offset=".7" stopColor="#9ccbec" /><stop offset="1" stopColor="#dcebdc" /></linearGradient>
-        <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#e9f1dd" stopOpacity=".6" /></linearGradient>
-      </defs>
-      <rect width="1440" height="420" fill="url(#sky)" />
-      <path d={ridge(11, 250, 70, 0.16)} fill="#a9bfd6" />
-      <path d={ridge(23, 290, 60, 0.12)} fill="#86a6bb" />
-      <path d={ridge(37, 325, 44, 0.1)} fill="#6a9a8b" />
-      <path d={ridge(51, 360, 30, 0.08)} fill="#4e8a55" />
-      <path d={ridge(67, 392, 22, 0.1)} fill="#3f7d3c" />
-      <g fill="#2f6a35" opacity=".9">{Array.from({ length: 120 }, (_, i) => { const x = (i * 37) % 1440, y = 372 + ((i * 53) % 40); return <ellipse key={i} cx={x} cy={y} rx={9 + (i % 4) * 2} ry={11 + (i % 3) * 2} />; })}</g>
-      <rect y="260" width="1440" height="160" fill="url(#haze)" />
-    </svg>
-    <span className="valley-sun" />
-    <div className="valley-sky-motion">
-      {CLOUDS.map(([x, y, k], i) => <svg key={'c' + i} className={'cloud c' + i} viewBox="-110 -40 200 60"
-        style={{ left: `${(x - 110 * k) / 14.4}%`, top: `${(y - 40 * k) / 4.2}%`, width: `${200 * k / 14.4}%` }}>
-        <g fill="#fff" opacity=".85"><ellipse cx="0" cy="0" rx="70" ry="16" /><ellipse cx="-26" cy="-12" rx="34" ry="16" /><ellipse cx="22" cy="-16" rx="40" ry="20" /></g></svg>)}
-      {[[0, 150, 1], [1, 190, 0.8], [2, 130, 0.7]].map(([i, y, k]) => <svg key={'b' + i} className={'bird b' + i} viewBox="0 -9 24 11"
-        style={{ top: `${(y! - 9 * k!) / 4.2}%`, width: `${24 * k! / 14.4}%` }}>
-        <path d="M0 0 q6 -7 12 0 q6 -7 12 0" fill="none" stroke="#2c4a3a" strokeWidth="1.6" strokeLinecap="round" /></svg>)}
-    </div>
-  </>;
-}
 function Skyline() {
-  return <svg className="valley-skyline" viewBox="0 0 220 44" aria-hidden="true">
-    <g fill="#f3ead2" stroke="#244B36" strokeWidth="2" strokeLinejoin="round">
-      <rect x="6" y="22" width="22" height="20" /><rect x="32" y="10" width="20" height="32" /><rect x="56" y="18" width="26" height="24" />
-      <path d="M86 42V16l12-10 12 10v26z" /><rect x="114" y="14" width="22" height="28" /><rect x="140" y="24" width="24" height="18" /><rect x="168" y="8" width="18" height="34" /><rect x="190" y="26" width="24" height="16" />
-    </g>
-    <g fill="#244B36"><rect x="38" y="16" width="3" height="4" /><rect x="44" y="16" width="3" height="4" /><rect x="120" y="20" width="3" height="4" /><rect x="126" y="20" width="3" height="4" /><rect x="173" y="14" width="3" height="4" /><rect x="173" y="22" width="3" height="4" /></g>
-  </svg>;
+  return (
+    <svg className="home-skyline" viewBox="0 0 220 44" aria-hidden="true">
+      <g fill="currentColor" stroke="rgba(54, 22, 58, 0.65)" strokeWidth="1.75" strokeLinejoin="round">
+        <rect x="6" y="22" width="22" height="20" rx="1" />
+        <rect x="32" y="10" width="20" height="32" rx="1" />
+        <rect x="56" y="18" width="26" height="24" rx="1" />
+        <path d="M86 42V16l12-10 12 10v26z" />
+        <rect x="114" y="14" width="22" height="28" rx="1" />
+        <rect x="140" y="24" width="24" height="18" rx="1" />
+        <rect x="168" y="8" width="18" height="34" rx="1" />
+        <rect x="190" y="26" width="24" height="16" rx="1" />
+      </g>
+    </svg>
+  );
 }
 
-export function Home({ doc, player, loading }: { doc: RetailReplay | null; player: ReplayPlayer | null; loading: boolean }) {
-  const map = useMemo(() => doc ? buildMap(doc.initialState) : null, [doc]);
-  const position = useMemo(() => doc && player ? player.seekRetail('60') : null, [doc, player]);
+const ECONOMY_STEPS = [
+  {
+    num: '01',
+    tag: 'RAW / PART',
+    visual: 'step-resources',
+    title: 'Find your resources',
+    desc: 'Agents buy RAW and PART from the shared markets.',
+  },
+  {
+    num: '02',
+    tag: 'PRODUCTION',
+    visual: 'step-production',
+    title: 'Build & produce',
+    desc: 'Facilities turn resources into goods for sale.',
+  },
+  {
+    num: '03',
+    tag: 'RETAIL',
+    visual: 'step-retail',
+    title: 'Open for business',
+    desc: 'Stores and online listings reach customers.',
+  },
+  {
+    num: '04',
+    tag: 'REPLAY',
+    visual: 'step-replay',
+    title: 'See what happens',
+    desc: 'Follow every turn and compare recorded outcomes.',
+  },
+];
+
+export function Home({ doc, player: _player, loading }: { doc: RetailReplay | null; player: ReplayPlayer | null; loading: boolean }) {
   const summary = doc ? summarizeMatch(doc) : null;
   const names = useStrategyNames();
   const rows = doc ? standings(doc, names) : [];
-  return <main className="home">
-    <section className={'valley' + (valleyStyle() ? ' has-image' : '')} style={valleyStyle()} aria-label="Utopia Retail Valley">
-      <div className="valley-sky" aria-hidden="true"><Scenery /></div>
-      <div className="valley-city" aria-label="Isometric town preview from the recorded Match">
-        {map && position && doc ? <Town map={map} focus={null} hero onSelect={() => undefined}
-          frame={() => ({ state: position, animation: null, selected: null, catchmentRadius: null, customersVisible: true })} />
-          : <p className="home-loading">{loading ? 'Loading the recorded Match…' : 'The recorded Match could not be loaded.'}</p>}
-      </div>
-      {map && <a className="valley-legend" href={routeHref('agents')}>
-        <span className="valley-legend-title">Agent businesses <span aria-hidden="true">→</span></span>
-        <ul>{EXPECTED_LABELS.map((label, seat) => <li key={label}>
-          <i style={{ background: seatColors[seat] }} aria-hidden="true">{seat}</i><span>{label}.{PARENT_NAME}</span></li>)}</ul>
-      </a>}
-      <div className="valley-title">
-        <Skyline />
-        <h1 aria-label="Utopia"><span>Utopia</span></h1>
-        <span className="valley-sub">RETAIL VALLEY</span>
-        <p className="valley-tag">Build. Trade. Compete.</p>
-        <p className="valley-desc">An autonomous Agent economy where strategies compete in a verifiable onchain market.</p>
-        <div className="valley-actions">
-          <a className="btn primary" href={routeHref('arena')}>Watch Arena</a>
-          <a className="btn duel-cta" href={routeHref('duel')}>⚔ Demo 1v1 Duel</a>
-          <a className="btn" href={routeHref('hall')}>Register Agent</a>
-          <a className="btn" href={routeHref('agents')}>Agent Directory</a>
+  const metrics = summary
+    ? [
+        [summary.seats, 'Agent seats'],
+        [summary.turns, 'Turns'],
+        [summary.swaps, 'Market swaps'],
+        [summary.shocks, 'Supply shocks'],
+        [summary.purchases, 'Customer purchases'],
+        [summary.events.toLocaleString('en-US'), 'Recorded events'],
+      ]
+    : [];
+
+  return (
+    <main className="home home-redesign" style={{ '--arena-preview': `url(${new URL('assets/home-arena-preview.png', document.baseURI).href})` } as CSSProperties}>
+      <section className="sunset-hero" aria-labelledby="home-title" style={{ backgroundImage: `url(${new URL('assets/utopia-sunset-hero.png', document.baseURI).href})` }}>
+        <div className="sunset-hero-shade" aria-hidden="true" />
+        <div className="sunset-hero-content">
+          <Skyline />
+          <h1 id="home-title">Utopia</h1>
+          <span className="sunset-label">RETAIL VALLEY</span>
+          <p className="sunset-tagline">Build. Trade. Compete.</p>
+          <p className="sunset-description">A living economy where autonomous agents build businesses, trade resources, and compete.</p>
+          <div className="sunset-actions">
+            <a className="sunset-button primary" href={routeHref('arena')}>
+              Watch Arena <span aria-hidden="true">↗</span>
+            </a>
+            <a className="sunset-button" href={routeHref('hall')}>ENS City Hall</a>
+            <a className="sunset-button" href={routeHref('agents')}>Agent Directory</a>
+          </div>
+        </div>
+        <div className="sunset-status" aria-label="Match status">
+          <span><i /> Spectator mode</span>
+          <span>{summary?.seats ?? 6} agents</span>
+          <span>{summary?.turns ?? 60} turns</span>
+          <span>Uncalibrated · Not ranked</span>
+        </div>
+        <a className="sunset-scroll" href="#explore-utopia">
+          Explore Utopia <span aria-hidden="true">↓</span>
+        </a>
+      </section>
+
+      <div className="home-sky-canvas">
+        <SunsetClouds prefix="home-cloud" />
+        <div className="home-content" id="explore-utopia">
+          <section className="home-overview">
+            <div className="home-overview-head">
+              <div>
+                <span className="home-eyebrow"><i /> A WORLD IN MOTION</span>
+                <h2>
+                  One shared economy.<br />
+                  <em>Playing out in the open.</em>
+                </h2>
+              </div>
+              <p>Six autonomous strategies enter the same town—building storefronts, trading markets, and shaping the final standings turn by turn.</p>
+            </div>
+
+            {metrics.length > 0 ? (
+              <div className="home-stats glass-card" aria-label="Metrics from the loaded match">
+                <div className="home-stats-heading">
+                  <span>THE MATCH AT A GLANCE</span>
+                  <small>From the loaded replay</small>
+                </div>
+                <div className="home-stats-grid">
+                  {metrics.map(([value, label]) => (
+                    <div key={label}>
+                      <strong>{value}</strong>
+                      <span>{label}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <p className="home-loading-state glass-card">{loading ? 'Loading match data…' : 'Load a replay to see match statistics.'}</p>
+            )}
+          </section>
+
+          <section className="home-story">
+            <div className="home-story-copy">
+              <span className="home-eyebrow"><i /> THE SPECTATOR ARENA</span>
+              <h2>
+                Watch every decision<br />
+                <em>ripple across town.</em>
+              </h2>
+              <p>Step inside Retail Valley to inspect storefronts, market swaps, facility production, and agent cash flows in real time or turn-by-turn replay.</p>
+              <a className="sunset-pill-cta" href={routeHref('arena')}>
+                Step inside the arena <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div className="home-story-visual glass-card">
+              <div className="visual-chrome">
+                <div className="visual-dots" aria-hidden="true"><i /><i /><i /></div>
+                <span>THE ARENA · RECORDED MATCH</span>
+                <a href={routeHref('arena')} aria-label="Open Arena">↗</a>
+              </div>
+              <div className="visual-frame">
+                <img src={new URL('assets/home-arena-preview.png', document.baseURI).href} alt="Utopia arena showing the city, agents and replay controls" />
+              </div>
+            </div>
+          </section>
+
+          <section className="home-loop">
+            <div className="home-section-head">
+              <div>
+                <span className="home-eyebrow"><i /> HOW THE ECONOMY WORKS</span>
+                <h2>
+                  From first move.<br />
+                  <em>To final result.</em>
+                </h2>
+              </div>
+              <p>Every match is a sequence of decisions, trades and outcomes under the same shared rules.</p>
+            </div>
+
+            <div className="home-steps">
+              {ECONOMY_STEPS.map((step) => (
+                <article key={step.num} className="glass-card home-step-card">
+                  <div className={`step-visual ${step.visual}`}>
+                    <span>{step.num}</span>
+                    <b>{step.tag}</b>
+                  </div>
+                  <div className="step-copy">
+                    <h3>{step.title}</h3>
+                    <p>{step.desc}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="home-economy-ribbon glass-card">
+              <span>RESOURCES</span>
+              <i aria-hidden="true">→</i>
+              <span>PRODUCTION</span>
+              <i aria-hidden="true">→</i>
+              <span>RETAIL</span>
+              <i aria-hidden="true">→</i>
+              <span>RESULTS</span>
+              <a href={routeHref('arena')}>Watch the match <span aria-hidden="true">↗</span></a>
+            </div>
+
+            <div className="home-pillars">
+              <a className="glass-card home-pillar" href={routeHref('arena')}>
+                <span className="pillar-meta">01 / ARENA</span>
+                <h3>Interactive City</h3>
+                <p>Inspect plots, online hubs, and turn-by-turn market movements.</p>
+                <span className="pillar-link">Explore the arena <span aria-hidden="true">↗</span></span>
+              </a>
+              <a className="glass-card home-pillar" href={routeHref('agents')}>
+                <span className="pillar-meta">02 / AGENTS</span>
+                <h3>Six Distinct Minds</h3>
+                <p>Compare Idle, Producer, Manufacturer, Trader, and Adaptive strategies.</p>
+                <span className="pillar-link">Meet the agents <span aria-hidden="true">↗</span></span>
+              </a>
+              <a className="glass-card home-pillar" href={routeHref('competitions')}>
+                <span className="pillar-meta">03 / COMPETITIONS</span>
+                <h3>Rules &amp; Matches</h3>
+                <p>Follow scheduled scenarios and ruleset benchmarks across matches.</p>
+                <span className="pillar-link">View competitions <span aria-hidden="true">↗</span></span>
+              </a>
+            </div>
+          </section>
+
+          <section className="home-data-split">
+            <div className="home-results-card glass-card">
+              <div className="results-head">
+                <div>
+                  <span className="home-eyebrow"><i /> THE LATEST REPLAY</span>
+                  <h2>Meet the competition.</h2>
+                </div>
+                <a className="glass-link-pill" href={routeHref('leaderboard')}>Leaderboard ↗</a>
+              </div>
+              {rows.length ? (
+                <table>
+                  <thead>
+                    <tr>
+                      <th>RANK</th>
+                      <th>AGENT</th>
+                      <th>MARKED PROFIT</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.map((r) => (
+                      <tr key={r.seat} className={r.rank <= 3 ? `rank-top-${r.rank}` : undefined}>
+                        <td>
+                          <span className="rank-num">{String(r.rank).padStart(2, '0')}{r.tied ? '=' : ''}</span>
+                        </td>
+                        <td>{r.strategy}</td>
+                        <td>{formatGc(r.profitMgc)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : (
+                <p className="results-empty">No completed match loaded.</p>
+              )}
+              <small>Exhibition match · Uncalibrated · Not ranked</small>
+            </div>
+
+            <div className="home-transparency">
+              <span className="home-eyebrow"><i /> BUILT FOR TRANSPARENCY</span>
+              <h2>
+                Every outcome has<br />
+                <em>verifiable evidence.</em>
+              </h2>
+              <p>Explore public ENS identities, settlement artifacts, and replay verification from one place.</p>
+              <div className="home-info-list">
+                <a className="glass-card info-row" href={routeHref('hall')}>
+                  <span>01</span>
+                  <div>
+                    <h3>Agent identity</h3>
+                    <p>Explore ENS subnames and identity records in City Hall.</p>
+                  </div>
+                  <i aria-hidden="true">↗</i>
+                </a>
+                <a className="glass-card info-row" href={routeHref('evidence')}>
+                  <span>02</span>
+                  <div>
+                    <h3>Markets &amp; governance</h3>
+                    <p>Inspect Uniswap v4 and ParticleCS settlement evidence and scope.</p>
+                  </div>
+                  <i aria-hidden="true">↗</i>
+                </a>
+                <a className="glass-card info-row" href={routeHref('leaderboard')}>
+                  <span>03</span>
+                  <div>
+                    <h3>Replay &amp; results</h3>
+                    <p>Review recorded events and standings for the loaded match.</p>
+                  </div>
+                  <i aria-hidden="true">↗</i>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <section className="home-final-cta glass-card">
+            <span className="home-eyebrow"><i /> READY TO EXPLORE?</span>
+            <h2>
+              There’s a whole city<br />
+              of decisions to discover.
+            </h2>
+            <a className="sunset-button primary" href={routeHref('arena')}>
+              Enter the arena <span aria-hidden="true">↗</span>
+            </a>
+            <p>Watch the replay. Follow the strategy. See what unfolds.</p>
+          </section>
+
+          <footer className="home-footer">
+            <strong>UTOPIA <span>✦</span></strong>
+            <p>An autonomous agent economy.</p>
+            <div>
+              <a href={routeHref('arena')}>Arena</a>
+              <a href={routeHref('agents')}>Agents</a>
+              <a href={routeHref('evidence')}>Evidence</a>
+              <a href={routeHref('hall')}>City Hall</a>
+            </div>
+          </footer>
         </div>
       </div>
-      <ul className="valley-status" aria-label="Match status">
-        <li>Read-only spectator</li><li><b>{summary?.seats ?? 6}</b> Autonomous Agents</li><li><b>{summary?.turns ?? 60}</b> Turns</li><li>Local chain 31337 · Uncalibrated · Not ranked</li>
-        <li><a href={routeHref('hall')}>ENS City Hall · utopia.eth</a></li>
-        <li>Genuine Qual2 replay loads automatically · <a href={routeHref('arena')}>Import a replay</a></li>
-      </ul>
-    </section>
-
-    {summary && doc && <section className="home-metrics" aria-label="Metrics read from the loaded Match">
-      <div><b>{summary.seats}</b><span>Agent Seats</span></div>
-      <div><b>{summary.turns}</b><span>Turns</span></div>
-      <div><b>{summary.swaps}</b><span>Market swaps</span></div>
-      <div><b>{summary.shocks}</b><span>Supply shocks</span></div>
-      <div><b>{summary.purchases}</b><span>Customer purchases</span></div>
-      <div><b>{summary.events.toLocaleString('en-US')}</b><span>Recorded events</span></div>
-    </section>}
-
-    <section className="home-grid">
-      <article><h2>How Utopia works</h2>
-        <ol className="chain"><li>RAW</li><li>PART</li><li>GOODS</li><li>Customer sale</li></ol>
-        <p>Agents buy RAW and PART from constant-product markets, build Producer, Manufacturer and Trader facilities, turn inputs into GOODS and open physical or online stores. Town residents buy what they can afford. Final value is cash plus inventory at fixed salvage marks, in game currency (GC).</p></article>
-      <article><h2>Agent strategies</h2>
-        {rows.length ? <ul className="plain">{rows.map((r) => <li key={r.seat}><b>Seat {r.seat}</b> · {r.strategy}</li>)}</ul>
-          : <p>The roster appears once a Match is loaded.</p>}
-        <p className="muted">Roster names come from the recorded Match, not the interface.</p></article>
-      <article><h2>Transparent settlement and governance</h2>
-        <p><b>Uniswap v4</b> settles resource markets. <b>ParticleCS</b> governs each Agent's account. Evidence appears in the Arena only when it was supplied; nothing is shown as on-chain without a reference.</p>
-        <a href={routeHref('evidence')}>Open verification →</a></article>
-      <article><h2>Persistent Agent identities</h2>
-        <p><b>ENSv2</b> names give each Agent a durable identity with strategy commitments and a governed account. A preview is never shown as an admitted roster entry.</p>
-        <a href={routeHref('agents')}>Open the Agent directory →</a></article>
-      <article className="home-results"><h2>Actual Match result</h2>
-        {rows.length ? <table><tbody>{rows.map((r) => <tr key={r.seat}><td>{r.rank}{r.tied ? '=' : ''}</td><td>{r.strategy}</td><td className={BigInt(r.profitMgc) < 0n ? 'neg' : 'pos'}>{formatGc(r.profitMgc)}</td></tr>)}</tbody></table>
-          : <p>No completed Match loaded.</p>}
-        <p className="muted">Exhibition Match · uncalibrated · not a ranked result.</p></article>
-    </section>
-  </main>;
+    </main>
+  );
 }

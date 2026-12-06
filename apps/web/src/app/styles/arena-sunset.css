@@ -1,0 +1,39 @@
+/* Arena-only visual treatment. Layout and replay interactions stay in app.css. */
+.tycoon-arena{--sunset-ink:#fff4ec;--sunset-muted:#ddc6d2;--sunset-gold:#ffd19d;--sunset-line:rgba(255,220,201,.23);font-family:Inter,system-ui,-apple-system,sans-serif}
+body:has(.tycoon-arena) .masthead{background:rgba(38,21,50,.9)!important;border-bottom:1px solid rgba(255,224,214,.2)!important;backdrop-filter:blur(18px) saturate(130%)}
+body:has(.tycoon-arena) .masthead .primary-nav a[aria-current=page]{background:rgba(255,203,172,.2)!important;border-color:rgba(255,210,178,.55)!important;color:#fff7ee!important}
+body:has(.tycoon-arena) .masthead .file-picker,body:has(.tycoon-arena) .masthead .round-icon-btn,body:has(.tycoon-arena) .masthead .synthetic-badge{background:rgba(255,225,217,.08)!important;border-color:rgba(255,216,192,.32)!important}
+.tycoon-arena .tycoon-city-pill,.tycoon-arena .match-hud,.tycoon-arena .match-evidence,.tycoon-arena .tycoon-legend-pill,.tycoon-arena .map-tools,.tycoon-arena .fullscreen-button,.tycoon-arena .city-district-nav,.tycoon-arena .minimap,.tycoon-arena .replay-deck,.tycoon-arena .tycoon-event-feed .panel{background:rgba(48,25,53,.91)!important;color:var(--sunset-ink)!important;border:1px solid var(--sunset-line)!important;box-shadow:0 10px 28px rgba(25,10,32,.22)!important;backdrop-filter:blur(16px) saturate(130%);-webkit-backdrop-filter:blur(16px) saturate(130%)}
+.tycoon-arena .tycoon-city-pill,.tycoon-arena .match-hud,.tycoon-arena .match-evidence,.tycoon-arena .tycoon-legend-pill{border-radius:14px}
+.tycoon-arena .tycoon-city-pill h1,.tycoon-arena .timeline-heading h2,.tycoon-arena .panel-heading h2{font-family:'Trebuchet MS',system-ui,sans-serif;letter-spacing:-.025em;color:#fff8f1}
+.tycoon-arena .map-stats,.tycoon-arena .match-hud span,.tycoon-arena .match-hud small,.tycoon-arena .city-district-nav label,.tycoon-arena .event-sequence,.tycoon-arena .speed-select,.tycoon-arena .motion-toggle{color:var(--sunset-muted)!important}
+.tycoon-arena .map-stats b,.tycoon-arena .hud-pool b,.tycoon-arena .turn-count,.tycoon-arena .match-evidence small{color:var(--sunset-gold)!important}
+.tycoon-arena .match-evidence i{background:#ffb990}
+.tycoon-arena .map-tools,.tycoon-arena .city-district-nav,.tycoon-arena .minimap,.tycoon-arena .replay-deck,.tycoon-arena .tycoon-event-feed .panel{border-radius:14px!important}
+.tycoon-arena .map-tools button,.tycoon-arena .fullscreen-button,.tycoon-arena .city-district-nav select,.tycoon-arena .replay-deck button,.tycoon-arena .replay-deck select{background:rgba(125,72,100,.38)!important;color:#fff4ec!important;border-color:rgba(255,219,199,.24)!important;border-radius:8px}
+.tycoon-arena .replay-deck .play-button{background:#f0a77f!important;color:#392237!important;border-color:#ffd1ad!important;font-weight:800}
+.tycoon-arena .replay-deck input[type=range]{accent-color:#f4b58d}
+.tycoon-arena .arena-dock{background:rgba(43,23,50,.93)!important;color:#fff5ee!important;border:1px solid rgba(255,219,199,.28)!important;border-radius:16px!important;box-shadow:0 18px 45px rgba(28,11,37,.3)!important;backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%)}
+.tycoon-arena .dock-tabs button,.tycoon-arena .dock-collapse-btn{color:#ead5df!important;background:transparent!important;border:1px solid transparent!important;border-radius:9px}
+.tycoon-arena .dock-tabs button[aria-pressed=true]{background:rgba(250,180,150,.2)!important;border-color:rgba(255,204,172,.43)!important;color:#ffe1ca!important}
+.tycoon-arena .arena-dock .window,.tycoon-arena .arena-dock .panel{--ink:#fff1ed;background:rgba(105,58,91,.35)!important;border:1px solid rgba(255,211,202,.2)!important;border-radius:12px!important;box-shadow:none!important;color:#fff4ed!important;overflow:hidden}
+.tycoon-arena .arena-dock .window-title{background:rgba(124,72,105,.4)!important;border-bottom:1px solid rgba(255,211,202,.18);padding:9px 10px}
+.tycoon-arena .arena-dock .window-title h2,.tycoon-arena .arena-dock .panel-heading h2{color:#fff8f1!important;font-family:'Trebuchet MS',system-ui,sans-serif;font-size:14px;letter-spacing:-.02em}
+.tycoon-arena .arena-dock .window *:not(.neg):not(.pos),.tycoon-arena .arena-dock .panel{color:#f8ebe8}
+.tycoon-arena .arena-dock .window .muted,.tycoon-arena .arena-dock .window small,.tycoon-arena .arena-dock .window dt,.tycoon-arena .arena-dock .panel-heading p{color:#ddc2d0!important}
+.tycoon-arena .arena-dock .window .neg{color:#ffc2b8!important}.tycoon-arena .arena-dock .window .pos{color:#ffe0b5!important}
+.tycoon-arena .arena-dock .window button,.tycoon-arena .arena-dock .window select,.tycoon-arena .arena-dock .window .tabs button{background:rgba(116,70,102,.6)!important;border-color:rgba(255,217,201,.24)!important;color:#fff2ed!important;border-radius:7px}
+.tycoon-arena .arena-dock .window .tabs button[aria-selected=true]{background:#f0b58f!important;color:#43283b!important}
+.tycoon-arena .arena-dock table th,.tycoon-arena .arena-dock table td{border-color:rgba(255,221,209,.16)!important}
+.tycoon-arena .arena-dock a{color:#ffd0a4!important}
+.tycoon-arena .city-evidence-note{background:rgba(49,26,51,.76);color:#f8e9e2}
+/* Keep floating entry points clear of the replay transport. */
+body:has(.tycoon-arena) .duel-fab{left:auto;right:390px;top:116px;bottom:auto!important;transform:none;background:#eeb28e;color:#3a2438;border:1px solid #ffd9be;box-shadow:0 8px 24px #24102266}
+body:has(.tycoon-arena) button.duel-fab{top:165px}
+@media(max-width:960px){body:has(.tycoon-arena) .duel-fab{right:14px;top:130px;font-size:11px;padding:8px 12px}body:has(.tycoon-arena) button.duel-fab{top:170px}}
+
+/* Shared masthead wallet action needs explicit contrast over every theme. */
+.masthead .masthead-wallet .wallet-btn.primary,
+.masthead .masthead-wallet .wallet-btn.primary:visited{background:#f8dfc5!important;color:#3b2338!important;border:1px solid #ffe8d3!important;box-shadow:none!important;font-weight:800}
+.masthead .masthead-wallet .wallet-btn.primary:hover{background:#fff0de!important;color:#302032!important}
+.masthead .masthead-wallet .wallet-btn:not(.primary){color:#fff5ee!important}
