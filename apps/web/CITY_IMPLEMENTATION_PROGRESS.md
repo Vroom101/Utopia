@@ -1,5 +1,13 @@
 # City implementation progress
 
+## Expandable metropolitan tranche — December 6, 2026
+
+Implemented configurable bounds, deterministic extension parcels and district templates, viewport chunk creation/destruction, shared atlas variants, regional zoom and dynamic minimap bounds. The accepted floating UI is preserved. Default region is 144 × 144; the 72 × 72 economic presentation core keeps its coordinates. Tests and Chrome navigation/seek checks pass at 72, 144, 256 and 512.
+
+Chrome software WebGL measured only 4–5 animation-frame samples per three-second window, with 544–644 ms mean intervals. This is poor interactive performance and is not accepted as a final performance result. At the same expansion camera, 256 and 512 both retained 683 sprites and 36 chunks. Full results are in WORLD_SCALABILITY_REPORT.md and screenshots/world-metrics.json.
+
+The full requested project is **not complete**. Missing work includes full semantic asset manifests, modular buildings, production-facility allocation, production/manufacturing animations, continuous regional roads, richer low-detail views, unrestricted archetype extension, and performance optimization. Existing assets remain visibly repetitive in expanded districts. Current registry files are foundation schemas, not the complete proposed asset system.
+
 ## Implemented in the first foundation tranche
 
 - 72 by 72 deterministic visual city, with independently mapped authoritative homes, sites, hub and customers.

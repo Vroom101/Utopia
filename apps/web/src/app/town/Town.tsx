@@ -62,8 +62,8 @@ export function Town({ map, frame, onSelect, focus }: {
       </select>
     </div>
     <nav className="city-minimap" aria-label="City district navigation">
-      <svg viewBox="0 0 72 72" role="group" aria-label="72 by 72 visual city overview">
-        <rect width="72" height="72" rx="4" fill="#81966f" />
+      <svg viewBox={`0 0 ${map.width} ${map.height}`} role="group" aria-label={`${map.width} by ${map.height} visual city overview`}>
+        <rect width={map.width} height={map.height} rx="4" fill="#81966f" />
         {map.lots.map(lot => <rect key={lot.id} x={lot.x - lot.size / 2} y={lot.y - lot.size / 2}
           width={lot.size} height={lot.size} fill={lot.kind === 'tower' || lot.kind === 'civic' ? '#587c91' : lot.kind === 'factory' || lot.kind === 'warehouse' ? '#899091' : '#c5c7ba'} />)}
         {map.tiles.filter(({ terrain }) => terrain === 'road').map(({ x, y }) =>

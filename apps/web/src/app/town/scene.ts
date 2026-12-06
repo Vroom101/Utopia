@@ -3,6 +3,7 @@ import type { PurchaseFrame, Point } from '../../replay/purchase-animation.ts';
 import type { RetailPosition } from '../../replay/retail-position.ts';
 import { economicPoint, seatColors, storeKey, visualPoint } from './layout.ts';
 import type { TownMap } from './layout.ts';
+import { generateChunk, visibleChunks } from './world.ts';
 import { buildingTexture, cityBuildingIndex, cityBuildingTextures, ownershipTexture, personTexture, project, terrainTexture, treeTexture, vanTexture } from './art.ts';
 
 export type Selection = { kind: 'store' | 'npc' | 'site' | 'hub'; id: string };
@@ -95,7 +96,7 @@ export async function initScene(
   const companies = new Map<string, Renderable>();
   const sites = new Map<string, Renderable>();
   cityArt.forEach((entry, index) => textures.set('city-art:' + index, entry));
-  const terrain = terrainTexture(map);
+  const terrain = terrainTexture({ ...map, width: 72, height: 72 });
   textures.set('terrain', terrain.texture);
   const floor = new Sprite(terrain.texture);
   floor.position.set(terrain.x, terrain.y);
@@ -143,6 +144,50 @@ export async function initScene(
     sizeBuilding(item, art, size);
     item.sprite.zIndex += size * 10;
     return item;
+  }
+  const chunks = new Map<string, { ground: Graphics; items: Renderable[] }>();
+  const regionalGround = new Graphics();
+  ground.addChildAt(regionalGround, 0);
+  regionalGround.poly([0, -10, map.width * 20, map.width * 10, (map.width - map.height) * 20,
+    (map.width + map.height) * 10, -map.height * 20, map.height * 10]).fill(0x81966f);
+  let cameraKey = '';
+  function streamChunks() {
+    const key = `${world.x.toFixed(1)}/${world.y.toFixed(1)}/${world.scale.x.toFixed(4)}/${width}/${height}`;
+    if (key === cameraKey) return;
+    cameraKey = key;
+    const corners = [[-160, -160], [width + 160, -160], [-160, height + 160], [width + 160, height + 160]].map(([sx, sy]) => {
+      const px = (sx! - world.x) / world.scale.x, py = (sy! - world.y) / world.scale.y;
+      return { x: px / 40 + py / 20, y: py / 20 - px / 40 };
+    });
+    const candidates = visibleChunks({ minX: Math.min(...corners.map(p => p.x)), minY: Math.min(...corners.map(p => p.y)),
+      maxX: Math.max(...corners.map(p => p.x)), maxY: Math.max(...corners.map(p => p.y)) }, map.worldConfig);
+    // At regional overview use terrain alone. Detail resumes on zooming into a district.
+    const needed = new Set(world.scale.x < 0.18 ? [] : candidates.map(([x, y]) => `${x},${y}`));
+    for (const [id, chunk] of chunks) if (!needed.has(id)) {
+      chunk.ground.destroy();
+      for (const item of chunk.items) { layers.splice(layers.indexOf(item), 1); item.sprite.destroy(); }
+      chunks.delete(id);
+    }
+    for (const [cx, cy] of candidates) {
+      const id = `${cx},${cy}`;
+      if (!needed.has(id) || chunks.has(id)) continue;
+      const data = generateChunk(cx, cy, map.worldConfig), graphic = new Graphics(), items: Renderable[] = [];
+      ground.addChild(graphic);
+      for (const tile of data.tiles) {
+        const [x, y] = project(tile);
+        graphic.poly([x-20,y,x,y-10,x+20,y,x,y+10]).fill(tile.road ? 0x66747a : 0x8c9f7b);
+        if (tile.road) graphic.rect(x-1,y-1,3,1).fill(0xc6c9b7);
+        if (tile.tree) items.push(add(texture('tree-0', () => treeTexture(0)), tile, 42, 30, 38/44, undefined, true));
+      }
+      for (const lot of data.parcels) {
+        const item = addBuilding(lot.kind, lot.style, lot, lot.size - 0.2);
+        item.sprite.tint = lot.tint; items.push(item);
+      }
+      chunks.set(id, { ground: graphic, items });
+    }
+    host.dataset.loadedChunks = String(chunks.size);
+    host.dataset.loadedSprites = String(layers.length);
+    host.dataset.worldSize = `${map.width}x${map.height}`;
   }
   for (const tile of map.tiles) {
     if (tile.tree) add(texture('tree-' + tile.variant % 4, () => treeTexture(tile.variant % 4)), tile, 42, 30, 38 / 44, undefined, true);
@@ -194,7 +239,7 @@ export async function initScene(
   let firstResize = true;
   function setZoom(next: number, pivotX = width / 2, pivotY = height / 2) {
     const before = world.scale.x;
-    zoom = Math.max(0.7, Math.min(9, next));
+    zoom = Math.max(Math.min(0.7, 72 / Math.max(map.width, map.height)), Math.min(9, next));
     world.scale.set(zoom * fit);
     const change = world.scale.x / before;
     world.position.set(pivotX - (pivotX - world.x) * change, pivotY - (pivotY - world.y) * change);
@@ -203,8 +248,7 @@ export async function initScene(
   function reset() {
     zoom = defaultZoom();
     world.scale.set(zoom * fit);
-    world.position.set(width / 2 - (map.width - map.height) * 10 * fit * zoom,
-      (height - (map.width + map.height - 2) * 10 * fit * zoom) / 2 + 7 * fit * zoom);
+    world.position.set(width / 2, height / 2 - 710 * fit * zoom);
     onZoom(Math.round(zoom * 100));
   }
   function focusPoint(point: Point, nextZoom = width < 520 ? 3.8 : 2.6) {
@@ -213,8 +257,9 @@ export async function initScene(
     world.position.set(width / 2 - x * world.scale.x, height / 2 - y * world.scale.y);
   }
   function fitCity() {
-    reset();
-    setZoom(1);
+    setZoom(72 / Math.max(map.width, map.height));
+    const [x, y] = project({ x: map.width / 2, y: map.height / 2 });
+    world.position.set(width / 2 - x * world.scale.x, height / 2 - y * world.scale.y);
   }
   function resize() {
     const oldWidth = width;
@@ -224,7 +269,7 @@ export async function initScene(
     if (!width || !height) return;
     const oldFit = fit;
     const margin = width < 520 ? 14 : 44;
-    fit = Math.min((width - margin) / ((map.width + map.height) * 20), (height - margin) / ((map.width + map.height) * 10));
+    fit = Math.min((width - margin) / (144 * 20), (height - margin) / (144 * 10));
     app.renderer.resize(width, height);
     if (firstResize) reset();
     else {
@@ -335,6 +380,7 @@ export async function initScene(
     }
   }
   function draw() {
+    streamChunks();
     const frame = current();
     host.dataset.cameraX = String(Math.round(world.x));
     host.dataset.cameraY = String(Math.round(world.y));

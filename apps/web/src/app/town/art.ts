@@ -1,6 +1,7 @@
 import { Texture } from 'pixi.js';
 import type { BuildingKind, TownMap } from './layout.ts';
 import type { Point } from '../../replay/purchase-animation.ts';
+import archetypes from './BUILDING_ARCHETYPE_REGISTRY.json';
 
 type Pair = [number, number];
 const grass = ['#6f9f5d', '#76a460', '#73a05b', '#7ba662', '#71a463'];
@@ -73,10 +74,7 @@ export async function cityBuildingTextures(): Promise<Texture[]> {
 }
 
 export function cityBuildingIndex(kind: BuildingKind, style: number): number | undefined {
-  const variants: Partial<Record<BuildingKind, number[]>> = {
-    tower: [0, 1, 4, 5], office: [5, 13, 14, 0], apartment: [3, 2, 7], civic: [8],
-    warehouse: [9, 11], factory: [10], fulfilment: [11], store: [6, 12, 13, 14], raw: [10], part: [9],
-  };
+  const variants: Partial<Record<BuildingKind, number[]>> = archetypes;
   const choices = variants[kind];
   return choices?.[Math.abs(style) % choices.length];
 }
