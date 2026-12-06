@@ -2846,3 +2846,6 @@ dialog,.window,.drawer,.menu,[role=dialog],[role=menu],.arena-dock .window-body,
 .valley-sky .valley-sky-motion svg{position:absolute;height:auto;display:block;overflow:visible}
 .valley-sky .valley-sky-motion .bird{left:0}
 @keyframes bird-fly{from{translate:-8vw 0}to{translate:105vw -30px}}
+/* better-ui: City Hall controls take the game windows' 3px radius (window 3px, tabs 3px), so no inner corner is rounder
+   than the window that holds it. */
+.city-hall-agents button,.city-hall .btn,.city-hall .ens-status{border-radius:3px}
