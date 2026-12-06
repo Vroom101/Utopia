@@ -1,0 +1,45 @@
+{
+  "authorizations": [
+    {
+      "transactionHash": "0x7d833cbbbe4e32f398adacd2f63cc93e934a3d0b76dae1c6bc3e29194c2eeaa8",
+      "functionName": "buyRaw",
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+        },
+        "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+        "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+        "governedAccount": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+        "seat": "0",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+              "currency1": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+              "fee": 0,
+              "tickSpacing": 1,
+              "hooks": "0x91e2998FEC62e606E270360450a8F60Edba1EA88"
+            },
+            "turn": "1",
+            "seat": "0",
+            "intentIndex": "0",
+            "logicalKey": "0x7f80a2b6a2a10ef23fc3adb78e714eb99671ee7af1d3ebd8305b6d82f8e52fb9",
+            "payloadCommitment": "0xff8f72266a02b3d3e500af7461787ddad60246e200ef4886406e9b09628dc22d",
+            "zeroForOne": false,
+            "amountSpecified": "-100000",
+            "minOut": "8"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "2",
+          "ordinal": "1"
+        }
+      },
+      "signature": "0x14af6fff0b4ff79b69aa5add3b71cf33406a8feb87c714455a74fd18aa8181d97acc2a1ced4f5650b1ed3cdaf30c690e0adb2b5491bd5acd9c488aa9a62aa6881c"
+    }
+  ]
+}

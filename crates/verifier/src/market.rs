@@ -14,6 +14,8 @@ mod bundle;
 mod capture;
 mod chain;
 mod expect;
+mod governed;
+mod governed_eip712;
 mod identity;
 mod journal;
 mod model;
@@ -32,6 +34,10 @@ use crate::{EvidenceFiles, codec};
 use identity::{Address, Word, hex_address, hex_word, parse_address, parse_word};
 
 pub(crate) use bundle::is_contract_bundle;
+pub use governed::{GOVERNANCE_EVIDENCE_FORMAT, GOVERNANCE_REPORT_FORMAT, account_result_hash,
+    check_engine_authorization, classify_account_outcome, verify_engine_authorization_vectors, verify_governance_directory,
+    verify_captured_governance_directory, verify_captured_governance_evidence,
+    verify_governance_evidence};
 
 pub const REPORT_FORMAT: &str = "utopia-contract-verification-report/v1";
 pub const EXPECTATION_FORMAT: &str = "utopia-contract-expectation/v1";

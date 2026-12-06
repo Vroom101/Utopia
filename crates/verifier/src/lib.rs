@@ -25,6 +25,9 @@ type Result<T> = std::result::Result<T, &'static str>;
 pub use offline::{verify_offline, verify_offline_directory};
 pub use market::{CONTRACT_EVIDENCE_REQUIRES_CONTRACT_VERIFIER, capture_contract_chain, issue_expectation_stage1,
     issue_expectation_stage2, read_contract_bundle, seal_expectation};
+pub use market::{GOVERNANCE_EVIDENCE_FORMAT, GOVERNANCE_REPORT_FORMAT, account_result_hash, check_engine_authorization,
+    classify_account_outcome, verify_captured_governance_directory, verify_captured_governance_evidence,
+    verify_engine_authorization_vectors, verify_governance_directory, verify_governance_evidence};
 pub use contract_anchor::{issue_ack, issue_signed_stage1, project_authorized_viewer_directory, project_viewer_directory,
     seal_signed_expectation, verify_ack, verify_authorized_contract_directory, verify_authorized_contract_match,
     verify_contract_directory, verify_contract_match};

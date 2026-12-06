@@ -1,0 +1,2333 @@
+{
+  "format": "utopia-engine-swap-authorization-canonical-vectors/v1",
+  "status": "PROPOSED_NOT_ACCEPTED_BY_BOTH_PARTIES",
+  "source": "origin/ParticleCS 1720443 docs/integrations/particlecs/D1_CANONICAL_RECONCILIATION.md",
+  "reference": "cast cast Version: 1.10.0 (abi-encode/keccak/wallet sign --no-hash/verify); digest cross-checked with alloy EIP-712 via `cast wallet sign --data` for 42/42 vectors",
+  "typeStrings": {
+    "PoolKey": "PoolKey(address currency0,address currency1,uint24 fee,int24 tickSpacing,address hooks)",
+    "OperationSwap": "OperationSwap(PoolKey key,uint32 turn,uint8 seat,uint32 intentIndex,bytes32 logicalKey,bytes32 payloadCommitment,bool zeroForOne,int256 amountSpecified,uint256 minOut)",
+    "CustodianOp": "CustodianOp(OperationSwap swap,uint256 expectedPrevQty,uint256 expectedPrevMgc,uint256 expectedAmountIn,uint256 expectedAmountOut,uint64 deadlineBlock,uint64 ordinal)",
+    "EngineSwapAuthorizationV1": "EngineSwapAuthorizationV1(bytes32 attemptId,bytes32 bindingDigest,address governedAccount,uint8 seat,uint64 signerEpoch,CustodianOp op)",
+    "EIP712Domain": "EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)"
+  },
+  "encodeType": {
+    "PoolKey": "PoolKey(address currency0,address currency1,uint24 fee,int24 tickSpacing,address hooks)",
+    "OperationSwap": "OperationSwap(PoolKey key,uint32 turn,uint8 seat,uint32 intentIndex,bytes32 logicalKey,bytes32 payloadCommitment,bool zeroForOne,int256 amountSpecified,uint256 minOut)PoolKey(address currency0,address currency1,uint24 fee,int24 tickSpacing,address hooks)",
+    "CustodianOp": "CustodianOp(OperationSwap swap,uint256 expectedPrevQty,uint256 expectedPrevMgc,uint256 expectedAmountIn,uint256 expectedAmountOut,uint64 deadlineBlock,uint64 ordinal)OperationSwap(PoolKey key,uint32 turn,uint8 seat,uint32 intentIndex,bytes32 logicalKey,bytes32 payloadCommitment,bool zeroForOne,int256 amountSpecified,uint256 minOut)PoolKey(address currency0,address currency1,uint24 fee,int24 tickSpacing,address hooks)",
+    "EngineSwapAuthorizationV1": "EngineSwapAuthorizationV1(bytes32 attemptId,bytes32 bindingDigest,address governedAccount,uint8 seat,uint64 signerEpoch,CustodianOp op)CustodianOp(OperationSwap swap,uint256 expectedPrevQty,uint256 expectedPrevMgc,uint256 expectedAmountIn,uint256 expectedAmountOut,uint64 deadlineBlock,uint64 ordinal)OperationSwap(PoolKey key,uint32 turn,uint8 seat,uint32 intentIndex,bytes32 logicalKey,bytes32 payloadCommitment,bool zeroForOne,int256 amountSpecified,uint256 minOut)PoolKey(address currency0,address currency1,uint24 fee,int24 tickSpacing,address hooks)",
+    "EIP712Domain": "EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)"
+  },
+  "typehashes": {
+    "PoolKey": "0x90172dcd3ace21b906ae6acfb8cc73a023df1317b7cda09eeda9489ed5604ae5",
+    "OperationSwap": "0x21319b2d94f747e543a7db4d8fbcab69dc528bd2dcac9d2b029a8ea41785c3fb",
+    "CustodianOp": "0x9d6ab3cdc372771b6d4954c98798dc71aa9c4b1254a0cb1d6128477631c28628",
+    "EngineSwapAuthorizationV1": "0xa943768d27b9148cf1f1c1dc1db0ee345c40f81d87df5042287d04a267207e9a",
+    "EIP712Domain": "0x8b73c3c69bb8fe3d512ecc4cf759cc79239f7b179b0ffacaa9a75d522b39400f"
+  },
+  "domain": {
+    "name": "UtopiaEngineAuthorization",
+    "version": "1",
+    "nameHash": "0xff37c8761aedfe5fb28458ee835e6bd17ec25c0e6ca0329219dea561d39b5444",
+    "versionHash": "0xc89efdaa54c0f20c7adf612882df0950f5a951637e0307cdcb4c672f298b8bc6",
+    "salt": null
+  },
+  "testSigner": {
+    "address": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720",
+    "privateKey": "0x2a871d0798f97d79848a013d4936a73bf4cc922c825d33c1cf7073dff6d409c6",
+    "label": "TEST ONLY: public Anvil dev key #9; never a production key"
+  },
+  "fixtures": {
+    "adapter": "0x00000000000000000000000000000000000ada97 (synthetic TEST ONLY)",
+    "governedAccount": "0x00000000000000000000000000000000000acc04 (synthetic TEST ONLY)",
+    "qual2": {
+      "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+      "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+      "hook": "0x65efeedc49f0a001c64d981f2010cdef91deaa88",
+      "gc": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+      "raw": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+      "part": "0x58b8719bbc03b89b3915f9afc725984e515d8f17",
+      "matchDomain": "0x2ebdf367127dd906cfbacd90991da33795c427cfb6f0e5b07f7785fde4d0b497",
+      "scenarioId": "0x0f612c9df0ea1b7df0f9aacb84bd7e17a799ea932dec170724c07de6e0573e52",
+      "seat": 4,
+      "seatAddress": "0x0000000000000000000000000000000000005004"
+    },
+    "amountsNote": "illustrative constant-product outputs from Qual2 genesis reserves; not observed on chain"
+  },
+  "selectors": {
+    "buyRaw": "0x749d5dce",
+    "sellRaw": "0x7fd54083",
+    "buyPart": "0x79afa135",
+    "sellPart": "0x80348b79",
+    "signature": "fn(bytes32,bytes32,uint64,(((address,address,uint24,int24,address),uint32,uint8,uint32,bytes32,bytes32,bool,int256,uint256),uint256,uint256,uint256,uint256,uint64,uint64),bytes)"
+  },
+  "vectors": [
+    {
+      "name": "buy_raw",
+      "kind": "base",
+      "functionName": "buyRaw",
+      "direction": "BuyRaw",
+      "poolId": "0xb15595960e40c9a732cefdf498a456ba379a3d919be531cc17692863c15ae802",
+      "payerRecipient": "0x0000000000000000000000000000000000005004",
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x94f0341a20c8e69c182d91bb4f48bbd71a21f194a51135f4f28b2d01e78d9356",
+        "custodianOpHash": "0x5a856840999459e93d7e29a63615241ada62494766a8d33e35289705f3c0c37a",
+        "authorizationStructHash": "0x2742ff1e94d7712037e9e16fd7382201a7c01f8b49e42faeedc2d513bc6e112a",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x12ec50bc9cceace08fe6eed7c77df2fed35dfd56924fe4261ca3799601ae5fc9",
+        "signature": "0xad3d033275eab9dea6bec36e8270977c1cd75c2a3023dbc73252ba50b7c507e05aeccd734afbc5855a209ad30664fa260dc949732067dadc3d499b0210e6b38b1c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "sell_raw",
+      "kind": "base",
+      "functionName": "sellRaw",
+      "direction": "SellRaw",
+      "poolId": "0xb15595960e40c9a732cefdf498a456ba379a3d919be531cc17692863c15ae802",
+      "payerRecipient": "0x0000000000000000000000000000000000005004",
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "1",
+            "logicalKey": "0xba08627904c0105fd5f969dca553b5d6bf03292a715e68cb782fe3c8aa95cabb",
+            "payloadCommitment": "0x8e62c3c3763f33223fd45044e7a18c0996f2da4ef6aff8a756e1a5be60da02ad",
+            "zeroForOne": false,
+            "amountSpecified": "-10",
+            "minOut": "100224"
+          },
+          "expectedPrevQty": "3991",
+          "expectedPrevMgc": "40100000",
+          "expectedAmountIn": "10",
+          "expectedAmountOut": "100224",
+          "deadlineBlock": "120",
+          "ordinal": "2"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x7724e00da92d211ef50eee5b4bae51a40703a2ba601bddfe9b5f033c992b66cc",
+        "custodianOpHash": "0x531269f252b515b7c378a79097185554430d5cd52173191adabad989251e7fcc",
+        "authorizationStructHash": "0x03341b8329cab9635318b4e25ccda9fb1c3a63c2a7e77af45bf6be6d6124495d",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x9ddc47ca732ce878131af8eafcc33e93fee4f1a6a52e8a9ddbfc6fc3367ee9fe",
+        "signature": "0x28b7b2f844584e97d8d6d9b2b219a7f03e2ddba90a9b32fa55e56415f330e225018dc99f53287a84d93fdb44e9021a549c83e282653d2b24e1c1f91abceabb1e1c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "buy_part",
+      "kind": "base",
+      "functionName": "buyPart",
+      "direction": "BuyPart",
+      "poolId": "0xca36f80949a4c32258bbb2a1ee19f36fd2a6f445ea3858156ad85b12c91b3e6b",
+      "payerRecipient": "0x0000000000000000000000000000000000005004",
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0x58b8719bbc03b89b3915f9afc725984e515d8f17",
+              "currency1": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "2",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0x82e69fc01f979d8a6f2a4c5cf8b0be697773eeaeb21a8587cd53d0480a1970aa",
+            "payloadCommitment": "0xad797420e02b01c6f355b8c9711e771baf84b62aaf26c67d8dc80978f3bd1d42",
+            "zeroForOne": false,
+            "amountSpecified": "-100000",
+            "minOut": "3"
+          },
+          "expectedPrevQty": "1500",
+          "expectedPrevMgc": "43200000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "3",
+          "deadlineBlock": "121",
+          "ordinal": "3"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x8e83db0e2097e8af646bfecfd1380e8e287ed42d497ad5c6eea7bb6613131077",
+        "operationSwapHash": "0xa3fdfc6df5580a13e4a5ded967599de2814f610f7cee0e7782fa52cb7ec6c3c2",
+        "custodianOpHash": "0x295338c019cb8484f4d9932de477fc4c6dff803648395143909e577764cdb53a",
+        "authorizationStructHash": "0x4d9a0924842b4d787f03126da04bb3f9e6df538b3e366f37a5662cec50e7b6f1",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0xaba73284eb7a07577843691c2beda3c7973501e171324f082f2d00c3b0090fde",
+        "signature": "0x9fb99605a80f06309f71723b3353e8f1dc063355ba133c525fb1d0740a31db2810479f7fa6f64c1c1392a68b2cc6b43ee6346bea5939070547b4fd278ac6fa471b",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "sell_part",
+      "kind": "base",
+      "functionName": "sellPart",
+      "direction": "SellPart",
+      "poolId": "0xca36f80949a4c32258bbb2a1ee19f36fd2a6f445ea3858156ad85b12c91b3e6b",
+      "payerRecipient": "0x0000000000000000000000000000000000005004",
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0x58b8719bbc03b89b3915f9afc725984e515d8f17",
+              "currency1": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "2",
+            "seat": "4",
+            "intentIndex": "1",
+            "logicalKey": "0x3536495115c2371a17cae0606d56b2f4cc2152292f2e8385c963e79e64d2a5d3",
+            "payloadCommitment": "0x68ceb3065ee075825a6442d1d5ea2716cd8594c00c06146df7a65b7bacd92974",
+            "zeroForOne": true,
+            "amountSpecified": "-5",
+            "minOut": "144140"
+          },
+          "expectedPrevQty": "1497",
+          "expectedPrevMgc": "43300000",
+          "expectedAmountIn": "5",
+          "expectedAmountOut": "144140",
+          "deadlineBlock": "121",
+          "ordinal": "4"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x8e83db0e2097e8af646bfecfd1380e8e287ed42d497ad5c6eea7bb6613131077",
+        "operationSwapHash": "0x24a9d5b0c97ec1441cb9206b665f4b011365d158d4fac9e8290fe125f68f8782",
+        "custodianOpHash": "0xf818068eb5721abb2afd25b9ee8b3c201289b69aa9d4611c0f441498775f40eb",
+        "authorizationStructHash": "0x687dfbfa974b0666871d2d4435fc78721a9d8d819e9451b351587babf1966cbb",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x047da6707e3b1f5e12d5359b858c2817d7824709372fe8e15b8e54e742f68ad2",
+        "signature": "0x89eaaae812b76de7ccdac3d813aa9d6f4ebd342c3c0faf7364059f5ac9bf72066b260a2f69fad0e426c027834245dbc5dd2679be225aeea7c5d88dce82877f8b1b",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_attemptId",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "attemptId",
+      "note": "",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1515151515151515151515151515151515151515151515151515151515151515",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x94f0341a20c8e69c182d91bb4f48bbd71a21f194a51135f4f28b2d01e78d9356",
+        "custodianOpHash": "0x5a856840999459e93d7e29a63615241ada62494766a8d33e35289705f3c0c37a",
+        "authorizationStructHash": "0x9198edfe6f815d7f8620be9d7d62d1446d2cbf87f2c014b7adc5c646a099e221",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0xa17b94369bfff0a70fb9c27e106640d67b13709347312fc8a2bf5d09c6cab639",
+        "signature": "0xc160dfa1fa2e60e8e999df382e58b38208ead32c9e42a6c9784780f9d24dfdd966eb4b179bfe8e4fc4932b47f078b2c5c515202c5246e0c2dac6c0eb38813c0b1b",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_bindingDigest",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "bindingDigest",
+      "note": "",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x94f0341a20c8e69c182d91bb4f48bbd71a21f194a51135f4f28b2d01e78d9356",
+        "custodianOpHash": "0x5a856840999459e93d7e29a63615241ada62494766a8d33e35289705f3c0c37a",
+        "authorizationStructHash": "0x4d968c09373d484ba80b5b86ce0b5325ecdb750ad63766ce972fc836bd696dae",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0xc59740318040542b165202a3b1ef77b4f140eb997be004ca0163ece1a643b108",
+        "signature": "0x80a4ca7592c63bd46a0d0c4187c0fca9cea5a79d12ba8d9c4e86c1ea34dab1473504ddff6c76232f36dd788b4be8bbca7cea9ad308d872ec59eae1cc1aee5f211c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_governedAccount",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "governedAccount",
+      "note": "wrong Account",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc03",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x94f0341a20c8e69c182d91bb4f48bbd71a21f194a51135f4f28b2d01e78d9356",
+        "custodianOpHash": "0x5a856840999459e93d7e29a63615241ada62494766a8d33e35289705f3c0c37a",
+        "authorizationStructHash": "0xbe36d9d292887469caa69db21bee1fb6ab782e93a67b24902c75d597ffb86d6d",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0xf13a4a9ce4e570d746ec6e89b9c8561cee170d0161853b78e25706675d1a63e5",
+        "signature": "0x373ccca0d509a108d6b5e6c3b5aa152b6ef971eba6f99ac3f4b88bf73940b60d6cffad56ba55dba84a4edba10e885c4cd3db3aac07355bac4c69f9c25c1bb4951b",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_seat_outer",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "seat",
+      "note": "outer seat != op.swap.seat; adapter must reject",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "3",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x94f0341a20c8e69c182d91bb4f48bbd71a21f194a51135f4f28b2d01e78d9356",
+        "custodianOpHash": "0x5a856840999459e93d7e29a63615241ada62494766a8d33e35289705f3c0c37a",
+        "authorizationStructHash": "0x3df492aea4ae547f15bb104c97f5a6131a86534f2ab09519f7706935ca5ba711",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x494c472dbb591a78836f3f77a92d9018ffeee9e1f5929cc55b2a85da1547bcf7",
+        "signature": "0x4c6b0fa3a2fa6c7dd0aadd450c290bdf044c48df9cf75b7d0c235dca633b5f4339b324d5e0801cc2f96be0def7a61d132c6fadbddcb34f6f1fce8275083410bd1c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_signerEpoch_2",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "signerEpoch",
+      "note": "rotated epoch",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "2",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x94f0341a20c8e69c182d91bb4f48bbd71a21f194a51135f4f28b2d01e78d9356",
+        "custodianOpHash": "0x5a856840999459e93d7e29a63615241ada62494766a8d33e35289705f3c0c37a",
+        "authorizationStructHash": "0x81fbbfec5e63124b5475b406a90c28b2b980c97e02c5f13d9bb04c875595dd34",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x3c9012e6064eb92d9cd6de5fd0498b5980f78a90191671e6371a5a6108eb2530",
+        "signature": "0xbd2005e07843349f7a67b4cc0c23e3a9ec398ef50009cc15bf32769c2313489e0a4a2017c5d801425af2886228f3bbddbbee3af6671327fa35fceb3eb2d689ee1c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_signerEpoch_0",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "signerEpoch",
+      "note": "never-valid epoch (epochs start at 1)",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "0",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x94f0341a20c8e69c182d91bb4f48bbd71a21f194a51135f4f28b2d01e78d9356",
+        "custodianOpHash": "0x5a856840999459e93d7e29a63615241ada62494766a8d33e35289705f3c0c37a",
+        "authorizationStructHash": "0x120993e285860290a0f0925fec84b6c23fc1258f3076005c369bd8b187820ca2",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x0a0d83f819726cd7e319b7ddc85bf3fab2f6f368d8cfe775510f10cc3cdf4a69",
+        "signature": "0x192eb5ff4a0c7d22299726423f15e084f2ca5d66ac7a77daf1e30c979483403f332785aef9b4312ab2b930ea4d6e247f8a5e5d58dc41041055a8ba24ba7023141b",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_signerEpoch_u64max",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "signerEpoch",
+      "note": "uint64 max",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "18446744073709551615",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x94f0341a20c8e69c182d91bb4f48bbd71a21f194a51135f4f28b2d01e78d9356",
+        "custodianOpHash": "0x5a856840999459e93d7e29a63615241ada62494766a8d33e35289705f3c0c37a",
+        "authorizationStructHash": "0x7ac6bd8821ac3d002d8ec9b224ddbb29541782913a706ac0fd0eb7970675f4ea",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x45f87e3ff9a37110e89fb89f8f0623192f1ccbdad0078e5fab0f0e1384aaecc9",
+        "signature": "0x91821ee2905cb47563680dc24ebe58eae068b43de12793745792b231b5b5fbc001fc38018cab3ce93e4b38e69eb236959df615e851b6fe48926fbfdce027c25a1c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_key_currency0",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.swap.key.currency0",
+      "note": "",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0x58b8719bbc03b89b3915f9afc725984e515d8f17",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x55630aca77ad67480c25101ac711661a51813458d7c087c167d7f3851dc91b98",
+        "operationSwapHash": "0x231c38c020ee1aeadb38a8d34d5ab9ef5ed364a0ac56c0e6db1c07b2c5c5349c",
+        "custodianOpHash": "0xfae4701382d056351465ec144bad2dc67caac1096797d27e68d015e1a219bd3c",
+        "authorizationStructHash": "0x391fd3033e6232c9534142e60a601e92b9fda2407714419cef17a337c7b865e5",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0xaeb953a94a6ce06ffcd5d1cbea083e7cd2c55f92d2d64f1b883bb088861d9dea",
+        "signature": "0x063971181c4c7839a5b78fd0d0d14ba39bdd8a89f699ea220b3f6e0d2d2b3e9a225bec1840875d26d6cde2278209eef83e4565af7501ce8da15560489c27e09b1c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_key_currency1",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.swap.key.currency1",
+      "note": "",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xffffffffffffffffffffffffffffffffffffffff",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x8332d7852b4331e7f874238ae128fbd2aca2c34e3c4a8627f454e1799cfb6e9a",
+        "operationSwapHash": "0x609b7cd4b8561a5ffc873aa5463bd3f3767b70b42f387fdc0b6137391e959a29",
+        "custodianOpHash": "0x3ed33618ad47928e52f9b9ff2357f441187783a9e144bbfe4a1436a8277b76a3",
+        "authorizationStructHash": "0x2241d0d4aef467c7f29b2f0c17e8b850f4955962cd09c9133971f409b719a4a5",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x1f99b1f7d1b014482f3fa407ed7df5104bbe2d9d2c7fcd3da76d42d9d29cab32",
+        "signature": "0x744fe96ff106fb30e0411a020395d6c5f784b6fb53432392b61e24ad961369475b8da6828ac06b5f927bb1590d25c71fa98866a96b706267992663f2bd36b0291c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_key_fee",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.swap.key.fee",
+      "note": "",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "3000",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x375024dd89fbb889959ed961acf5c4cd647941bea3287dd06092eaa651dc4415",
+        "operationSwapHash": "0x46ee18a6a6281d0791de42287f92f15e7b3b738a1032dc20ebd6bd0919670d26",
+        "custodianOpHash": "0xceaf6c93cf7e2e455a7fe3edd51be74ace463844d3c06f2a84a802b0c84ea996",
+        "authorizationStructHash": "0xcd19c5cb9a23b1510a6567bd43eaafc6039f63e199f1214b1ae214d5b00ac1ef",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x0d18caefca19a02ac70d4142b1f16b2d47e67703ff3a5cf24952c1c17a57bf31",
+        "signature": "0x874e92480d327435f22de263a884b47e1f9bbab2f6b0c0afd2d824f8de42aaa513f3404d6f1427ec2ce203a688f36943e7c5f13c8a2233e02ff6a78071c0a67f1c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_key_fee_u24max",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.swap.key.fee",
+      "note": "uint24 max",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "16777215",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x3a3b48f8b61333fbbfdd97074c840b675c1200297f0891cd2b9ada59c0e65a16",
+        "operationSwapHash": "0x52903b68fe9dd2bdfeb3f77f82da6f3d693108b66ed412c1d64bc018e01d1215",
+        "custodianOpHash": "0x2ad8e9e753b1cd11d9ae0dc3ab2bd54532d78c35c896e861a2b6773e8e5a1579",
+        "authorizationStructHash": "0xffbe8ca853273436ee75098cd5e1bd34e90f569deb9135a02721615ca88c01a7",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0xae0aa8416ef2cbcf11a40ce11b74dcfe7dcf89ddcd828e8aafec28aa6f0f0a57",
+        "signature": "0x5e8a7d98665ae8ebc5f71844dc24b6a499f0ca315d9b20d53310aa6402f7ea28356fffbb76afb47aa0a2b90114003549a0bd29c9660e59b2e84091eafc982d4f1b",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_key_tickSpacing_neg1",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.swap.key.tickSpacing",
+      "note": "negative int24 sign-extends to 32 bytes",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "-1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0xeb1d196cd33edb146c227bd4799e3baab15d305b11afdda23066d501d13da207",
+        "operationSwapHash": "0x8ea046e215cb923c1d7de2cf8e3dd29404b627c7a4dace46fa9f71b111276e65",
+        "custodianOpHash": "0x702f18087456204aee9c8deac662a1c4630f8e7eb684e76ca32e25fa83128841",
+        "authorizationStructHash": "0x553b13c868f3d33cd27e223dd119800089d344045a077aeb5a4e299d77e57c8a",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x1aabe2ccb00f042dd556fb35c97269093832564f5315e1a1429d1c5826ff4667",
+        "signature": "0xd09a61888801799c2336600d1ad143ef6dbcf4d5dcf5b8bcfa8d8c8d69f6a4f80a5c722ed4597e429620b20130d7555af3a11c5ad1d913fc269190a4bb8cdbf01c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_key_tickSpacing_i24min",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.swap.key.tickSpacing",
+      "note": "int24 min",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "-8388608",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x2b762a26720bc554e16cddf8b28b91d8d0ed78445bf4156c577809a8a79c962b",
+        "operationSwapHash": "0x6c7b715feacba814f16af784673aa1d946369c00569a5d19ed3e485bab76c7ca",
+        "custodianOpHash": "0x686dc1b735ec29395dc02621dd92564a36abe56e2376d19db74d1725cba65728",
+        "authorizationStructHash": "0xc6708ab750ef0d4570ffd1d871b62eb3a6f4e29d39a2dc61ba5bf29018b29022",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x16841abf84361e45dc5b151fe4a5953259f1d0e385471f6459e5eccb983a33a2",
+        "signature": "0x6b1cbc853b6fe16cc0105674fadb1a885cad6fc2a4590e377c1ba827569443da074808a2a8d0d67c9315af24647363cdb149b714400ed802032009c09e2307681b",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_key_hooks",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.swap.key.hooks",
+      "note": "",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x0000000000000000000000000000000000002888"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0xc0f937c04c12d90db4387597ae3a01b0906401634cd8909faa33fba464c718d7",
+        "operationSwapHash": "0x4b040626559b6c587508e41f9c4fef9cdf5989361ad2861214cfd3636256af12",
+        "custodianOpHash": "0x225d7ff7ac3531825733af0763f9fedc6abdd0a51d54f689b1c1d2056883af45",
+        "authorizationStructHash": "0xcdfb4b3b34d9be99feebd49b78b1a18523d5a6d6ce8abdb4246f63b454ecd2ad",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0xe6b5c9dceca8bb4ae3d99bcadce52b55df1fa6ce314ae78443d70786360df21d",
+        "signature": "0xc91cc8fcabb230bdd5a7e9f832fe0040634b8d23496fe7b7184c641dc270207c3e479e8ab211c579eb9bd97dc20eb45f745bbf4b7048df36be509a78ac5392271c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_swap_turn_u32max",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.swap.turn",
+      "note": "uint32 max",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "4294967295",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x6d3af8db053c8802e7139d7db76ad5e35593d8678d28507d85949161b6ea81a6",
+        "custodianOpHash": "0xfed1b02c05960748f0b538cfedc07eeedb6e4183a0eb682fdb7d0c784a0a135e",
+        "authorizationStructHash": "0x0662bf0c899165872da87b06da7d117da4c9161af4af80dbb21cb5516cd20d82",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x402fdb8e6a4a57208d14e467c2490fb696fa58bbedf4105a2a6f1b295e0dea48",
+        "signature": "0x41604f44a19e94183fb3718360b50b7b40a2e4848369ea61c07e6d408af6a05d49ec6ffd6a592d2d0321e3045239f9f2ab6cd080e11d9239ec593a91246ab72a1b",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_swap_seat",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.swap.seat",
+      "note": "inner seat != outer seat; adapter must reject",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "3",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x80c54ac7a8c2991fc38b68b4f9b5691fb0ea8100c48f46d9bda5ee5b298e6930",
+        "custodianOpHash": "0xbfc08c76c541d40c441345e48655dff08716d53b812c368466c415e2b6aca013",
+        "authorizationStructHash": "0x527a00a5efd9d6f7c6c5517934ac79b435538b1945c2ca5ed6fb703de51977d0",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x79a56c99a4760d7ec8d11c85b24face2329cc0b9d0bf73e5bbdcff52bee74109",
+        "signature": "0x0edb0e959e1f95f406b9c89de673e5cb16b7ae851da75335ed7021eced823c5705d482db348db6e710787d36e97e5a71127dc0f9416f0075e2202611bae69d461b",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_swap_intentIndex",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.swap.intentIndex",
+      "note": "",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "1",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x018f79a9f5445ee85a042a47a0ee07c1dced2d24a68c5df9d645aa8a5cc6f122",
+        "custodianOpHash": "0x9bf6fc2f150ddd312ffcd5e21d9326b6d213000ced1bd22d4bd2800d2cfbc717",
+        "authorizationStructHash": "0x752699bfe6a41219e33d9a8739bf7e309558fae64b1c429e089aec0b00612833",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x7aa70ca3bf6ee2bf657653937d07412ce3b879a20d12229386733e30adbcba15",
+        "signature": "0xbdb4b49f6b41a7c199968df5f9c1debd40a25d31371ec9c64a7a9e1e2fe09a556f88182f9a493818e1d43c834bb5ffb8c85647cc893b39f5f7db748372717a761c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_swap_logicalKey",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.swap.logicalKey",
+      "note": "",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0x0000000000000000000000000000000000000000000000000000000000000001",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x4c21df70f1d9c96955de9395216c61b8ba14cb9c8574fd5940167cf4e1623eda",
+        "custodianOpHash": "0xef70593d2cf78eb5a6cb8cb320012fd219eb6dae1979ce219f182ad7b3a48a08",
+        "authorizationStructHash": "0xba1b966196084555b2f4138faeb1be80b13f212570ace5e77a1a35d82be7b580",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x08875ddddd6b5fbe201f0532ae5003e5e190e7a5deed2fa31f35ad5d3d2317d7",
+        "signature": "0xce0af2658bc10ffe077837066da578877a1bbe2cf5bb852c7f06eead7b4b833b63049f53918422d060bc3129d0290b1e0bf2a49a6a705e14478a131dce0344d61b",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_swap_payloadCommitment",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.swap.payloadCommitment",
+      "note": "",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x0000000000000000000000000000000000000000000000000000000000000002",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x4c600a76eb88232e55a273b6ff10f8127069e1185c2c020529a038d0e493d8fa",
+        "custodianOpHash": "0x6d7a6f60c8bd13c67acc70c57a6f963421277523ef6af42e4a3e9dc3aae6756e",
+        "authorizationStructHash": "0x82b8ea000acd1e952a528d27136b169c7927cc4d337910df46782678989ca304",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x83120242aaa6a9de86f094cfa7e861ac35898a0ef0534443871efd89a43782e3",
+        "signature": "0xefffa54cd5a6a7e7d68bfb047fe38da2ad3fd36ee94f415fb7fb565f06adc056381829096fef5c7e7658a1d3ad117f77ae913fc01b88ab0c4b0d6316a3c9c4841c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_swap_zeroForOne_flipped",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.swap.zeroForOne",
+      "note": "direction flip; typed method must reject",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": false,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x5b789427e4dd42ab802d935c66bf2ec0f285d76fff1470334b66f1f2cd472c73",
+        "custodianOpHash": "0xcfee0239e8124cbc562cc0a12c19bb5576af385ddb95a58d9e66dc15866dd809",
+        "authorizationStructHash": "0x5a202a5cc812133f062a26d81ff637926ea684475d63bed2fce90758924f8b04",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x02a433078b7e45e5b27d5c676438d389cccaa7e997d055ac7640afce4e6f4232",
+        "signature": "0x78e8f79823783f7d9bb18a721a434fd748558b3c77f2202372ea232651ae417a41dbe0cd7d05f2a9235544c316e5027e808697fc54f14f246e3f07ccbd1430551b",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_swap_amountSpecified_off_by_one",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.swap.amountSpecified",
+      "note": "",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100001",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x359fc27c6716fbf4df0af0d489dfdb1b36dd25c4cc3221e79dc595253bceb4f0",
+        "custodianOpHash": "0x1ce2f1353f84f424978e4632c1c9bedcce5c749831b1f03a6c33f8226ed39467",
+        "authorizationStructHash": "0x90b0e8c8388e5b2540efa513dd57535f6e1cdf08688819867b2bb90fa6617ead",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x87c6674a6a680c86d65fc41ae24c913598babe40ba619522f499cfbafa38f6e8",
+        "signature": "0x0796de3d2a62142433c49e34730678d05fab3ab3a241573e244f45a15d7d05ba10656052a262c1db514cb95772455776962fe81fc14912af05ba555d4f4947641c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_swap_amountSpecified_positive",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.swap.amountSpecified",
+      "note": "exact-output sign; adapter rejects amountSpecified >= 0",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x114852ea419fc10c356fdb914273d0c97bc93fd6707a91cb4bffed448babda38",
+        "custodianOpHash": "0x5199888c82dffd97c656ecb8075e73f1b9d8f40d96400acf6880258ad0f48941",
+        "authorizationStructHash": "0xb9f7daed0e45061918dbc3a1ca9b43d68692195fcebf2492a470ec2aa206e6c7",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x73e479c37515f19a379ebfc0d4639022d3ebc6a6aec7a314e9d3c18a0e3f044c",
+        "signature": "0xf550f37aca9e9eaf430412bc9d6ada8cf4b8c348c9b669116e30e32822e3780b6fff4eda6ec7b254649293b5d232e5022d13af69697624ecf0fd50e6ddce54ad1b",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_swap_amountSpecified_int256_min",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.swap.amountSpecified",
+      "note": "REJECT_BEFORE_NEGATE: int256 minimum; -x overflows (Solidity 0.8 panic 0x11); must be rejected explicitly before computing uint256(-amountSpecified)",
+      "rejectBeforeNegate": true,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x8b95d1687dd25cc9abf0eabfcaf0df581f0ac52ea1b043912209f2b4540effa4",
+        "custodianOpHash": "0xa9c44f53028c167d28472ffb15420b2e02e22b33bf6f7ea0d7c5e8161a550c3f",
+        "authorizationStructHash": "0x796b7f35682be1c119f96d1ca73bddfb946a49ff1f79f35fa28c96a71e3d76c8",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0xcf8940e95a963eefd1a71651f73a31e62bd31723617c1ce9ba8fddba55e4fc93",
+        "signature": "0xb6179bb70ac470804a3f0fc24a37209dc3b6587e820d65ba5366a9153916a727442b78289f27fcbbcfd17593516791e4b695781288bdc2fd6b81c4f3e4cd41751c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_swap_minOut",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.swap.minOut",
+      "note": "",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "10"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0xc81eae3310732d45937f8c6239e83da220b75c5fa0f258f9bcbc76b99b4572fb",
+        "custodianOpHash": "0x8fa5af01191773c1cdb4a21680ad886f99563adf8feccd1c9debe72229809739",
+        "authorizationStructHash": "0x7a04968948aeba586e1d6b8fc7ca753cc5abc5b87ec914d74527174d99fe4852",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0xe2364b6b4de8e8b9578a948bc019e725fd778aba3bdd57c8314eed5de25bfae9",
+        "signature": "0x881019206d9a60c503b4f52eee7cd716d7756442d911249669177f6dcf22fbe1186fa30e767ac72c15fedbcae2bec336ded015c8d2da1ccd57c8dd8ed8877c121b",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_swap_minOut_u256max",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.swap.minOut",
+      "note": "uint256 max",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0xecc48e7275fe4cc36e8353653de4cd77c6cd2bf5a15392367d77c4753a531697",
+        "custodianOpHash": "0x08c2329e22812527800812e62bca7b5be2d566581c65722a4c892cf4311c4bf1",
+        "authorizationStructHash": "0x4bf9cf91cd28a4bada29df1de8620ec6eaa18ee428332cc5147bcd209451a63d",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0xc1988eabeeffdd00e47034271291ee652792cbc6afe9344fddeed94c2270d54c",
+        "signature": "0x9bc6094252be0054117fca4f9edf11dcb2e3fa67f99f24328a9ba5f0a789c47028f6fdb2329a836d999a41ae9c362821572d135a193d9b008e42fef346b329741b",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_op_expectedPrevQty",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.expectedPrevQty",
+      "note": "",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4001",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x94f0341a20c8e69c182d91bb4f48bbd71a21f194a51135f4f28b2d01e78d9356",
+        "custodianOpHash": "0x4b94916d7616bc5025121e642912a61fad4958ed91d7d42fd382111025b2058b",
+        "authorizationStructHash": "0x30d0409e8bc5ff61ad725eb7c9f51c799447d9f3fc6bc8cf1727d433e28b60e0",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0xa6cf6e076bba4d1a21ebaed2c2ac25ec71b3c06323ed9bd16c06681fdfb5498a",
+        "signature": "0x8d57c6dd169d392b174a6666227aa15ddc98ec3f5a61d7981aaf69741a27fc554e33e46381cb99e6eb9584320fda4d705fe18ae44e147529f32c31646924d8301c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_op_expectedPrevMgc",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.expectedPrevMgc",
+      "note": "",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000001",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x94f0341a20c8e69c182d91bb4f48bbd71a21f194a51135f4f28b2d01e78d9356",
+        "custodianOpHash": "0xe4f05de18cac61e8f623023494f774d1ad0da4f0a3d92669fcbaf366257cef16",
+        "authorizationStructHash": "0x688ac98b17152d63abb0029950aa51d9f6951f54c7ff4fff7c4072d71e5b5cc1",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0xf8e41b1da2034b52d3961357f26ce6e6fcb245190f67d3de4206c5de927dba9d",
+        "signature": "0x414f26343e9330d14d6d7251f4fea1ffa367c2fb26453d7895d9c6e63bed1b2242bfbccdc7a888b1296b6c19d2cb7b15f6f0d2e1d3b775c28756ce9400c866ba1c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_op_expectedAmountIn",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.expectedAmountIn",
+      "note": "",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100001",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x94f0341a20c8e69c182d91bb4f48bbd71a21f194a51135f4f28b2d01e78d9356",
+        "custodianOpHash": "0x89ae679a8b9e989c8ec0407ebc05c8313eaeb02fc6ed6b3a3ce8d9c1e1b1cee0",
+        "authorizationStructHash": "0xbdd3709b2beb405021de8fca2fb0c0f598c5bebe458814c12d003998ca0a74d2",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0xd7f8c8e20e1c0a548506931ddfe32eba06cd1723f27e7471405630df0648cd84",
+        "signature": "0xe1915da6827125d63ffdbcd01102879a20e8ec45eabe377ece7aaf17c13b321715d025ac8211c94cf6b01bedc598badfeba6b8431cd40c5fcbe6e2a7298538bc1c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_op_expectedAmountOut",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.expectedAmountOut",
+      "note": "",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "10",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x94f0341a20c8e69c182d91bb4f48bbd71a21f194a51135f4f28b2d01e78d9356",
+        "custodianOpHash": "0x03318122b1c801754147111bb21ead3be8f383eb3e02468834b87efb641ce4e2",
+        "authorizationStructHash": "0x44aa4ea215db4f040b2428cd878dbc73deceb1ca95e1b2174a5fe2f38c2bbd86",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x31fb0e8f8d0095d01969ef47dd59fcd7ff84290cf12d1a7b6d53b8588f2e5794",
+        "signature": "0xbd6a890e64355974aae421e12044486f9884c3c096048eb1933dc02b033adee8407db4c2602802cf99c73e1cba10c5fbabb15d95cad11a14cc7e7db5bcc75daf1c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_op_deadlineBlock_plus1",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.deadlineBlock",
+      "note": "inclusive-deadline boundary",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "121",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x94f0341a20c8e69c182d91bb4f48bbd71a21f194a51135f4f28b2d01e78d9356",
+        "custodianOpHash": "0xfc71cc0bcd45bfa79a1e761d096b20466c46d6805e5c8eeefa33b096bca6887b",
+        "authorizationStructHash": "0x27c06e19070feffee622caf45b79145991882ab50e6f97bd3a92c66ade89db8e",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x44b3b6ae487cc4b95955ddac62b2ac6b6e3fa9de840823ddfa71ae6d9404031a",
+        "signature": "0x01c9a534b149b3d07775fef521539738cbcceaa74a0b7d9b5e964504290236bc02c49a2fe74b0d202b8a7a51161fc60b6a3f90efe362139faca56ef9b58c3a701b",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_op_deadlineBlock_0",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.deadlineBlock",
+      "note": "uint64 min",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "0",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x94f0341a20c8e69c182d91bb4f48bbd71a21f194a51135f4f28b2d01e78d9356",
+        "custodianOpHash": "0x808202693e9b20baf4c95925716f6269d9325da5f100f053a7f96d019be8652d",
+        "authorizationStructHash": "0xb3caff85eab4857bd2c21f97d3e52182d0690abbd6739598f2747e9468b53bec",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x6eed50177a75dcc3c5b47d10b819c872e0be9afe669311fc714830e74d91f398",
+        "signature": "0x75f5bde04f71ae311e36498ed4a5dd50351aa590a21ce7088faf2c5eb729f2290b11404cf9ba518ac6142ec76e5d726ce94d863391517c80c9b3632df2b8b89f1c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_op_deadlineBlock_u64max",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.deadlineBlock",
+      "note": "uint64 max",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "18446744073709551615",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x94f0341a20c8e69c182d91bb4f48bbd71a21f194a51135f4f28b2d01e78d9356",
+        "custodianOpHash": "0xc996973ab639990bfeb99931759c55b82581f8cfe6394b8107604cb990b66ab7",
+        "authorizationStructHash": "0x370896c64c525f12ff9400bb1581cc1bafe8f1c61cbec7a2c29b8e638aa3ae73",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x836883bf9eebbc0a15972a85459cefb5ef1ec4ebe9d3429c3315e6602444ad7d",
+        "signature": "0x78916993a2052902166d66061c33c041d759141e454de3f6f180a934caca0df3727bba6a832d0e6d2ce859534d208a94a47ea364e1ccf282ccb8a3b6d45555ba1b",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_op_ordinal_0",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.ordinal",
+      "note": "uint64 min",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "0"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x94f0341a20c8e69c182d91bb4f48bbd71a21f194a51135f4f28b2d01e78d9356",
+        "custodianOpHash": "0x6005419068c8ef4d54d34e624f74e154765aaef62d76a159b9fe02397bfdd18c",
+        "authorizationStructHash": "0xd31e35d017986a3fc41481326b538113887b8c06c82adbbbdacf1ef7d6a63fa2",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0xbab38854bbe9399346e808a5b07dbeea0421ba0f852a5fc4e89e14a7d544cdd1",
+        "signature": "0xd198efbad21ed68c681ae7189c1a2a44fa13cdc7d39e8ac8a07af822dee4e4b827ed9b897c904eb877979d3e910c0d4dc8321fa54ceae7c313b5942a82952cf71c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_op_ordinal_2",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.ordinal",
+      "note": "",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "2"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x94f0341a20c8e69c182d91bb4f48bbd71a21f194a51135f4f28b2d01e78d9356",
+        "custodianOpHash": "0xa5bcb9e53813cf6b3a68f2284ba62ac3e324e4d314bebfbb57be949bead51df0",
+        "authorizationStructHash": "0x596eae5ec4b7bf48a75af5fbffbba7fe9c0df298fd3d48d2ad9486dab7c33033",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x307baa423c41fbfdc90b5253d4b4c8b454e5586c263db2dd91578ebd928cf46c",
+        "signature": "0xe72f5a1faad9555995cb7a93eaa48672b86b25659529907aa32ba44a32de5bb002effa16d7e3176f3c013f9b7a1d7b3fca592f9aae8a79218fea8188feea415d1b",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_op_ordinal_u64max",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.ordinal",
+      "note": "uint64 max",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "18446744073709551615"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x94f0341a20c8e69c182d91bb4f48bbd71a21f194a51135f4f28b2d01e78d9356",
+        "custodianOpHash": "0x092555524f81b917e5e34bed7c1fef98aef7811eeb69858b226dc01017591c08",
+        "authorizationStructHash": "0xcfd390a44dfe21f4ea34fe29a1219acfa46fc94ad2298a1331e7dbdac2156dc7",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0x94155cd0e3bf3fdb7c61a53344794433a3e583fc406e95c382a6eb56bc087aa9",
+        "signature": "0xf0885c5cad1cb6e546f7463511b6eefdaaa759b39b2fff61b20bb55dac584a1b17eb61e1869d9b7fdc273f52f1cc353b44d88d44ee6c11efafbc1f56a9962d581c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_domain_wrong_chain",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "domain.chainId",
+      "note": "wrong chain: struct hash unchanged, domain separator differs",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "11155111",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x94f0341a20c8e69c182d91bb4f48bbd71a21f194a51135f4f28b2d01e78d9356",
+        "custodianOpHash": "0x5a856840999459e93d7e29a63615241ada62494766a8d33e35289705f3c0c37a",
+        "authorizationStructHash": "0x2742ff1e94d7712037e9e16fd7382201a7c01f8b49e42faeedc2d513bc6e112a",
+        "domainSeparator": "0xc5418b3368d2266251b532c326d710d79a7ff1cc32ad16f2b5fa974f274293f9",
+        "digest": "0x832d626deb59045551b22499b8222bc1472abac4b41f4d48a28c0629561ac9ef",
+        "signature": "0x554d22ccea92d2fce5bb83d32fe0f51d279c7c01b26cb33b06935782997631df0090fe926446611cf9c22079672bdd75801bc4e7a231aeca2e802c89f16a33e51b",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_domain_wrong_adapter",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "domain.verifyingContract",
+      "note": "wrong adapter: struct hash unchanged, domain separator differs",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada98"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "1",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "120",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x94f0341a20c8e69c182d91bb4f48bbd71a21f194a51135f4f28b2d01e78d9356",
+        "custodianOpHash": "0x5a856840999459e93d7e29a63615241ada62494766a8d33e35289705f3c0c37a",
+        "authorizationStructHash": "0x2742ff1e94d7712037e9e16fd7382201a7c01f8b49e42faeedc2d513bc6e112a",
+        "domainSeparator": "0x29e1d44529d31353c93266288a21284701a85b95c74ed0db18e0a5b40dd9b9b0",
+        "digest": "0xfb9088c8aefcf6505f40caa67e001683f09aaedb08cdfd4c9a5f7220873436c6",
+        "signature": "0x8c7c7bad3e12e6a38ec69d993c07492ec5ab686cadfce04a9d8b093605887a144680cd76db43c1e8d5ebac6a5bfa7cba365a7324372f1f809470700be077b5a71c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    },
+    {
+      "name": "mut_renewal_deadline_and_epoch",
+      "kind": "mutation",
+      "mutatedFrom": "buy_raw",
+      "mutatedField": "op.deadlineBlock+signerEpoch",
+      "note": "same-business-request renewal: only deadlineBlock and signerEpoch change; R1 request digest unchanged, EIP-712 digest changes",
+      "rejectBeforeNegate": false,
+      "inputs": {
+        "domain": {
+          "chainId": "31337",
+          "verifyingContract": "0x00000000000000000000000000000000000ada97"
+        },
+        "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+        "bindingDigest": "0x5b53155f36c3e532cd41f296ccf2c356ce3f44093a70ae4c2434c8712a5695a0",
+        "governedAccount": "0x00000000000000000000000000000000000acc04",
+        "seat": "4",
+        "signerEpoch": "2",
+        "op": {
+          "swap": {
+            "key": {
+              "currency0": "0xd52814812ffed771fa985e5471eab3332a2d2e6a",
+              "currency1": "0xf0ef3eaae4cf134913891b87cb0c8db54adbfa52",
+              "fee": "0",
+              "tickSpacing": "1",
+              "hooks": "0x65efeedc49f0a001c64d981f2010cdef91deaa88"
+            },
+            "turn": "1",
+            "seat": "4",
+            "intentIndex": "0",
+            "logicalKey": "0xe75ed6e81164591a16d366b3ee5fa9d1f60d12993e5df129eb571591ae6240f3",
+            "payloadCommitment": "0x8f76fd447ab3fab44e88c4281453e208ab1a4963459553b752507a2ebf9a7df9",
+            "zeroForOne": true,
+            "amountSpecified": "-100000",
+            "minOut": "9"
+          },
+          "expectedPrevQty": "4000",
+          "expectedPrevMgc": "40000000",
+          "expectedAmountIn": "100000",
+          "expectedAmountOut": "9",
+          "deadlineBlock": "140",
+          "ordinal": "1"
+        }
+      },
+      "expected": {
+        "poolKeyHash": "0x29197e31af9c6510fc7ff5ae07b9e88fd44b98b5f264e90c4c74296d48375905",
+        "operationSwapHash": "0x94f0341a20c8e69c182d91bb4f48bbd71a21f194a51135f4f28b2d01e78d9356",
+        "custodianOpHash": "0x4c90cd5bffd6e5f44857c27da7708d8afe4265755c71c0dff009be723028ebab",
+        "authorizationStructHash": "0x92bb19a6814bbdac049da3130432c745d06c6083e199816b8a29e7e35c75928d",
+        "domainSeparator": "0x1074c836d1eafc8c1b6b35a1c1f0929b8699a55f51c73bcbdc117f2f75b4fc5f",
+        "digest": "0xf460075eac849389ca26b4a31347c59f6104e98b4eff34db135d426cf27cc011",
+        "signature": "0x283f189fd363b789f4769c3d69f64ab5339fe6922471a1a1e3371f30c7a58d9c7cf576e16f36b57f9221ae954d25667867ffdb261263114be06357f3b1f160431c",
+        "recoveredSigner": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+      }
+    }
+  ]
+}

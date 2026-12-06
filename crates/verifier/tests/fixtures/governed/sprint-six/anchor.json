@@ -1,0 +1,77 @@
+{
+  "format": "utopia-governance-evidence/v1",
+  "status": "TEST_FIXTURE_DERIVED_FROM_SPRINT_SIX_NOT_OWNER_APPROVED",
+  "note": "Anchor for the provisional local ParticleCS sprint-six evidence. The signer is the legacy fixture test EOA; no signer-governance address or adapter code hash has been approved.",
+  "chainId": 31337,
+  "adapter": "0x677df0cb865368207999f2862ece576dc56d8df6",
+  "adapterCodeHash": null,
+  "authority": "0xed17543171c1459714cdc6519b58ffcc29a3c3c9",
+  "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+  "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+  "engineSigner": {
+    "address": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+    "epoch": 1,
+    "revokedEpochs": []
+  },
+  "accounts": [
+    {
+      "agentId": "agent-1",
+      "account": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+      "seatIndex": 0,
+      "seatCustody": "0x0000000000000000000000000000000000005000",
+      "operator": "0x2546bcd3c84621e976d8185a91a922ae77ecec30",
+      "broadcaster": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+    },
+    {
+      "agentId": "agent-2",
+      "account": "0xd292988441c632e0daf527b0bce9a47e76066eee",
+      "seatIndex": 1,
+      "seatCustody": "0x0000000000000000000000000000000000005001",
+      "operator": "0xbda5747bfd65f08deb54cb465eb87d40e51b197e",
+      "broadcaster": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+    },
+    {
+      "agentId": "agent-3",
+      "account": "0x09bb8d520b536d16c48b8c28011afb356de29660",
+      "seatIndex": 2,
+      "seatCustody": "0x0000000000000000000000000000000000005002",
+      "operator": "0xdd2fd4581271e230360230f9337d5c0430bf44c0",
+      "broadcaster": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+    },
+    {
+      "agentId": "agent-4",
+      "account": "0x4d24d511ac23ad277e04c4299a31a49debbebe51",
+      "seatIndex": 3,
+      "seatCustody": "0x0000000000000000000000000000000000005003",
+      "operator": "0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199",
+      "broadcaster": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+    },
+    {
+      "agentId": "agent-5",
+      "account": "0x44acf7c0531a08fa58c920ef2d1a27f8354e15a6",
+      "seatIndex": 4,
+      "seatCustody": "0x0000000000000000000000000000000000005004",
+      "operator": "0x09db0a93b389bef724429898f539aeb7ac2dd55f",
+      "broadcaster": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+    },
+    {
+      "agentId": "agent-6",
+      "account": "0x248e5b0e90ab24230317c88c0ca662a8c34b46cd",
+      "seatIndex": 5,
+      "seatCustody": "0x0000000000000000000000000000000000005005",
+      "operator": "0x02484cb50aac86eae85610d6f4bf026f30f6627d",
+      "broadcaster": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+    }
+  ],
+  "permissionPolicy": {
+    "roleHash": "0xe86f66a282f9a734e5e3d3ed6185142f234a4d48d44797c1f0f47ca4fabb59ae",
+    "handlerSelector": "0xde0df793",
+    "marketSelectors": [
+      "0x90bf7ee4",
+      "0xe209c36e",
+      "0x9579b8a8",
+      "0xfe175c0e"
+    ],
+    "treasuryPermissions": "NONE"
+  }
+}

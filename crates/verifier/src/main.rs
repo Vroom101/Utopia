@@ -34,6 +34,18 @@ fn main() {
             [flag, bundle, capture, expectation, pin] if flag == "--verify-contract-match" =>
                 verifier::verify_authorized_contract_directory(Path::new(bundle), Path::new(capture),
                     Path::new(expectation), pin.to_str()),
+            [flag, root, capture, anchor_pin, capture_pin] if flag == "--verify-governance-evidence" =>
+                verifier::verify_captured_governance_directory(Path::new(root), Path::new(capture),
+                    anchor_pin.to_str().unwrap_or_default(), capture_pin.to_str().unwrap_or_default()),
+            [flag, root] if flag == "--verify-governance-evidence" =>
+                verifier::verify_governance_directory(Path::new(root)),
+            [flag, vectors] if flag == "--verify-engine-authorization-vectors" => match std::fs::read(vectors) {
+                Ok(bytes) => match serde_json::from_slice(&bytes) {
+                    Ok(value) => json!({"ok": true, "output": verifier::verify_engine_authorization_vectors(&value)}),
+                    Err(_) => invalid("vectors file is not JSON"),
+                },
+                Err(_) => invalid("vectors file unreadable"),
+            },
             [flag, bundle, capture, expectation] if flag == "--project-viewer-report" =>
                 verifier::project_viewer_directory(Path::new(bundle), Path::new(capture), Path::new(expectation)),
             [flag, bundle, capture, expectation, pin] if flag == "--project-viewer-report" =>
@@ -77,7 +89,9 @@ fn main() {
         let flag = args[0].to_str().unwrap_or_default();
         let anchor_command = matches!(flag, "anchor" | "--issue-expectation-stage1" | "--issue-expectation-stage2" | "--seal-expectation");
         if (anchor_command && response["ok"] != true)
-            || (flag == "--verify-contract-match" && args.len() == 5 && response["output"]["overall"] != "CONTRACT_BACKED_VERIFIED") {
+            || (flag == "--verify-contract-match" && args.len() == 5 && response["output"]["overall"] != "CONTRACT_BACKED_VERIFIED")
+            || (flag == "--verify-governance-evidence" && (response["ok"] != true || response["output"]["overall"] == "REFUSED"))
+            || (flag == "--verify-engine-authorization-vectors" && response["output"]["ok"] != true) {
             std::process::exit(1);
         }
         return;
