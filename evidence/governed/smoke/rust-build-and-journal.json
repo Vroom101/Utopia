@@ -1,0 +1,51 @@
+{
+    "build":  {
+                  "workingDirectory":  "C:\\Users\\avane\\Desktop\\Utopia_Final",
+                  "targetDir":  "C:/Users/avane/Desktop/Utopia_U3_U4_prep/target-h",
+                  "exitCode":  0,
+                  "buildJobs":  3,
+                  "pid":  59592,
+                  "arguments":  [
+                                    "test",
+                                    "--offline",
+                                    "--locked",
+                                    "--manifest-path",
+                                    "contracts/uniswap-v4/market-settlement/Cargo.toml",
+                                    "--test",
+                                    "anvil_live",
+                                    "--no-run",
+                                    "--message-format=json"
+                                ],
+                  "executable":  "C:\\Users\\avane\\.cargo\\bin\\cargo.exe"
+              },
+    "unitTest":  {
+                     "workingDirectory":  "C:\\Users\\avane\\Desktop\\Utopia_Final",
+                     "targetDir":  "C:/Users/avane/Desktop/Utopia_U3_U4_prep/target-h",
+                     "exitCode":  0,
+                     "buildJobs":  3,
+                     "pid":  35664,
+                     "arguments":  [
+                                       "test",
+                                       "--offline",
+                                       "--locked",
+                                       "--manifest-path",
+                                       "contracts/uniswap-v4/market-settlement/Cargo.toml",
+                                       "--test",
+                                       "governed_port",
+                                       "outer_success_inner_failed_spends_account_nonce_without_economic_application",
+                                       "--",
+                                       "--exact",
+                                       "--test-threads=1"
+                                   ],
+                     "executable":  "C:\\Users\\avane\\.cargo\\bin\\cargo.exe"
+                 },
+    "unitTestStdout":  "running 1 test\ntest outer_success_inner_failed_spends_account_nonce_without_economic_application ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.66s",
+    "sourceHashes":  {
+                         "src/governed.rs":  "86e1cf31a97164f39200b2202564f5e19ccfda8fd46a6b36e32cb2285fbd7f3a",
+                         "src/chain/anvil/governed.rs":  "51302f535dd7182fa220567438c3b02b4c683943f37b7fe75c508f36f28ca28a",
+                         "src/journal.rs":  "a0251e5844e927fb936e0daa11d0c85b7b6676ae9a122654ffbbba8fd840ef81",
+                         "src/orchestrator.rs":  "6f351b105d8461052de1abd5d19ecb2f02dbed4c72c0e0f95899f097c2e102a0",
+                         "tests/governed_port.rs":  "57a1411ac13b9fbcda41523823402dd25e34fcc29094c3d9209b365c6376794a",
+                         "tests/anvil_live/governed_smoke.rs":  "82e15e2716061dec2978fdfb8965ca915501ff2fd5ad2835d0a66844f920921f"
+                     }
+}

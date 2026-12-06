@@ -1,0 +1,7 @@
+{
+  "executable": "C:\\Users\\avane\\Desktop\\Utopia_U3_U4_prep\\target-h\\debug\\build\\market-settlement\\8b63d8c31d6efb0b\\out\\anvil_live-8b63d8c31d6efb0b.exe",
+  "pid": 60172,
+  "exitCode": 101,
+  "stdout": "\nrunning 1 test\ntest governed_smoke::live_canonical_account ... FAILED\n\nfailures:\n\nfailures:\n    governed_smoke::live_canonical_account\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 22 filtered out; finished in 20.77s\n\n",
+  "stderr": "\nthread 'governed_smoke::live_canonical_account' (22516) panicked at tests\\anvil_live\\governed_smoke.rs:103:19:\nunexpected Rust preparation result: Err(Rejected(\"{\\\"code\\\":3,\\\"data\\\":\\\"0x2adfdc3000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000041401670544983dfe1662baaa39713f102d36f1fcf930cb9fcdcb025af535c729c0da6deef1baa9dba0862c5fd79a6857a704eb145d8faa9f0cca0b31c1f3397281c00000000000000000000000000000000000000000000000000000000000000\\\",\\\"message\\\":\\\"execution reverted: custom error 0x2adfdc30: 00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000041401670544983dfe1662baaa39713f102d36f1fcf930cb9fcdcb025af535c729c0da6deef1baa9dba0862c5fd79a6857a704eb145d8faa9f0cca0b31c1f3397281c00000000000000000000000000000000000000000000000000000000000000\\\"}\"))\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+}

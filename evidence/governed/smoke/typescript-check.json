@@ -1,0 +1,23 @@
+{
+    "compiler":  "TypeScript 5.9.3",
+    "exitCode":  0,
+    "emittedJavaScriptUnchangedSinceLiveRun":  true,
+    "arguments":  [
+                      "node_modules/typescript/bin/tsc",
+                      "--noEmit",
+                      "--strict",
+                      "--skipLibCheck",
+                      "--target",
+                      "es2022",
+                      "--module",
+                      "NodeNext",
+                      "--moduleResolution",
+                      "NodeNext",
+                      "--types",
+                      "node",
+                      "src/smoke.ts",
+                      "src/cast-dev.ts"
+                  ],
+    "firstExitCode":  2,
+    "executable":  "node.exe"
+}

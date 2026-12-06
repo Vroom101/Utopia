@@ -1,0 +1,90 @@
+{
+    "status":  "PASS",
+    "lastPhase":  "qualify-smoke",
+    "node":  {
+                 "pid":  55964,
+                 "exitCode":  -1,
+                 "stopped":  true,
+                 "arguments":  [
+                                   "--host",
+                                   "127.0.0.1",
+                                   "--port",
+                                   "18678",
+                                   "--chain-id",
+                                   "31337",
+                                   "--accounts",
+                                   "30",
+                                   "--balance",
+                                   "1000000",
+                                   "--silent"
+                               ],
+                 "clientVersion":  "anvil/v1.10.0",
+                 "executable":  "C:\\Users\\avane\\.foundry\\bin\\anvil.exe",
+                 "port":  18678,
+                 "ownedListeningPortBeforeStop":  true,
+                 "startTimeUtc":  "2026-12-06T13:26:48.6889511Z",
+                 "pidVerifiedBeforeStop":  true
+             },
+    "steps":  [
+                  {
+                      "step":  "deploy",
+                      "arguments":  [
+                                        "--import",
+                                        "tsx",
+                                        "src/smoke.ts",
+                                        "deploy",
+                                        "\"C:\\Users\\avane\\Desktop\\Utopia_Final\\contracts\\uniswap-v4\"",
+                                        "\"C:\\Users\\avane\\Desktop\\Utopia_Final\\contracts\\uniswap-v4\\script\\governed\\runs\\worker-k-canonical\""
+                                    ],
+                      "exitCode":  0,
+                      "workingDirectory":  "C:\\Users\\avane\\Desktop\\Utopia_Final\\contracts\\uniswap-v4\\script\\governed-smoke/runs/worker-n-06/fixture/integrations/particlecs",
+                      "executable":  "C:\\Program Files\\nodejs\\node.exe"
+                  },
+                  {
+                      "step":  "provision-account",
+                      "arguments":  [
+                                        "--import",
+                                        "tsx",
+                                        "src/provision-account.ts"
+                                    ],
+                      "exitCode":  0,
+                      "workingDirectory":  "C:\\Users\\avane\\Desktop\\Utopia_Final\\contracts\\uniswap-v4\\script\\governed-smoke/runs/worker-n-06/fixture/integrations/particlecs",
+                      "executable":  "C:\\Program Files\\nodejs\\node.exe"
+                  },
+                  {
+                      "step":  "provision-agents",
+                      "arguments":  [
+                                        "--import",
+                                        "tsx",
+                                        "src/provision-agents.ts"
+                                    ],
+                      "exitCode":  0,
+                      "workingDirectory":  "C:\\Users\\avane\\Desktop\\Utopia_Final\\contracts\\uniswap-v4\\script\\governed-smoke/runs/worker-n-06/fixture/integrations/particlecs",
+                      "executable":  "C:\\Program Files\\nodejs\\node.exe"
+                  },
+                  {
+                      "step":  "provision-u2-agents",
+                      "arguments":  [
+                                        "--import",
+                                        "tsx",
+                                        "src/provision-u2-agents.ts"
+                                    ],
+                      "exitCode":  0,
+                      "workingDirectory":  "C:\\Users\\avane\\Desktop\\Utopia_Final\\contracts\\uniswap-v4\\script\\governed-smoke/runs/worker-n-06/fixture/integrations/particlecs",
+                      "executable":  "C:\\Program Files\\nodejs\\node.exe"
+                  },
+                  {
+                      "step":  "qualify-smoke",
+                      "arguments":  [
+                                        "--import",
+                                        "tsx",
+                                        "src/smoke.ts",
+                                        "qualify"
+                                    ],
+                      "exitCode":  0,
+                      "workingDirectory":  "C:\\Users\\avane\\Desktop\\Utopia_Final\\contracts\\uniswap-v4\\script\\governed-smoke/runs/worker-n-06/fixture/integrations/particlecs",
+                      "executable":  "C:\\Program Files\\nodejs\\node.exe"
+                  }
+              ],
+    "canonicalPlan":  "C:\\Users\\avane\\Desktop\\Utopia_Final\\contracts\\uniswap-v4\\script\\governed\\runs\\worker-k-canonical"
+}

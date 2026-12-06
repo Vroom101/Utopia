@@ -1,0 +1,7 @@
+{
+  "executable": "C:\\Users\\avane\\Desktop\\Utopia_U3_U4_prep\\target-h\\debug\\build\\market-settlement\\8b63d8c31d6efb0b\\out\\anvil_live-8b63d8c31d6efb0b.exe",
+  "pid": 62008,
+  "exitCode": 101,
+  "stdout": "\nrunning 1 test\ntest governed_smoke::live_canonical_account ... FAILED\n\nfailures:\n\nfailures:\n    governed_smoke::live_canonical_account\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 22 filtered out; finished in 41.87s\n\n",
+  "stderr": "\nthread 'governed_smoke::live_canonical_account' (2936) panicked at tests\\anvil_live\\governed_smoke.rs:145:20:\nunexpected Rust governed outcome: Unknown(\"completed Account outcome has no matching economic settlement\")\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+}

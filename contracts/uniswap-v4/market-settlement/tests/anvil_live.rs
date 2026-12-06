@@ -5,6 +5,7 @@ mod c4b2;
 mod rpc_faults;
 #[path = "anvil_live/start_gate.rs"] mod start_gate;
 #[path = "anvil_live/start_recovery.rs"] mod start_recovery;
+#[path = "anvil_live/governed_smoke.rs"] mod governed_smoke;
 
 use std::fs;
 use std::io::{self, Write};

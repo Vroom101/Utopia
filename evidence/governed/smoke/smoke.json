@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "runner": "Rust AnvilPort with ParticleCS SDK envelope and qualification checks",
+  "accountArtifact": "@bloxchain/contracts@2.0.0",
+  "officialBasicAccountImplementation": {
+    "address": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+    "transactionHash": "0x9786d83bcfb393444956b93ca889d37c63c88295c7bf91c155fb581b6a0c3e14",
+    "gasUsed": "4641434",
+    "blockNumber": "33"
+  },
+  "basicFactory": {
+    "address": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+    "transactionHash": "0x4aaf1b78f15c7f778fe764337fa581410ffb9b7526df07c4b5c0be6c106d222a",
+    "gasUsed": "484780",
+    "blockNumber": "34"
+  },
+  "u2Governance": {
+    "attemptId": "0x1582dcb9ca1c8e9aa25d8a6e6b8c0577b6688a4af1ceee025bd47fcc99f196e4",
+    "bindingDigest": "0x9d95eb444d291872321257886385276d17232f45edd1a822ff25567f5d8d0f73",
+    "adapter": "0x71C95911E9a5D330f4D621842EC243EE1343292e",
+    "bindingAnchorTransaction": "0x411b084c5ec866a5ea2aac42cd82720c5f593cfa045e23ead816804473664feb",
+    "configuredAccountCount": 6,
+    "uniqueAccountCount": 6,
+    "uniqueOperatorCount": 6,
+    "uniqueSeatCount": 6,
+    "executionQualification": "SEPARATE_VERIFIER_EVIDENCE_REQUIRED",
+    "treasuryPermission": "NONE_FOR_AGENT_ACCOUNTS"
+  },
+  "cases": [
+    {
+      "label": "canonical-settlement",
+      "transactionHash": "0x5701e3e423d6214f692753cfbf7d3f9a5427e550a73041f63a75c586ab7b45c7",
+      "blockHash": "0x79aaf00a878d1a8c3804939110201848cebb39b50dcfbecb41d10a577330442a",
+      "outerStatus": "success",
+      "accountTerminalStatus": 5,
+      "amountIn": "20000",
+      "actualOutput": "1",
+      "expectedAmountOut": "1",
+      "nonce": [
+        "0",
+        "1"
+      ],
+      "replay": [
+        {
+          "adapter": false,
+          "hook": false
+        },
+        {
+          "adapter": true,
+          "hook": true
+        }
+      ],
+      "ordinal": [
+        "0",
+        "1"
+      ],
+      "protectedStateUnchanged": false,
+      "appliedInSmokeJournal": true
+    },
+    {
+      "label": "amount-mismatch",
+      "transactionHash": "0xb005d2b5d1f6b310b846ffb10cc2cdc1210d8d49ea7248d6f76d5de8f92e6479",
+      "blockHash": "0x871cf3f835cedae9bcc52b1e01ca46c2fd1330498639be000ba976a9715dc1c1",
+      "outerStatus": "success",
+      "accountTerminalStatus": 6,
+      "failureSelector": "0x55e97b0d",
+      "amountIn": "20000",
+      "actualOutput": "1",
+      "expectedAmountOut": "2",
+      "nonce": [
+        "1",
+        "2"
+      ],
+      "replay": [
+        {
+          "adapter": false,
+          "hook": false
+        },
+        {
+          "adapter": false,
+          "hook": false
+        }
+      ],
+      "ordinal": [
+        "1",
+        "1"
+      ],
+      "protectedStateUnchanged": true,
+      "appliedInSmokeJournal": false
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+    "repoHead":  "7e507e45e5a970fbe010e1322954fd7b7d9f0783",
+    "node":  "v23.8.0",
+    "cargo":  "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "rustc":  "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "anvil":  [
+                  "anvil Version: 1.10.0",
+                  "Commit SHA: 083e22994195d6a7e3ad3104d0b57f478c9b9062"
+              ],
+    "solcArtifact":  "0.8.26+commit.8a97fa7a",
+    "packages":  {
+                     "@bloxchain/contracts":  "2.0.0",
+                     "@bloxchain/sdk":  "2.0.2",
+                     "viem":  "2.58.10",
+                     "tsx":  "4.20.6",
+                     "typescript":  "5.9.3"
+                 }
+}

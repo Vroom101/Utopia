@@ -1,0 +1,230 @@
+[
+    {
+        "run":  "worker-n-01",
+        "status":  "FAIL",
+        "runnerExitCode":  1,
+        "failedStep":  "deploy",
+        "node":  {
+                     "pid":  51208,
+                     "exitCode":  null,
+                     "stopped":  true,
+                     "arguments":  [
+                                       "--host",
+                                       "127.0.0.1",
+                                       "--port",
+                                       "18673",
+                                       "--chain-id",
+                                       "31337",
+                                       "--accounts",
+                                       "30",
+                                       "--balance",
+                                       "1000000",
+                                       "--silent"
+                                   ],
+                     "clientVersion":  "anvil/v1.10.0",
+                     "executable":  "C:\\Users\\avane\\.foundry\\bin\\anvil.exe",
+                     "port":  18673,
+                     "ownedListeningPortBeforeStop":  true,
+                     "startTimeUtc":  "2026-12-06T13:08:40.7711299Z",
+                     "pidVerifiedBeforeStop":  true
+                 },
+        "steps":  [
+                      {
+                          "step":  "deploy",
+                          "exitCode":  null
+                      }
+                  ]
+    },
+    {
+        "run":  "worker-n-02",
+        "status":  "FAIL",
+        "runnerExitCode":  1,
+        "failedStep":  "deploy",
+        "node":  {
+                     "pid":  61176,
+                     "exitCode":  -1,
+                     "stopped":  true,
+                     "arguments":  [
+                                       "--host",
+                                       "127.0.0.1",
+                                       "--port",
+                                       "18674",
+                                       "--chain-id",
+                                       "31337",
+                                       "--accounts",
+                                       "30",
+                                       "--balance",
+                                       "1000000",
+                                       "--silent"
+                                   ],
+                     "clientVersion":  "anvil/v1.10.0",
+                     "executable":  "C:\\Users\\avane\\.foundry\\bin\\anvil.exe",
+                     "port":  18674,
+                     "ownedListeningPortBeforeStop":  true,
+                     "startTimeUtc":  "2026-12-06T13:09:28.7156262Z",
+                     "pidVerifiedBeforeStop":  true
+                 },
+        "steps":  [
+                      {
+                          "step":  "deploy",
+                          "exitCode":  1
+                      }
+                  ]
+    },
+    {
+        "run":  "worker-n-03",
+        "status":  "PASS",
+        "runnerExitCode":  0,
+        "failedStep":  null,
+        "node":  {
+                     "pid":  50968,
+                     "exitCode":  -1,
+                     "stopped":  true,
+                     "arguments":  [
+                                       "--host",
+                                       "127.0.0.1",
+                                       "--port",
+                                       "18675",
+                                       "--chain-id",
+                                       "31337",
+                                       "--accounts",
+                                       "30",
+                                       "--balance",
+                                       "1000000",
+                                       "--silent"
+                                   ],
+                     "clientVersion":  "anvil/v1.10.0",
+                     "executable":  "C:\\Users\\avane\\.foundry\\bin\\anvil.exe",
+                     "port":  18675,
+                     "ownedListeningPortBeforeStop":  true,
+                     "startTimeUtc":  "2026-12-06T13:09:53.7049906Z",
+                     "pidVerifiedBeforeStop":  true
+                 },
+        "steps":  [
+                      {
+                          "step":  "deploy",
+                          "exitCode":  0
+                      },
+                      {
+                          "step":  "provision-account",
+                          "exitCode":  0
+                      },
+                      {
+                          "step":  "provision-agents",
+                          "exitCode":  0
+                      },
+                      {
+                          "step":  "provision-u2-agents",
+                          "exitCode":  0
+                      },
+                      {
+                          "step":  "qualify-smoke",
+                          "exitCode":  0
+                      }
+                  ]
+    },
+    {
+        "run":  "worker-n-04",
+        "status":  "FAIL",
+        "runnerExitCode":  1,
+        "failedStep":  "qualify-smoke",
+        "node":  {
+                     "pid":  48280,
+                     "exitCode":  -1,
+                     "stopped":  true,
+                     "arguments":  [
+                                       "--host",
+                                       "127.0.0.1",
+                                       "--port",
+                                       "18676",
+                                       "--chain-id",
+                                       "31337",
+                                       "--accounts",
+                                       "30",
+                                       "--balance",
+                                       "1000000",
+                                       "--silent"
+                                   ],
+                     "clientVersion":  "anvil/v1.10.0",
+                     "executable":  "C:\\Users\\avane\\.foundry\\bin\\anvil.exe",
+                     "port":  18676,
+                     "ownedListeningPortBeforeStop":  true,
+                     "startTimeUtc":  "2026-12-06T13:16:07.3343055Z",
+                     "pidVerifiedBeforeStop":  true
+                 },
+        "steps":  [
+                      {
+                          "step":  "deploy",
+                          "exitCode":  0
+                      },
+                      {
+                          "step":  "provision-account",
+                          "exitCode":  0
+                      },
+                      {
+                          "step":  "provision-agents",
+                          "exitCode":  0
+                      },
+                      {
+                          "step":  "provision-u2-agents",
+                          "exitCode":  0
+                      },
+                      {
+                          "step":  "qualify-smoke",
+                          "exitCode":  1
+                      }
+                  ]
+    },
+    {
+        "run":  "worker-n-05",
+        "status":  "FAIL",
+        "runnerExitCode":  1,
+        "failedStep":  "qualify-smoke",
+        "node":  {
+                     "pid":  56044,
+                     "exitCode":  -1,
+                     "stopped":  true,
+                     "arguments":  [
+                                       "--host",
+                                       "127.0.0.1",
+                                       "--port",
+                                       "18677",
+                                       "--chain-id",
+                                       "31337",
+                                       "--accounts",
+                                       "30",
+                                       "--balance",
+                                       "1000000",
+                                       "--silent"
+                                   ],
+                     "clientVersion":  "anvil/v1.10.0",
+                     "executable":  "C:\\Users\\avane\\.foundry\\bin\\anvil.exe",
+                     "port":  18677,
+                     "ownedListeningPortBeforeStop":  true,
+                     "startTimeUtc":  "2026-12-06T13:23:05.6380892Z",
+                     "pidVerifiedBeforeStop":  true
+                 },
+        "steps":  [
+                      {
+                          "step":  "deploy",
+                          "exitCode":  0
+                      },
+                      {
+                          "step":  "provision-account",
+                          "exitCode":  0
+                      },
+                      {
+                          "step":  "provision-agents",
+                          "exitCode":  0
+                      },
+                      {
+                          "step":  "provision-u2-agents",
+                          "exitCode":  0
+                      },
+                      {
+                          "step":  "qualify-smoke",
+                          "exitCode":  1
+                      }
+                  ]
+    }
+]
