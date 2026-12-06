@@ -1,0 +1,253 @@
+{
+  "schema": "utopia.sepolia-ens-identity-manifest.v1",
+  "network": "Sepolia (ENSv2)",
+  "chainId": 11155111,
+  "scope": "PUBLIC_SEPOLIA_ENS_ONLY. These are NOT Qual2 local execution evidence; competitionHistory records label the Qual2 link as LOCAL_ANVIL_NOT_PUBLIC.",
+  "parent": "utopia.eth",
+  "wallet": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+  "ensRegistry": "0xd4ebcbbdf463c9c45784603db0ddd499bc44a8b4",
+  "ethRegistrar": "0xf633e7fc17e2bbe0d0965d18ec1821dcb754a3d3",
+  "paymentToken": {
+    "symbol": "MockUSDC",
+    "address": "0x240b0316df57887dbbe58b586508b19e633a14aa"
+  },
+  "permissionedResolver": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d",
+  "userRegistry": "0x2C89Dceb9F23826267f8e1e5Fda3eE9206F7fF5B",
+  "userRegistryFactory": "0xda70306c98e97ece36f997a21368e53298572991",
+  "recordKeys": [
+    "agentcapital.participant",
+    "agentcapital.governedAccount",
+    "agentcapital.artifactCommitment",
+    "agentcapital.artifactVersion",
+    "agentcapital.competitionHistory"
+  ],
+  "governedAccountStatus": "PENDING: no public Governed Account exists yet (Person B). Authenticated admission is NOT claimed and fails closed.",
+  "identities": [
+    {
+      "name": "utopia.eth",
+      "ensChainId": 11155111,
+      "network": "Sepolia (ENSv2)",
+      "readAtBlock": "12281986",
+      "readAtBlockHash": "0x569083725523a2d8c3f1b5c005e10a107a7f074eab84853de57a9a67cfb6dd5c",
+      "registry": "0xD4eBcbBdF463C9c45784603Db0dDD499BC44A8B4",
+      "resolver": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d",
+      "owner": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+      "expiry": "1828091268",
+      "expiryUtc": "2027-12-06T11:07:48.000Z",
+      "tokenId": "17546260430495197481138728994048984836404547228069930205423255619023300198400",
+      "permissionResource": "17546260430495197481138728994048984836404547228069930205423255619023300198400",
+      "resolvedAddress": null,
+      "records": {
+        "participant": null,
+        "governedAccount": null,
+        "artifactCommitment": null,
+        "artifactVersion": null,
+        "competitionHistory": null
+      },
+      "etherscanOwner": "https://sepolia.etherscan.io/address/0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1"
+    },
+    {
+      "name": "idle.utopia.eth",
+      "ensChainId": 11155111,
+      "network": "Sepolia (ENSv2)",
+      "readAtBlock": "12281986",
+      "readAtBlockHash": "0x569083725523a2d8c3f1b5c005e10a107a7f074eab84853de57a9a67cfb6dd5c",
+      "registry": "0x2C89Dceb9F23826267f8e1e5Fda3eE9206F7fF5B",
+      "resolver": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d",
+      "owner": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+      "expiry": "1828091268",
+      "expiryUtc": "2027-12-06T11:07:48.000Z",
+      "tokenId": "3440223315701701526641598331509684593675768375966197922049782113111155671040",
+      "permissionResource": "3440223315701701526641598331509684593675768375966197922049782113111155671040",
+      "resolvedAddress": null,
+      "records": {
+        "participant": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+        "governedAccount": null,
+        "artifactCommitment": "0x0ace102556fee1d63a04de2ea1e276f3b17d232f174d79e4f1b6db31d763e0ea",
+        "artifactVersion": "w3-dev-2",
+        "competitionHistory": "qual2-local-exhibition:seat0:LOCAL_ANVIL_NOT_PUBLIC"
+      },
+      "etherscanOwner": "https://sepolia.etherscan.io/address/0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+      "seat": 0,
+      "strategy": "Idle",
+      "authority": {
+        "registry": "0x2C89Dceb9F23826267f8e1e5Fda3eE9206F7fF5B",
+        "resolver": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d",
+        "tokenId": "3440223315701701526641598331509684593675768375966197922049782113111155671040",
+        "resource": "3440223315701701526641598331509684593675768375966197922049782113111155671040"
+      },
+      "governedAccountStatus": "PENDING_PERSON_B",
+      "admission": "FAILS_CLOSED_UNTIL_GOVERNED_ACCOUNT_PUBLISHED"
+    },
+    {
+      "name": "holder.utopia.eth",
+      "ensChainId": 11155111,
+      "network": "Sepolia (ENSv2)",
+      "readAtBlock": "12281987",
+      "readAtBlockHash": "0x0100ecf761c0498a00b62875e6244c9ce3967a72219a40b5624fcbebd9335c72",
+      "registry": "0x2C89Dceb9F23826267f8e1e5Fda3eE9206F7fF5B",
+      "resolver": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d",
+      "owner": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+      "expiry": "1828091268",
+      "expiryUtc": "2027-12-06T11:07:48.000Z",
+      "tokenId": "109594492690975573303013349170702776768248680003656152288014274095078497583104",
+      "permissionResource": "109594492690975573303013349170702776768248680003656152288014274095078497583104",
+      "resolvedAddress": null,
+      "records": {
+        "participant": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+        "governedAccount": null,
+        "artifactCommitment": "0x32ff33bca9f738778e0e7bd5f3f0a9d93b1641b44d591c792ee646528fad19ba",
+        "artifactVersion": "w3-dev-2",
+        "competitionHistory": "qual2-local-exhibition:seat1:LOCAL_ANVIL_NOT_PUBLIC"
+      },
+      "etherscanOwner": "https://sepolia.etherscan.io/address/0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+      "seat": 1,
+      "strategy": "Buy and Hold",
+      "authority": {
+        "registry": "0x2C89Dceb9F23826267f8e1e5Fda3eE9206F7fF5B",
+        "resolver": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d",
+        "tokenId": "109594492690975573303013349170702776768248680003656152288014274095078497583104",
+        "resource": "109594492690975573303013349170702776768248680003656152288014274095078497583104"
+      },
+      "governedAccountStatus": "PENDING_PERSON_B",
+      "admission": "FAILS_CLOSED_UNTIL_GOVERNED_ACCOUNT_PUBLISHED"
+    },
+    {
+      "name": "producer.utopia.eth",
+      "ensChainId": 11155111,
+      "network": "Sepolia (ENSv2)",
+      "readAtBlock": "12281987",
+      "readAtBlockHash": "0x0100ecf761c0498a00b62875e6244c9ce3967a72219a40b5624fcbebd9335c72",
+      "registry": "0x2C89Dceb9F23826267f8e1e5Fda3eE9206F7fF5B",
+      "resolver": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d",
+      "owner": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+      "expiry": "1828091268",
+      "expiryUtc": "2027-12-06T11:07:48.000Z",
+      "tokenId": "105232424697343866575128871726086709967305121945742042146381336297334317776896",
+      "permissionResource": "105232424697343866575128871726086709967305121945742042146381336297334317776896",
+      "resolvedAddress": null,
+      "records": {
+        "participant": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+        "governedAccount": null,
+        "artifactCommitment": "0x6da6299c54028361a2d81da4151d0e90c96258e70702430ab428b61bc96c90bc",
+        "artifactVersion": "w3-dev-2",
+        "competitionHistory": "qual2-local-exhibition:seat2:LOCAL_ANVIL_NOT_PUBLIC"
+      },
+      "etherscanOwner": "https://sepolia.etherscan.io/address/0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+      "seat": 2,
+      "strategy": "Producer",
+      "authority": {
+        "registry": "0x2C89Dceb9F23826267f8e1e5Fda3eE9206F7fF5B",
+        "resolver": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d",
+        "tokenId": "105232424697343866575128871726086709967305121945742042146381336297334317776896",
+        "resource": "105232424697343866575128871726086709967305121945742042146381336297334317776896"
+      },
+      "governedAccountStatus": "PENDING_PERSON_B",
+      "admission": "FAILS_CLOSED_UNTIL_GOVERNED_ACCOUNT_PUBLISHED"
+    },
+    {
+      "name": "manufacturer.utopia.eth",
+      "ensChainId": 11155111,
+      "network": "Sepolia (ENSv2)",
+      "readAtBlock": "12281988",
+      "readAtBlockHash": "0x003b76bb7118ab87c0ca2feba681de71c3380dae192133bb9cd8c40fb4c5c2ba",
+      "registry": "0x2C89Dceb9F23826267f8e1e5Fda3eE9206F7fF5B",
+      "resolver": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d",
+      "owner": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+      "expiry": "1828091268",
+      "expiryUtc": "2027-12-06T11:07:48.000Z",
+      "tokenId": "51666877742412666599600493961751758331109922372599331175723752206734075101184",
+      "permissionResource": "51666877742412666599600493961751758331109922372599331175723752206734075101184",
+      "resolvedAddress": null,
+      "records": {
+        "participant": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+        "governedAccount": null,
+        "artifactCommitment": "0x04f35e10bde42d354fd5ab7c8086c50d66de707002d385dfd04ef20e8b533671",
+        "artifactVersion": "w3-dev-2",
+        "competitionHistory": "qual2-local-exhibition:seat3:LOCAL_ANVIL_NOT_PUBLIC"
+      },
+      "etherscanOwner": "https://sepolia.etherscan.io/address/0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+      "seat": 3,
+      "strategy": "Manufacturer",
+      "authority": {
+        "registry": "0x2C89Dceb9F23826267f8e1e5Fda3eE9206F7fF5B",
+        "resolver": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d",
+        "tokenId": "51666877742412666599600493961751758331109922372599331175723752206734075101184",
+        "resource": "51666877742412666599600493961751758331109922372599331175723752206734075101184"
+      },
+      "governedAccountStatus": "PENDING_PERSON_B",
+      "admission": "FAILS_CLOSED_UNTIL_GOVERNED_ACCOUNT_PUBLISHED"
+    },
+    {
+      "name": "trader.utopia.eth",
+      "ensChainId": 11155111,
+      "network": "Sepolia (ENSv2)",
+      "readAtBlock": "12281989",
+      "readAtBlockHash": "0xe32bc70d3b871d02344443de2facb7062278ca60826683916fd17cd94a08dfcf",
+      "registry": "0x2C89Dceb9F23826267f8e1e5Fda3eE9206F7fF5B",
+      "resolver": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d",
+      "owner": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+      "expiry": "1828091268",
+      "expiryUtc": "2027-12-06T11:07:48.000Z",
+      "tokenId": "36203418401084780597054920138939824343939024344793103648738897866389966553088",
+      "permissionResource": "36203418401084780597054920138939824343939024344793103648738897866389966553088",
+      "resolvedAddress": null,
+      "records": {
+        "participant": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+        "governedAccount": null,
+        "artifactCommitment": "0xe160b03ee9c4c85a6ecdc53c9b51b117adf15b5b710beb9c9d2ffeacfba68415",
+        "artifactVersion": "w3-dev-2",
+        "competitionHistory": "qual2-local-exhibition:seat4:LOCAL_ANVIL_NOT_PUBLIC"
+      },
+      "etherscanOwner": "https://sepolia.etherscan.io/address/0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+      "seat": 4,
+      "strategy": "Trader",
+      "authority": {
+        "registry": "0x2C89Dceb9F23826267f8e1e5Fda3eE9206F7fF5B",
+        "resolver": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d",
+        "tokenId": "36203418401084780597054920138939824343939024344793103648738897866389966553088",
+        "resource": "36203418401084780597054920138939824343939024344793103648738897866389966553088"
+      },
+      "governedAccountStatus": "PENDING_PERSON_B",
+      "admission": "FAILS_CLOSED_UNTIL_GOVERNED_ACCOUNT_PUBLISHED"
+    },
+    {
+      "name": "adaptive.utopia.eth",
+      "ensChainId": 11155111,
+      "network": "Sepolia (ENSv2)",
+      "readAtBlock": "12281989",
+      "readAtBlockHash": "0xe32bc70d3b871d02344443de2facb7062278ca60826683916fd17cd94a08dfcf",
+      "registry": "0x2C89Dceb9F23826267f8e1e5Fda3eE9206F7fF5B",
+      "resolver": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d",
+      "owner": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+      "expiry": "1828091268",
+      "expiryUtc": "2027-12-06T11:07:48.000Z",
+      "tokenId": "83214516034739444085233233468477971553608723470638859662858246021728362823680",
+      "permissionResource": "83214516034739444085233233468477971553608723470638859662858246021728362823680",
+      "resolvedAddress": null,
+      "records": {
+        "participant": "0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+        "governedAccount": null,
+        "artifactCommitment": "0x6ae4baea5e6328fc64b959687c8ade5b2d1697fcd16697f263fa076e4852528e",
+        "artifactVersion": "w3-dev-2",
+        "competitionHistory": "qual2-local-exhibition:seat5:LOCAL_ANVIL_NOT_PUBLIC"
+      },
+      "etherscanOwner": "https://sepolia.etherscan.io/address/0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1",
+      "seat": 5,
+      "strategy": "Adaptive",
+      "authority": {
+        "registry": "0x2C89Dceb9F23826267f8e1e5Fda3eE9206F7fF5B",
+        "resolver": "0x5D5C868C55a163399BfbbF96A69AB457149B9d8d",
+        "tokenId": "83214516034739444085233233468477971553608723470638859662858246021728362823680",
+        "resource": "83214516034739444085233233468477971553608723470638859662858246021728362823680"
+      },
+      "governedAccountStatus": "PENDING_PERSON_B",
+      "admission": "FAILS_CLOSED_UNTIL_GOVERNED_ACCOUNT_PUBLISHED"
+    }
+  ],
+  "checks": {
+    "allPass": true,
+    "total": 37
+  },
+  "verifiedAt": "2026-12-06T11:26:03.784Z"
+}
