@@ -1,0 +1,47 @@
+{
+  "source": "https://docs.ens.domains/learn/deployments/",
+  "chainId": 11155111,
+  "network": "Sepolia",
+  "blockNumber": "12281307",
+  "blockHash": "0x7f7de6ab63afbb3825766ee50943674693c380810390a76329ffce6ce4fdf720",
+  "checkedAt": "2026-12-06T08:52:57.125Z",
+  "deployedCodeChecked": true,
+  "gasPriceWei": "1019164",
+  "gasCost": "UNAVAILABLE_UNTIL_OWNER_AND_REGISTRATION_PARAMETERS_SUPPLIED",
+  "signingOrBroadcastPerformed": false,
+  "results": [
+    {
+      "name": "utopia.eth",
+      "chainId": 11155111,
+      "blockNumber": "12281307",
+      "blockHash": "0x7f7de6ab63afbb3825766ee50943674693c380810390a76329ffce6ce4fdf720",
+      "registry": "0xd4ebcbbdf463c9c45784603db0ddd499bc44a8b4",
+      "registrar": "0xf633e7fc17e2bbe0d0965d18ec1821dcb754a3d3",
+      "state": {
+        "status": 0,
+        "expiry": "0",
+        "latestOwner": "0x0000000000000000000000000000000000000000",
+        "tokenId": "17546260430495197481138728994048984836404547228069930205423255619023300198400",
+        "resource": "17546260430495197481138728994048984836404547228069930205423255619023300198401"
+      },
+      "owner": "0x0000000000000000000000000000000000000000",
+      "resolver": "0x0000000000000000000000000000000000000000",
+      "subregistry": "0x0000000000000000000000000000000000000000",
+      "available": true,
+      "quote": {
+        "duration": "31536000",
+        "base": "8000021",
+        "premium": "0",
+        "total": "8000021",
+        "formattedTotal": "8.000021",
+        "token": "0x240b0316df57887dbbe58b586508b19e633a14aa",
+        "symbol": "MockUSDC",
+        "decimals": 6,
+        "approval": {
+          "to": "0x240b0316df57887dbbe58b586508b19e633a14aa",
+          "data": "0x095ea7b3000000000000000000000000f633e7fc17e2bbe0d0965d18ec1821dcb754a3d300000000000000000000000000000000000000000000000000000000007a1215"
+        }
+      }
+    }
+  ]
+}

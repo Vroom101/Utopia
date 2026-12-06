@@ -19,6 +19,7 @@ import { TeamEvidencePanel } from './TeamEvidencePanel.tsx';
 import type { IdentityRoster } from './TeamEvidencePanel.tsx';
 import type { GovernanceEvidenceV1 } from '../identity/governance.ts';
 import type { AgentIdentitySnapshotV1 } from '../identity/types.ts';
+import type { PublishedMatchEvidence } from '../replay/published-match.ts';
 
 const clock = {
   now: () => performance.now(),
@@ -34,9 +35,10 @@ function poolSpotGc(reserveMgc: string, reserveQty: string): string {
   return formatGc(String(BigInt(reserveMgc) / qty));
 }
 
-export function RetailViewer({ doc, player, fixture, standaloneReport, identities = [] }: {
+export function RetailViewer({ doc, player, fixture, standaloneReport, identities = [], publishedEvidence }: {
   doc: RetailReplay; player: ReplayPlayer; fixture: boolean; standaloneReport?: RetailReplay['verification'];
   identities?: AgentIdentitySnapshotV1[];
+  publishedEvidence?: PublishedMatchEvidence;
 }) {
   const initialPrefs = useMemo(() => loadViewerPrefs(), []);
   const [cursor, setCursor] = useState<Position>({ turn: '0' });
@@ -155,9 +157,9 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
   return <main className="tycoon-arena">
     <header className="tycoon-top-hud">
       <div className="tycoon-city-pill">
-        <h1>Retail Town <span className={'match-state' + (playing ? ' is-playing' : '')}>{playing ? 'REPLAYING' : 'PAUSED'}</span></h1>
+        <h1>Utopia City <span className={'match-state' + (playing ? ' is-playing' : '')}>{playing ? 'REPLAYING' : 'PAUSED'}</span></h1>
         <div className="map-stats">
-          <span><b>{doc.initialState.town.width} × {doc.initialState.town.height}</b></span>
+          <span><b>{doc.initialState.town.width} × {doc.initialState.town.height}</b> economy</span>
           <span><b>{map.people.length}</b> citizens</span>
           <span><b>{map.sites.length}</b> sites</span>
           {fixture && <span className="fullscreen-fixture">FIXTURE</span>}
@@ -179,7 +181,7 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
       <div className="map-viewport">
         <Town map={map} focus={focus} onSelect={selectMap} frame={() => ({
           state: position, animation: frame.current, selected, catchmentRadius: showCatchment ? rawTravel : null,
-          customersVisible: completed,
+          customersVisible: completed, selectedSeat: seat,
         })} />
         <div className="tycoon-left-tools">
           <button type="button" className="fullscreen-button" onClick={() => void fullscreen()}
@@ -265,7 +267,7 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
           {dockTab === 'integrity' && <>
             <FairnessRules doc={doc} />
             <Evidence doc={doc} fixture={fixture} standaloneReport={standaloneReport} />
-            <TeamEvidencePanel replay={doc} turn={cursor.turn} onRoster={setRoster} onGovernance={setGovernance} />
+            <TeamEvidencePanel replay={doc} turn={cursor.turn} onRoster={setRoster} onGovernance={setGovernance} initialEvidence={publishedEvidence} />
             <GovernancePresentation evidence={governance} />
           </>}
         </div>

@@ -3,19 +3,21 @@ import type { ChangeEvent } from 'react';
 import { readContractOverlay, readContractReport, readGovernanceDisplay, readIdentityRoster, readMarketOperations } from '../replay/team-evidence.ts';
 import type { GovernanceEvidenceV1 } from '../identity/governance.ts';
 import type { RetailReplay } from '../replay/retail.ts';
+import type { PublishedMatchEvidence } from '../replay/published-match.ts';
 import { Panel } from './RetailPanels.tsx';
 
 export type IdentityRoster = ReturnType<typeof readIdentityRoster>;
 
-export function TeamEvidencePanel({ replay, turn, onRoster, onGovernance }: {
+export function TeamEvidencePanel({ replay, turn, onRoster, onGovernance, initialEvidence }: {
   replay: RetailReplay;
   turn: string;
   onRoster: (roster: IdentityRoster) => void;
   onGovernance: (evidence: GovernanceEvidenceV1) => void;
+  initialEvidence?: PublishedMatchEvidence;
 }) {
-  const [overlay, setOverlay] = useState<ReturnType<typeof readContractOverlay>>();
-  const [report, setReport] = useState<ReturnType<typeof readContractReport>>();
-  const [operations, setOperations] = useState<ReturnType<typeof readMarketOperations>>([]);
+  const [overlay, setOverlay] = useState<ReturnType<typeof readContractOverlay> | undefined>(() => initialEvidence?.overlay);
+  const [report, setReport] = useState<ReturnType<typeof readContractReport> | undefined>(() => initialEvidence?.report);
+  const [operations, setOperations] = useState<ReturnType<typeof readMarketOperations>>(initialEvidence?.operations ?? []);
   const [message, setMessage] = useState('');
 
   async function load(event: ChangeEvent<HTMLInputElement>, kind: 'roster' | 'overlay' | 'report' | 'governance' | 'operations') {
@@ -31,9 +33,13 @@ export function TeamEvidencePanel({ replay, turn, onRoster, onGovernance }: {
         setReport(undefined);
         setOperations([]);
       }
-      if (kind === 'report' && overlay) setReport(readContractReport(data, overlay));
+      if (kind === 'report' && overlay) {
+        const parsed = readContractReport(data, overlay, replay);
+        setReport(parsed);
+        setOverlay({ ...overlay, chainId: parsed.chainId });
+      }
       if (kind === 'governance') onGovernance(readGovernanceDisplay(data));
-      if (kind === 'operations' && overlay) setOperations(readMarketOperations(data, overlay));
+      if (kind === 'operations' && overlay) setOperations(readMarketOperations(data, overlay, replay));
       setMessage('Evidence file loaded.');
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Invalid evidence file.');
@@ -49,7 +55,7 @@ export function TeamEvidencePanel({ replay, turn, onRoster, onGovernance }: {
       <label>Governance references <input type="file" accept=".json" onChange={(event) => void load(event, 'governance')} /></label>
       {message && <p role="status">{message}</p>}
       {overlay && <>
-        <h4>Supplied transaction references · chain {overlay.chainId}</h4>
+        <h4>Supplied transaction references · {overlay.chainId === '31337' ? 'Local Anvil · chain 31337' : overlay.chainId ? 'chain ' + overlay.chainId : 'network pending matching verifier anchors'}</h4>
         <dl className="profile-facts">
           <div><dt>Attempt ID</dt><dd>{overlay.attemptId}</dd></div>
           <div><dt>Binding digest</dt><dd>{overlay.bindingDigest}</dd></div>
@@ -62,7 +68,10 @@ export function TeamEvidencePanel({ replay, turn, onRoster, onGovernance }: {
         {report.logicalMatchId && <dl className="profile-facts"><div><dt>Logical Match ID</dt><dd>{report.logicalMatchId}</dd></div></dl>}
         <p>Native replay {report.A_nativeReplay} · Reconciliation {report.B_contractReconciliation} · Chain evidence {report.C_chainEvidence}</p>
         <p>TRUSTED_LOCAL_RPC · EXECUTION_NOT_VERIFIED · UNCALIBRATED · RANKED_NOT_AUTHORIZED</p>
-        <p className="identity-muted">Sidecar anchors match. The viewer shows the supplied verifier result as a separate reference.</p>
+        <p>{replay.matchManifest.seats.length} Agents · {report.counts.turns ?? '—'} Turns · {replay.events.length.toLocaleString()} native economic events</p>
+        <p>{report.counts.swaps ?? operations.filter(row => row.kind === 'SWAP').length} recorded Uniswap swaps · {report.counts.shocks ?? operations.filter(row => row.kind === 'SHOCK').length} shocks</p>
+        <p className="identity-muted">{report.replayLinked ? 'Sidecar manifest and Ruleset anchors match the loaded native replay.' : 'Sidecar references supplied for review.'} The viewer displays the supplied independent verifier result; it does not rerun the independent verifier or verify native policy execution.</p>
+        <details><summary>Verification boundaries</summary><ul>{report.trustedFacts.map((fact, index) => <li key={index}>{fact}</li>)}</ul></details>
       </>}
       {operations.filter((row) => row.turn === turn).map((row) => <dl key={row.logicalKey} className="profile-facts">
         <div><dt>{row.kind} · Ordinal {row.ordinal}</dt><dd>{row.logicalKey}</dd></div>

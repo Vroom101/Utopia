@@ -48,19 +48,27 @@ export async function cityBuildingTextures(): Promise<Texture[]> {
   const cellWidth = image.naturalWidth / 4;
   const cellHeight = image.naturalHeight / 4;
   return Array.from({ length: 16 }, (_, index) => {
-    const surface = canvas(128, 144);
+    const surface = canvas(cellWidth, cellHeight);
     const ctx = surface.getContext('2d')!;
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     const column = index % 4;
     const row = Math.floor(index / 4);
-    ctx.drawImage(image, column * cellWidth, row * cellHeight, cellWidth, cellHeight, 4, 2, 120, 132);
+    ctx.drawImage(image, column * cellWidth, row * cellHeight, cellWidth, cellHeight, 0, 0, cellWidth, cellHeight);
     const pixels = ctx.getImageData(0, 0, surface.width, surface.height);
+    let left = surface.width, top = surface.height, right = 0, bottom = 0;
     for (let offset = 3; offset < pixels.data.length; offset += 4) {
-      if (pixels.data[offset]! < 34) pixels.data[offset] = 0;
+      if (pixels.data[offset]! < 80) pixels.data[offset] = 0;
+      else {
+        const pixel = (offset - 3) / 4, x = pixel % surface.width, y = Math.floor(pixel / surface.width);
+        left = Math.min(left, x); right = Math.max(right, x); top = Math.min(top, y); bottom = Math.max(bottom, y);
+      }
     }
     ctx.putImageData(pixels, 0, 0);
-    return asTexture(surface);
+    if (left > right) return asTexture(surface);
+    const trimmed = canvas(right - left + 1, bottom - top + 1);
+    trimmed.getContext('2d')!.drawImage(surface, left, top, trimmed.width, trimmed.height, 0, 0, trimmed.width, trimmed.height);
+    return asTexture(trimmed);
   });
 }
 
@@ -79,87 +87,65 @@ export function terrainTexture(map: TownMap) {
   const surface = canvas((map.width + map.height) * 20, (map.width + map.height) * 10 + 27);
   const ctx = surface.getContext('2d')!;
   ctx.translate(offsetX, offsetY);
-  const tiles = [...map.tiles].sort((a, b) => a.x + a.y - b.x - b.y);
-  const terrain = new Map(tiles.map((tile) => [tile.x + ',' + tile.y, tile.terrain]));
-  const directions = [[1, 0], [0, 1], [-1, 0], [0, -1]] as const;
-  for (const tile of tiles) {
+  const terrain = new Map(map.tiles.map(tile => [tile.x + ',' + tile.y, tile.terrain]));
+  for (const tile of map.tiles) {
     const [x, y] = project(tile);
-    const tileShape: Pair[] = [[x - 20, y], [x, y - 10], [x + 20, y], [x, y + 10]];
-    const color = tile.terrain === 'water' ? shore : tile.terrain === 'field' ? '#aa9d58' : grass[tile.variant % grass.length]!;
-    polygon(ctx, tileShape, color);
-    if (tile.terrain === 'water') {
-      rect(ctx, x - 7 + tile.variant % 8, y - 1, 5 + tile.variant % 6, 1, '#4b7777');
-      if (tile.variant % 2) rect(ctx, x - 12, y + 3, 5, 1, '#3d6b6e');
-      continue;
-    }
-    const east = terrain.get((tile.x + 1) + ',' + tile.y);
-    const south = terrain.get(tile.x + ',' + (tile.y + 1));
-    if (!east || east === 'water') {
-      polygon(ctx, [[x + 20, y], [x, y + 10], [x, y + 15], [x + 20, y + 5]], '#857a4d');
-      polygon(ctx, [[x + 20, y], [x, y + 10], [x, y + 12], [x + 20, y + 2]], '#b5ad72');
-    }
-    if (!south || south === 'water') {
-      polygon(ctx, [[x - 20, y], [x, y + 10], [x, y + 15], [x - 20, y + 5]], '#626c45');
-      polygon(ctx, [[x - 20, y], [x, y + 10], [x, y + 12], [x - 20, y + 2]], '#9c9d60');
-    }
-
-    if (tile.terrain === 'road' || tile.terrain === 'rail') {
-      const point = (dx: number, dy: number): Pair => [
-        x + Math.round((dx - dy) * 20), y + Math.round((dx + dy) * 10),
-      ];
-      const patch = (left: number, top: number, right: number, bottom: number, shade: string) =>
-        polygon(ctx, [point(left, top), point(right, top), point(right, bottom), point(left, bottom)], shade);
-      if (tile.terrain === 'rail') {
-        patch(-0.51, -0.26, 0.51, 0.26, '#8c8c74');
-        for (const x of [-0.42, -0.21, 0, 0.21, 0.42]) patch(x, -0.25, x + 0.045, 0.25, '#655747');
-        patch(-0.51, -0.16, 0.51, -0.11, '#c1c4ae');
-        patch(-0.51, 0.11, 0.51, 0.16, '#c1c4ae');
-        continue;
+    const point = (dx: number, dy: number): Pair => [x + (dx - dy) * 20, y + (dx + dy) * 10];
+    const patch = (left: number, top: number, right: number, bottom: number, shade: string) =>
+      polygon(ctx, [point(left, top), point(right, top), point(right, bottom), point(left, bottom)], shade);
+    const color = tile.terrain === 'grass' ? '#81966f' : tile.terrain === 'road' ? '#aeb4af'
+      : tile.terrain === 'yard' ? '#949b96' : tile.terrain === 'parking' ? '#687678'
+        : tile.terrain === 'plaza' ? '#c6c3b6' : '#b5bab3';
+    patch(-0.51, -0.51, 0.51, 0.51, tint(color, tile.variant % 3 - 1));
+    if (tile.terrain === 'road') {
+      const dirs = [[1,0], [0,1], [-1,0], [0,-1]] as const;
+      const connected = dirs.map(([dx,dy]) => terrain.get((tile.x + dx) + ',' + (tile.y + dy)) === 'road');
+      patch(-0.36, -0.36, 0.36, 0.36, '#515d65');
+      if (connected[0]) patch(0, -0.36, 0.52, 0.36, '#515d65');
+      if (connected[1]) patch(-0.36, 0, 0.36, 0.52, '#515d65');
+      if (connected[2]) patch(-0.52, -0.36, 0, 0.36, '#515d65');
+      if (connected[3]) patch(-0.36, -0.52, 0.36, 0, '#515d65');
+      // Paint markings on straight runs, leaving clear junctions.
+      if (connected[0] && connected[2] && !connected[1] && !connected[3]) patch(-0.2, -0.018, 0.2, 0.018, '#d7d1b2');
+      if (connected[1] && connected[3] && !connected[0] && !connected[2]) patch(-0.018, -0.2, 0.018, 0.2, '#d7d1b2');
+      if (connected.filter(Boolean).length > 2 && (tile.x + tile.y) % 3 === 0) for (const s of [-0.22,-0.08,0.06,0.20]) {
+        patch(0.27, s, 0.43, s + 0.07, '#e0dfd1');
+        patch(s, 0.27, s + 0.07, 0.43, '#e0dfd1');
       }
-      patch(-0.47, -0.47, 0.47, 0.47, '#a5a58c');
-      patch(-0.33, -0.33, 0.33, 0.33, '#646e66');
-      const connected = directions.map(([dx, dy]) => terrain.get((tile.x + dx) + ',' + (tile.y + dy)) === 'road');
-      if (connected[0]) patch(0, -0.33, 0.52, 0.33, '#626d66');
-      if (connected[1]) patch(-0.33, 0, 0.33, 0.52, '#626d66');
-      if (connected[2]) patch(-0.52, -0.33, 0, 0.33, '#626d66');
-      if (connected[3]) patch(-0.33, -0.52, 0.33, 0, '#626d66');
-      if (connected[0] && connected[2] && !connected[1]) patch(-0.14, -0.028, 0.13, 0.028, '#c7bb8b');
-      if (connected[1] && connected[3] && !connected[0]) patch(-0.028, -0.14, 0.028, 0.13, '#c7bb8b');
-      if (connected.every(Boolean)) {
-        for (const gap of [-0.15, 0, 0.15]) {
-          patch(0.30, gap, 0.43, gap + 0.05, '#d4c99e');
-          patch(gap, 0.30, gap + 0.05, 0.43, '#d4c99e');
-        }
-      }
-      if (connected[0] || connected[2]) {
-        for (const start of [-0.30, -0.04, 0.22]) patch(start, -0.012, start + 0.12, 0.012, '#c8c09a');
-      }
-      if (connected[1] || connected[3]) {
-        for (const start of [-0.30, -0.04, 0.22]) patch(-0.012, start, 0.012, start + 0.12, '#c8c09a');
-      }
-      continue;
+    } else if (tile.terrain === 'parking') {
+      patch(-0.4, -0.4, 0.4, -0.37, '#c7c9ba');
+      patch(-0.4, -0.4, -0.37, 0.4, '#c7c9ba');
+      patch(0.37, -0.4, 0.4, 0.4, '#c7c9ba');
+    } else if (tile.terrain === 'plaza' || tile.terrain === 'pavement') {
+      ctx.strokeStyle = '#53615b15'; ctx.lineWidth = 0.5;
+      ctx.beginPath(); ctx.moveTo(...point(-0.5,0.5)); ctx.lineTo(...point(0.5,0.5)); ctx.lineTo(...point(0.5,-0.5)); ctx.stroke();
+    } else if (tile.terrain === 'grass' && tile.variant % 9 === 0) {
+      patch(-0.1, -0.1, 0.1, 0.1, '#879c75');
     }
-    for (let index = 0; index < 9; index++) {
-      const dx = ((tile.variant * (index + 3) + 17 * index) % 28) - 14;
-      const dy = ((tile.variant * 3 + 7 * index) % 13) - 6;
-      if (Math.abs(dx) + Math.abs(dy) * 2 >= 18) continue;
-      rect(ctx, x + dx, y + dy, index % 3 + 1, 1, tint(color, index % 2 ? 12 : -11));
-    }
-    if (tile.terrain === 'field') {
-      for (const line of [-8, -4, 0, 4, 8]) {
-        polygon(ctx, [[x + line - 6, y + 3], [x + line + 6, y - 3], [x + line + 7, y - 2], [x + line - 5, y + 4]], '#827c45');
-      }
-    }
-    if (tile.terrain === 'park' && !tile.tree) {
-      rect(ctx, x - 5, y + 1, 7, 1, '#d6bb79');
-      rect(ctx, x - 2, y, 3, 1, '#f1a784');
-      rect(ctx, x + 4, y - 2, 2, 1, '#dccd83');
-    }
+  }
+  // Entrances have explicit paved approaches; the simulation does not use them
+  // for customer distance or fulfilment fees.
+  for (const lot of map.lots) {
+    const half = lot.size / 2;
+    const offset = lot.size % 2 === 0 ? 0.5 : 0;
+    const x = lot.x - offset, y = lot.y - offset;
+    const corners = [{x:x-half,y:y+half},{x:x+half,y:y+half},
+      {x:x+half,y:y+half+0.14},{x:x-half,y:y+half+0.14}].map(project);
+    polygon(ctx, corners, '#d6d5c9');
   }
   return { texture: asTexture(surface), x: -offsetX, y: -offsetY };
 }
 
 interface BuildingOptions { kind: BuildingKind | 'home' | 'construction'; style: number; owner?: string }
+
+export function ownershipTexture(color: string, seat: number) {
+  const surface = canvas(28, 16), ctx = surface.getContext('2d')!;
+  ctx.fillStyle = '#1e2b34'; ctx.fillRect(0, 0, 28, 16);
+  ctx.fillStyle = color; ctx.fillRect(1, 1, 5, 14);
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+  ctx.fillText(String(seat + 1), 17, 12);
+  return asTexture(surface);
+}
 
 export function buildingCanvas({ kind, style, owner }: BuildingOptions) {
   const surface = canvas(76, 76);

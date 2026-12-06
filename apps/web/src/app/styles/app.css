@@ -2553,3 +2553,17 @@ details[open] > .panel-heading::after {
     animation-iteration-count: 1 !important;
   }
 }
+
+.city-district-nav { position: absolute; left: 18px; top: 18px; z-index: 3; display: flex; flex-direction: column; gap: 5px; padding: 10px 12px; border: 1px solid #ffffff50; border-radius: 10px; color: #edf3f5; background: #182c38ed; font: 12px/1.4 system-ui, sans-serif; }
+.city-district-nav label { color: #c5d4dc; font-size: 10px; text-transform: uppercase; letter-spacing: .12em; }
+.city-district-nav select { color: #fff; background: #243e4c; padding: 6px 8px; border: 1px solid #ffffff30; border-radius: 5px; }
+.city-minimap { position: absolute; bottom: 18px; left: 18px; width: 136px; padding: 7px; background: #182c38ed; border: 1px solid #ffffff50; border-radius: 10px; z-index: 3; color: #e3ecf0; }
+.city-minimap svg { width: 100%; display: block; border-radius: 5px; }
+.city-minimap span { display: block; margin-top: 5px; text-align: center; font: 10px/1.4 system-ui, sans-serif; }
+.city-minimap [role=button] { cursor: pointer; }
+.city-minimap [role=button]:focus circle { stroke: #ffc958; stroke-width: 2px; }
+@media (max-width: 600px) { .city-minimap { width: 86px; left: 10px; bottom: 10px; } .city-district-nav { left: 10px; top: 10px; } }
+/* Clear the global HUD above and the event feed below. */
+.city-district-nav { top: 204px; left: 14px; z-index: 21; }
+.city-minimap { bottom: 220px; left: 14px; z-index: 21; }
+@media (max-width: 960px) { .city-district-nav { top: 62px; left: 10px; } .city-minimap { bottom: 12px; left: auto; right: 10px; } }

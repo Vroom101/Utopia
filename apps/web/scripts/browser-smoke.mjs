@@ -37,7 +37,7 @@ const service = openAdmissionService(':memory:', {
 });
 const context = {
   competitionId: 'smoke', matchId: 'smoke', participantId: 'test-participant', agentId: 'test-agent',
-  seatId: '0', chainId: 11155111, governedAccount: account,
+  seatId: '0', chainId: 11155111, ensChainId: 11155111, accountChainId: 11155111, governedAccount: account,
 };
 try {
   browser = await chromium.launch({

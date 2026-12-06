@@ -6,11 +6,14 @@ import type { RetailReplay } from '../replay/retail.ts';
 import { loadVerifiedIdentities, persistIdentityDirectory } from '../identity/storage.ts';
 import type { AgentIdentitySnapshotV1 } from '../identity/types.ts';
 import { fetchReplayJson } from '../replay/remote-source.ts';
+import { loadPublishedQual2 } from '../replay/published-match.ts';
+import type { PublishedMatchEvidence } from '../replay/published-match.ts';
 import { IsoCanvas } from './IsoCanvas.tsx';
 import { RetailViewer } from './RetailViewer.tsx';
 import { IdentityWorkbench } from '../identity/IdentityWorkbench.tsx';
 import './styles/tokens.css';
 import './styles/app.css';
+import './styles/city-workspace.css';
 
 type Loaded = {
   id: number;
@@ -19,6 +22,7 @@ type Loaded = {
   origin: 'FIXTURE' | 'LOCAL' | 'REMOTE';
   retail: RetailReplay | null;
   standaloneReport?: RetailReplay['verification'];
+  publishedEvidence?: PublishedMatchEvidence;
 };
 type Page = 'arena' | 'register' | 'discover';
 
@@ -124,7 +128,7 @@ export function App() {
     setIdentities((current) => persistIdentityDirectory(current, snapshot));
   }
 
-  async function loadInputs(inputs: unknown[], origin: Loaded['origin'], id: number) {
+  async function loadInputs(inputs: unknown[], origin: Loaded['origin'], id: number, publishedEvidence?: PublishedMatchEvidence) {
     if (id !== loadId.current) return;
     const isFixture = origin === 'FIXTURE';
     const reports = inputs.filter(isVerifierResponse);
@@ -149,10 +153,21 @@ export function App() {
       if (hasReport) throw new ReplayError('INVALID_REPLAY', 'A retail verifier report requires a Ruleset 0.9 replay.');
       player.load(input);
     }
-    setLoaded({ id, player, retail, fixture: isFixture, origin, standaloneReport: hasReport ? retail?.verification : undefined });
+    setLoaded({ id, player, retail, fixture: isFixture, origin, standaloneReport: hasReport ? retail?.verification : undefined, publishedEvidence });
     setTurn(0);
     setError(null);
     setShowRemoteModal(false);
+  }
+
+  async function loadPublished() {
+    const id = ++loadId.current;
+    setError(null);
+    try {
+      const published = await loadPublishedQual2();
+      await loadInputs([published.replay, published.viewerReport], 'LOCAL', id, published.evidence);
+    } catch (e) {
+      if (id === loadId.current) setError(e instanceof Error ? e.message : String(e));
+    }
   }
 
   const onFile = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -302,6 +317,9 @@ export function App() {
               Open Match Replay
               <input type="file" multiple accept=".json,application/json" onChange={onFile} />
             </label>
+            <button type="button" className="tycoon-mini-pill tycoon-published-pill" onClick={() => void loadPublished()}>
+              Load verified Qual2 replay
+            </button>
             <span className="tycoon-cta-dot" aria-hidden="true" />
             <div className="tycoon-secondary-pills">
               <button type="button" className="tycoon-mini-pill" onClick={() => setShowRemoteModal(true)}>Paste Replay URL</button>
@@ -331,6 +349,7 @@ export function App() {
             fixture={loaded.fixture}
             standaloneReport={loaded.standaloneReport}
             identities={identities}
+            publishedEvidence={loaded.publishedEvidence}
           />
         )}
         {!loaded.retail && (

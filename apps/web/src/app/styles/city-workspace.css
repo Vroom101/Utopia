@@ -1,0 +1,18 @@
+/* Floating arena HUD: layout comes from app.css, with V2 city presentation retained. */
+.tycoon-arena .map-viewport { background: #81966f; }
+.tycoon-arena .map-tools .ownership-toggle { width: auto; padding-inline: 9px; font-size: 10px; }
+.tycoon-arena .ownership-toggle[aria-pressed=true] { color: #f0d6a0; background: #ffffff0e; }
+.tycoon-arena .tycoon-left-tools { width: auto; }
+.city-evidence-note { position: absolute; bottom: 0; left: 0; right: 0; padding: 3px 14px; color: #edf2e8; background: #22343f88; font-size: 9px; z-index: 21; pointer-events: none; }
+@media (max-width: 600px) {
+  body:has(.tycoon-arena) .masthead-inner { grid-template-columns: minmax(0,1fr); gap: 7px; }
+  body:has(.tycoon-arena) .brand { grid-column: 1; grid-row: 1; justify-self: center; }
+  body:has(.tycoon-arena) .primary-nav { grid-column: 1; grid-row: 2; }
+  body:has(.tycoon-arena) .masthead-actions { grid-column: 1; grid-row: 3; justify-self: center; min-width: 0; max-width: 100%; }
+  body:has(.tycoon-arena) .replay-file { flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .city-evidence-note { font-size: 8px; }
+}
+@media (max-width: 600px) {
+  body:has(.tycoon-arena) .masthead-actions { flex-direction: column; align-items: center; width: 100%; }
+  body:has(.tycoon-arena) .replay-file { width: 100%; }
+}
