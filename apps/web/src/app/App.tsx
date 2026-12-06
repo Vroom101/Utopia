@@ -14,6 +14,7 @@ import type { Qual2Evidence, TxInfo } from './model/qual2.ts';
 import { CityHallPage, AgentsPage, CompetitionsPage, EvidencePage, LeaderboardPage } from './Pages.tsx';
 import { NAV_ROUTES, parseRoute, routeHref } from './model/route.ts';
 import { HeadToHeadPage, MyAgentsPage } from './PlayerPages.tsx';
+import { DuelPage } from './DuelPage.tsx';
 import { WalletButton } from './wallet/WalletButton.tsx';
 import { WalletProvider } from './wallet/WalletContext.tsx';
 import type { Route } from './model/route.ts';
@@ -189,7 +190,7 @@ export function App() {
 
   const labels: Record<Route, string> = {
     home: 'Home', arena: 'Arena', agents: 'Agents', competitions: 'Competitions', leaderboard: 'Leaderboard', evidence: 'Evidence', hall: 'City Hall',
-    compare: 'Head-to-head', me: 'My Agents',
+    compare: 'Head-to-head', me: 'My Agents', duel: 'Demo 1v1 Duel',
   };
   const doc = loaded?.retail ?? null;
   // Contract evidence belongs to the bundled Match only; any other replay never inherits it.
@@ -277,6 +278,8 @@ export function App() {
     {route === 'hall' && <CityHallPage doc={doc} identities={identities} onSave={saveIdentity} />}
     {route === 'leaderboard' && <LeaderboardPage doc={doc} />}
     {route === 'me' && <MyAgentsPage doc={doc} />}
+    {route === 'duel' && <DuelPage doc={doc} player={loaded?.player ?? null} loading={bundledState === 'loading'} />}
+    {route === 'arena' && <a className="duel-fab" href={routeHref('duel')}>⚔ Demo 1v1 Duel</a>}
     {route === 'compare' && <HeadToHeadPage doc={doc} />}
     {route === 'evidence' && <EvidencePage doc={doc} fixture={loaded?.fixture ?? false} roster={roster} contract={activeContract} strategy={activeStrategy}
       onRoster={setRoster} onGovernance={setGovernance} />}

@@ -19,7 +19,7 @@ const summary = await loadBundled('../src/app/model/match-summary.ts');
 const ticker = await loadBundled('../src/app/model/ticker.ts');
 
 test('routes: seven destinations, unknown hash falls back to home', () => {
-  assert.deepEqual(route.ROUTES, ['home', 'arena', 'agents', 'competitions', 'leaderboard', 'evidence', 'hall', 'compare', 'me']);
+  assert.deepEqual(route.ROUTES, ['home', 'arena', 'agents', 'competitions', 'leaderboard', 'evidence', 'hall', 'compare', 'me', 'duel']);
   assert.equal(route.parseRoute('#/compare?a=5&b=4'), 'compare');
   assert.equal(route.parseRoute(''), 'home');
   assert.equal(route.parseRoute('#/arena'), 'arena');

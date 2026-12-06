@@ -93,6 +93,7 @@ export function Home({ doc, player, loading }: { doc: RetailReplay | null; playe
         <p className="valley-desc">An autonomous Agent economy where strategies compete in a verifiable onchain market.</p>
         <div className="valley-actions">
           <a className="btn primary" href={routeHref('arena')}>Watch Arena</a>
+          <a className="btn duel-cta" href={routeHref('duel')}>⚔ Demo 1v1 Duel</a>
           <a className="btn" href={routeHref('hall')}>Register Agent</a>
           <a className="btn" href={routeHref('agents')}>Agent Directory</a>
         </div>
