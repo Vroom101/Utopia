@@ -3,9 +3,10 @@ import type { PurchaseFrame, Point } from '../../replay/purchase-animation.ts';
 import type { RetailPosition } from '../../replay/retail-position.ts';
 import { economicPoint, seatColors, storeKey, visualPoint } from './layout.ts';
 import type { TownMap } from './layout.ts';
-import { heroGroundTexture, usingOpenGfx, loadOpenGfx, buildingTexture, cityBuildingIndex, cityBuildingTextures, ownershipTexture, personTexture, project, terrainTexture, treeTexture, vanTexture } from './art.ts';
+import { loadCars, heroGroundTexture, usingOpenGfx, loadOpenGfx, buildingTexture, cityBuildingIndex, cityBuildingTextures, ownershipTexture, personTexture, project, terrainTexture, treeTexture, vanTexture } from './art.ts';
 
 const TINTS = [0xffd9c7, 0xc9e8ff, 0xfff0b8, 0xd6f0c2, 0xffc7d9, 0xe0d2ff, 0xffe0b0, 0xbff0e6, 0xffffff, 0xf4d3a8];
+const reduceMotion = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 export type Selection = { kind: 'store' | 'npc' | 'site' | 'hub' | 'hall'; id: string };
 export interface SceneFrame {
   state: RetailPosition; animation: PurchaseFrame | null; selected: Selection | null; catchmentRadius: number | null; customersVisible: boolean;
@@ -203,6 +204,44 @@ export async function initScene(
       10, 7, 14 / 17, { kind: 'npc', id: npc.id }, true);
     people.set(npc.id, person);
   }
+  // Ambient traffic: decorative cars that drive along the existing road tiles. They carry no selection or economic meaning.
+  const carArt = await loadCars();
+  const roads = new Set(map.tiles.filter((tile) => tile.terrain === 'road').map((tile) => tile.x + ',' + tile.y));
+  const isRoad = (x: number, y: number) => roads.has(x + ',' + y);
+  const STEPS: Array<[number, number]> = [[0, -1], [1, 0], [0, 1], [-1, 0]]; // ne, se, sw, nw on screen
+  const cars: Array<{ item: Renderable; x: number; y: number; dir: number; variant: number; t: number; speed: number }> = [];
+  if (carArt.length && roads.size) {
+    const list = [...roads].map((key) => key.split(',').map(Number) as [number, number]);
+    let seed = 7;
+    const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+    for (let i = 0; i < Math.min(26, Math.floor(list.length / 40)); i++) {
+      const [x, y] = list[Math.floor(rnd() * list.length)]!;
+      const dir = STEPS.findIndex(([dx, dy]) => isRoad(x + dx, y + dy));
+      if (dir < 0) continue;
+      const variant = i % 4;
+      const item = add(carArt[variant]![dir]!, { x, y }, 40, 46, 0.62, undefined, true);
+      cars.push({ item, x, y, dir, variant, t: rnd(), speed: 0.9 + rnd() * 0.8 });
+    }
+  }
+  function driveCars(dt: number) {
+    for (const car of cars) {
+      car.t += car.speed * dt;
+      while (car.t >= 1) {
+        car.t -= 1;
+        const [dx, dy] = STEPS[car.dir]!;
+        car.x += dx; car.y += dy;
+        const options = [car.dir, (car.dir + 1) % 4, (car.dir + 3) % 4].filter((d) => isRoad(car.x + STEPS[d]![0], car.y + STEPS[d]![1]));
+        const straight = options.includes(car.dir);
+        car.dir = options.length === 0 ? (car.dir + 2) % 4 : straight && Math.random() > 0.3 ? car.dir : options[Math.floor(Math.random() * options.length)]!;
+        car.item.sprite.texture = carArt[car.variant]![car.dir]!;
+        car.item.sprite.width = 46; car.item.sprite.height = 40;
+      }
+      const [dx, dy] = STEPS[car.dir]!;
+      // Drive on the right-hand side of the road.
+      const lane = 0.16, ox = -dy * lane, oy = dx * lane;
+      place(car.item, { x: car.x + dx * car.t + ox, y: car.y + dy * car.t + oy }, 2);
+    }
+  }
   const vehicle = add(texture('van:0', () => vanTexture(seatColors[0])), map.hub, 16, 26, 20 / 28, undefined, true);
   vehicle.sprite.visible = false;
   let fit = 1;
@@ -356,6 +395,7 @@ export async function initScene(
     }
   }
   function draw() {
+    if (cars.length && !reduceMotion) driveCars(Math.min(app.ticker.deltaMS, 80) / 1000);
     const frame = current();
     host.dataset.cameraX = String(Math.round(world.x));
     host.dataset.cameraY = String(Math.round(world.y));

@@ -106,6 +106,22 @@ export async function cityBuildingTextures(): Promise<Texture[]> {
   });
 }
 
+/** Ambient traffic sprites (CC0/MIT WebCity cars): [variant][direction ne,se,sw,nw]. Empty when the cleared art is off. */
+export async function loadCars(): Promise<Texture[][]> {
+  if (!kenneyEnabled() || openGfxEnabled()) return [];
+  try {
+    const image = new Image();
+    image.decoding = 'async';
+    image.src = new URL('../assets/kenney-city/cars.png', import.meta.url).href;
+    await image.decode();
+    return Array.from({ length: 4 }, (_, v) => Array.from({ length: 4 }, (_, d) => {
+      const surface = canvas(64, 56);
+      surface.getContext('2d')!.drawImage(image, d * 64, v * 56, 64, 56, 0, 0, 64, 56);
+      return asTexture(surface);
+    }));
+  } catch { return []; }
+}
+
 export function cityBuildingIndex(kind: BuildingKind, style: number): number | undefined {
   const variants: Partial<Record<BuildingKind, number[]>> = {
     tower: [0, 1, 4, 5], office: [5, 13, 14, 0], apartment: [3, 2, 7], civic: [8],
