@@ -66,7 +66,7 @@ pub struct Config {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TurnPhase {
     TurnOpened,
-    /// Host-owned (dry step) in the full runner; not entered by `run_turn`'s single-plan mode.
+    /// Entered by `settle_start` (U4 START gate); not entered by `run_turn`'s single-plan mode.
     StartSettled,
     /// Host-owned: observations are delivered to Agents outside this crate.
     ObservationsDelivered,
@@ -316,6 +316,62 @@ pub struct FinishReport {
     pub last_turn: u32,
 }
 
+/// The result of `Orchestrator::settle_start`: the Turn's START phase is sealed, its scheduled shock (if
+/// any) is CONFIRMED_SUCCESS on chain, and the chain's books equal the post-START pools.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct StartSettled {
+    pub turn: u32,
+    /// The START shock operation; `None` for an unscheduled Turn.
+    pub shock_op: Option<OperationId>,
+    /// Hash of the transaction that settled the shock, when the journal knows it.
+    pub shock_tx: Option<Word>,
+    /// Post-START reserves `[RAW, PART]`, reconciled against the chain.
+    pub post_start: [Reserves; 2],
+}
+
+/// The START phase derived from an all-WAIT dry step.
+struct StartPlan {
+    plan: TurnPlan,
+    shock: Option<MarketOperation>,
+    prior: [Reserves; 2],
+    post_start: [Reserves; 2],
+}
+
+/// The Engine's START phase inside a plan: every event up to and including the last OBSERVATION_ISSUED
+/// (the Engine ends START with the per-Seat observations; collection and resolution emit none). These
+/// events do not depend on Agent inputs, so a dry and a real step of one Turn share them byte for byte.
+fn start_events(plan: &TurnPlan) -> &[Value] {
+    let events = plan.events();
+    let end = events.iter().rposition(|event| event["type"] == "OBSERVATION_ISSUED").map_or(0, |i| i + 1);
+    &events[..end]
+}
+
+/// Reserves after START: the prior pools with RAW's quantity moved by the shock (mGC and PART unchanged).
+fn post_start_pools(prior: [Reserves; 2], shock: Option<&MarketOperation>) -> [Reserves; 2] {
+    let [mut raw, part] = prior;
+    if let Some(OpBody::Shock(shock)) = shock.map(|op| &op.body) {
+        raw.qty = shock.new_qty;
+    }
+    [raw, part]
+}
+
+/// `startDigest` of START_SEALED: the plan's START events and the post-START pools.
+fn start_digest(plan: &TurnPlan, post_start: &[Reserves; 2]) -> String {
+    let body = json!({"startEvents": start_events(plan),
+        "postStart": {"RAW": post_start[0].to_json(), "PART": post_start[1].to_json()}});
+    hex32(&sha256(&[b"market-start/v1", canon(&body).as_bytes()]))
+}
+
+fn start_input_sha(dry_request: &Value) -> String {
+    hex32(&sha256(&[b"market-start-input/v1", canon(dry_request).as_bytes()]))
+}
+
+/// A START request is the Engine's dry step: every Agent frame is a WAIT and no runtime failure is observed.
+fn is_dry_request(request: &Value) -> bool {
+    request["agentInputs"].as_array().is_some_and(|frames| frames.iter().all(|frame| frame["message"]["type"] == "WAIT"))
+        && request["runtimeFailureObservations"].as_array().is_some_and(Vec::is_empty)
+}
+
 enum Resolved {
     Confirmed,
     Rebroadcast,
@@ -330,6 +386,8 @@ pub struct Orchestrator<P: SettlementPort> {
     phase: TurnPhase,
     phases: Vec<TurnPhase>,
     ops: BTreeMap<OperationId, MarketOperation>,
+    /// `require_start_gate`: `run_turn` needs the Turn's START settled first.
+    start_gate: bool,
 }
 
 fn dec_u32(value: &Value) -> Option<u32> {
@@ -507,11 +565,19 @@ impl<P: SettlementPort> Orchestrator<P> {
         }
         Ok(Orchestrator {
             cfg, port, journal, fixture_only, checkpoint: None, phase: TurnPhase::Committed, phases: Vec::new(), ops: BTreeMap::new(),
+            start_gate: false,
         })
     }
 
     pub fn set_checkpoint(&mut self, checkpoint: CheckpointFn) {
         self.checkpoint = Some(checkpoint);
+    }
+
+    /// START gate (U4): from now on `run_turn` in `UniswapV4Local` mode refuses, with
+    /// `ExecutionAuthorization` and nothing journaled, a Turn without START_SEALED or whose START shock is
+    /// not CONFIRMED_SUCCESS. Without this call `run_turn` behaves as before for Turns without START_SEALED.
+    pub fn require_start_gate(&mut self) {
+        self.start_gate = true;
     }
 
     pub fn journal(&self) -> Option<&Journal> {
@@ -656,6 +722,240 @@ impl<P: SettlementPort> Orchestrator<P> {
         self.run_turn(&request)
     }
 
+    /// START gate (U4). Settle the Turn's START phase BEFORE any Agent observation of the Turn is published.
+    /// `dry_request` is the exact request of the Engine's all-WAIT dry step. The Engine's pure dry step
+    /// computes START; START_SEALED is journaled (the dry input sealed write-once); the scheduled shock, if
+    /// any, goes PREPARED -> RESERVED -> SUBMITTED -> CONFIRMED_SUCCESS through the ordinary settlement path;
+    /// then G1, the shared ordinal and the post-START RAW and PART reserves are reconciled with the chain.
+    /// Calling it again after a crash or failure continues from the journal without a second submission.
+    /// The real step of the Turn then goes through `run_turn`, whose plan must derive the identical shock.
+    pub fn settle_start(&mut self, dry_request: &Value) -> Result<StartSettled, SettleError> {
+        if self.cfg.mode != MarketMode::UniswapV4Local {
+            return Err(SettleError::ExecutionAuthorization("settle_start needs UniswapV4Local mode".into()));
+        }
+        self.phases.clear();
+        self.phase = TurnPhase::Committed;
+        self.refuse_if_ended()?;
+        self.validate_live_identity()?;
+        let turn = Self::turn_of(dry_request)?;
+        if !self.cfg.schedule.contains_turn(turn) {
+            return Err(SettleError::ExecutionAuthorization(format!("Turn {turn} is outside the scenario")));
+        }
+        if let Some(start) = &self.cfg.engine_start {
+            start.check(turn, dry_request).map_err(SettleError::ExecutionAuthorization)?;
+        }
+        if !is_dry_request(dry_request) {
+            return Err(SettleError::ExecutionAuthorization(
+                "a START request is the dry step: only WAIT frames and no runtime failure".into()));
+        }
+        if self.jr().turn_record(RecordKind::FramesSealed, turn).is_some()
+            || self.jr().turn_record(RecordKind::TurnCommitted, turn).is_some()
+        {
+            return Err(SettleError::Continuity { turn, detail: "the Turn's frames are already sealed: its START is closed".into() });
+        }
+        let input = canon(dry_request);
+        let dry_sha = start_input_sha(dry_request);
+        let sealed = self.jr().turn_record(RecordKind::StartSealed, turn).cloned();
+        if sealed.is_none() {
+            self.check_continuity(turn, dry_request)?;
+        }
+        let view = self.fence_view(None)?;
+        self.enter(TurnPhase::TurnOpened);
+        if let Some(sealed) = &sealed {
+            if sealed["dryInputSha256"] != json!(dry_sha) {
+                return Err(self.quarantine(None, QuarantineReason::PlanDigestMismatch, "dry request differs from the sealed START"));
+            }
+        }
+        let start = self.derive_start(turn, dry_request, sealed.is_some())?;
+        let dry_pools = Pool::ALL.map(|pool| Reserves::from_json(&start.plan.output["state"]["pools"][pool.name()]));
+        if !matches!(dry_pools, [Ok(raw), Ok(part)] if [raw, part] == start.post_start) {
+            return Err(SettleError::Derive(DeriveError::Malformed("the dry step's pools differ from the post-START pools".into())));
+        }
+        let digest = start_digest(&start.plan, &start.post_start);
+        let prev_digest = hex32(&sha256(&[canon(&dry_request["prevState"]).as_bytes()]));
+        let shock_id = start.shock.as_ref().map(|op| op.id.hex());
+        match &sealed {
+            Some(sealed) => {
+                if sealed["startDigest"] != json!(digest) || sealed["shockOpId"] != json!(shock_id)
+                    || sealed["prevStateDigest"] != json!(prev_digest)
+                {
+                    return Err(self.quarantine(None, QuarantineReason::PlanDigestMismatch,
+                        "the recomputed START differs from START_SEALED"));
+                }
+            }
+            None => {
+                // Before START is sealed the slot is unconsumed and the chain equals the prior Engine state.
+                self.check_pre_start(start.shock.as_ref(), start.prior)?;
+                let path = self.jr().evidence_dir().join(format!("turn-{turn:06}-start-input.json"));
+                match storage::write_once(&path, input.as_bytes()) {
+                    Ok(()) => {}
+                    Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists && std::fs::read(&path)? == input.as_bytes() => {}
+                    Err(e) => return Err(e.into()),
+                }
+                self.j().append_turn(RecordKind::StartSealed, Some(turn), json!({
+                    "dryInputSha256": dry_sha, "prevStateDigest": prev_digest, "startDigest": digest,
+                    "chainViewId": hex32(&view), "shockOpId": shock_id, "dryPlanDigest": hex32(&start.plan.plan_digest),
+                    "postStart": {"RAW": start.post_start[0].to_json(), "PART": start.post_start[1].to_json()},
+                }))?;
+            }
+        }
+        if let Some(op) = &start.shock {
+            self.port.track_operation(op).map_err(infra(Some(&op.id)))?;
+            let json = op.to_json();
+            match self.jr().op_view(&op.id).map(|v| v.op.clone()) {
+                None => {
+                    // The same body fields `register` writes; planDigest and nextStateDigest are the dry plan's.
+                    self.j().transition(&op.id, State::Prepared, json!({
+                        "op": json, "planDigest": hex32(&start.plan.plan_digest), "planOpIndex": op.plan_index,
+                        "prevStateDigest": prev_digest, "nextStateDigest": start.plan.state_digest(), "startDigest": digest,
+                    }))?;
+                }
+                Some(journaled) if journaled == json => {}
+                Some(_) => {
+                    return Err(self.quarantine(Some(&op.id), QuarantineReason::PlanDigestMismatch,
+                        "the journaled START shock differs from the dry plan"));
+                }
+            }
+            self.ops.insert(op.id, op.clone());
+            if let Some(record) = self.jr().records().iter().find(|r| r.to == Some(State::Reserved)
+                && r.op_id.as_deref() == Some(op.id.hex().as_str()))
+            {
+                if u64_field(&record.body["ordinal"]) != Some(op.ordinal) {
+                    return Err(self.quarantine(Some(&op.id), QuarantineReason::PlanDigestMismatch,
+                        "reserved ordinal differs from the plan order"));
+                }
+            }
+        }
+        if self.jr().ops_of_turn(turn) != start.shock.iter().map(|op| op.id).collect::<Vec<_>>() {
+            return Err(self.quarantine(None, QuarantineReason::PlanDigestMismatch,
+                "the journal holds operations of the Turn that START does not derive"));
+        }
+        if let Some(op) = &start.shock {
+            // A recovering START whose shock is still only PREPARED re-checks the chain before reserving.
+            if sealed.is_some() && self.jr().op_view(&op.id).is_some_and(|v| v.state == State::Prepared) {
+                self.check_pre_start(Some(op), start.prior)?;
+            }
+            self.settle_op(op, turn)?;
+        }
+        // G1: exactly the scheduled shock log (none for an unscheduled Turn), and it IS the confirmed receipt.
+        let logs = self.port.shock_logs(turn..turn + 1).map_err(infra(None))?;
+        let scheduled = self.cfg.schedule.scheduled(turn);
+        let planned = start.shock.as_ref().and_then(|op| match &op.body {
+            OpBody::Shock(shock) => Some((shock, self.jr().op_view(&op.id).and_then(|v| v.receipt.as_ref()))),
+            OpBody::Swap(_) => None,
+        });
+        let gate = gate_g1_start(turn, scheduled, planned.map(|(shock, _)| shock), &logs)
+            .and_then(|()| match planned {
+                Some((shock, receipt)) => shock_log_is_the_receipt(turn, shock, receipt, &logs),
+                None => Ok(()),
+            });
+        if let Err(error) = gate {
+            return Err(self.quarantine(None, QuarantineReason::ShockGateFailed, format!("{error:?}")));
+        }
+        // The chain's books are the post-START pools before any observation is built.
+        for (pool, expected) in Pool::ALL.into_iter().zip(start.post_start) {
+            let actual = self.port.reserves(pool).map_err(infra(None))?;
+            if actual != expected {
+                return Err(self.quarantine(None, QuarantineReason::ReserveDivergence,
+                    format!("{} chain {actual:?} post-START {expected:?}", pool.name())));
+            }
+        }
+        // One ordinal sequence shared by shocks and swaps: the START shock consumed exactly its own.
+        let committed = self.prior_committed_operations(turn);
+        self.require_ordinal(committed + start.shock.iter().count() as u64, None)?;
+        let shock_tx = start.shock.as_ref().and_then(|op| {
+            let view = self.jr().op_view(&op.id)?;
+            view.receipt.as_ref().and_then(|r| r["txHash"].as_str())
+                .or_else(|| view.last_submitted.as_ref().and_then(|s| s["txHash"].as_str()))
+                .and_then(parse_hex32)
+        });
+        self.enter(TurnPhase::StartSettled);
+        Ok(StartSettled { turn, shock_op: start.shock.as_ref().map(|op| op.id), shock_tx, post_start: start.post_start })
+    }
+
+    /// The pure dry step and its START: only a shock may be derived (a swap means the request is not dry).
+    fn derive_start(&mut self, turn: u32, dry_request: &Value, sealed: bool) -> Result<StartPlan, SettleError> {
+        let plan = TurnPlan::new(turn, self.step(dry_request)?).map_err(SettleError::Derive)?;
+        let prior = &dry_request["prevState"]["pools"];
+        let raw = Reserves::from_json(&prior["RAW"]).map_err(SettleError::Derive)?;
+        let part = Reserves::from_json(&prior["PART"]).map_err(SettleError::Derive)?;
+        if turn == self.cfg.identity.first_turn && [raw, part] != self.cfg.identity.genesis() {
+            return Err(self.quarantine(None, QuarantineReason::ReserveDivergence,
+                "Engine start reserves differ from the V2 genesis reserves"));
+        }
+        let committed = self.prior_committed_operations(turn);
+        let ops = match derive_operations_from(&plan, self.cfg.schedule.scheduled(turn), &self.cfg.identity, committed, raw.mgc) {
+            Ok(ops) => ops,
+            Err(e @ (DeriveError::UnscheduledShock | DeriveError::MissingShock | DeriveError::DuplicateShock
+                | DeriveError::OutOfOrderShock | DeriveError::ShockMismatch { .. })) => {
+                return Err(self.quarantine(None, QuarantineReason::ShockGateFailed, format!("{e:?}")));
+            }
+            Err(e) if sealed => {
+                return Err(self.quarantine(None, QuarantineReason::PlanDigestMismatch,
+                    format!("the sealed START no longer derives its operation: {e:?}")));
+            }
+            Err(e) => return Err(SettleError::Derive(e)),
+        };
+        if ops.iter().any(|op| !op.is_shock()) {
+            return Err(SettleError::ExecutionAuthorization("the START dry step derives a swap".into()));
+        }
+        let shock = ops.into_iter().next();
+        let post_start = post_start_pools([raw, part], shock.as_ref());
+        Ok(StartPlan { plan, shock, prior: [raw, part], post_start })
+    }
+
+    /// Before the START shock is reserved: its slot is unconsumed and the chain equals the prior Engine state.
+    fn check_pre_start(&mut self, shock: Option<&MarketOperation>, prior: [Reserves; 2]) -> Result<(), SettleError> {
+        if let Some(op) = shock {
+            self.port.track_operation(op).map_err(infra(Some(&op.id)))?;
+            self.check_unjournaled(op)?;
+        }
+        for (pool, expected) in Pool::ALL.into_iter().zip(prior) {
+            let actual = self.port.reserves(pool).map_err(infra(None))?;
+            if actual != expected {
+                return Err(self.quarantine(None, QuarantineReason::ReserveDivergence,
+                    format!("{} chain {actual:?} engine {expected:?} before START", pool.name())));
+            }
+        }
+        Ok(())
+    }
+
+    /// A Turn with START_SEALED: the real plan must continue the sealed START exactly (prior state, START
+    /// events, post-START pools, the identical shock operation) and the START shock must be confirmed.
+    /// Returns the post-START pools, against which the Turn's swaps are checked.
+    fn check_real_against_start(&mut self, turn: u32, request: &Value, plan: &TurnPlan, ops: &[MarketOperation],
+        start: &Value) -> Result<[Reserves; 2], SettleError> {
+        let mismatch = |this: &mut Self, op: Option<&OperationId>, detail: &str| {
+            Err(this.quarantine(op, QuarantineReason::PlanDigestMismatch, detail))
+        };
+        if start["prevStateDigest"] != json!(hex32(&sha256(&[canon(&request["prevState"]).as_bytes()]))) {
+            return mismatch(self, None, "the request does not continue the state START_SEALED was sealed on");
+        }
+        let shock = ops.iter().find(|op| op.is_shock());
+        if start["shockOpId"] != json!(shock.map(|op| op.id.hex())) {
+            return mismatch(self, None, "the real plan's shock is not the operation START_SEALED names");
+        }
+        if let Some(op) = shock {
+            if self.jr().op_view(&op.id).is_some_and(|view| view.op != op.to_json()) {
+                return mismatch(self, Some(&op.id), "the real plan's shock differs from the journaled START shock");
+            }
+        }
+        let prior = &request["prevState"]["pools"];
+        let prior = [Reserves::from_json(&prior["RAW"]).map_err(SettleError::Derive)?,
+            Reserves::from_json(&prior["PART"]).map_err(SettleError::Derive)?];
+        let post_start = post_start_pools(prior, shock);
+        if start["startDigest"] != json!(start_digest(plan, &post_start)) {
+            return mismatch(self, None, "the real plan's START differs from START_SEALED");
+        }
+        if let Some(op) = shock {
+            if !self.jr().op_view(&op.id).is_some_and(|view| matches!(view.state, State::ConfirmedSuccess | State::Applied)) {
+                return Err(SettleError::ExecutionAuthorization(format!(
+                    "Turn {turn}: the START shock is not confirmed; call settle_start before run_turn")));
+            }
+        }
+        Ok(post_start)
+    }
+
     fn step(&self, request: &Value) -> Result<Value, SettleError> {
         economy_engine::step(request).map_err(|e| SettleError::Engine { code: e.code.to_string(), reason: e.reason })
     }
@@ -687,6 +987,11 @@ impl<P: SettlementPort> Orchestrator<P> {
         }
         if let Some(start) = &self.cfg.engine_start {
             start.check(turn, request).map_err(SettleError::ExecutionAuthorization)?;
+        }
+        let start = self.jr().turn_record(RecordKind::StartSealed, turn).cloned();
+        if self.start_gate && start.is_none() {
+            return Err(SettleError::ExecutionAuthorization(format!(
+                "Turn {turn} has no START_SEALED: settle_start must settle its START before observations and run_turn")));
         }
         let input = canon(request);
         let input_sha = hex32(&sha256(&[b"market-input/v1", input.as_bytes()]));
@@ -733,6 +1038,12 @@ impl<P: SettlementPort> Orchestrator<P> {
             }
             Err(e) => return Err(SettleError::Derive(e)),
         };
+        // START gate: a Turn whose START is sealed continues it exactly, and its shock is already confirmed.
+        let post_start = match &start {
+            Some(start) => Some(self.check_real_against_start(turn, request, &plan, &ops, start)?),
+            None => None,
+        };
+        let start_shock = start.as_ref().and_then(|s| s["shockOpId"].as_str()).and_then(parse_hex32).map(OperationId);
 
         // FramesSealed: the exact inputs of the real step are durable before any operation exists.
         match sealed {
@@ -774,14 +1085,19 @@ impl<P: SettlementPort> Orchestrator<P> {
 
         // Before any operation of the Turn is submitted the chain must equal the prior Engine state.
         // A RESERVED operation may already be on the chain (see `adopt_existing`), so only a Turn whose
-        // operations are all still PREPARED can be compared with the prior Engine state.
-        let untouched = !replay && ops.iter().all(|op| self.jr().op_view(&op.id).is_some_and(|v| v.state == State::Prepared));
+        // operations are all still PREPARED can be compared with the prior Engine state. With START_SEALED the
+        // confirmed START shock is excluded and the chain is compared with the post-START pools instead.
+        let untouched = !replay && ops.iter().filter(|op| Some(op.id) != start_shock)
+            .all(|op| self.jr().op_view(&op.id).is_some_and(|v| v.state == State::Prepared));
         if untouched {
-            for op in &ops {
+            for op in ops.iter().filter(|op| Some(op.id) != start_shock) {
                 self.check_unjournaled(op)?;
             }
-            for pool in Pool::ALL {
-                let expected = Reserves::from_json(&request["prevState"]["pools"][pool.name()]).map_err(SettleError::Derive)?;
+            for (index, pool) in Pool::ALL.into_iter().enumerate() {
+                let expected = match post_start {
+                    Some(pools) => pools[index],
+                    None => Reserves::from_json(&request["prevState"]["pools"][pool.name()]).map_err(SettleError::Derive)?,
+                };
                 let actual = self.port.reserves(pool).map_err(infra(None))?;
                 if actual != expected {
                     return Err(self.quarantine(None, QuarantineReason::ReserveDivergence,
@@ -802,7 +1118,7 @@ impl<P: SettlementPort> Orchestrator<P> {
         self.apply(request, turn, &plan, &ops)
     }
 
-    /// The attempt's chain view: fixed by its first contact with the chain (the first FRAMES_SEALED, or,
+    /// The attempt's chain view: fixed by its first contact with the chain (the first START_SEALED or FRAMES_SEALED, or,
     /// for a journal without one, the first SUBMITTED record).
     fn validate_live_identity(&mut self) -> Result<(), SettleError> {
         match self.port.validate_identity(&self.cfg.identity) {
@@ -814,7 +1130,7 @@ impl<P: SettlementPort> Orchestrator<P> {
 
     fn attempt_view(&self) -> Option<Value> {
         self.jr().records().iter().find_map(|r| match r.kind {
-            RecordKind::FramesSealed => r.body.get("chainViewId").filter(|v| v.is_string()).cloned(),
+            RecordKind::StartSealed | RecordKind::FramesSealed => r.body.get("chainViewId").filter(|v| v.is_string()).cloned(),
             RecordKind::OpTransition if r.to == Some(State::Submitted) => {
                 r.body.get("chainViewId").filter(|v| v.is_string()).cloned()
             }
@@ -1075,6 +1391,23 @@ impl<P: SettlementPort> Orchestrator<P> {
     fn track_recovery_operation(&mut self, id: OperationId, ordinal: u64) -> Result<(), SettleError> {
         let view = self.jr().op_view(&id).expect("outstanding operation");
         let turn = view.turn;
+        // A START shock is reconstructed from the sealed dry input of START_SEALED (no frames exist yet).
+        if let Some(start) = self.jr().turn_record(RecordKind::StartSealed, turn).filter(|s| s["shockOpId"] == json!(id.hex())).cloned() {
+            let journaled = view.op.clone();
+            let path = self.jr().evidence_dir().join(format!("turn-{turn:06}-start-input.json"));
+            let dry: Value = serde_json::from_slice(&std::fs::read(path)?).map_err(|e| SettleError::Io(e.to_string()))?;
+            if start["dryInputSha256"] != json!(start_input_sha(&dry)) {
+                return Err(self.quarantine(Some(&id), QuarantineReason::PlanDigestMismatch, "recovery START input differs from START_SEALED"));
+            }
+            let derived = self.derive_start(turn, &dry, true)?;
+            let digest = start_digest(&derived.plan, &derived.post_start);
+            if let Some(op) = derived.shock.filter(|op| op.id == id && op.ordinal == ordinal && op.to_json() == journaled) {
+                if start["startDigest"] == json!(digest) {
+                    return self.port.track_operation(&op).map_err(infra(Some(&id)));
+                }
+            }
+            return Err(self.quarantine(Some(&id), QuarantineReason::PlanDigestMismatch, "recovery START shock differs from START_SEALED"));
+        }
         let path = self.jr().evidence_dir().join(format!("turn-{turn:06}-input.json"));
         let request: Value = serde_json::from_slice(&std::fs::read(path)?).map_err(|e| SettleError::Io(e.to_string()))?;
         let sealed_input = hex32(&sha256(&[b"market-input/v1", canon(&request).as_bytes()]));
@@ -1603,6 +1936,10 @@ impl<P: SettlementPort> Orchestrator<P> {
         let sealed = j.records().iter().filter(|r| r.kind == RecordKind::FramesSealed).filter_map(|r| r.turn);
         if let Some(open) = sealed.into_iter().find(|t| j.turn_record(RecordKind::TurnCommitted, *t).is_none()) {
             return Err(SettleError::Unfinished { turn: open, detail: "the Turn is sealed but not committed".into() });
+        }
+        let started = j.records().iter().filter(|r| r.kind == RecordKind::StartSealed).filter_map(|r| r.turn);
+        if let Some(open) = started.into_iter().find(|t| j.turn_record(RecordKind::TurnCommitted, *t).is_none()) {
+            return Err(SettleError::Unfinished { turn: open, detail: "the Turn's START is sealed but the Turn is not committed".into() });
         }
         let open_op = j.records().iter().filter(|r| r.to == Some(State::Prepared))
             .filter_map(|r| parse_hex32(r.op_id.as_deref()?).map(OperationId))

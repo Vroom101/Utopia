@@ -3,6 +3,8 @@ mod common;
 mod c4b2;
 #[path = "anvil_live/rpc_faults.rs"]
 mod rpc_faults;
+#[path = "anvil_live/start_gate.rs"] mod start_gate;
+#[path = "anvil_live/start_recovery.rs"] mod start_recovery;
 
 use std::fs;
 use std::io::{self, Write};

@@ -178,6 +178,9 @@ pub enum RecordKind {
     OpTransition,
     TurnCommitted,
     AttemptClosed,
+    /// U4 START gate: the Turn's START phase (the Engine's all-WAIT dry step) is sealed before any Agent frame.
+    /// Its shock, if scheduled, is the only operation of the Turn that may exist before FRAMES_SEALED.
+    StartSealed,
 }
 
 impl RecordKind {
@@ -189,18 +192,20 @@ impl RecordKind {
             RecordKind::OpTransition => "OP_TRANSITION",
             RecordKind::TurnCommitted => "TURN_COMMITTED",
             RecordKind::AttemptClosed => "ATTEMPT_CLOSED",
+            RecordKind::StartSealed => "START_SEALED",
         }
     }
 
     fn from_name(name: &str) -> Option<RecordKind> {
         [RecordKind::AttemptOpen, RecordKind::FramesSealed, RecordKind::PlanComputed, RecordKind::OpTransition,
-            RecordKind::TurnCommitted, RecordKind::AttemptClosed].into_iter().find(|k| k.name() == name)
+            RecordKind::TurnCommitted, RecordKind::AttemptClosed, RecordKind::StartSealed].into_iter().find(|k| k.name() == name)
     }
 
     fn required(self) -> &'static [&'static str] {
         match self {
             RecordKind::AttemptOpen => &["journalVersion", "logicalMatchId", "attemptId", "matchDomain", "scenarioId",
                 "rulesetSha256", "chainId", "hook", "router", "executor", "deploymentRecordDigest"],
+            RecordKind::StartSealed => &["dryInputSha256", "prevStateDigest", "startDigest", "chainViewId", "shockOpId"],
             RecordKind::FramesSealed => &["inputSha256", "frames"],
             RecordKind::PlanComputed => &["planDigest"],
             RecordKind::TurnCommitted => &["applicationId", "stateDigest", "planDigest"],
@@ -224,6 +229,9 @@ pub enum JournalError {
     TurnOutOfOrder { turn: u32, last: u32 },
     /// The first sealed or committed Turn differs from the `firstTurn` ATTEMPT_OPEN declared.
     FirstTurnMismatch { turn: u32, first: u32 },
+    /// START gate ordering: START_SEALED after the Turn's FRAMES_SEALED or TURN_COMMITTED, or FRAMES_SEALED
+    /// before the shock START_SEALED names is confirmed.
+    StartOrder { turn: u32, reason: &'static str },
     /// `Journal::create`: the attempt already has records or other durable artifacts.
     AlreadyExists,
     /// `Journal::open_existing`: the attempt has no journal (missing directory or no record).
@@ -443,6 +451,20 @@ impl Model {
         })
     }
 
+    /// A Turn whose START is sealed but which is not yet committed.
+    fn open_start(&self) -> Option<u32> {
+        self.turn_records.keys().find_map(|&(kind, turn)| {
+            (kind == RecordKind::StartSealed && !self.turn_records.contains_key(&(RecordKind::TurnCommitted, turn)))
+                .then_some(turn)
+        })
+    }
+
+    /// The shock operation START_SEALED(turn) names: `None` without START_SEALED or for an unscheduled Turn.
+    fn start_shock(&self, turn: u32) -> Option<OperationId> {
+        let start = self.turn_records.get(&(RecordKind::StartSealed, turn))?;
+        start["shockOpId"].as_str().and_then(|id| op_key(id).ok())
+    }
+
     fn check_next_turn(&self, turn: u32) -> Result<(), JournalError> {
         match (self.last_committed(), self.first_turn) {
             (Some(last), _) if last.checked_add(1) != Some(turn) => Err(JournalError::TurnOutOfOrder { turn, last }),
@@ -458,7 +480,7 @@ impl Model {
         if self.last_committed().is_none() {
             return Err(JournalError::Corrupt("FINISHED requires a committed Turn".into()));
         }
-        if let Some(turn) = self.open_turn() {
+        if let Some(turn) = self.open_turn().or_else(|| self.open_start()) {
             return Err(JournalError::MissingTurnRecord { kind: "TURN_COMMITTED", turn });
         }
         if let Some((op, view)) = self.ops.iter().find(|(_, view)| !matches!(view.state, State::Applied | State::Released)) {
@@ -492,9 +514,10 @@ impl Model {
             return Err(JournalError::Corrupt("ATTEMPT_OPEN must be, and only be, the first record".into()));
         }
         // Envelope fields belong to their kind (A-3), as the writer produces them: `opId`, `from` and `to` only
-        // on OP_TRANSITION; `turn` only on FRAMES_SEALED, PLAN_COMPUTED and TURN_COMMITTED (required there).
+        // on OP_TRANSITION; `turn` only on START_SEALED, FRAMES_SEALED, PLAN_COMPUTED and TURN_COMMITTED (required there).
         let op_fields = rec.op_id.is_some() || rec.from.is_some() || rec.to.is_some();
-        let turn_kind = matches!(rec.kind, RecordKind::FramesSealed | RecordKind::PlanComputed | RecordKind::TurnCommitted);
+        let turn_kind = matches!(rec.kind, RecordKind::StartSealed | RecordKind::FramesSealed | RecordKind::PlanComputed
+            | RecordKind::TurnCommitted);
         if (rec.kind != RecordKind::OpTransition && op_fields) || (!turn_kind && rec.turn.is_some()) {
             return Err(JournalError::Corrupt(format!(
                 "{} at seq {} carries an envelope field of another record kind", rec.kind.name(), rec.seq)));
@@ -515,6 +538,32 @@ impl Model {
                 }
                 Ok(())
             }
+            RecordKind::StartSealed => {
+                // An economic record: refused once the attempt is quarantined or fenced (A-2).
+                if self.quarantined || self.fenced {
+                    return Err(JournalError::Quarantined);
+                }
+                require(kind_name, &rec.body, rec.kind.required())?;
+                let turn = rec.turn.ok_or(JournalError::MissingField { kind: kind_name, field: "turn" })?;
+                if !rec.body["shockOpId"].is_null() && rec.body["shockOpId"].as_str().and_then(parse_hex32).is_none() {
+                    return Err(JournalError::Corrupt(format!("START_SEALED at seq {} has a malformed shockOpId", rec.seq)));
+                }
+                if self.turn_records.contains_key(&(rec.kind, turn)) {
+                    return Err(JournalError::DuplicateTurnRecord { kind: kind_name, turn });
+                }
+                // START precedes the Turn's Agent frames and can never reopen a committed Turn.
+                if self.turn_records.contains_key(&(RecordKind::TurnCommitted, turn)) {
+                    return Err(JournalError::StartOrder { turn, reason: "START_SEALED after the Turn's TURN_COMMITTED" });
+                }
+                if self.turn_records.contains_key(&(RecordKind::FramesSealed, turn)) {
+                    return Err(JournalError::StartOrder { turn, reason: "START_SEALED after the Turn's FRAMES_SEALED" });
+                }
+                // Allowed only where FRAMES_SEALED(turn) would be: no other Turn open, the next Turn.
+                if let Some(open) = self.open_turn() {
+                    return Err(JournalError::MissingTurnRecord { kind: "TURN_COMMITTED", turn: open });
+                }
+                self.check_next_turn(turn)
+            }
             RecordKind::FramesSealed | RecordKind::PlanComputed | RecordKind::TurnCommitted => {
                 if self.quarantined {
                     return Err(JournalError::Quarantined);
@@ -528,6 +577,13 @@ impl Model {
                     self.check_next_turn(turn)?;
                     if let Some(open) = self.open_turn() {
                         return Err(JournalError::MissingTurnRecord { kind: "TURN_COMMITTED", turn: open });
+                    }
+                    // START gate: the shock START_SEALED names is confirmed before any Agent frame is sealed.
+                    if let Some(shock) = self.start_shock(turn) {
+                        if !self.ops.get(&shock).is_some_and(|view| settled(view.state)) {
+                            return Err(JournalError::StartOrder { turn,
+                                reason: "FRAMES_SEALED before the START shock is CONFIRMED_SUCCESS" });
+                        }
                     }
                 } else if !self.turn_records.contains_key(&(RecordKind::FramesSealed, turn)) {
                     return Err(JournalError::MissingTurnRecord { kind: "FRAMES_SEALED", turn });
@@ -580,9 +636,33 @@ impl Model {
                             return Err(JournalError::IllegalTransition { op: id_text.to_string(), from: None, to,
                                 reason: "the operation's Turn is already committed" });
                         }
-                        for kind in [RecordKind::FramesSealed, RecordKind::PlanComputed] {
-                            if !self.turn_records.contains_key(&(kind, turn)) {
-                                return Err(JournalError::MissingTurnRecord { kind: kind.name(), turn });
+                        let illegal = |reason| JournalError::IllegalTransition { op: id_text.to_string(), from: None, to, reason };
+                        let start = self.turn_records.get(&(RecordKind::StartSealed, turn));
+                        let first_of_turn = !self.ops.values().any(|view| view.turn == turn);
+                        let is_shock = rec.body["op"]["opType"].as_u64() == Some(agent_capital_identity::OP_SHOCK);
+                        match self.start_shock(turn) {
+                            // START gate: the named shock is the Turn's first operation and the only one that
+                            // may be registered under START_SEALED alone (before FRAMES_SEALED and PLAN_COMPUTED).
+                            Some(named) if named == id => {
+                                if !first_of_turn {
+                                    return Err(illegal("the shock START_SEALED names must be the Turn's first operation"));
+                                }
+                                if !is_shock {
+                                    return Err(illegal("START_SEALED names an operation that is not a shock"));
+                                }
+                            }
+                            Some(_) if first_of_turn => {
+                                return Err(illegal("START_SEALED names another operation as the Turn's first"));
+                            }
+                            _ => {
+                                for kind in [RecordKind::FramesSealed, RecordKind::PlanComputed] {
+                                    if !self.turn_records.contains_key(&(kind, turn)) {
+                                        return Err(JournalError::MissingTurnRecord { kind: kind.name(), turn });
+                                    }
+                                }
+                                if is_shock && start.is_some() {
+                                    return Err(illegal("a shock of a Turn whose START_SEALED names none or another"));
+                                }
                             }
                         }
                         turn
@@ -617,7 +697,7 @@ impl Model {
         match rec.kind {
             RecordKind::AttemptOpen => self.first_turn = declared_first_turn(&rec.body).ok().flatten(),
             RecordKind::AttemptClosed => self.closed = true,
-            RecordKind::FramesSealed | RecordKind::PlanComputed | RecordKind::TurnCommitted => {
+            RecordKind::StartSealed | RecordKind::FramesSealed | RecordKind::PlanComputed | RecordKind::TurnCommitted => {
                 self.turn_records.insert((rec.kind, rec.turn.unwrap_or(0)), rec.body.clone());
             }
             RecordKind::OpTransition => {
