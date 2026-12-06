@@ -1,0 +1,56 @@
+{
+  "format": "agentcapital-deployment/v1",
+  "network": "local-anvil",
+  "chainId": 31337,
+  "executionMode": "contract-backed",
+  "rpcRef": "AGENTCAPITAL_ANVIL_RPC",
+  "catalog": null,
+  "contracts": {
+    "poolManager": null,
+    "deploymentAuthority": null,
+    "marketHook": null,
+    "swapRouter": null,
+    "settlementCustodian": null,
+    "shockVault": null,
+    "gc": null,
+    "raw": null,
+    "part": null,
+    "governedMarketAdapter": null,
+    "basicFactory": null
+  },
+  "ens": null,
+  "signers": {
+    "owner": {
+      "kind": "anvil-development",
+      "ref": "AGENTCAPITAL_OWNER_SIGNER",
+      "address": null
+    },
+    "swapOperator": {
+      "kind": "anvil-development",
+      "ref": "AGENTCAPITAL_SWAP_SIGNER",
+      "address": null
+    },
+    "shockOperator": {
+      "kind": "anvil-development",
+      "ref": "AGENTCAPITAL_SHOCK_SIGNER",
+      "address": null
+    }
+  },
+  "identity": {
+    "attemptId": null,
+    "bindingDigest": null
+  },
+  "policy": {
+    "confirmations": 3,
+    "deadlineBlocks": 30,
+    "txTimeoutSeconds": 300,
+    "rpcTimeoutSeconds": 7,
+    "minimumSignerWei": 1000000000000000,
+    "minimumFreeBytes": 268435456
+  },
+  "paths": {
+    "manifest": "runtime/deployment-manifest.json",
+    "evidence": "runtime/private-evidence",
+    "journal": "runtime/journal"
+  }
+}

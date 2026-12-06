@@ -1,0 +1,40 @@
+{
+  "format": "agentcapital-deployment/v1",
+  "network": "local-anvil",
+  "chainId": 31337,
+  "executionMode": "native-reference",
+  "rpcRef": null,
+  "catalog": null,
+  "contracts": {
+    "poolManager": null,
+    "deploymentAuthority": null,
+    "marketHook": null,
+    "swapRouter": null,
+    "settlementCustodian": null,
+    "shockVault": null,
+    "gc": null,
+    "raw": null,
+    "part": null,
+    "governedMarketAdapter": null,
+    "basicFactory": null
+  },
+  "ens": null,
+  "signers": {},
+  "identity": {
+    "attemptId": null,
+    "bindingDigest": null
+  },
+  "policy": {
+    "confirmations": 3,
+    "deadlineBlocks": 30,
+    "txTimeoutSeconds": 300,
+    "rpcTimeoutSeconds": 7,
+    "minimumSignerWei": 1000000000000000,
+    "minimumFreeBytes": 268435456
+  },
+  "paths": {
+    "manifest": null,
+    "evidence": "runtime/private-evidence",
+    "journal": "runtime/journal"
+  }
+}
