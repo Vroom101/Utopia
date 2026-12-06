@@ -35,13 +35,14 @@ use canonical_codec as codec;
 use serde_json::{Value, json};
 
 pub use agreement::four_way_agreement;
-pub use play::{Delivered, SeatReport};
-pub use replay::{retail::to_replay_retail, to_replay};
+pub use evidence::{match_files, trace as match_trace};
+pub use play::{Delivered, MatchSetup, Played, RealStep, SeatReport, play, play_with, retail_genesis_sha};
+pub use replay::{local::{CALIBRATION_REPORT_PATH, to_replay_local}, retail::to_replay_retail, to_replay};
 pub use retail_scenario::RetailScenario;
 pub use tournament::coordinate_qualification;
 pub use util::{Result, RunnerError};
 
-use evidence::Files;
+pub use evidence::Files;
 use util::{canon, dec, num, typed, validated};
 
 /// The committed candidate Ruleset (Schema Revision 4), as shipped in the repository fixtures.

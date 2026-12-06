@@ -1,0 +1,33 @@
+[package]
+name = "match-integration"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "U4: one local P20 Match played by the normal Match runner with real Uniswap v4 settlement on Anvil"
+
+# Standalone crate: its own empty workspace keeps the root Cargo workspace and Cargo.lock untouched.
+[workspace]
+
+[lib]
+name = "match_integration"
+path = "src/lib.rs"
+
+[[bin]]
+name = "agentcapital-match"
+path = "src/main.rs"
+
+[features]
+# The owner-mandated START gate (Orchestrator::settle_start / require_start_gate, market-settlement U4_START_GATE_SPEC).
+# On by default; building with --no-default-features gives the LEGACY_RUN_TURN_NOT_QUALIFYING path.
+default = ["start-gate"]
+start-gate = []
+
+[dependencies]
+match-runner = { path = "../../../crates/match-runner" }
+market-settlement = { path = "../market-settlement" }
+agent-capital-identity = { path = "../identity-rs" }
+economy-engine = { path = "../../../crates/economy-engine" }
+agent-runtime = { path = "../../../crates/agent-runtime" }
+canonical-codec = { path = "../../../crates/canonical-codec" }
+serde_json = { version = "=1.0.154", features = ["float_roundtrip"] }
+hex = "=0.4.3"

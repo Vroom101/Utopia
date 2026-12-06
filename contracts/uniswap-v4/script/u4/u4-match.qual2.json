@@ -1,0 +1,18 @@
+{
+  "mode": "uniswap-v4-local",
+  "rpc": {"host": "127.0.0.1", "port": "8606", "chainId": "31337"},
+  "ruleset": "../../../../fixtures/golden/retail/ruleset-0.9.p20.json",
+  "match": {"seasonId": "1", "stage": "0", "scenarioIndex": "0", "matchIndex": "0", "attempt": "1"},
+  "scenarioSeed": "b66f297a8127989795d04bb733e7c42b3d99a93369aae307d76c7b946bfc76ae",
+  "tierId": "1",
+  "seats": [
+    {"policy": "idle"}, {"policy": "buy_and_hold"}, {"policy": "producer"},
+    {"policy": "manufacturer"}, {"policy": "trader"}, {"policy": "adaptive"}
+  ],
+  "agentExecutable": "../../../../target/release/native-policy.exe",
+  "foundryBin": "C:/Users/avane/.foundry/bin",
+  "solc": "C:/Users/avane/AppData/Roaming/svm/0.8.26/solc-0.8.26",
+  "contractsDir": "../..",
+  "matchManifest": "issued/qual2/match-manifest.json",
+  "procLog": "C:/Users/avane/Desktop/Utopia_U3_U4_prep/proc/proc-orchestrator.log"
+}

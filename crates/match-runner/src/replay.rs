@@ -10,6 +10,7 @@ use serde_json::{Value, json};
 use crate::state;
 use crate::util::{Result, RunnerError, dec, num, validated};
 
+pub(crate) mod local;
 pub(crate) mod retail;
 
 fn text<'a>(value: &'a Value, what: &str) -> Result<&'a str> {

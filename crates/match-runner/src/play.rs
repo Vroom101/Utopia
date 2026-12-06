@@ -70,12 +70,29 @@ fn wait_message(version: &str, turn: u16, id: u16) -> Value {
     json!({"schemaVersion": version, "type": "WAIT", "id": dec(id), "turn": dec(turn)})
 }
 
-fn step(rules: &Value, state: &Value, context: &Value, sequence: &str, inputs: &[Value], sizes: &[Value],
-    failures: &[Value]) -> Result<Value> {
-    Ok(economy_engine::step(&json!({
+/// The authoritative START gate and real step of one Turn. A driver error aborts the Match: there is no native
+/// fallback.
+pub trait RealStep {
+    /// Called once per Turn right after the all-WAIT dry step and BEFORE any Observation of the Turn is rebuilt or
+    /// delivered. `dry_request` is the exact JSON given to the dry `economy_engine::step`, `dry_output` its output.
+    /// The native implementation is a no-op.
+    fn start(&mut self, turn: u16, dry_request: &Value, dry_output: &Value) -> Result<()>;
+    /// Run the authoritative real step for `turn`. The native implementation is `economy_engine::step(request)`;
+    /// a settlement driver must return the exact Engine output for the request it is given.
+    fn real_step(&mut self, turn: u16, request: &Value) -> Result<Value>;
+}
+
+fn step_request(rules: &Value, state: &Value, context: &Value, sequence: &str, inputs: &[Value], sizes: &[Value],
+    failures: &[Value]) -> Value {
+    json!({
         "ruleset": rules, "prevState": state, "scenarioContext": context, "lastEventSequence": sequence,
         "agentInputs": inputs, "agentInputPayloadBytes": sizes, "runtimeFailureObservations": failures,
-    }))?)
+    })
+}
+
+fn step(rules: &Value, state: &Value, context: &Value, sequence: &str, inputs: &[Value], sizes: &[Value],
+    failures: &[Value]) -> Result<Value> {
+    Ok(economy_engine::step(&step_request(rules, state, context, sequence, inputs, sizes, failures))?)
 }
 
 fn seat_hashes(events: &[Value]) -> Vec<(usize, String)> {
@@ -90,16 +107,26 @@ pub fn play(setup: MatchSetup<'_>) -> Result<Played> {
     if setup.rules["schemaVersion"] == "0.9" {
         canonical_codec::validate_json::retail_anchored("match-manifest", setup.manifest.to_string().as_bytes(), "0.9")?;
     }
-    play_checked(setup, false)
+    play_checked(setup, false, None)
+}
+
+/// A tournament Match whose real step is routed through `driver` (for example contract settlement). The manifest
+/// is validated exactly as in [`play`]; the dry step, Observations and Agent delivery are unchanged, and the request
+/// passed to the driver is byte-identical to the one the native path gives `economy_engine::step`.
+pub fn play_with(setup: MatchSetup<'_>, driver: &mut dyn RealStep) -> Result<Played> {
+    if setup.rules["schemaVersion"] == "0.9" {
+        canonical_codec::validate_json::retail_anchored("match-manifest", setup.manifest.to_string().as_bytes(), "0.9")?;
+    }
+    play_checked(setup, false, Some(driver))
 }
 
 /// The same Match loop for an offline calibration Match. `setup.manifest` is the execution projection of an
 /// `OfflineExecutionContext` (never a production manifest); the context validated it before building it.
 pub(crate) fn play_offline(setup: MatchSetup<'_>) -> Result<Played> {
-    play_checked(setup, true)
+    play_checked(setup, true, None)
 }
 
-fn play_checked(setup: MatchSetup<'_>, offline: bool) -> Result<Played> {
+fn play_checked(setup: MatchSetup<'_>, offline: bool, mut driver: Option<&mut dyn RealStep>) -> Result<Played> {
     let rules = setup.rules;
     let manifest = setup.manifest;
     let retail = rules["schemaVersion"] == "0.9";
@@ -233,7 +260,16 @@ fn play_checked(setup: MatchSetup<'_>, offline: bool) -> Result<Played> {
         } else {
             vec![dec(57); dry_inputs.len()]
         };
-        let dry = step(rules, &state, &context, &sequence, &dry_inputs, &dry_sizes, &[])?;
+        let dry = match driver.as_deref_mut() {
+            None => step(rules, &state, &context, &sequence, &dry_inputs, &dry_sizes, &[])?,
+            Some(driver) => {
+                let dry_request = step_request(rules, &state, &context, &sequence, &dry_inputs, &dry_sizes, &[]);
+                let dry: Value = economy_engine::step(&dry_request)?;
+                // START gate: settled (and reconciled) before any Observation of this Turn exists.
+                driver.start(turn, &dry_request, &dry)?;
+                dry
+            }
+        };
         let dry_events = dry["events"].as_array().unwrap();
         let expected = seat_hashes(dry_events);
         let rebuilt = if retail {
@@ -302,7 +338,11 @@ fn play_checked(setup: MatchSetup<'_>, offline: bool) -> Result<Played> {
             }
         }
 
-        let real = step(rules, &state, &context, &sequence, &turn_inputs, &turn_sizes, &failures)?;
+        let real = match driver.as_deref_mut() {
+            None => step(rules, &state, &context, &sequence, &turn_inputs, &turn_sizes, &failures)?,
+            Some(driver) => driver.real_step(turn,
+                &step_request(rules, &state, &context, &sequence, &turn_inputs, &turn_sizes, &failures))?,
+        };
         let real_events = real["events"].as_array().unwrap();
         if seat_hashes(real_events) != expected {
             return Err(RunnerError::new("OBSERVATION_MISMATCH",
@@ -363,7 +403,7 @@ fn economy_digest(retail: bool, domain: &str, schema: &str, value: &Value) -> Re
 }
 
 /// The typed STATE digest a retail Match manifest commits to, resolved from the Scenario seed.
-pub(crate) fn retail_genesis_sha(rules: &Value, scenario_seed: &str, tier: u8) -> Result<String> {
+pub fn retail_genesis_sha(rules: &Value, scenario_seed: &str, tier: u8) -> Result<String> {
     let seed: B256 = scenario_seed.parse().map_err(|_| RunnerError::new("SCHEMA", "invalid scenarioSeed"))?;
     let scenario = RetailScenario::new(seed, rules.to_string().as_bytes())?;
     economy_digest(true, "STATE", "game-state", &scenario.initial_state(tier)?)
@@ -381,3 +421,119 @@ fn retail_genesis(scenario: &RetailScenario, rules: &Value, manifest: &Value, ti
     scenario.initial_state(tier)
 }
 
+
+#[cfg(test)]
+#[path = "../tests/common/agent_binary.rs"]
+mod play_agent_binary;
+
+#[cfg(test)]
+mod play_with_tests {
+    use super::*;
+
+    /// The native real step behind the driver seam.
+    struct NativeStep(Vec<u16>);
+
+    impl RealStep for NativeStep {
+        fn start(&mut self, _turn: u16, _dry_request: &Value, _dry_output: &Value) -> Result<()> {
+            Ok(())
+        }
+
+        fn real_step(&mut self, turn: u16, request: &Value) -> Result<Value> {
+            self.0.push(turn);
+            Ok(economy_engine::step(request)?)
+        }
+    }
+
+    /// `play_with` and a native `RealStep` produce the same trace and evidence bytes as `play` for one retail Match
+    /// of the committed P20 fixture (the first Qualification Match of the local Season).
+    #[test]
+    fn play_with_native_driver_is_byte_identical_to_play() {
+        let exe = super::play_agent_binary::current("native-agent", "AGENTCAPITAL_BIN_NATIVE_AGENT");
+        let definition = crate::RunDefinition::retail(&exe).unwrap();
+        let (season, _) = crate::prepare_season(&definition, None).unwrap();
+        let row = season.qualification_plan().unwrap()[0].clone();
+        let tier = num(&row["tierId"]).unwrap() as u8;
+        let genesis = retail_genesis_sha(&season.ruleset, row["scenarioSeed"].as_str().unwrap(), tier).unwrap();
+        let mut manifest = row;
+        for (key, value) in [("schemaVersion", json!("0.9")), ("seasonId", season.season["seasonId"].clone()),
+            ("attempt", json!("1")), ("rulesetSha256", json!(season.ruleset_sha256)),
+            ("runtimeConfigurationSha256", json!(season.runtime_sha256)), ("genesisStateSha256", json!(genesis))] {
+            manifest[key] = value;
+        }
+        let setup = || MatchSetup {
+            rules: &season.ruleset, manifest: &manifest, capture_delivered: false,
+            commands: (0..6).map(|_| crate::agent_command(&exe, None)).collect(),
+        };
+        let native = play(setup()).unwrap();
+        let mut driver = NativeStep(Vec::new());
+        let driven = play_with(setup(), &mut driver).unwrap();
+        assert_eq!(driver.0, (1..=60).collect::<Vec<u16>>(), "the driver performs every real step exactly once");
+        let folder = crate::evidence::match_folder(0, 0);
+        let native_files = crate::evidence::match_files(&folder, &manifest, &native, true).unwrap();
+        let driven_files = crate::evidence::match_files(&folder, &manifest, &driven, true).unwrap();
+        assert_eq!(native_files.keys().collect::<Vec<_>>(), driven_files.keys().collect::<Vec<_>>());
+        for (path, bytes) in &native_files {
+            assert!(driven_files[path] == *bytes, "{path} differs between play and play_with");
+        }
+        assert_eq!(native.final_state, driven.final_state);
+        assert_eq!(native.final_marks, driven.final_marks);
+        assert_eq!(native.terminal_balances, driven.terminal_balances);
+    }
+
+    /// A driver error aborts the Match with that error; the native step is never used as a fallback.
+    #[test]
+    fn play_with_driver_error_aborts_without_fallback() {
+        struct Failing;
+        impl RealStep for Failing {
+            fn start(&mut self, _turn: u16, _dry_request: &Value, _dry_output: &Value) -> Result<()> {
+                Ok(())
+            }
+
+            fn real_step(&mut self, turn: u16, _request: &Value) -> Result<Value> {
+                Err(RunnerError::new("SETTLEMENT", format!("refused Turn {turn}")))
+            }
+        }
+        let exe = super::play_agent_binary::current("native-agent", "AGENTCAPITAL_BIN_NATIVE_AGENT");
+        let definition = crate::RunDefinition::retail(&exe).unwrap();
+        let (season, _) = crate::prepare_season(&definition, None).unwrap();
+        let row = season.qualification_plan().unwrap()[0].clone();
+        let tier = num(&row["tierId"]).unwrap() as u8;
+        let mut manifest = row.clone();
+        for (key, value) in [("schemaVersion", json!("0.9")), ("seasonId", season.season["seasonId"].clone()),
+            ("attempt", json!("1")), ("rulesetSha256", json!(season.ruleset_sha256)),
+            ("runtimeConfigurationSha256", json!(season.runtime_sha256)),
+            ("genesisStateSha256", json!(retail_genesis_sha(&season.ruleset, row["scenarioSeed"].as_str().unwrap(), tier).unwrap()))] {
+            manifest[key] = value;
+        }
+        let error = play_with(MatchSetup {
+            rules: &season.ruleset, manifest: &manifest, capture_delivered: false,
+            commands: (0..6).map(|_| crate::agent_command(&exe, None)).collect(),
+        }, &mut Failing).err().expect("a driver error must abort the Match");
+        assert_eq!((error.code, error.reason.as_str()), ("SETTLEMENT", "refused Turn 1"));
+
+        // A START-gate error aborts before any Observation of the Turn is built or delivered.
+        struct RefusingStart(usize);
+        impl RealStep for RefusingStart {
+            fn start(&mut self, turn: u16, _dry_request: &Value, _dry_output: &Value) -> Result<()> {
+                Err(RunnerError::new("START_GATE", format!("refused START of Turn {turn}")))
+            }
+
+            fn real_step(&mut self, _turn: u16, request: &Value) -> Result<Value> {
+                self.0 += 1;
+                Ok(economy_engine::step(request)?)
+            }
+        }
+        let mut refusing = RefusingStart(0);
+        crate::observation_agreement::CAPTURES.with_borrow_mut(|captures| captures.clear());
+        let error = play_with(MatchSetup {
+            rules: &season.ruleset, manifest: &manifest, capture_delivered: false,
+            commands: (0..6).map(|_| crate::agent_command(&exe, None)).collect(),
+        }, &mut refusing).err().expect("a START-gate error must abort the Match");
+        assert_eq!((error.code, error.reason.as_str()), ("START_GATE", "refused START of Turn 1"));
+        assert_eq!(refusing.0, 0, "no real step after a refused START");
+        crate::observation_agreement::CAPTURES.with_borrow(|captures| {
+            assert_eq!(captures.len(), 6, "every Seat had a live process");
+            assert!(captures.iter().all(|(_, _, frames)| frames.try_recv().is_err()), "no Seat received an Observation");
+        });
+    }
+}
