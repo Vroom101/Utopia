@@ -1,12 +1,17 @@
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { formatGc, inventoryRows, matchStandings, toolRows } from '../replay/presentation.ts';
+import { getPositionIndex } from '../replay/position-index.ts';
+import type { PositionIndex } from '../replay/position-index.ts';
 import { verdictDimensions } from '../replay/retail.ts';
 import type { Outlet, Purchase, RetailReplay } from '../replay/retail.ts';
 import type { RetailPosition } from '../replay/retail-position.ts';
 import type { ReplayEvent } from '../replay/types.ts';
 import { seatColors, storeKey } from './town/layout.ts';
+import { describeEvent } from './model/ticker.ts';
+import { seatTitle, useStrategyNames } from './StrategyNames.tsx';
 import type { Selection } from './town/scene.ts';
+import ruleset from '../../../../fixtures/golden/retail/ruleset-0.9.p20.json' with { type: 'json' };
 
 // P4 collapsible panel layout with native keyboard and touch disclosure.
 export function Panel({ title, subtitle, children, className = '', open }: {
@@ -18,7 +23,8 @@ export function Panel({ title, subtitle, children, className = '', open }: {
   </details>;
 }
 
-const seatName = (doc: RetailReplay, id: string) => {
+const seatName = (doc: RetailReplay, id: string, names?: ReadonlyMap<string, string>) => {
+  if (names?.get(id)) return names.get(id)!;
   const owner = doc.seatOwnership[Number(id)];
   return owner?.kind === '1' ? owner.baselineId : 'Participant ' + owner?.participantId;
 };
@@ -31,42 +37,54 @@ function gross(sale: Purchase, position: RetailPosition): string {
   return position.events[Number(sale.payload.grossTransferSequence) - 1]!.payload.amountMgc;
 }
 
-export function Competition({ doc, position, seat, select }: {
-  doc: RetailReplay; position: RetailPosition; seat: string; select: (id: string) => void;
+export function Competition({ doc, position, index, seat, select }: {
+  doc: RetailReplay; position: RetailPosition; index?: PositionIndex; seat: string; select: (id: string) => void;
 }) {
-  const ranks = matchStandings(position, doc.seatOwnership);
-  const entries = ranks.length ? ranks.map(({ seat }) => position.seats[Number(seat)]!) : position.seats;
-  const channelGross = position.sales.reduce<Record<string, bigint>>((totals, sale) => {
-    const key = sale.payload.seat;
-    totals[key] = (totals[key] ?? 0n) + BigInt(gross(sale, position));
-    return totals;
-  }, {});
+  const names = useStrategyNames();
+  const posIndex = index ?? getPositionIndex(position);
+  const finalRanks = matchStandings(position, doc.seatOwnership);
+  const provisional = position.seats.filter((s) => doc.seatOwnership[Number(s.seatId)]?.kind === '0').map((s) => {
+    const salvage = Object.entries(s.inventory).reduce((sum, [resource, qty]) =>
+      sum + BigInt(qty) * BigInt(ruleset.salvageMgc[resource as keyof typeof ruleset.salvageMgc]), 0n);
+    const start = BigInt(doc.initialState.seats[Number(s.seatId)]!.cashMgc);
+    return { seat: s.seatId, profitMgc: String(BigInt(s.cashMgc) + salvage - start), rank: 0, shared: false };
+  }).sort((a, b) => BigInt(b.profitMgc) > BigInt(a.profitMgc) ? 1 : BigInt(b.profitMgc) < BigInt(a.profitMgc) ? -1 : Number(a.seat) - Number(b.seat))
+    .map((row, rowIndex, list) => {
+      const previousTie = list[rowIndex - 1]?.profitMgc === row.profitMgc;
+      const nextTie = list[rowIndex + 1]?.profitMgc === row.profitMgc;
+      return { ...row, rank: previousTie ? list[rowIndex - 1]!.rank : rowIndex + 1, shared: previousTie || nextTie };
+    });
+  const ranks = finalRanks.length ? finalRanks : provisional;
+  const entries = finalRanks.length ? finalRanks.map(({ seat: id }) => position.seats[Number(id)]!) : position.seats;
+  const channelGross = posIndex.channelGrossBySeat;
   const hasSales = Object.keys(channelGross).length > 0;
-  return <Panel title="Competition" className="standings" subtitle={ranks.length ? 'Match standings by recorded marked profit' : 'Cash and Tool attempts at this position'}>
+  return <Panel title="Competition" className="standings" subtitle={finalRanks.length ? 'Final standings · recorded marked profit' : 'Provisional marked profit using salvage values'}>
     <table>
-      <thead><tr><th scope="col">Rank</th><th scope="col">Agent</th><th scope="col" className="num">{ranks.length ? 'Marked profit' : 'Cash'}</th><th scope="col" className="num">Tools</th></tr></thead>
+      <thead><tr><th scope="col">Rank</th><th scope="col">Agent</th><th scope="col" className="num">Marked profit</th><th scope="col" className="num">Tools</th></tr></thead>
       <tbody>{entries.map((s) => {
-        const mark = ranks.find(({ seat }) => seat === s.seatId);
+        const mark = ranks.find(({ seat: id }) => id === s.seatId);
+        const profitMgc = mark?.profitMgc ?? String(BigInt(s.cashMgc) + Object.entries(s.inventory).reduce((sum, [resource, qty]) => sum + BigInt(qty) * BigInt(ruleset.salvageMgc[resource as keyof typeof ruleset.salvageMgc]), 0n) - BigInt(doc.initialState.seats[Number(s.seatId)]!.cashMgc));
+        const profitNum = BigInt(profitMgc);
         return <tr key={s.seatId} data-status={s.status} className={seat === s.seatId ? 'rank-active' : ''}>
           <td className="rank">{mark?.rank ?? '—'}{mark?.shared && <small className="rank-change">SHARED</small>}</td>
-          <th scope="row"><button className="agent-button" onClick={() => select(s.seatId)}>{swatch(s.seatId)}
-            <span className="agent-name">{seatName(doc, s.seatId)}
+          <th scope="row"><button type="button" className="agent-button" onClick={() => select(s.seatId)}>{swatch(s.seatId)}
+            <span className="agent-name">{seatName(doc, s.seatId, names)}
               <small className={s.status === 'BANKRUPT' ? 'status-chip bankrupt' : 'status-chip'}>
                 {s.status}{mark && mark.rank === null ? ' · BASELINE' : ''}
               </small></span>
           </button></th>
-          <td className={'num ' + (mark && BigInt(mark.profitMgc) < 0n ? 'loss' : '')}>{formatGc(mark?.profitMgc ?? s.cashMgc)}</td>
+          <td className={'num ' + (profitNum < 0n ? 'loss' : profitNum > 0n ? 'gain' : '')}>{formatGc(profitMgc)}</td>
           <td className="num">{s.attemptsUsed}</td>
         </tr>;
       })}</tbody>
     </table>
     {hasSales && <div className="share"><h3>Recorded customer spending</h3>
       <div className="share-bar">{entries.filter((s) => channelGross[s.seatId]).map((s) =>
-        <button key={s.seatId} style={{ flexGrow: Number(channelGross[s.seatId]), background: seatColors[Number(s.seatId)] }}
-          onClick={() => select(s.seatId)} aria-label={seatName(doc, s.seatId) + ' ' + formatGc(String(channelGross[s.seatId]))}
-          title={seatName(doc, s.seatId) + ' · ' + formatGc(String(channelGross[s.seatId]))} />)}</div>
+        <button type="button" key={s.seatId} style={{ flexGrow: Number(channelGross[s.seatId]), background: seatColors[Number(s.seatId)] }}
+          onClick={() => select(s.seatId)} aria-label={seatName(doc, s.seatId, names) + ' ' + formatGc(String(channelGross[s.seatId]))}
+          title={seatName(doc, s.seatId, names) + ' · ' + formatGc(String(channelGross[s.seatId]))} />)}</div>
     </div>}
-    {ranks.length > 0 && <p className="basis">Equal marked profit shares a rank. Reference Baselines are unranked.</p>}
+    {ranks.length > 0 && <p className="basis">{finalRanks.length ? 'Final rank' : 'Provisional'} · Equal marked profit shares a rank. Baselines unranked.</p>}
   </Panel>;
 }
 
@@ -77,6 +95,7 @@ const toolValue = (value: unknown): ReactNode => {
 };
 
 export function Merchant({ doc, position, seat }: { doc: RetailReplay; position: RetailPosition; seat: string }) {
+  const names = useStrategyNames();
   const s = position.seats[Number(seat)]!;
   const mark = position.finalMarks?.find((entry) => entry.seat === seat);
   const actions = toolRows(position, seat);
@@ -87,7 +106,7 @@ export function Merchant({ doc, position, seat }: { doc: RetailReplay; position:
     const percent = numerator / startingCash - (numerator % startingCash < 0n ? 1n : 0n);
     returnText = percent.toString() + '%';
   }
-  return <Panel title="Merchant inspection" subtitle={seatName(doc, seat) + ' · Seat ' + seat + ' · ' + s.status}>
+  return <Panel title="Merchant inspection" subtitle={seatName(doc, seat, names) + ' · Seat ' + seat + ' · ' + s.status}>
     <div className="entity-detail">
       {rows([
         ['Cash', formatGc(s.cashMgc)],
@@ -116,10 +135,12 @@ export function Merchant({ doc, position, seat }: { doc: RetailReplay; position:
   </Panel>;
 }
 
-export function Inspection({ doc, position, selected, select, focus, completed }: {
-  doc: RetailReplay; position: RetailPosition; selected: Selection | null; select: (value: Selection | null) => void;
+export function Inspection({ doc, position, index, selected, select, focus, completed }: {
+  doc: RetailReplay; position: RetailPosition; index?: PositionIndex; selected: Selection | null; select: (value: Selection | null) => void;
   focus: (value: Selection) => void; completed: boolean;
 }) {
+  const names = useStrategyNames();
+  const posIndex = index ?? getPositionIndex(position);
   const stores = doc.initialState.town.retailSites.map(({ siteId }) => {
     const listings = position.seats.flatMap((s) => s.outlets
       .filter((o) => o.outlet.channel === 'STORE' && o.outlet.siteId === siteId)
@@ -149,12 +170,13 @@ export function Inspection({ doc, position, selected, select, focus, completed }
       ['Ask per GOODS', formatGc(listing.askMgc)],
       ['Assigned GOODS', listing.stockQty],
       ['Target GOODS', listing.stockTargetQty],
-      ['Reserved GOODS (within assigned stock)', reserved?.qty ?? '0'],
+      ['Reserved GOODS', reserved?.qty ?? '0'],
       ['Warehouse GOODS', s.warehouseGoodsQty],
       ['Recorded sales', String(sales.reduce((qty, sale) => qty + BigInt(sale.payload.qty), 0n))],
       ['Gross sales', formatGc(String(sales.reduce((total, sale) => total + BigInt(gross(sale, position)), 0n)))],
     ]);
   };
+  const customerSales = customer ? (posIndex.salesByCustomer.get(customer.customerId) ?? []) : [];
   return <Panel title="Town inspection" className="inspection">
     <label className="sr-only" htmlFor="town-directory">Town directory</label>
     <select id="town-directory" className="directory" value={value} onChange={(e) => {
@@ -165,24 +187,24 @@ export function Inspection({ doc, position, selected, select, focus, completed }
       <optgroup label="Retail sites">{stores.flatMap(({ siteId, listings }) => [
         <option value={'site:' + siteId} key={'site:' + siteId}>Retail site {siteId}</option>,
         ...listings.map(({ seat }) => <option value={'store:' + storeKey(seat, siteId)} key={storeKey(seat, siteId)}>
-          Store {siteId} · {seatName(doc, seat)}</option>),
+          Store {siteId} · {seatName(doc, seat, names)}</option>),
       ])}</optgroup>
       <option value="hub:ONLINE">Online fulfilment hub</option>
       {completed && <optgroup label="Customers">{position.customers.map((entry) =>
         <option value={'npc:' + entry.customerId} key={entry.customerId}>Customer {entry.customerId}</option>)}</optgroup>}
     </select>
-    {selected && <button className="focus-button" onClick={() => focus(selected)}>Focus on map</button>}
+    {selected && <button type="button" className="focus-button" onClick={() => focus(selected)}>Focus on map</button>}
     {location && <div className="entity-detail">
       <p className="entity-meta">Economic site · ({location.x}, {location.y})</p>
       <h3>{open ? 'Physical store ' : 'Retail site '}{location.siteId}</h3>
-      {open ? <><p className="entity-owner">{swatch(open.seat)}{seatName(doc, open.seat)}</p>{listingRows(open.listing, open.seat)}</>
+      {open ? <><p className="entity-owner">{swatch(open.seat)}{seatName(doc, open.seat, names)}</p>{listingRows(open.listing, open.seat)}</>
         : <p className="inspection-hint">{stores.find((store) => store.siteId === siteId)?.listings.length ?? 0} recorded listings</p>}
     </div>}
     {selected?.kind === 'hub' && <div className="entity-detail">
       <p className="entity-meta">Economic hub · ({doc.initialState.town.onlineHub.x}, {doc.initialState.town.onlineHub.y})</p>
       <h3>Online fulfilment</h3>
       {position.seats.flatMap((s) => s.outlets.filter((o) => o.outlet.channel === 'ONLINE').map((o) =>
-        <div key={s.seatId}><h4>{swatch(s.seatId)} {seatName(doc, s.seatId)}</h4>{listingRows(o, s.seatId)}</div>))}
+        <div key={s.seatId}><h4>{swatch(s.seatId)} {seatName(doc, s.seatId, names)}</h4>{listingRows(o, s.seatId)}</div>))}
     </div>}
     {customer && home && <div className="entity-detail">
       <p className="entity-meta">Neighbourhood {home.neighbourhoodId} · Home {home.homeId} ({home.x}, {home.y})</p>
@@ -194,12 +216,12 @@ export function Inspection({ doc, position, selected, select, focus, completed }
         ['Remaining recorded demand', position.demand[customer.customerId] ?? '—'],
       ])}
       <h4>Recorded purchases</h4>
-      <ul className="purchases">{position.sales.filter((sale) => sale.payload.customerId === customer.customerId).map((sale) => {
+      <ul className="purchases">{customerSales.map((sale) => {
         const p = sale.payload;
         const outlet = p.outlet;
         const site = outlet.channel === 'STORE' ? doc.initialState.town.retailSites.find((s) => s.siteId === outlet.siteId) : undefined;
         const distance = site ? Math.abs(Number(site.x) - Number(home.x)) + Math.abs(Number(site.y) - Number(home.y)) : null;
-        return <li key={sale.sequence}><span>{p.qty} GOODS · {seatName(doc, p.seat)}
+        return <li key={sale.sequence}><span>{p.qty} GOODS · {seatName(doc, p.seat, names)}
           <small>{outlet.channel}{distance !== null ? ' · ' + distance + ' tiles' : ''} · Turn {sale.turn}</small></span>
           <span>{formatGc(gross(sale, position))}</span></li>;
       })}</ul>
@@ -211,17 +233,25 @@ export function Evidence({ doc, fixture, standaloneReport }: {
   doc: RetailReplay; fixture: boolean; standaloneReport?: RetailReplay['verification'];
 }) {
   const report = standaloneReport ?? doc.verification;
+  const contractRefs = report.externalReferences?.filter(({ kind }) => /CHAIN|CONTRACT|RECEIPT|SETTLEMENT/i.test(kind)) ?? [];
   return <Panel title="Evidence" className="evidence" subtitle={standaloneReport ? 'Standalone verifier report matched to replay'
     : fixture ? 'FIXTURE · supplied contract fields' : 'Verification report supplied with replay'}>
     {rows(verdictDimensions.map((dimension) => [dimension, report[dimension]]))}
     <div className="entity-detail">
-      <dl className="bindings">
-        {[
-          ['Ruleset digest', doc.matchManifest.rulesetSha256], ['Genesis state digest', doc.matchManifest.genesisStateSha256],
-          ['Runtime configuration digest', doc.matchManifest.runtimeConfigurationSha256],
-          ['Calibration report digest', doc.calibrationReportSha256],
-        ].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-      </dl>
+      <p className="inspection-hint">Replay trace is native match evidence. {
+        contractRefs.length ? 'Contract/receipt references are listed below.' : 'No contract receipt or settlement record attached.'}</p>
+      {contractRefs.length > 0 && <ul>{contractRefs.map((reference, index) => <li key={`${reference.kind}-${index}`}>
+        {reference.kind} · {reference.availability} · {reference.contentVerification}</li>)}</ul>}
+      <details className="bindings-fold">
+        <summary>Manifest SHA-256 digests (4)</summary>
+        <dl className="bindings">
+          {[
+            ['Ruleset digest', doc.matchManifest.rulesetSha256], ['Genesis state digest', doc.matchManifest.genesisStateSha256],
+            ['Runtime configuration digest', doc.matchManifest.runtimeConfigurationSha256],
+            ['Calibration report digest', doc.calibrationReportSha256],
+          ].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+        </dl>
+      </details>
       {report.failedChecks.length > 0 && <><h4>Reported failed checks</h4><ul>{report.failedChecks.map((e, i) => <li key={i}>{e}</li>)}</ul></>}
       {report.trustedFacts.length > 0 && <><h4>Reported trusted facts</h4><ul>{report.trustedFacts.map((e, i) => <li key={i}>{e}</li>)}</ul></>}
     </div>
@@ -251,18 +281,23 @@ function describe(event: ReplayEvent, completed: boolean): string {
   }
 }
 
-export function Ticker({ position, select, completed }: {
-  position: RetailPosition; select: (event: ReplayEvent) => void; completed: boolean;
+export function Ticker({ position, select }: {
+  position: RetailPosition; select: (event: ReplayEvent) => void; completed?: boolean;
 }) {
+  const names = useStrategyNames();
   const active = position.events.at(-1);
   const list = useRef<HTMLDivElement>(null);
   useEffect(() => { if (list.current) list.current.scrollTop = list.current.scrollHeight; }, [active?.sequence]);
+  const rows = position.events.slice(-400).flatMap((event) => {
+    const row = describeEvent(event, (id) => seatTitle(names, id));
+    return row ? [{ event, row }] : [];
+  }).slice(-16);
   return <Panel title="Event ticker" className="event-panel" subtitle={active ? 'Recorded through event #' + active.sequence : 'Genesis'}>
     <div className="event-scroll" ref={list}><ol>
-      {position.events.slice(-18).map((event) => <li key={event.sequence}>
-        <button onClick={() => select(event)} aria-current={active?.sequence === event.sequence}>
-          <span className="event-sequence">#{event.sequence}</span><span className="event-sequence">T{event.turn}</span>
-          <span className="event-description"><b>{event.type}</b> {describe(event, completed)}</span>
+      {rows.map(({ event, row }) => <li key={event.sequence}>
+        <button type="button" onClick={() => select(event)} aria-current={active?.sequence === event.sequence} data-category={row.category}>
+          <span className="event-sequence">T{event.turn}</span>
+          <span className="event-description">{row.text}</span>
         </button>
       </li>)}
     </ol></div>

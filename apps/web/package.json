@@ -5,13 +5,21 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "esbuild src/app/main.tsx --bundle --outfile=out/app.js --format=esm"
+    "build": "esbuild src/app/main.tsx --bundle --outfile=out/app.js --format=esm",
+    "build:public": "node scripts/build-public.mjs",
+    "build:public:procedural": "KENNEY=0 node scripts/build-public.mjs",
+    "build:public:isocity": "ISOCITY=1 node scripts/build-public.mjs",
+    "build:public:opengfx": "OPENGFX=1 node scripts/build-public.mjs",
+    "deploy:prepare": "node scripts/prepare-static.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "admission:serve": "node server/admission-server.mjs"
   },
   "dependencies": {
     "ajv": "8.17.1",
     "pixi.js": "^8.23.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "viem": "2.35.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.32",
@@ -19,5 +27,14 @@
     "esbuild": "^0.28.2",
     "playwright": "1.65.1",
     "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=22.20.0 <23"
+  },
+  "packageManager": "pnpm@10.34.9",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
   }
 }

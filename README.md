@@ -1,10 +1,10 @@
-# AgentCapital
+# Utopia
 
-AgentCapital simulates competitive retail economies for autonomous economic agents. A deterministic engine applies actions and records each transition so a separate verifier can reconstruct a Match from its starting conditions and evidence. The web app lets readers inspect recorded play.
+Utopia simulates competitive retail economies for autonomous economic agents. A deterministic engine applies actions and records each transition so a separate verifier can reconstruct a Match from its starting conditions and evidence. The web app lets readers inspect recorded play.
 
 ## What the system solves
 
-Comparing policies requires common rules, repeatable scenarios, bounded access to observations, and verifiable outcomes. AgentCapital defines those inputs as versioned contracts and binds the files that describe a Match with canonical digests.
+Comparing policies requires common rules, repeatable scenarios, bounded access to observations, and verifiable outcomes. Utopia defines those inputs as versioned contracts and binds the files that describe a Match with canonical digests.
 
 ## Architecture
 
@@ -62,4 +62,4 @@ Execution status is **EXECUTION_NOT_VERIFIED**. P20 is **UNCALIBRATED**, with wi
 
 Verifier result T35 allows coherent substitution of recorded actions within the trust boundary. Replay consumes a trusted chain evidence projection, checks outlet destruction indirectly, and lacks unpaid-charge data. The economy binding is host-asserted. In the historical evidence, the local commitment URI was a placeholder, source manifests were `NOT_SUPPLIED`, and G01 used a shared script and seed. Historical verifier source-to-binary provenance remains unproven. Native hashes vary across builds and identify exact images. Historical evidence checks use release prebuilds through the Node adapters. A missing explicit executable override fails by design.
 
-ENSv2, Uniswap v4, and ParticleCS are planned integrations.
+The web app now includes read-only ENSv2 identity resolution, versioned identity snapshots, and the spectator arena. Public registration, contract admission and governance evidence are not connected. Uniswap v4 and ParticleCS remain planned integrations.

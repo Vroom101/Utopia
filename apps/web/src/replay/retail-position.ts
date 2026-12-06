@@ -232,8 +232,8 @@ export function retailPosition(replay: RetailReplay, turn: string, through?: str
     s.attemptsUsed = row.attemptsUsed;
   }
   return {
-    turn, attempt: replay.matchManifest.attempt, events: clone(events), sales: clone(sales), seats,
-    customers, reservations, pools, sinks, nextJobId, finalMarks, demand: Object.fromEntries(demand), regime, recordedTools: clone(recordedTools), activatedStores: [...activatedStores],
+    turn, attempt: replay.matchManifest.attempt, events: events.slice(), sales: sales.slice(), seats,
+    customers, reservations, pools, sinks, nextJobId, finalMarks, demand: Object.fromEntries(demand), regime, recordedTools: recordedTools.slice(), activatedStores: [...activatedStores],
   };
 }
 export type RetailPosition = ReturnType<typeof retailPosition>;

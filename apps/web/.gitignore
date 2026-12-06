@@ -1,1 +1,4 @@
 /out/
+/dist/
+dist-internal/
+.netlify/

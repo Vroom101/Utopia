@@ -3,7 +3,7 @@ import type { BuildingKind, TownMap } from './layout.ts';
 import type { Point } from '../../replay/purchase-animation.ts';
 
 type Pair = [number, number];
-const grass = ['#6f9f5d', '#76a460', '#73a05b', '#7ba662', '#71a463'];
+const grass = ['#5fb34a', '#68b94f', '#62b04a', '#6ec054', '#5aab47'];
 export const project = ({ x, y }: Point): Pair => [Math.round((x - y) * 20), Math.round((x + y) * 10)];
 export const shore = '#315e63';
 
@@ -35,91 +35,205 @@ function tint(hex: string, amount: number) {
 
 function asTexture(surface: HTMLCanvasElement) {
   const texture = Texture.from(surface);
-  texture.source.scaleMode = 'nearest';
+  texture.source.scaleMode = 'linear';
   return texture;
+}
+
+// OpenGFX2 (GPL-2.0) sprite subset, see assets/opengfx2/. Builds define __OPENGFX__ as false to use the procedural fallback.
+const openGfxEnabled = () => typeof __OPENGFX__ !== 'undefined' && __OPENGFX__;
+const isoCityEnabled = () => typeof __ISOCITY__ !== 'undefined' && __ISOCITY__;
+export const usingIsoCity = isoCityEnabled;
+const kenneyEnabled = () => typeof __KENNEY__ === 'undefined' || __KENNEY__;
+interface GfxManifest { terrain: { roads: Record<string, number>; roadColumns: number; grass: number }; trees: unknown[] }
+interface OpenGfx { terrain: HTMLImageElement; van: HTMLImageElement; trees: HTMLImageElement | null; manifest: GfxManifest }
+let gfx: OpenGfx | null = null;
+export const usingOpenGfx = () => gfx !== null;
+async function loadImage(name: string) {
+  const image = new Image();
+  image.decoding = 'async';
+  image.src = new URL('../assets/opengfx2/' + name, import.meta.url).href;
+  await image.decode();
+  return image;
+}
+/** Loads the OpenGFX2 terrain, road, van and tree sprites. Resolves to null (procedural art) when disabled or unavailable. */
+export async function loadOpenGfx(): Promise<OpenGfx | null> {
+  if (!openGfxEnabled()) return gfx = null;
+  try {
+    const manifest = await (await fetch(new URL('../assets/opengfx2/manifest.json', import.meta.url).href)).json() as GfxManifest;
+    const [terrain, van, trees] = await Promise.all([loadImage('terrain.png'), loadImage('van.png'),
+      manifest.trees.length ? loadImage('trees.png') : Promise.resolve(null)]);
+    return gfx = { terrain, van, trees, manifest };
+  } catch { return gfx = null; }
+}
+
+/** Loads the building sprite atlas (4x4 cells) as display textures: OpenGFX2 when enabled, else the internal atlas preview. */
+function atlasUrl(): string | null {
+  if (openGfxEnabled()) return new URL('../assets/opengfx2/buildings.png', import.meta.url).href;
+  if (isoCityEnabled()) return new URL('../assets/isocity/buildings.png', import.meta.url).href;
+  if (kenneyEnabled()) return new URL('../assets/kenney-city/buildings.png', import.meta.url).href;
+  // Public procedural builds define __CITY_ATLAS__ as false: no atlas is requested.
+  if (typeof __CITY_ATLAS__ !== 'undefined' && !__CITY_ATLAS__) return null;
+  return new URL('../assets/city-buildings.png', import.meta.url).href;
+}
+export async function cityBuildingTextures(): Promise<Texture[]> {
+  const url = atlasUrl();
+  if (!url) return [];
+  const image = new Image();
+  image.decoding = 'async';
+  image.src = url;
+  await image.decode();
+  const cellWidth = image.naturalWidth / 4;
+  const cellHeight = image.naturalHeight / 4;
+  return Array.from({ length: 16 }, (_, index) => {
+    const surface = canvas(cellWidth, cellHeight);
+    const ctx = surface.getContext('2d')!;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    const column = index % 4;
+    const row = Math.floor(index / 4);
+    ctx.drawImage(image, column * cellWidth, row * cellHeight, cellWidth, cellHeight, 0, 0, cellWidth, cellHeight);
+    const pixels = ctx.getImageData(0, 0, surface.width, surface.height);
+    let left = surface.width, top = surface.height, right = 0, bottom = 0;
+    for (let offset = 3; offset < pixels.data.length; offset += 4) {
+      if (pixels.data[offset]! < 80) pixels.data[offset] = 0;
+      else {
+        const pixel = (offset - 3) / 4, x = pixel % surface.width, y = Math.floor(pixel / surface.width);
+        left = Math.min(left, x); right = Math.max(right, x); top = Math.min(top, y); bottom = Math.max(bottom, y);
+      }
+    }
+    ctx.putImageData(pixels, 0, 0);
+    if (left > right) return asTexture(surface);
+    const trimmed = canvas(right - left + 1, bottom - top + 1);
+    trimmed.getContext('2d')!.drawImage(surface, left, top, trimmed.width, trimmed.height, 0, 0, trimmed.width, trimmed.height);
+    return asTexture(trimmed);
+  });
+}
+
+/** Ambient traffic sprites (CC0/MIT WebCity cars): [variant][direction ne,se,sw,nw]. Empty when the cleared art is off. */
+export async function loadCars(): Promise<Texture[][]> {
+  if (!kenneyEnabled() || openGfxEnabled()) return [];
+  try {
+    const image = new Image();
+    image.decoding = 'async';
+    image.src = new URL('../assets/kenney-city/cars.png', import.meta.url).href;
+    await image.decode();
+    return Array.from({ length: 4 }, (_, v) => Array.from({ length: 4 }, (_, d) => {
+      const surface = canvas(64, 56);
+      surface.getContext('2d')!.drawImage(image, d * 64, v * 56, 64, 56, 0, 0, 64, 56);
+      return asTexture(surface);
+    }));
+  } catch { return []; }
+}
+
+export function cityBuildingIndex(kind: BuildingKind, style: number): number | undefined {
+  const variants: Partial<Record<BuildingKind, number[]>> = {
+    tower: [0, 1, 4, 5], office: [5, 13, 14, 0], apartment: [3, 2, 7], civic: [8],
+    warehouse: [9, 11], factory: [10], fulfilment: [11], store: [6, 12, 13, 14], raw: [10], part: [9],
+  };
+  const choices = variants[kind];
+  return choices?.[Math.abs(style) % choices.length];
 }
 
 export function terrainTexture(map: TownMap) {
   const offsetX = map.height * 20;
   const offsetY = 12;
-  const surface = canvas((map.width + map.height) * 20, (map.width + map.height) * 10 + 27);
+  const S = gfx ? 2 : 1;
+  const surface = canvas((map.width + map.height) * 20 * S, ((map.width + map.height) * 10 + 27) * S);
   const ctx = surface.getContext('2d')!;
+  ctx.scale(S, S);
+  ctx.imageSmoothingQuality = 'high';
   ctx.translate(offsetX, offsetY);
-  const tiles = [...map.tiles].sort((a, b) => a.x + a.y - b.x - b.y);
-  const terrain = new Map(tiles.map((tile) => [tile.x + ',' + tile.y, tile.terrain]));
-  const directions = [[1, 0], [0, 1], [-1, 0], [0, -1]] as const;
-  for (const tile of tiles) {
+  const terrain = new Map(map.tiles.map(tile => [tile.x + ',' + tile.y, tile.terrain]));
+  for (const tile of map.tiles) {
     const [x, y] = project(tile);
-    const tileShape: Pair[] = [[x - 20, y], [x, y - 10], [x + 20, y], [x, y + 10]];
-    const color = tile.terrain === 'water' ? shore : tile.terrain === 'field' ? '#aa9d58' : grass[tile.variant % grass.length]!;
-    polygon(ctx, tileShape, color);
-    if (tile.terrain === 'water') {
-      rect(ctx, x - 7 + tile.variant % 8, y - 1, 5 + tile.variant % 6, 1, '#4b7777');
-      if (tile.variant % 2) rect(ctx, x - 12, y + 3, 5, 1, '#3d6b6e');
+    const point = (dx: number, dy: number): Pair => [x + (dx - dy) * 20, y + (dx + dy) * 10];
+    const patch = (left: number, top: number, right: number, bottom: number, shade: string) =>
+      polygon(ctx, [point(left, top), point(right, top), point(right, bottom), point(left, bottom)], shade);
+    const color = tile.terrain === 'grass' ? '#6fae55' : tile.terrain === 'road' ? '#aeb4af'
+      : tile.terrain === 'yard' ? '#949b96' : tile.terrain === 'parking' ? '#687678'
+        : tile.terrain === 'plaza' ? '#c6c3b6' : '#b5bab3';
+    const g = gfx;
+    if (g && (tile.terrain === 'yard' || tile.terrain === 'parking')) {
+      ctx.drawImage(g.terrain, 2 * 128, 0, 128, 64, x - 20.3, y - 10.2, 40.6, 20.4);
       continue;
     }
-    const east = terrain.get((tile.x + 1) + ',' + tile.y);
-    const south = terrain.get(tile.x + ',' + (tile.y + 1));
-    if (!east || east === 'water') {
-      polygon(ctx, [[x + 20, y], [x, y + 10], [x, y + 15], [x + 20, y + 5]], '#857a4d');
-      polygon(ctx, [[x + 20, y], [x, y + 10], [x, y + 12], [x + 20, y + 2]], '#b5ad72');
-    }
-    if (!south || south === 'water') {
-      polygon(ctx, [[x - 20, y], [x, y + 10], [x, y + 15], [x - 20, y + 5]], '#626c45');
-      polygon(ctx, [[x - 20, y], [x, y + 10], [x, y + 12], [x - 20, y + 2]], '#9c9d60');
-    }
-
-    if (tile.terrain === 'road' || tile.terrain === 'rail') {
-      const point = (dx: number, dy: number): Pair => [
-        x + Math.round((dx - dy) * 20), y + Math.round((dx + dy) * 10),
-      ];
-      const patch = (left: number, top: number, right: number, bottom: number, shade: string) =>
-        polygon(ctx, [point(left, top), point(right, top), point(right, bottom), point(left, bottom)], shade);
-      if (tile.terrain === 'rail') {
-        patch(-0.51, -0.26, 0.51, 0.26, '#8c8c74');
-        for (const x of [-0.42, -0.21, 0, 0.21, 0.42]) patch(x, -0.25, x + 0.045, 0.25, '#655747');
-        patch(-0.51, -0.16, 0.51, -0.11, '#c1c4ae');
-        patch(-0.51, 0.11, 0.51, 0.16, '#c1c4ae');
-        continue;
-      }
-      patch(-0.47, -0.47, 0.47, 0.47, '#a5a58c');
-      patch(-0.33, -0.33, 0.33, 0.33, '#646e66');
-      const connected = directions.map(([dx, dy]) => terrain.get((tile.x + dx) + ',' + (tile.y + dy)) === 'road');
-      if (connected[0]) patch(0, -0.33, 0.52, 0.33, '#626d66');
-      if (connected[1]) patch(-0.33, 0, 0.33, 0.52, '#626d66');
-      if (connected[2]) patch(-0.52, -0.33, 0, 0.33, '#626d66');
-      if (connected[3]) patch(-0.33, -0.52, 0.33, 0, '#626d66');
-      if (connected[0] && connected[2] && !connected[1]) patch(-0.14, -0.028, 0.13, 0.028, '#c7bb8b');
-      if (connected[1] && connected[3] && !connected[0]) patch(-0.028, -0.14, 0.028, 0.13, '#c7bb8b');
-      if (connected.every(Boolean)) {
-        for (const gap of [-0.15, 0, 0.15]) {
-          patch(0.30, gap, 0.43, gap + 0.05, '#d4c99e');
-          patch(gap, 0.30, gap + 0.05, 0.43, '#d4c99e');
-        }
+    if (g && tile.terrain !== 'yard' && tile.terrain !== 'parking') {
+      // OpenGFX2 ground tile (128x64 cells), then the matching town-road overlay for road tiles.
+      const draw = (column: number, row: number) => ctx.drawImage(g.terrain, column * 128, row * 64, 128, 64, x - 20.3, y - 10.2, 40.6, 20.4);
+      draw(tile.variant % 7 === 0 ? 1 : 0, 0);
+      if (tile.terrain === 'road') {
+        const has = (dx: number, dy: number) => terrain.get((tile.x + dx) + ',' + (tile.y + dy)) === 'road';
+        const mask = (has(0, -1) ? 1 : 0) | (has(1, 0) ? 2 : 0) | (has(0, 1) ? 4 : 0) | (has(-1, 0) ? 8 : 0);
+        const index = g.manifest.terrain.roads[String(mask || 10)];
+        if (index !== undefined) draw(index % g.manifest.terrain.roadColumns, 1 + Math.floor(index / g.manifest.terrain.roadColumns));
       }
       continue;
     }
-    for (let index = 0; index < 9; index++) {
-      const dx = ((tile.variant * (index + 3) + 17 * index) % 28) - 14;
-      const dy = ((tile.variant * 3 + 7 * index) % 13) - 6;
-      if (Math.abs(dx) + Math.abs(dy) * 2 >= 18) continue;
-      rect(ctx, x + dx, y + dy, index % 3 + 1, 1, tint(color, index % 2 ? 12 : -11));
-    }
-    if (tile.terrain === 'field') {
-      for (const line of [-8, -4, 0, 4, 8]) {
-        polygon(ctx, [[x + line - 6, y + 3], [x + line + 6, y - 3], [x + line + 7, y - 2], [x + line - 5, y + 4]], '#827c45');
+    patch(-0.51, -0.51, 0.51, 0.51, tint(color, tile.variant % 3 - 1));
+    if (tile.terrain === 'road') {
+      const dirs = [[1,0], [0,1], [-1,0], [0,-1]] as const;
+      const connected = dirs.map(([dx,dy]) => terrain.get((tile.x + dx) + ',' + (tile.y + dy)) === 'road');
+      patch(-0.36, -0.36, 0.36, 0.36, '#515d65');
+      if (connected[0]) patch(0, -0.36, 0.52, 0.36, '#515d65');
+      if (connected[1]) patch(-0.36, 0, 0.36, 0.52, '#515d65');
+      if (connected[2]) patch(-0.52, -0.36, 0, 0.36, '#515d65');
+      if (connected[3]) patch(-0.36, -0.52, 0.36, 0, '#515d65');
+      // Paint markings on straight runs, leaving clear junctions.
+      if (connected[0] && connected[2] && !connected[1] && !connected[3]) patch(-0.2, -0.018, 0.2, 0.018, '#d7d1b2');
+      if (connected[1] && connected[3] && !connected[0] && !connected[2]) patch(-0.018, -0.2, 0.018, 0.2, '#d7d1b2');
+      if (connected.filter(Boolean).length > 2 && (tile.x + tile.y) % 3 === 0) for (const s of [-0.22,-0.08,0.06,0.20]) {
+        patch(0.27, s, 0.43, s + 0.07, '#e0dfd1');
+        patch(s, 0.27, s + 0.07, 0.43, '#e0dfd1');
       }
-    }
-    if (tile.terrain === 'park' && !tile.tree) {
-      rect(ctx, x - 5, y + 1, 7, 1, '#d6bb79');
-      rect(ctx, x - 2, y, 3, 1, '#f1a784');
-      rect(ctx, x + 4, y - 2, 2, 1, '#dccd83');
+    } else if (tile.terrain === 'parking') {
+      patch(-0.4, -0.4, 0.4, -0.37, '#c7c9ba');
+      patch(-0.4, -0.4, -0.37, 0.4, '#c7c9ba');
+      patch(0.37, -0.4, 0.4, 0.4, '#c7c9ba');
+    } else if (tile.terrain === 'plaza' || tile.terrain === 'pavement') {
+      ctx.strokeStyle = '#53615b15'; ctx.lineWidth = 0.5;
+      ctx.beginPath(); ctx.moveTo(...point(-0.5,0.5)); ctx.lineTo(...point(0.5,0.5)); ctx.lineTo(...point(0.5,-0.5)); ctx.stroke();
+    } else if (tile.terrain === 'grass' && tile.variant % 9 === 0) {
+      patch(-0.1, -0.1, 0.1, 0.1, '#879c75');
     }
   }
-  return { texture: asTexture(surface), x: -offsetX, y: -offsetY };
+  // Entrances have explicit paved approaches; the simulation does not use them
+  // for customer distance or fulfilment fees.
+  for (const lot of map.lots) {
+    const half = lot.size / 2;
+    const offset = lot.size % 2 === 0 ? 0.5 : 0;
+    const x = lot.x - offset, y = lot.y - offset;
+    const corners = [{x:x-half,y:y+half},{x:x+half,y:y+half},
+      {x:x+half,y:y+half+0.14},{x:x-half,y:y+half+0.14}].map(project);
+    polygon(ctx, corners, '#d6d5c9');
+  }
+  const texture = asTexture(surface);
+  return { texture, x: -offsetX, y: -offsetY, scale: 1 / S };
 }
 
 interface BuildingOptions { kind: BuildingKind | 'home' | 'construction'; style: number; owner?: string }
+
+/** Map pin marking a recorded business: Agent colour, white rim, Seat number (0-5, as in the Agent panels). 2x resolution. */
+export function pinTexture(color: string, seat: number) {
+  const surface = canvas(48, 66), ctx = surface.getContext('2d')!;
+  ctx.scale(2, 2);
+  const pin = () => { ctx.beginPath(); ctx.moveTo(12, 31); ctx.bezierCurveTo(9, 25, 2, 19, 2, 12); ctx.arc(12, 12, 10, Math.PI, 0); ctx.bezierCurveTo(22, 19, 15, 25, 12, 31); ctx.closePath(); };
+  ctx.shadowColor = 'rgba(10,31,21,0.45)'; ctx.shadowBlur = 3; ctx.shadowOffsetY = 1.5;
+  pin(); ctx.fillStyle = '#ffffff'; ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.save(); ctx.translate(12, 13.5); ctx.scale(0.8, 0.8); ctx.translate(-12, -13.5); pin(); ctx.fillStyle = color; ctx.fill(); ctx.restore();
+  ctx.beginPath(); ctx.arc(12, 12, 6.2, 0, Math.PI * 2); ctx.fillStyle = '#ffffff'; ctx.fill();
+  ctx.fillStyle = '#173426'; ctx.font = '700 9px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(String(seat), 12, 12.5);
+  return asTexture(surface);
+}
+export function ownershipTexture(color: string, seat: number) {
+  const surface = canvas(28, 16), ctx = surface.getContext('2d')!;
+  ctx.fillStyle = '#1e2b34'; ctx.fillRect(0, 0, 28, 16);
+  ctx.fillStyle = color; ctx.fillRect(1, 1, 5, 14);
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+  ctx.fillText(String(seat + 1), 17, 12);
+  return asTexture(surface);
+}
 
 export function buildingCanvas({ kind, style, owner }: BuildingOptions) {
   const surface = canvas(76, 76);
@@ -176,16 +290,45 @@ export function buildingCanvas({ kind, style, owner }: BuildingOptions) {
     return surface;
   }
 
-  if (kind === 'tower') {
-    const wall = ['#9eae97', '#b5b09b', '#90a8a4', '#b5a189'][style % 4]!;
-    const height = 41 + style % 3 * 6;
-    box(-0.35, -0.33, 0.35, 0.33, 0, height, wall);
-    for (let z = 7; z < height - 4; z += 7) {
-      for (const x of [-0.25, -0.05, 0.15]) window(x, 0.10, 0.33, z, z + 3);
-      side(0.35, -0.22, 0.19, z, z + 3, '#587a7d');
+  if (kind === 'tower' || kind === 'office' || kind === 'apartment' || kind === 'civic') {
+    const palette = ['#91a9aa', '#b5b09b', '#90a8a4', '#c39c79', '#9b9eab', '#81a59a', '#d0ba8c', '#8797aa'];
+    const wall = palette[style % palette.length]!;
+    const highRise = kind === 'office' || kind === 'tower';
+    const height = kind === 'civic' ? 32 : highRise ? [42, 52, 46, 57, 49, 39, 54, 44][style % 8]! : 29 + style % 5 * 3;
+    const wide = kind === 'civic' ? 0.42 : 0.34 + style % 3 * 0.025;
+    const depth = kind === 'civic' ? 0.39 : 0.32 + style % 2 * 0.025;
+    const glass = kind === 'office' || kind === 'tower' && style % 3 === 0;
+    box(-wide, -depth, wide, depth, 0, height, glass ? '#66878a' : wall);
+    for (let z = 5; z < height - 3; z += kind === 'apartment' ? 6 : 7) {
+      if (kind === 'apartment') {
+        for (const x of [-0.25, -0.05, 0.15]) {
+          window(x, 0.10, depth, z, z + 3);
+          if ((z / 6 + style) % 2 === 0) front(x - 0.015, x + 0.115, depth + 0.018, z - 1, z, '#807f73');
+        }
+      } else {
+        for (const x of [-0.25, -0.05, 0.15]) {
+          if (glass) {
+            front(x - 0.01, x + 0.105, depth + 0.012, z, z + 4, style % 2 ? '#9fc2bb' : '#b6c8bc');
+            front(x + 0.04, x + 0.055, depth + 0.02, z, z + 4, '#637f82');
+          } else window(x, 0.10, depth, z, z + 3);
+        }
+      }
+      side(wide, -depth + 0.06, depth - 0.08, z, z + 3, '#5b7c7e');
+      if (kind === 'tower' && style % 4 === 1) front(-wide, wide, depth + 0.016, z - 1, z, '#e3d6b2');
     }
-    box(-0.29, -0.27, 0.29, 0.27, height, height + 2, '#697e71');
-    box(-0.15, -0.16, 0.12, 0.09, height + 2, height + 6, '#9fa88d');
+    if (kind === 'civic') {
+      box(-0.34, -0.30, 0.34, 0.32, height, height + 3, tint(wall, -13));
+      for (const x of [-0.26, -0.09, 0.08, 0.25]) front(x, x + 0.045, depth + 0.025, 2, height - 2, '#e4d9b9');
+      box(-0.14, -0.12, 0.14, 0.12, height + 3, height + 10, '#b7aa8d');
+    } else {
+      const roof = kind === 'office' ? '#657b76' : '#788776';
+      box(-wide - 0.035, -depth - 0.03, wide + 0.035, depth + 0.03, height, height + 2, roof);
+      if (style % 3 === 0) box(-0.13, -0.12, 0.12, 0.10, height + 2, height + 8, tint(wall, 13));
+      if (style % 4 === 2) {
+        box(-0.018, -0.018, 0.018, 0.018, height + 2, height + 15, '#5d6660');
+        box(-0.19, -0.015, 0.19, 0.015, height + 11, height + 12, '#5d6660');
+      }
+    }
     return surface;
   }
   if (kind === 'home') {
@@ -321,6 +464,12 @@ export function buildingCanvas({ kind, style, owner }: BuildingOptions) {
 export const buildingTexture = (options: BuildingOptions) => asTexture(buildingCanvas(options));
 
 export function treeTexture(variant: number) {
+  if (gfx?.trees) {
+    const count = gfx.manifest.trees.length, cell = gfx.trees.naturalWidth / count;
+    const sprite = canvas(cell, gfx.trees.naturalHeight);
+    sprite.getContext('2d')!.drawImage(gfx.trees, (variant % count) * cell, 0, cell, gfx.trees.naturalHeight, 0, 0, cell, gfx.trees.naturalHeight);
+    return asTexture(sprite);
+  }
   const surface = canvas(34, 44);
   const ctx = surface.getContext('2d')!;
   const colors = ['#4a7848', '#4b8158', '#648b4b', '#537048', '#7d9250'];
@@ -361,6 +510,14 @@ export function personTexture(outfit: number, pose: number) {
 }
 
 export function vanTexture(owner: string) {
+  if (gfx) {
+    const sprite = canvas(gfx.van.naturalWidth, gfx.van.naturalHeight);
+    const c = sprite.getContext('2d')!;
+    c.drawImage(gfx.van, 0, 0);
+    c.globalCompositeOperation = 'source-atop';
+    c.globalAlpha = 0.42; c.fillStyle = owner; c.fillRect(0, 0, sprite.width, sprite.height);
+    return asTexture(sprite);
+  }
   const surface = canvas(42, 28);
   const ctx = surface.getContext('2d')!;
   polygon(ctx, [[3, 17], [27, 11], [41, 20], [17, 26]], '#4c5a50');
@@ -377,3 +534,122 @@ export function vanTexture(owner: string) {
   return asTexture(surface);
 }
 
+
+
+/** Decorative hero-page ground: extends the grass beyond the Match map with a river, a bridge on an extended road and trees.
+ *  Purely visual; it never touches map geometry, entities or simulation state. */
+export function heroGroundTexture(map: TownMap, ext = 52) {
+  const W = map.width, H = map.height;
+  const offsetX = (H + ext) * 20, offsetY = ext * 20 + 14;
+  const surface = canvas((W + H + 2 * ext) * 20, (W + H + 2 * ext) * 10 + 60);
+  const ctx = surface.getContext('2d')!;
+  ctx.translate(offsetX, offsetY);
+  ctx.imageSmoothingQuality = 'high';
+  let seed = 90210;
+  const rand = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const g = gfx;
+  const inMap = (x: number, y: number) => x >= 0 && y >= 0 && x < W && y < H;
+  const riverX = (y: number) => W + 9 + 5 * Math.sin(y * 0.11) + 2.6 * Math.sin(y * 0.29 + 1);
+  const roadRow = (() => {
+    const edge = map.tiles.filter((t) => t.terrain === 'road' && t.x === W - 1).map((t) => t.y);
+    return edge.length ? edge.reduce((a, b) => Math.abs(b - H / 2) < Math.abs(a - H / 2) ? b : a) : Math.round(H / 2);
+  })();
+  const kind = (x: number, y: number): 'water' | 'bank' | 'land' => {
+    const d = Math.abs(x - riverX(y));
+    return d < 2 ? 'water' : d < 2.9 ? 'bank' : 'land';
+  };
+  const at = (x: number, y: number): Pair => [(x - y) * 20, (x + y) * 10];
+  const diamond = (x: number, y: number, scale: number, color: string) => {
+    const [cx, cy] = at(x, y);
+    polygon(ctx, [[cx, cy - 10 * scale], [cx + 20 * scale, cy], [cx, cy + 10 * scale], [cx - 20 * scale, cy]], color);
+  };
+  const tiles: Pair[] = [];
+  for (let y = -ext; y < H + ext; y++) for (let x = -ext; x < W + ext; x++) if (!inMap(x, y)) tiles.push([x, y]);
+  tiles.sort((a, b) => a[0] + a[1] - (b[0] + b[1]));
+  for (const [x, y] of tiles) {
+    const [cx, cy] = at(x, y);
+    const variant = (x * 29 + y * 41 + x * y * 7) % 101;
+    if (g) ctx.drawImage(g.terrain, (variant % 9 === 0 ? 1 : 0) * 128, 0, 128, 64, cx - 20.4, cy - 10.2, 40.8, 20.4);
+    else diamond(x, y, 1.02, grass[variant % grass.length]!);
+  }
+  // soft rolling light and shade across the meadows
+  ctx.save();
+  const outer: Pair[] = [at(-ext, -ext), at(W + ext, -ext), at(W + ext, H + ext), at(-ext, H + ext)];
+  ctx.beginPath(); outer.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.clip();
+  for (let i = 0; i < 90; i++) {
+    const [px, py] = at(-ext + rand() * (W + 2 * ext), -ext + rand() * (H + 2 * ext));
+    const r = 140 + rand() * 420, light = i % 2 === 0;
+    const gradient = ctx.createRadialGradient(px, py, 0, px, py, r);
+    gradient.addColorStop(0, light ? 'rgba(190,230,110,0.2)' : 'rgba(18,60,28,0.2)');
+    gradient.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = gradient; ctx.fillRect(px - r, py - r, r * 2, r * 2);
+  }
+  ctx.restore();
+  // River: smooth banks traced along the centre line instead of stepped tiles, so it matches the illustrated building art.
+  const band = (half: number) => {
+    const left: Pair[] = [], right: Pair[] = [];
+    for (let y = -ext; y <= H + ext; y += 0.25) { left.push(at(riverX(y) - half, y)); right.push(at(riverX(y) + half, y)); }
+    ctx.beginPath(); [...left, ...right.reverse()].forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)); ctx.closePath();
+  };
+  ctx.save();
+  ctx.beginPath(); outer.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.clip();
+  band(3.1); ctx.fillStyle = '#4f8f43'; ctx.fill();            // lush reeds along the banks
+  band(2.55); ctx.fillStyle = '#c9b98a'; ctx.fill();           // sandy shore
+  band(2.15); ctx.fillStyle = '#3f86ad'; ctx.fill();           // deep water edge
+  band(1.6);
+  const [wx0, wy0] = at(riverX(0) - 1.6, 0), [wx1, wy1] = at(riverX(0) + 1.6, 0);
+  const water = ctx.createLinearGradient(wx0, wy0, wx1, wy1);
+  water.addColorStop(0, '#5aa7cf'); water.addColorStop(0.5, '#79c0e0'); water.addColorStop(1, '#4f9bc4');
+  ctx.fillStyle = water; ctx.fill();
+  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+  for (let y = -ext + 1; y < H + ext; y += 2.3) {        // gentle current ripples
+    const offset = Math.round(y * 7) % 3 - 1;
+    const [ax, ay] = at(riverX(y) + offset * 0.5, y), [bx, by] = at(riverX(y + 0.8) + offset * 0.5, y + 0.8);
+    ctx.globalAlpha = 0.3 + (Math.round(y * 13) % 5) / 14;
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+  }
+  ctx.restore();
+  // extended road and bridge on the map's own road row
+  for (let x = W; x < W + ext; x++) {
+    const water = kind(x, roadRow) !== 'land';
+    const [cx, cy] = at(x, roadRow);
+    if (water) {
+      diamond(x, roadRow, 1.0, '#8d8a80');
+      ctx.strokeStyle = '#4d4a42'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(cx, cy - 10); ctx.lineTo(cx + 20, cy); ctx.moveTo(cx, cy + 10); ctx.lineTo(cx - 20, cy); ctx.stroke();
+      ctx.strokeStyle = '#d9d2bd'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(cx - 20, cy - 3); ctx.lineTo(cx, cy - 13); ctx.lineTo(cx + 20, cy - 3); ctx.stroke();
+    } else if (g) {
+      ctx.drawImage(g.terrain, (g.manifest.terrain.roads['10']! % g.manifest.terrain.roadColumns) * 128,
+        (1 + Math.floor(g.manifest.terrain.roads['10']! / g.manifest.terrain.roadColumns)) * 64, 128, 64, cx - 20.4, cy - 10.2, 40.8, 20.4);
+    } else diamond(x, roadRow, 0.8, '#5a666d');
+  }
+  // forests: clustered trees, plus scattered singles
+  const trees: Array<[number, number, number]> = [];
+  const free = (x: number, y: number) => !inMap(x, y) && kind(x, y) === 'land' && !(Math.abs(y - roadRow) < 1.2 && x >= W);
+  const clusters = Array.from({ length: 26 }, () => [-ext + rand() * (W + 2 * ext), -ext + rand() * (H + 2 * ext), 3 + rand() * 5] as const);
+  for (const [cx0, cy0, radius] of clusters) for (let i = 0; i < 38; i++) {
+    const a = rand() * 6.283, d = Math.sqrt(rand()) * radius;
+    const x = cx0 + Math.cos(a) * d, y = cy0 + Math.sin(a) * d;
+    if (free(Math.round(x), Math.round(y))) trees.push([x, y, Math.floor(rand() * 4)]);
+  }
+  for (let i = 0; i < 260; i++) {
+    const x = -ext + rand() * (W + 2 * ext), y = -ext + rand() * (H + 2 * ext);
+    if (free(Math.round(x), Math.round(y))) trees.push([x, y, Math.floor(rand() * 4)]);
+  }
+  trees.sort((a, b) => a[0] + a[1] - (b[0] + b[1]));
+  for (const [x, y, variant] of trees) {
+    const [px, py] = at(x, y);
+    ctx.fillStyle = 'rgba(10,40,20,0.22)';
+    ctx.beginPath(); ctx.ellipse(px + 3, py + 1, 9, 4, 0, 0, 6.283); ctx.fill();
+    if (g?.trees) {
+      const count = g.manifest.trees.length, cell = g.trees.naturalWidth / count, h = g.trees.naturalHeight;
+      const scale = 0.55 + (variant % 3) * 0.12;
+      ctx.drawImage(g.trees, (variant % count) * cell, 0, cell, h, px - cell * scale / 2, py - h * scale + 2, cell * scale, h * scale);
+    } else {
+      polygon(ctx, [[px, py - 30], [px + 11, py - 3], [px - 11, py - 3]], tint('#3f7a3e', (variant % 3) * 10 - 10));
+      rect(ctx, px - 1.5, py - 4, 3, 5, '#6b5334');
+    }
+  }
+  return { texture: asTexture(surface), x: -offsetX, y: -offsetY };
+}

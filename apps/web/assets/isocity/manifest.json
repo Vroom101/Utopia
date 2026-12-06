@@ -1,0 +1,91 @@
+{
+  "source": "https://github.com/amilich/isometric-city",
+  "commit": "b774dd7913103e9dd9ec51b2151893c22683886e",
+  "sheets": {
+    "S": "public/assets/sprites_red_water_new.png",
+    "D": "public/assets/sprites_red_water_new_dense.png"
+  },
+  "cells": [
+    [
+      "D",
+      0,
+      2
+    ],
+    [
+      "D",
+      2,
+      0
+    ],
+    [
+      "S",
+      3,
+      1
+    ],
+    [
+      "S",
+      3,
+      3
+    ],
+    [
+      "D",
+      0,
+      3
+    ],
+    [
+      "D",
+      2,
+      1
+    ],
+    [
+      "S",
+      3,
+      4
+    ],
+    [
+      "S",
+      3,
+      2
+    ],
+    [
+      "S",
+      5,
+      2
+    ],
+    [
+      "S",
+      4,
+      1
+    ],
+    [
+      "S",
+      4,
+      4
+    ],
+    [
+      "S",
+      4,
+      3
+    ],
+    [
+      "S",
+      4,
+      0
+    ],
+    [
+      "D",
+      3,
+      2
+    ],
+    [
+      "D",
+      3,
+      1
+    ],
+    [
+      "S",
+      0,
+      4
+    ]
+  ],
+  "licence": "MIT (repository LICENSE, Copyright 2025 amilich). Per-asset provenance of the illustrations is not documented upstream."
+}

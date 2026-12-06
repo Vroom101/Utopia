@@ -1,0 +1,7 @@
+# Utopia spectator evidence
+
+The supplied team interface and U3/U4 profile define the optional files next to a frozen retail replay. Under **Rules → Match sidecars**, import `identity-roster.json`, `contract-evidence-ref.json`, and the standalone U3 report. The roster reader checks Seat order, participant, artifact digest and ENS namehash against the replay and displays the supplied roster in Agent profiles. The contract overlay displays attempt and binding identifiers, Turn transactions and the completion transaction. The report reader checks those sidecar anchors and shows the supplied A/B/C outcomes with `TRUSTED_LOCAL_RPC`, `EXECUTION_NOT_VERIFIED`, `UNCALIBRATED` and `RANKED_NOT_AUTHORIZED`. The native replay verdict and the supplied report remain individually visible.
+
+Verify the file-envelope details, overlay anchors and provenance with Person A's first qualifying U3/U4 bundle. Importing a sidecar does not run the independent verifier. The native smoke replay is suitable for browser playback testing.
+
+The optional U4 operations list shows each Turn's logical key, shared ordinal, payload commitment and transaction reference after matching it to the contract overlay. The governance display accepts mapped source references in the existing governance display format and labels its built-in example. Actual ParticleCS allow/reject and treasury evidence depend on Person B's BasicAccount ABI, governed operation package and permission readback. The team's G6 runner integration determines when the governed rerun is available.
