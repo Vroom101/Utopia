@@ -1,0 +1,31 @@
+{
+  "name": "@agentcapital/particlecs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test:u2-evidence": "tsx --test src/u2-receipt.test.ts",
+    "provision:account": "tsx src/provision-account.ts",
+    "demo:governance": "tsx src/demo-governance.ts",
+    "demo:treasury": "tsx src/demo-treasury.ts",
+    "demo:combined": "npm run provision:account && npm run demo:governance && npm run demo:treasury",
+    "provision:agents": "tsx src/provision-agents.ts",
+    "qualify:agents": "tsx src/qualify-agents.ts",
+    "qualify:u2": "tsx src/qualify-u2.ts",
+    "verify:u2": "tsx src/verify-u2.ts",
+    "provision:u2-agents": "tsx src/provision-u2-agents.ts",
+    "test:integration": "npm run demo:combined && npm run provision:agents && npm run qualify:agents",
+    "prepare:sepolia": "tsx src/prepare-sepolia.ts"
+  },
+  "dependencies": {
+    "@bloxchain/contracts": "2.0.0",
+    "@bloxchain/sdk": "2.0.2",
+    "viem": "2.58.10"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3"
+  }
+}

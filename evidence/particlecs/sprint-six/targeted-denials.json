@@ -1,0 +1,2516 @@
+{
+  "version": "particlecs-local-targeted-denials-v1",
+  "abiStatus": "ABI_PENDING",
+  "chainId": 31337,
+  "admission": {
+    "hash": "0xa73f4ef0e3d5e574db575841ae30a65ef6d8c0de705403449b01e53916ad92fe",
+    "blockHash": "0xc694ff0f866537c1f4ed9c6d6eeafe9fc7d9c003e970663409fa4db1e99c3694",
+    "blockNumber": "0x23",
+    "status": "0x1",
+    "function": "admit((bytes32,uint32,bytes32,bytes32,bytes32,uint256,bytes32,uint32,address,address,address,address,address,address,address,address,address,address,address,bytes32,bytes32,bytes32,uint256,uint256,uint256,uint256,uint256),(bytes32,bytes32,uint8,uint32))",
+    "contractAddress": null
+  },
+  "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+  "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+  "lastPositiveReceipt": {
+    "transactionHash": "0x7b9ee730ed35c10535906b58eb14d62c4c784336d102edceb07967428d2dc913",
+    "blockNumber": "83",
+    "blockHash": "0x6302189940b76e482e13614a59f3925bdb855fc00674a9ed0ed5695c697eca36",
+    "gasUsed": "1316978",
+    "accountOutcome": {
+      "txId": "6",
+      "status": 5,
+      "statusName": "COMPLETED",
+      "address": "0x248e5b0e90ab24230317c88c0ca662a8c34b46cd",
+      "functionHash": "0xfe175c0e",
+      "requester": "0x02484cb50AAC86Eae85610D6f4Bf026f30f6627D",
+      "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+      "operationType": "0xbae13d7069e1142420a485cdc9c813590c3b63e37ca0f7986aa2a4f7c4c5e456",
+      "result": "0x00000000000000000000000000000000000000000000000000000000000000050000000000000000000000000000000000000000000000000000000000022ae2"
+    },
+    "governedOperation": {
+      "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+      "account": "0x248E5B0e90ab24230317C88c0ca662A8c34B46CD",
+      "operator": "0x02484cb50AAC86Eae85610D6f4Bf026f30f6627D",
+      "seat": 5,
+      "logicalKey": "0x3f8d5f8c9427741e01f0c6d1e2be344cf01fa546fbebf81ea370a9ff402396c5",
+      "payloadCommitment": "0x8c3d164130d21bc01d3453e9af06c9731639ee3373d80c7a0270ad8ecbe96842",
+      "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+      "ordinal": "24",
+      "amountIn": "5",
+      "amountOut": "142050",
+      "direction": 3,
+      "logIndex": 12
+    },
+    "settlementEvent": {
+      "logicalKey": "0x3f8d5f8c9427741e01f0c6d1e2be344cf01fa546fbebf81ea370a9ff402396c5",
+      "payloadCommitment": "0x8c3d164130d21bc01d3453e9af06c9731639ee3373d80c7a0270ad8ecbe96842",
+      "ordinal": "24",
+      "seat": 5,
+      "tokenIn": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+      "amountIn": "5",
+      "tokenOut": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+      "amountOut": "142050",
+      "logIndex": 11
+    },
+    "operationSettledEvent": {
+      "logicalKey": "0x3f8d5f8c9427741e01f0c6d1e2be344cf01fa546fbebf81ea370a9ff402396c5",
+      "payloadCommitment": "0x8c3d164130d21bc01d3453e9af06c9731639ee3373d80c7a0270ad8ecbe96842",
+      "turn": 1,
+      "seat": 5,
+      "intentIndex": 3,
+      "amountIn": "5",
+      "amountOut": "142050",
+      "logIndex": 4
+    },
+    "sameTransaction": true
+  },
+  "fixtureFence": {
+    "transactionHash": "0xe3768e53bea75681fa060f36240d5fa29f02cec602a6849e3f5a92e7098bb672",
+    "blockHash": "0x328a74da5b27c899327dc9917915b1a0043e5243db0493b768e7979144ce1ee4"
+  },
+  "crossSeat": {
+    "status": "PASSED",
+    "transactionHash": "0x508e77b880960c5e6bf9abedd872ebb7ab75a3a15cf1220dadd528dc32cc99c5",
+    "callerAccount": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+    "callerSeat": 0,
+    "substitutedSeat": 1,
+    "otherSeatAccount": "0xd292988441C632e0daf527b0bce9a47e76066eeE",
+    "outcomes": [
+      {
+        "txId": "7",
+        "status": 6,
+        "statusName": "FAILED",
+        "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+        "functionHash": "0x90bf7ee4",
+        "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+        "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+        "operationType": "0x5c4d55e75498c525efe6db933bf67ac71d030c1ef56bbf92395f11fba32a064f",
+        "result": "0x2c6ee68d",
+        "failure": {
+          "kind": "revert",
+          "errorName": "Unknown",
+          "args": {},
+          "selector": "0x2c6ee68d",
+          "raw": "0x2c6ee68d",
+          "message": "Inner call reverted with undecodable data 0x2c6ee68d"
+        }
+      }
+    ],
+    "expectedRevert": "GovernedU2MarketAdapter.BadAssociation()",
+    "failureSelector": "0x2c6ee68d",
+    "sharedOrdinalUnchanged": "24",
+    "balancesBefore": {
+      "tokens": [
+        {
+          "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+          "totalSupply": "229000000",
+          "custodian": "146056437",
+          "poolManagerERC20": "82943563",
+          "keylessSeatBalances": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "poolManagerERC6909ClaimForHook": "82943563"
+        },
+        {
+          "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+          "totalSupply": "16000",
+          "custodian": "11994",
+          "poolManagerERC20": "4006",
+          "keylessSeatBalances": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "poolManagerERC6909ClaimForHook": "4006"
+        },
+        {
+          "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+          "totalSupply": "6000",
+          "custodian": "4488",
+          "poolManagerERC20": "1512",
+          "keylessSeatBalances": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "poolManagerERC6909ClaimForHook": "1512"
+        }
+      ],
+      "currentReserves": {
+        "raw": [
+          "4006",
+          "40000823"
+        ],
+        "part": [
+          "1512",
+          "42942740"
+        ]
+      },
+      "erc6909BackingChecks": [
+        {
+          "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+          "expected": "82943563"
+        },
+        {
+          "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+          "expected": "4006"
+        },
+        {
+          "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+          "expected": "1512"
+        }
+      ]
+    },
+    "balancesAfter": {
+      "tokens": [
+        {
+          "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+          "totalSupply": "229000000",
+          "custodian": "146056437",
+          "poolManagerERC20": "82943563",
+          "keylessSeatBalances": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "poolManagerERC6909ClaimForHook": "82943563"
+        },
+        {
+          "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+          "totalSupply": "16000",
+          "custodian": "11994",
+          "poolManagerERC20": "4006",
+          "keylessSeatBalances": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "poolManagerERC6909ClaimForHook": "4006"
+        },
+        {
+          "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+          "totalSupply": "6000",
+          "custodian": "4488",
+          "poolManagerERC20": "1512",
+          "keylessSeatBalances": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "poolManagerERC6909ClaimForHook": "1512"
+        }
+      ],
+      "currentReserves": {
+        "raw": [
+          "4006",
+          "40000823"
+        ],
+        "part": [
+          "1512",
+          "42942740"
+        ]
+      },
+      "erc6909BackingChecks": [
+        {
+          "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+          "expected": "82943563"
+        },
+        {
+          "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+          "expected": "4006"
+        },
+        {
+          "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+          "expected": "1512"
+        }
+      ]
+    }
+  },
+  "denials": [
+    {
+      "status": "PASSED",
+      "transactionHash": "0xeafe014e0cc4d171475a4fa69be0c43f9c443248f01a56da83ae09361dcde17f",
+      "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+      "operator": "0x2546bcd3c84621e976d8185a91a922ae77ecec30",
+      "kind": "wrongSigner",
+      "engineSigner": "0x976ea74026e726554db657fa54763abd0c3a0aa9",
+      "expectedRevert": "BadEngineAuthorization()",
+      "failureSelector": "0x875a5be9",
+      "outerStatus": "success",
+      "blockNumber": "85",
+      "blockHash": "0x25aa8207f1714e35b750cb849ead48f4df6bcd558bf7353bec5c88c61eaf1700",
+      "gasUsed": "1041330",
+      "logicalKey": "0xcf949ea3735cc0f41ba5a2918d95da38f1d41717c860a5391d9fca18e7403d41",
+      "nonceBefore": "5",
+      "nonceAfter": "6",
+      "consumedBefore": {
+        "adapter": false,
+        "hook": false
+      },
+      "consumedAfter": {
+        "adapter": false,
+        "hook": false
+      },
+      "sharedOrdinalUnchanged": "24",
+      "balancesBefore": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      },
+      "balancesAfter": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "txId": "8",
+          "status": 6,
+          "statusName": "FAILED",
+          "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+          "functionHash": "0x90bf7ee4",
+          "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+          "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+          "operationType": "0x5c4d55e75498c525efe6db933bf67ac71d030c1ef56bbf92395f11fba32a064f",
+          "result": "0x875a5be9",
+          "failure": {
+            "kind": "revert",
+            "errorName": "Unknown",
+            "args": {},
+            "selector": "0x875a5be9",
+            "raw": "0x875a5be9",
+            "message": "Inner call reverted with undecodable data 0x875a5be9"
+          }
+        }
+      ]
+    },
+    {
+      "status": "PASSED",
+      "transactionHash": "0x25c4ed682f861f28e8271afab6ed1dff59b45061988329371090c983757f27b3",
+      "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+      "operator": "0x2546bcd3c84621e976d8185a91a922ae77ecec30",
+      "kind": "failedSettlement",
+      "engineSigner": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+      "expectedRevert": "AmountMismatch()",
+      "failureSelector": "0x55e97b0d",
+      "outerStatus": "success",
+      "blockNumber": "86",
+      "blockHash": "0x22e721dbdefd169e5f898fdf79c11b5ae200d418cb0c278c70e62cf3ebe579b4",
+      "gasUsed": "1302111",
+      "logicalKey": "0xcf949ea3735cc0f41ba5a2918d95da38f1d41717c860a5391d9fca18e7403d41",
+      "nonceBefore": "6",
+      "nonceAfter": "7",
+      "consumedBefore": {
+        "adapter": false,
+        "hook": false
+      },
+      "consumedAfter": {
+        "adapter": false,
+        "hook": false
+      },
+      "sharedOrdinalUnchanged": "24",
+      "balancesBefore": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      },
+      "balancesAfter": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "txId": "9",
+          "status": 6,
+          "statusName": "FAILED",
+          "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+          "functionHash": "0x90bf7ee4",
+          "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+          "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+          "operationType": "0x5c4d55e75498c525efe6db933bf67ac71d030c1ef56bbf92395f11fba32a064f",
+          "result": "0x55e97b0d",
+          "failure": {
+            "kind": "revert",
+            "errorName": "Unknown",
+            "args": {},
+            "selector": "0x55e97b0d",
+            "raw": "0x55e97b0d",
+            "message": "Inner call reverted with undecodable data 0x55e97b0d"
+          }
+        }
+      ]
+    },
+    {
+      "status": "PASSED",
+      "transactionHash": "0xb13ad57a63a39ae06270c29cda320c78afd7a13603dfd1ee884b564541106b4d",
+      "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+      "operator": "0x2546bcd3c84621e976d8185a91a922ae77ecec30",
+      "kind": "duplicate",
+      "engineSigner": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+      "expectedRevert": "BadOperation()",
+      "failureSelector": "0xc9c5125d",
+      "outerStatus": "success",
+      "blockNumber": "87",
+      "blockHash": "0xb98b6df10987b39453c474b09e7ab69a4a3165624d3fb5e43531885820a193e9",
+      "gasUsed": "1023624",
+      "logicalKey": "0x7f80a2b6a2a10ef23fc3adb78e714eb99671ee7af1d3ebd8305b6d82f8e52fb9",
+      "nonceBefore": "7",
+      "nonceAfter": "8",
+      "consumedBefore": {
+        "adapter": true,
+        "hook": true
+      },
+      "consumedAfter": {
+        "adapter": true,
+        "hook": true
+      },
+      "sharedOrdinalUnchanged": "24",
+      "balancesBefore": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      },
+      "balancesAfter": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "txId": "10",
+          "status": 6,
+          "statusName": "FAILED",
+          "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+          "functionHash": "0x90bf7ee4",
+          "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+          "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+          "operationType": "0x5c4d55e75498c525efe6db933bf67ac71d030c1ef56bbf92395f11fba32a064f",
+          "result": "0xc9c5125d",
+          "failure": {
+            "kind": "revert",
+            "errorName": "Unknown",
+            "args": {},
+            "selector": "0xc9c5125d",
+            "raw": "0xc9c5125d",
+            "message": "Inner call reverted with undecodable data 0xc9c5125d"
+          }
+        }
+      ]
+    },
+    {
+      "status": "PASSED",
+      "transactionHash": "0x695dcd165c92d27dc92bba21fbf49f9fca7452ab902d441357d8408e88224981",
+      "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+      "operator": "0x2546bcd3c84621e976d8185a91a922ae77ecec30",
+      "kind": "modifiedOperation",
+      "engineSigner": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+      "expectedRevert": "BadEngineAuthorization()",
+      "failureSelector": "0x875a5be9",
+      "outerStatus": "success",
+      "blockNumber": "88",
+      "blockHash": "0x9ebb4211a6f3d80f705166e34401b92bf4c63f791cd0069f37c7b86082607da5",
+      "gasUsed": "1041318",
+      "logicalKey": "0xcf949ea3735cc0f41ba5a2918d95da38f1d41717c860a5391d9fca18e7403d41",
+      "nonceBefore": "8",
+      "nonceAfter": "9",
+      "consumedBefore": {
+        "adapter": false,
+        "hook": false
+      },
+      "consumedAfter": {
+        "adapter": false,
+        "hook": false
+      },
+      "sharedOrdinalUnchanged": "24",
+      "balancesBefore": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      },
+      "balancesAfter": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "txId": "11",
+          "status": 6,
+          "statusName": "FAILED",
+          "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+          "functionHash": "0x90bf7ee4",
+          "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+          "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+          "operationType": "0x5c4d55e75498c525efe6db933bf67ac71d030c1ef56bbf92395f11fba32a064f",
+          "result": "0x875a5be9",
+          "failure": {
+            "kind": "revert",
+            "errorName": "Unknown",
+            "args": {},
+            "selector": "0x875a5be9",
+            "raw": "0x875a5be9",
+            "message": "Inner call reverted with undecodable data 0x875a5be9"
+          }
+        }
+      ]
+    },
+    {
+      "status": "PASSED",
+      "transactionHash": "0x924ed86c849942530739e4ed7e64c574bbb9fc485ab6d4c0853bd458e8dc0835",
+      "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+      "operator": "0x2546bcd3c84621e976d8185a91a922ae77ecec30",
+      "kind": "wrongAttempt",
+      "engineSigner": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+      "expectedRevert": "BadAttempt()",
+      "failureSelector": "0x532ba648",
+      "outerStatus": "success",
+      "blockNumber": "89",
+      "blockHash": "0x10a3c8db157056fa708ef1202f889fbea487fcb88169e424e313a1eec0524400",
+      "gasUsed": "1012824",
+      "logicalKey": "0xcf949ea3735cc0f41ba5a2918d95da38f1d41717c860a5391d9fca18e7403d41",
+      "nonceBefore": "9",
+      "nonceAfter": "10",
+      "consumedBefore": {
+        "adapter": false,
+        "hook": false
+      },
+      "consumedAfter": {
+        "adapter": false,
+        "hook": false
+      },
+      "sharedOrdinalUnchanged": "24",
+      "balancesBefore": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      },
+      "balancesAfter": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "txId": "12",
+          "status": 6,
+          "statusName": "FAILED",
+          "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+          "functionHash": "0x90bf7ee4",
+          "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+          "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+          "operationType": "0x5c4d55e75498c525efe6db933bf67ac71d030c1ef56bbf92395f11fba32a064f",
+          "result": "0x532ba648",
+          "failure": {
+            "kind": "revert",
+            "errorName": "Unknown",
+            "args": {},
+            "selector": "0x532ba648",
+            "raw": "0x532ba648",
+            "message": "Inner call reverted with undecodable data 0x532ba648"
+          }
+        }
+      ]
+    },
+    {
+      "status": "PASSED",
+      "transactionHash": "0xf95423a6dd46447a6fb5a2b785654853112bcfceb0257d99781aa0e621761bde",
+      "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+      "operator": "0x2546bcd3c84621e976d8185a91a922ae77ecec30",
+      "kind": "wrongDigest",
+      "engineSigner": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+      "expectedRevert": "BadAttempt()",
+      "failureSelector": "0x532ba648",
+      "outerStatus": "success",
+      "blockNumber": "90",
+      "blockHash": "0xf5b219d30486afff8bab9e2f8381bd8bd2a77b1341e070ea4d8a95f1dc5db5c9",
+      "gasUsed": "1012871",
+      "logicalKey": "0xcf949ea3735cc0f41ba5a2918d95da38f1d41717c860a5391d9fca18e7403d41",
+      "nonceBefore": "10",
+      "nonceAfter": "11",
+      "consumedBefore": {
+        "adapter": false,
+        "hook": false
+      },
+      "consumedAfter": {
+        "adapter": false,
+        "hook": false
+      },
+      "sharedOrdinalUnchanged": "24",
+      "balancesBefore": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      },
+      "balancesAfter": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "txId": "13",
+          "status": 6,
+          "statusName": "FAILED",
+          "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+          "functionHash": "0x90bf7ee4",
+          "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+          "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+          "operationType": "0x5c4d55e75498c525efe6db933bf67ac71d030c1ef56bbf92395f11fba32a064f",
+          "result": "0x532ba648",
+          "failure": {
+            "kind": "revert",
+            "errorName": "Unknown",
+            "args": {},
+            "selector": "0x532ba648",
+            "raw": "0x532ba648",
+            "message": "Inner call reverted with undecodable data 0x532ba648"
+          }
+        }
+      ]
+    },
+    {
+      "status": "PASSED",
+      "transactionHash": "0x48b0707d3fd78b0fd13452ef0f51fdbf0ae197e251a74f9b8389fb953bba3dac",
+      "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+      "operator": "0x2546bcd3c84621e976d8185a91a922ae77ecec30",
+      "kind": "wrongOrdinal",
+      "engineSigner": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+      "expectedRevert": "BadOrdinal()",
+      "failureSelector": "0x07ce90df",
+      "outerStatus": "success",
+      "blockNumber": "91",
+      "blockHash": "0x96e270f5ddb5eba9e65a686af1ad74621fcdeab05f3588c317aece1c09887281",
+      "gasUsed": "1083409",
+      "logicalKey": "0xcf949ea3735cc0f41ba5a2918d95da38f1d41717c860a5391d9fca18e7403d41",
+      "nonceBefore": "11",
+      "nonceAfter": "12",
+      "consumedBefore": {
+        "adapter": false,
+        "hook": false
+      },
+      "consumedAfter": {
+        "adapter": false,
+        "hook": false
+      },
+      "sharedOrdinalUnchanged": "24",
+      "balancesBefore": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      },
+      "balancesAfter": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "txId": "14",
+          "status": 6,
+          "statusName": "FAILED",
+          "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+          "functionHash": "0x90bf7ee4",
+          "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+          "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+          "operationType": "0x5c4d55e75498c525efe6db933bf67ac71d030c1ef56bbf92395f11fba32a064f",
+          "result": "0x07ce90df",
+          "failure": {
+            "kind": "revert",
+            "errorName": "Unknown",
+            "args": {},
+            "selector": "0x07ce90df",
+            "raw": "0x07ce90df",
+            "message": "Inner call reverted with undecodable data 0x07ce90df"
+          }
+        }
+      ]
+    },
+    {
+      "status": "PASSED",
+      "transactionHash": "0x606df328515016b778e2d871887d92fd0ae396b4737b104dc12ae7feebc34de6",
+      "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+      "operator": "0x2546bcd3c84621e976d8185a91a922ae77ecec30",
+      "kind": "expired",
+      "engineSigner": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+      "expectedRevert": "Expired()",
+      "failureSelector": "0x203d82d8",
+      "outerStatus": "success",
+      "blockNumber": "92",
+      "blockHash": "0x814125cf433fe1b3133093a01c3c49218f1989dbcefb1397e6aa335bb4bcd563",
+      "gasUsed": "979041",
+      "logicalKey": "0xcf949ea3735cc0f41ba5a2918d95da38f1d41717c860a5391d9fca18e7403d41",
+      "nonceBefore": "12",
+      "nonceAfter": "13",
+      "consumedBefore": {
+        "adapter": false,
+        "hook": false
+      },
+      "consumedAfter": {
+        "adapter": false,
+        "hook": false
+      },
+      "sharedOrdinalUnchanged": "24",
+      "balancesBefore": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      },
+      "balancesAfter": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "txId": "15",
+          "status": 6,
+          "statusName": "FAILED",
+          "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+          "functionHash": "0x90bf7ee4",
+          "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+          "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+          "operationType": "0x5c4d55e75498c525efe6db933bf67ac71d030c1ef56bbf92395f11fba32a064f",
+          "result": "0x203d82d8",
+          "failure": {
+            "kind": "revert",
+            "errorName": "Unknown",
+            "args": {},
+            "selector": "0x203d82d8",
+            "raw": "0x203d82d8",
+            "message": "Inner call reverted with undecodable data 0x203d82d8"
+          }
+        }
+      ]
+    },
+    {
+      "status": "PASSED",
+      "transactionHash": "0x43268b057dea447d80d1304164f29eae56080584c1b28e6753c81aa78f9796fb",
+      "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+      "operator": "0x2546bcd3c84621e976d8185a91a922ae77ecec30",
+      "kind": "wrongDirection",
+      "engineSigner": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+      "expectedRevert": "BadOperation()",
+      "failureSelector": "0xc9c5125d",
+      "outerStatus": "success",
+      "blockNumber": "93",
+      "blockHash": "0x1a16323d35803a1d3b88043d09d73644959314958eef8d87d96c49185827d94e",
+      "gasUsed": "1031262",
+      "logicalKey": "0xcf949ea3735cc0f41ba5a2918d95da38f1d41717c860a5391d9fca18e7403d41",
+      "nonceBefore": "13",
+      "nonceAfter": "14",
+      "consumedBefore": {
+        "adapter": false,
+        "hook": false
+      },
+      "consumedAfter": {
+        "adapter": false,
+        "hook": false
+      },
+      "sharedOrdinalUnchanged": "24",
+      "balancesBefore": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      },
+      "balancesAfter": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "txId": "16",
+          "status": 6,
+          "statusName": "FAILED",
+          "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+          "functionHash": "0xe209c36e",
+          "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+          "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+          "operationType": "0x90a410dcf5572367bda71067f42053e438bda56ab640fbb20873edd78cf94651",
+          "result": "0xc9c5125d",
+          "failure": {
+            "kind": "revert",
+            "errorName": "Unknown",
+            "args": {},
+            "selector": "0xc9c5125d",
+            "raw": "0xc9c5125d",
+            "message": "Inner call reverted with undecodable data 0xc9c5125d"
+          }
+        }
+      ]
+    },
+    {
+      "status": "PASSED",
+      "kind": "directAuthority",
+      "caller": "0x14dc79964da2c08b23698b3d3cc7ca32193d9955",
+      "transactionHash": "0xe97d2c6f6450dd5d37229cf876c3d242aad153ecd1fb56be79ea8b65c12b3e11",
+      "blockHash": "0x4132cdcda4359930592aed674308ade2c5d4442db114409406168a4dbbe0b2c1",
+      "outerStatus": "reverted",
+      "failureSelector": "0x82b42900",
+      "gasUsed": "38807",
+      "nonceBefore": "14",
+      "nonceAfter": "14",
+      "consumedBefore": {
+        "adapter": false,
+        "hook": false
+      },
+      "consumedAfter": {
+        "adapter": false,
+        "hook": false
+      },
+      "sharedOrdinalUnchanged": "24",
+      "balancesBefore": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      },
+      "balancesAfter": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      }
+    },
+    {
+      "status": "PASSED",
+      "kind": "unassociatedCaller",
+      "caller": "0x14dc79964da2c08b23698b3d3cc7ca32193d9955",
+      "transactionHash": "0x4c898477ed307b0b7e7f04da25b96e4f0d5dd12a5e7e9d9d4f86a8c4e5e22713",
+      "blockHash": "0xbcf91a38daba2d6d8c90704352ca8cf9a438c2f1565b4c0588dc28524b1b756c",
+      "outerStatus": "reverted",
+      "failureSelector": "0x2c6ee68d",
+      "gasUsed": "67362",
+      "nonceBefore": "14",
+      "nonceAfter": "14",
+      "consumedBefore": {
+        "adapter": false,
+        "hook": false
+      },
+      "consumedAfter": {
+        "adapter": false,
+        "hook": false
+      },
+      "sharedOrdinalUnchanged": "24",
+      "balancesBefore": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      },
+      "balancesAfter": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      }
+    },
+    {
+      "status": "PASSED",
+      "transactionHash": "0xf83a9d6dd098c1cfecfe7de9109b0ac393199dc6fa659da14ec19b794621d524",
+      "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+      "operator": "0x2546bcd3c84621e976d8185a91a922ae77ecec30",
+      "kind": "fenced",
+      "engineSigner": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+      "expectedRevert": "BadAttempt()",
+      "failureSelector": "0x532ba648",
+      "outerStatus": "success",
+      "blockNumber": "97",
+      "blockHash": "0x7962aeb6c9fdab9d201650ebd82ef69df71cc8a736da71b6570fa79f9ac4f40a",
+      "gasUsed": "1012786",
+      "logicalKey": "0xcf949ea3735cc0f41ba5a2918d95da38f1d41717c860a5391d9fca18e7403d41",
+      "nonceBefore": "14",
+      "nonceAfter": "15",
+      "consumedBefore": {
+        "adapter": false,
+        "hook": false
+      },
+      "consumedAfter": {
+        "adapter": false,
+        "hook": false
+      },
+      "sharedOrdinalUnchanged": "24",
+      "balancesBefore": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      },
+      "balancesAfter": {
+        "tokens": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "totalSupply": "229000000",
+            "custodian": "146056437",
+            "poolManagerERC20": "82943563",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "totalSupply": "16000",
+            "custodian": "11994",
+            "poolManagerERC20": "4006",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "totalSupply": "6000",
+            "custodian": "4488",
+            "poolManagerERC20": "1512",
+            "keylessSeatBalances": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "poolManagerERC6909ClaimForHook": "1512"
+          }
+        ],
+        "currentReserves": {
+          "raw": [
+            "4006",
+            "40000823"
+          ],
+          "part": [
+            "1512",
+            "42942740"
+          ]
+        },
+        "erc6909BackingChecks": [
+          {
+            "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "expected": "82943563"
+          },
+          {
+            "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "expected": "4006"
+          },
+          {
+            "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "expected": "1512"
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "txId": "17",
+          "status": 6,
+          "statusName": "FAILED",
+          "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+          "functionHash": "0x90bf7ee4",
+          "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+          "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+          "operationType": "0x5c4d55e75498c525efe6db933bf67ac71d030c1ef56bbf92395f11fba32a064f",
+          "result": "0x532ba648",
+          "failure": {
+            "kind": "revert",
+            "errorName": "Unknown",
+            "args": {},
+            "selector": "0x532ba648",
+            "raw": "0x532ba648",
+            "message": "Inner call reverted with undecodable data 0x532ba648"
+          }
+        }
+      ]
+    }
+  ]
+}

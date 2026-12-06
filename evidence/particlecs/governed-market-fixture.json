@@ -1,0 +1,501 @@
+{
+  "evidenceVersion": "particlecs-governed-market-fixture-v1",
+  "environment": "LOCAL_ANVIL_ONLY; NOT_U2_OR_UNISWAP",
+  "chainId": 31337,
+  "account": {
+    "address": "0x61c36a8d610163660E21a8b7359e1Cac0C9133e1",
+    "creationTransaction": "0x1e8c7342c47288f983dc12b5159744a826f8f24e74e6d955e7a5c7f4af00acac"
+  },
+  "actors": {
+    "admin": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+    "broadcaster": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+    "operator": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+    "reviewer": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+    "recovery": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+    "engineAttestor": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+    "seatAddress": "0x976ea74026e726554db657fa54763abd0c3a0aa9"
+  },
+  "deployments": {
+    "gc": "0xa513e6e4b8f2a923d98304ec87f64353c4d5c853",
+    "raw": "0x2279b7a0a67db372996a5fab50d91eaa73d2ebe6",
+    "part": "0x8a791620dd6260079bf849dc5567adc3f2fdc318",
+    "market": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+    "adapter": "0xb7f8bc63bbcad18155201308c8f3540b07f84f5e"
+  },
+  "attemptId": "0x954df479b10a0a4a66bd833f59e5a93fc0275abdac7f558762e29ac718d91c06",
+  "bindingDigest": "0x57a98991de94583e0bb8195b4f06d945a0938f4cb1c133eb41c76dcec1e273da",
+  "selector": "0x74acb9a3",
+  "schema": {
+    "functionSignature": "buyRaw(bytes32,bytes32,bytes32,uint256,uint256,uint64,uint64,bytes)",
+    "functionSelector": "0x74acb9a3",
+    "operationType": "0xaa06c4af89f455874c6e97a25586bdde19987303fd6dc5b3072a5f99fe5537a1",
+    "operationName": "PARTICLECS_BUY_RAW",
+    "supportedActionsBitmap": 72,
+    "enforceHandlerRelations": true,
+    "isProtected": false,
+    "isGrantRevocable": true,
+    "handlerForSelectors": [
+      "0x74acb9a3"
+    ]
+  },
+  "role": {
+    "roleHash": "0x6b45ece391a99ab94d61ee0784cef9f4dc421e07b2a6f551f3331e29d144d039",
+    "role": [
+      "AGENT_MARKET_OPERATOR",
+      "0x6b45ece391a99ab94d61ee0784cef9f4dc421e07b2a6f551f3331e29d144d039",
+      "1",
+      "1",
+      false
+    ],
+    "wallets": [
+      "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+    ],
+    "operatorWalletRoles": [
+      "0x6b45ece391a99ab94d61ee0784cef9f4dc421e07b2a6f551f3331e29d144d039"
+    ],
+    "reviewerWalletRoles": []
+  },
+  "allowedOperations": [
+    {
+      "name": "buyRaw",
+      "selector": "0x74acb9a3",
+      "transactionHash": "0x1701301e65869d32d90eea66e9545aed366dabf27308279845d47ad883eb7020",
+      "blockNumber": "27",
+      "status": "success",
+      "innerOutcomes": [
+        {
+          "txId": "3",
+          "status": 5,
+          "statusName": "COMPLETED",
+          "address": "0x61c36a8d610163660e21a8b7359e1cac0c9133e1",
+          "functionHash": "0x74acb9a3",
+          "requester": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+          "operationType": "0xb12740d5db0b3b5fa70805c984690b0cce56543cef28f9fe908a1902f448f90d",
+          "result": "0x00000000000000000000000000000000000000000000000000000000000000c8"
+        }
+      ],
+      "balancesBefore": {
+        "gc": {
+          "account": "1000",
+          "market": "1000000"
+        },
+        "raw": {
+          "account": "0",
+          "market": "1000000"
+        },
+        "part": {
+          "account": "0",
+          "market": "1000000"
+        }
+      },
+      "balancesAfter": {
+        "gc": {
+          "account": "900",
+          "market": "1000100"
+        },
+        "raw": {
+          "account": "200",
+          "market": "999800"
+        },
+        "part": {
+          "account": "0",
+          "market": "1000000"
+        }
+      },
+      "amountIn": "100",
+      "minimumOut": "200"
+    },
+    {
+      "name": "sellRaw",
+      "selector": "0xc663bbc2",
+      "transactionHash": "0xf1955df889fc9545d653ed56579a7647430409fc93d97f4b2c60ae761ae95b36",
+      "blockNumber": "29",
+      "status": "success",
+      "innerOutcomes": [
+        {
+          "txId": "5",
+          "status": 5,
+          "statusName": "COMPLETED",
+          "address": "0x61c36a8d610163660e21a8b7359e1cac0c9133e1",
+          "functionHash": "0xc663bbc2",
+          "requester": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+          "operationType": "0x543e4255276c1a20ad27b7f4e2392d3b1bc7557028f79a72c6319fe2524970c6",
+          "result": "0x0000000000000000000000000000000000000000000000000000000000000032"
+        }
+      ],
+      "balancesBefore": {
+        "gc": {
+          "account": "900",
+          "market": "1000100"
+        },
+        "raw": {
+          "account": "200",
+          "market": "999800"
+        },
+        "part": {
+          "account": "0",
+          "market": "1000000"
+        }
+      },
+      "balancesAfter": {
+        "gc": {
+          "account": "950",
+          "market": "1000050"
+        },
+        "raw": {
+          "account": "100",
+          "market": "999900"
+        },
+        "part": {
+          "account": "0",
+          "market": "1000000"
+        }
+      },
+      "amountIn": "100",
+      "minimumOut": "50"
+    },
+    {
+      "name": "buyPart",
+      "selector": "0x6791d436",
+      "transactionHash": "0x1c9110937141d09b75ce4510120ec436b4c049e70a6e26f147cc51d70be2da7b",
+      "blockNumber": "30",
+      "status": "success",
+      "innerOutcomes": [
+        {
+          "txId": "6",
+          "status": 5,
+          "statusName": "COMPLETED",
+          "address": "0x61c36a8d610163660e21a8b7359e1cac0c9133e1",
+          "functionHash": "0x6791d436",
+          "requester": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+          "operationType": "0xe3fb8325a319952991023933344371ee055264fe90f0ad4354e80c212254d708",
+          "result": "0x00000000000000000000000000000000000000000000000000000000000000c8"
+        }
+      ],
+      "balancesBefore": {
+        "gc": {
+          "account": "950",
+          "market": "1000050"
+        },
+        "raw": {
+          "account": "100",
+          "market": "999900"
+        },
+        "part": {
+          "account": "0",
+          "market": "1000000"
+        }
+      },
+      "balancesAfter": {
+        "gc": {
+          "account": "850",
+          "market": "1000150"
+        },
+        "raw": {
+          "account": "100",
+          "market": "999900"
+        },
+        "part": {
+          "account": "200",
+          "market": "999800"
+        }
+      },
+      "amountIn": "100",
+      "minimumOut": "200"
+    },
+    {
+      "name": "sellPart",
+      "selector": "0x9dd4b524",
+      "transactionHash": "0xdee5e683fffb83f50d1580c1412279009c5051ed2f70bf8a31ab4cfb79cef750",
+      "blockNumber": "31",
+      "status": "success",
+      "innerOutcomes": [
+        {
+          "txId": "7",
+          "status": 5,
+          "statusName": "COMPLETED",
+          "address": "0x61c36a8d610163660e21a8b7359e1cac0c9133e1",
+          "functionHash": "0x9dd4b524",
+          "requester": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+          "operationType": "0x4d83a1744adbf3f49c58ef8d4f873bb5180946d9213fb91c0530373840755339",
+          "result": "0x0000000000000000000000000000000000000000000000000000000000000032"
+        }
+      ],
+      "balancesBefore": {
+        "gc": {
+          "account": "850",
+          "market": "1000150"
+        },
+        "raw": {
+          "account": "100",
+          "market": "999900"
+        },
+        "part": {
+          "account": "200",
+          "market": "999800"
+        }
+      },
+      "balancesAfter": {
+        "gc": {
+          "account": "900",
+          "market": "1000100"
+        },
+        "raw": {
+          "account": "100",
+          "market": "999900"
+        },
+        "part": {
+          "account": "100",
+          "market": "999900"
+        }
+      },
+      "amountIn": "100",
+      "minimumOut": "50"
+    }
+  ],
+  "rejectedInvalidEngineAttestation": {
+    "transactionHash": "0x32ee77a00297dca9db80bd54be90fe1bdc9c60dc125c7c09f24dd910db6fb2d2",
+    "blockNumber": "28",
+    "outerReceiptStatus": "success",
+    "innerOutcomes": [
+      {
+        "txId": "4",
+        "status": 6,
+        "statusName": "FAILED",
+        "address": "0x61c36a8d610163660e21a8b7359e1cac0c9133e1",
+        "functionHash": "0x74acb9a3",
+        "requester": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+        "operationType": "0xb12740d5db0b3b5fa70805c984690b0cce56543cef28f9fe908a1902f448f90d",
+        "result": "0x07ce90df",
+        "failure": {
+          "kind": "revert",
+          "errorName": "Unknown",
+          "args": {},
+          "selector": "0x07ce90df",
+          "raw": "0x07ce90df",
+          "message": "Inner call reverted with undecodable data 0x07ce90df"
+        }
+      }
+    ]
+  },
+  "rejectedDirectCall": {
+    "transactionHash": "0x0ecb542b6b769fb887a14a03b7f6bb84a6d1d6e5a17852f89720f55e91458f29",
+    "blockNumber": "32",
+    "receiptStatus": "reverted",
+    "balancesBefore": {
+      "gc": {
+        "account": "900",
+        "market": "1000100"
+      },
+      "raw": {
+        "account": "100",
+        "market": "999900"
+      },
+      "part": {
+        "account": "100",
+        "market": "999900"
+      }
+    },
+    "balancesAfter": {
+      "gc": {
+        "account": "900",
+        "market": "1000100"
+      },
+      "raw": {
+        "account": "100",
+        "market": "999900"
+      },
+      "part": {
+        "account": "100",
+        "market": "999900"
+      }
+    }
+  },
+  "configurationTransactions": {
+    "guardConfig": {
+      "hash": "0xff19d74b43cbc70ebcc1a139710391cd439e767e809037343b7fea251ebc6772",
+      "blockNumber": "25",
+      "gasUsed": "4050438",
+      "outcomes": [
+        {
+          "txId": "1",
+          "status": 5,
+          "statusName": "COMPLETED",
+          "address": "0x61c36a8d610163660e21a8b7359e1cac0c9133e1",
+          "functionHash": "0x0be9292f",
+          "requester": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "target": "0x61c36a8d610163660E21a8b7359e1Cac0C9133e1",
+          "operationType": "0x2b9e88690b050042faa396871659a885042376b371933328b1b4a670edb9a061",
+          "result": "0x"
+        }
+      ]
+    },
+    "roleConfig": {
+      "hash": "0x98d4391a854c2a80f53d18c7948b49775361adcbfda5f8e5cdabe81f67987be5",
+      "blockNumber": "26",
+      "gasUsed": "4507861",
+      "outcomes": [
+        {
+          "txId": "2",
+          "status": 5,
+          "statusName": "COMPLETED",
+          "address": "0x61c36a8d610163660e21a8b7359e1cac0c9133e1",
+          "functionHash": "0xb8fa7b40",
+          "requester": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "target": "0x61c36a8d610163660E21a8b7359e1Cac0C9133e1",
+          "operationType": "0x40cc0376ca6b16a60a08eaa48e282d7600a51397dbd34880beb01aac0dfb72e3",
+          "result": "0x"
+        }
+      ]
+    }
+  },
+  "fixtureTransactions": [
+    {
+      "label": "fixture-gc",
+      "hash": "0xde660d21aef7066723ed2a883a93e2273b509f488d30e5c6e59c21ce72b44ee7",
+      "blockNumber": "8",
+      "gasUsed": "392520",
+      "status": "success"
+    },
+    {
+      "label": "fixture-raw",
+      "hash": "0xa8a54304b4fc2e2611fede636760c3287fd66fcec9ab0142ea45d14766026bc0",
+      "blockNumber": "9",
+      "gasUsed": "392520",
+      "status": "success"
+    },
+    {
+      "label": "fixture-part",
+      "hash": "0x7c3f082edba799b7501e80030ec0c52f01d5145a6f5b083797c721ee70626c1d",
+      "blockNumber": "10",
+      "gasUsed": "392520",
+      "status": "success"
+    },
+    {
+      "label": "local-market",
+      "hash": "0xbb3e2759551402bb3b6c359dfb783cce3952aa412f022d52796e706517c0d379",
+      "blockNumber": "11",
+      "gasUsed": "410656",
+      "status": "success"
+    },
+    {
+      "label": "governed-adapter",
+      "hash": "0x9216967ad4f6a637346fe3443f94b0d9f81b91d1e24f4ea943aeb9e703fb694d",
+      "blockNumber": "12",
+      "gasUsed": "1044970",
+      "status": "success"
+    },
+    {
+      "label": "route-0xa513e6e4b8f2a923d98304ec87f64353c4d5c853-0x61c36a8d610163660E21a8b7359e1Cac0C9133e1-0x610178da211fef7d417bc0e6fed39f05609ad788",
+      "hash": "0x0411e5dee493b83e9c433e326b616c117dad1e4cd9be32b1d1d943c324d9d627",
+      "blockNumber": "13",
+      "gasUsed": "47828",
+      "status": "success"
+    },
+    {
+      "label": "route-0xa513e6e4b8f2a923d98304ec87f64353c4d5c853-0x610178da211fef7d417bc0e6fed39f05609ad788-0x61c36a8d610163660E21a8b7359e1Cac0C9133e1",
+      "hash": "0xf46ae4dbd6746fb07caa7947dabb107283b5188d93b12c398e7db14977539e61",
+      "blockNumber": "14",
+      "gasUsed": "47828",
+      "status": "success"
+    },
+    {
+      "label": "route-0x2279b7a0a67db372996a5fab50d91eaa73d2ebe6-0x61c36a8d610163660E21a8b7359e1Cac0C9133e1-0x610178da211fef7d417bc0e6fed39f05609ad788",
+      "hash": "0xf616b59d5d9c13faa3a0b6db4519e9232b1f5d289a347847bd5aa8c15df4f980",
+      "blockNumber": "15",
+      "gasUsed": "47828",
+      "status": "success"
+    },
+    {
+      "label": "route-0x2279b7a0a67db372996a5fab50d91eaa73d2ebe6-0x610178da211fef7d417bc0e6fed39f05609ad788-0x61c36a8d610163660E21a8b7359e1Cac0C9133e1",
+      "hash": "0xcd842ef4dedeb2a4103cd22889d10a1960e25f76e5370f75acf2e05f51a22c33",
+      "blockNumber": "16",
+      "gasUsed": "47828",
+      "status": "success"
+    },
+    {
+      "label": "route-0x8a791620dd6260079bf849dc5567adc3f2fdc318-0x61c36a8d610163660E21a8b7359e1Cac0C9133e1-0x610178da211fef7d417bc0e6fed39f05609ad788",
+      "hash": "0xa0d65537cf098cedd6b4f25e9582637ed1b8557f22cc80d5b60da14980c7ef6f",
+      "blockNumber": "17",
+      "gasUsed": "47828",
+      "status": "success"
+    },
+    {
+      "label": "route-0x8a791620dd6260079bf849dc5567adc3f2fdc318-0x610178da211fef7d417bc0e6fed39f05609ad788-0x61c36a8d610163660E21a8b7359e1Cac0C9133e1",
+      "hash": "0x8e566ce48f1b190ee25014cf60fcc9ee86ba2a632daa1543c594e15fa303584f",
+      "blockNumber": "18",
+      "gasUsed": "47828",
+      "status": "success"
+    },
+    {
+      "label": "bind-local-market-adapter",
+      "hash": "0x9a84a17aac7cf474b7598c74382d97f4e177df740432581c449f142d9aed85aa",
+      "blockNumber": "19",
+      "gasUsed": "44223",
+      "status": "success"
+    },
+    {
+      "label": "associate-account-seat",
+      "hash": "0x6728f78d82cfa769a2df63128c81c552d20730c6e5ca9b1501eb82beeeca7662",
+      "blockNumber": "20",
+      "gasUsed": "138611",
+      "status": "success"
+    },
+    {
+      "label": "mint-local-test-asset-0xa513e6e4b8f2a923d98304ec87f64353c4d5c853-0x61c36a8d610163660E21a8b7359e1Cac0C9133e1",
+      "hash": "0xafce4ef5dfa40b752cfb3c623606271a0b745c693b9471b145c4ef3400b07793",
+      "blockNumber": "21",
+      "gasUsed": "46112",
+      "status": "success"
+    },
+    {
+      "label": "mint-local-test-asset-0xa513e6e4b8f2a923d98304ec87f64353c4d5c853-0x610178da211fef7d417bc0e6fed39f05609ad788",
+      "hash": "0x578f4dc334f3fc1901c571f504ab66b070c4578cff6c2b2edc6efcf3e987e5e8",
+      "blockNumber": "22",
+      "gasUsed": "46124",
+      "status": "success"
+    },
+    {
+      "label": "mint-local-test-asset-0x2279b7a0a67db372996a5fab50d91eaa73d2ebe6-0x610178da211fef7d417bc0e6fed39f05609ad788",
+      "hash": "0x0c52176a25adb2d9042e61c3166215de8768754ee684197266163218c2a0a00c",
+      "blockNumber": "23",
+      "gasUsed": "46124",
+      "status": "success"
+    },
+    {
+      "label": "mint-local-test-asset-0x8a791620dd6260079bf849dc5567adc3f2fdc318-0x610178da211fef7d417bc0e6fed39f05609ad788",
+      "hash": "0x7db2974e10b3b178d5a0b25e13379b61150f7b4957f394cfc1753b59d9bcb2e9",
+      "blockNumber": "24",
+      "gasUsed": "46124",
+      "status": "success"
+    }
+  ],
+  "targetWhitelist": {
+    "buyRaw": [
+      "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+    ],
+    "sellRaw": [
+      "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+    ],
+    "buyPart": [
+      "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+    ],
+    "sellPart": [
+      "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+    ]
+  },
+  "officialAccountConfig": {
+    "owner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "broadcasters": [
+      "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+    ],
+    "recovery": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+    "timeLockPeriodSec": "86400",
+    "isFactoryClone": true
+  }
+}

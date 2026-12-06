@@ -1,0 +1,2183 @@
+{
+  "status": "AUTHORIZATION_ABI_PROVISIONAL",
+  "GovernedMarketAdapter": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "administrator_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "engineSigner_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "market_",
+          "type": "address",
+          "internalType": "contract LocalMarketFixture"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "administrator",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "associateAccount",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "bindingDigest",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "seatId",
+          "type": "uint8",
+          "internalType": "uint8"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "seatAddress",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "association",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "seatAddress",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "bindingDigest",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "seatId",
+          "type": "uint8",
+          "internalType": "uint8"
+        },
+        {
+          "name": "active",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "buyPart",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "bindingDigest",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "logicalOperationKey",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "amountIn",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "minimumOut",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "ordinal",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "deadlineBlock",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "engineSignature",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "amountOut",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "buyRaw",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "bindingDigest",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "logicalOperationKey",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "amountIn",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "minimumOut",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "ordinal",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "deadlineBlock",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "engineSignature",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "amountOut",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "engineSigner",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "lastOrdinal",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ordinal",
+          "type": "uint64",
+          "internalType": "uint64"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "market",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract LocalMarketFixture"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "operationDigest",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "bindingDigest",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "logicalOperationKey",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "amountIn",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "minimumOut",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "ordinal",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "deadlineBlock",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "operation",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "operationUsed",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "logicalOperationKey",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "used",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "revokeAgent",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "seatAccount",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "seatId",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "sellPart",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "bindingDigest",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "logicalOperationKey",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "amountIn",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "minimumOut",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "ordinal",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "deadlineBlock",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "engineSignature",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "amountOut",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "sellRaw",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "bindingDigest",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "logicalOperationKey",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "amountIn",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "minimumOut",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "ordinal",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "deadlineBlock",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "engineSignature",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "amountOut",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "event",
+      "name": "AgentAuthorizationRevoked",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "MarketOperationSettled",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "logicalOperationKey",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "seatId",
+          "type": "uint8",
+          "indexed": false,
+          "internalType": "uint8"
+        },
+        {
+          "name": "operation",
+          "type": "bytes4",
+          "indexed": false,
+          "internalType": "bytes4"
+        },
+        {
+          "name": "amountIn",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "amountOut",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "ordinal",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "SeatAccountAssociated",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "seatId",
+          "type": "uint8",
+          "indexed": true,
+          "internalType": "uint8"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "seatAddress",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "bindingDigest",
+          "type": "bytes32",
+          "indexed": false,
+          "internalType": "bytes32"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "error",
+      "name": "BadAmount",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "BadOrdinal",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "Expired",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidAssociation",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidEngineAuthorization",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "ReplayedOperation",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "Slippage",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "Unauthorized",
+      "inputs": []
+    }
+  ],
+  "GovernedU2MarketAdapter": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "owner_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "authority_",
+          "type": "address",
+          "internalType": "contract DeploymentAuthority"
+        },
+        {
+          "name": "engineTestSigner_",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "accountForSeat",
+      "inputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "associate",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "bindingDigest",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "seat",
+          "type": "uint8",
+          "internalType": "uint8"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "operator",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "association",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "tuple",
+          "internalType": "struct GovernedU2MarketAdapter.Association",
+          "components": [
+            {
+              "name": "seatAccount",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "operator",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "configured",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ]
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "authority",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract DeploymentAuthority"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "buyPart",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "digest",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "op",
+          "type": "tuple",
+          "internalType": "struct SettlementCustodian.CustodianOp",
+          "components": [
+            {
+              "name": "swap",
+              "type": "tuple",
+              "internalType": "struct AgentCapitalSwapRouter.OperationSwap",
+              "components": [
+                {
+                  "name": "key",
+                  "type": "tuple",
+                  "internalType": "struct PoolKey",
+                  "components": [
+                    {
+                      "name": "currency0",
+                      "type": "address",
+                      "internalType": "Currency"
+                    },
+                    {
+                      "name": "currency1",
+                      "type": "address",
+                      "internalType": "Currency"
+                    },
+                    {
+                      "name": "fee",
+                      "type": "uint24",
+                      "internalType": "uint24"
+                    },
+                    {
+                      "name": "tickSpacing",
+                      "type": "int24",
+                      "internalType": "int24"
+                    },
+                    {
+                      "name": "hooks",
+                      "type": "address",
+                      "internalType": "contract IHooks"
+                    }
+                  ]
+                },
+                {
+                  "name": "turn",
+                  "type": "uint32",
+                  "internalType": "uint32"
+                },
+                {
+                  "name": "seat",
+                  "type": "uint8",
+                  "internalType": "uint8"
+                },
+                {
+                  "name": "intentIndex",
+                  "type": "uint32",
+                  "internalType": "uint32"
+                },
+                {
+                  "name": "logicalKey",
+                  "type": "bytes32",
+                  "internalType": "bytes32"
+                },
+                {
+                  "name": "payloadCommitment",
+                  "type": "bytes32",
+                  "internalType": "bytes32"
+                },
+                {
+                  "name": "zeroForOne",
+                  "type": "bool",
+                  "internalType": "bool"
+                },
+                {
+                  "name": "amountSpecified",
+                  "type": "int256",
+                  "internalType": "int256"
+                },
+                {
+                  "name": "minOut",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ]
+            },
+            {
+              "name": "expectedPrevQty",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "expectedPrevMgc",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "expectedAmountIn",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "expectedAmountOut",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "deadlineBlock",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "ordinal",
+              "type": "uint64",
+              "internalType": "uint64"
+            }
+          ]
+        },
+        {
+          "name": "validUntilBlock",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "engineSig",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "amountIn",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "amountOut",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "buyRaw",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "digest",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "op",
+          "type": "tuple",
+          "internalType": "struct SettlementCustodian.CustodianOp",
+          "components": [
+            {
+              "name": "swap",
+              "type": "tuple",
+              "internalType": "struct AgentCapitalSwapRouter.OperationSwap",
+              "components": [
+                {
+                  "name": "key",
+                  "type": "tuple",
+                  "internalType": "struct PoolKey",
+                  "components": [
+                    {
+                      "name": "currency0",
+                      "type": "address",
+                      "internalType": "Currency"
+                    },
+                    {
+                      "name": "currency1",
+                      "type": "address",
+                      "internalType": "Currency"
+                    },
+                    {
+                      "name": "fee",
+                      "type": "uint24",
+                      "internalType": "uint24"
+                    },
+                    {
+                      "name": "tickSpacing",
+                      "type": "int24",
+                      "internalType": "int24"
+                    },
+                    {
+                      "name": "hooks",
+                      "type": "address",
+                      "internalType": "contract IHooks"
+                    }
+                  ]
+                },
+                {
+                  "name": "turn",
+                  "type": "uint32",
+                  "internalType": "uint32"
+                },
+                {
+                  "name": "seat",
+                  "type": "uint8",
+                  "internalType": "uint8"
+                },
+                {
+                  "name": "intentIndex",
+                  "type": "uint32",
+                  "internalType": "uint32"
+                },
+                {
+                  "name": "logicalKey",
+                  "type": "bytes32",
+                  "internalType": "bytes32"
+                },
+                {
+                  "name": "payloadCommitment",
+                  "type": "bytes32",
+                  "internalType": "bytes32"
+                },
+                {
+                  "name": "zeroForOne",
+                  "type": "bool",
+                  "internalType": "bool"
+                },
+                {
+                  "name": "amountSpecified",
+                  "type": "int256",
+                  "internalType": "int256"
+                },
+                {
+                  "name": "minOut",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ]
+            },
+            {
+              "name": "expectedPrevQty",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "expectedPrevMgc",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "expectedAmountIn",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "expectedAmountOut",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "deadlineBlock",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "ordinal",
+              "type": "uint64",
+              "internalType": "uint64"
+            }
+          ]
+        },
+        {
+          "name": "validUntilBlock",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "engineSig",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "amountIn",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "amountOut",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "deriveOperationIdentity",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "key",
+          "type": "tuple",
+          "internalType": "struct PoolKey",
+          "components": [
+            {
+              "name": "currency0",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "currency1",
+              "type": "address",
+              "internalType": "Currency"
+            },
+            {
+              "name": "fee",
+              "type": "uint24",
+              "internalType": "uint24"
+            },
+            {
+              "name": "tickSpacing",
+              "type": "int24",
+              "internalType": "int24"
+            },
+            {
+              "name": "hooks",
+              "type": "address",
+              "internalType": "contract IHooks"
+            }
+          ]
+        },
+        {
+          "name": "turn",
+          "type": "uint32",
+          "internalType": "uint32"
+        },
+        {
+          "name": "seat",
+          "type": "uint8",
+          "internalType": "uint8"
+        },
+        {
+          "name": "intentIndex",
+          "type": "uint32",
+          "internalType": "uint32"
+        },
+        {
+          "name": "zeroForOne",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "amountSpecified",
+          "type": "int256",
+          "internalType": "int256"
+        },
+        {
+          "name": "minOut",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "logicalKey",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "payloadCommitment",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "engineAuthorizationMessage",
+      "inputs": [
+        {
+          "name": "direction",
+          "type": "uint8",
+          "internalType": "enum GovernedU2MarketAdapter.Direction"
+        },
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "digest",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "op",
+          "type": "tuple",
+          "internalType": "struct SettlementCustodian.CustodianOp",
+          "components": [
+            {
+              "name": "swap",
+              "type": "tuple",
+              "internalType": "struct AgentCapitalSwapRouter.OperationSwap",
+              "components": [
+                {
+                  "name": "key",
+                  "type": "tuple",
+                  "internalType": "struct PoolKey",
+                  "components": [
+                    {
+                      "name": "currency0",
+                      "type": "address",
+                      "internalType": "Currency"
+                    },
+                    {
+                      "name": "currency1",
+                      "type": "address",
+                      "internalType": "Currency"
+                    },
+                    {
+                      "name": "fee",
+                      "type": "uint24",
+                      "internalType": "uint24"
+                    },
+                    {
+                      "name": "tickSpacing",
+                      "type": "int24",
+                      "internalType": "int24"
+                    },
+                    {
+                      "name": "hooks",
+                      "type": "address",
+                      "internalType": "contract IHooks"
+                    }
+                  ]
+                },
+                {
+                  "name": "turn",
+                  "type": "uint32",
+                  "internalType": "uint32"
+                },
+                {
+                  "name": "seat",
+                  "type": "uint8",
+                  "internalType": "uint8"
+                },
+                {
+                  "name": "intentIndex",
+                  "type": "uint32",
+                  "internalType": "uint32"
+                },
+                {
+                  "name": "logicalKey",
+                  "type": "bytes32",
+                  "internalType": "bytes32"
+                },
+                {
+                  "name": "payloadCommitment",
+                  "type": "bytes32",
+                  "internalType": "bytes32"
+                },
+                {
+                  "name": "zeroForOne",
+                  "type": "bool",
+                  "internalType": "bool"
+                },
+                {
+                  "name": "amountSpecified",
+                  "type": "int256",
+                  "internalType": "int256"
+                },
+                {
+                  "name": "minOut",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ]
+            },
+            {
+              "name": "expectedPrevQty",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "expectedPrevMgc",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "expectedAmountIn",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "expectedAmountOut",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "deadlineBlock",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "ordinal",
+              "type": "uint64",
+              "internalType": "uint64"
+            }
+          ]
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "validUntilBlock",
+          "type": "uint64",
+          "internalType": "uint64"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "engineTestSigner",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "operationUsed",
+      "inputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "owner",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "sellPart",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "digest",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "op",
+          "type": "tuple",
+          "internalType": "struct SettlementCustodian.CustodianOp",
+          "components": [
+            {
+              "name": "swap",
+              "type": "tuple",
+              "internalType": "struct AgentCapitalSwapRouter.OperationSwap",
+              "components": [
+                {
+                  "name": "key",
+                  "type": "tuple",
+                  "internalType": "struct PoolKey",
+                  "components": [
+                    {
+                      "name": "currency0",
+                      "type": "address",
+                      "internalType": "Currency"
+                    },
+                    {
+                      "name": "currency1",
+                      "type": "address",
+                      "internalType": "Currency"
+                    },
+                    {
+                      "name": "fee",
+                      "type": "uint24",
+                      "internalType": "uint24"
+                    },
+                    {
+                      "name": "tickSpacing",
+                      "type": "int24",
+                      "internalType": "int24"
+                    },
+                    {
+                      "name": "hooks",
+                      "type": "address",
+                      "internalType": "contract IHooks"
+                    }
+                  ]
+                },
+                {
+                  "name": "turn",
+                  "type": "uint32",
+                  "internalType": "uint32"
+                },
+                {
+                  "name": "seat",
+                  "type": "uint8",
+                  "internalType": "uint8"
+                },
+                {
+                  "name": "intentIndex",
+                  "type": "uint32",
+                  "internalType": "uint32"
+                },
+                {
+                  "name": "logicalKey",
+                  "type": "bytes32",
+                  "internalType": "bytes32"
+                },
+                {
+                  "name": "payloadCommitment",
+                  "type": "bytes32",
+                  "internalType": "bytes32"
+                },
+                {
+                  "name": "zeroForOne",
+                  "type": "bool",
+                  "internalType": "bool"
+                },
+                {
+                  "name": "amountSpecified",
+                  "type": "int256",
+                  "internalType": "int256"
+                },
+                {
+                  "name": "minOut",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ]
+            },
+            {
+              "name": "expectedPrevQty",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "expectedPrevMgc",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "expectedAmountIn",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "expectedAmountOut",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "deadlineBlock",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "ordinal",
+              "type": "uint64",
+              "internalType": "uint64"
+            }
+          ]
+        },
+        {
+          "name": "validUntilBlock",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "engineSig",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "amountIn",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "amountOut",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "sellRaw",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "digest",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "op",
+          "type": "tuple",
+          "internalType": "struct SettlementCustodian.CustodianOp",
+          "components": [
+            {
+              "name": "swap",
+              "type": "tuple",
+              "internalType": "struct AgentCapitalSwapRouter.OperationSwap",
+              "components": [
+                {
+                  "name": "key",
+                  "type": "tuple",
+                  "internalType": "struct PoolKey",
+                  "components": [
+                    {
+                      "name": "currency0",
+                      "type": "address",
+                      "internalType": "Currency"
+                    },
+                    {
+                      "name": "currency1",
+                      "type": "address",
+                      "internalType": "Currency"
+                    },
+                    {
+                      "name": "fee",
+                      "type": "uint24",
+                      "internalType": "uint24"
+                    },
+                    {
+                      "name": "tickSpacing",
+                      "type": "int24",
+                      "internalType": "int24"
+                    },
+                    {
+                      "name": "hooks",
+                      "type": "address",
+                      "internalType": "contract IHooks"
+                    }
+                  ]
+                },
+                {
+                  "name": "turn",
+                  "type": "uint32",
+                  "internalType": "uint32"
+                },
+                {
+                  "name": "seat",
+                  "type": "uint8",
+                  "internalType": "uint8"
+                },
+                {
+                  "name": "intentIndex",
+                  "type": "uint32",
+                  "internalType": "uint32"
+                },
+                {
+                  "name": "logicalKey",
+                  "type": "bytes32",
+                  "internalType": "bytes32"
+                },
+                {
+                  "name": "payloadCommitment",
+                  "type": "bytes32",
+                  "internalType": "bytes32"
+                },
+                {
+                  "name": "zeroForOne",
+                  "type": "bool",
+                  "internalType": "bool"
+                },
+                {
+                  "name": "amountSpecified",
+                  "type": "int256",
+                  "internalType": "int256"
+                },
+                {
+                  "name": "minOut",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ]
+            },
+            {
+              "name": "expectedPrevQty",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "expectedPrevMgc",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "expectedAmountIn",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "expectedAmountOut",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "deadlineBlock",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "ordinal",
+              "type": "uint64",
+              "internalType": "uint64"
+            }
+          ]
+        },
+        {
+          "name": "validUntilBlock",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "engineSig",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "amountIn",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "amountOut",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "event",
+      "name": "GovernedOperation",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "operator",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "seat",
+          "type": "uint8",
+          "indexed": false,
+          "internalType": "uint8"
+        },
+        {
+          "name": "logicalKey",
+          "type": "bytes32",
+          "indexed": false,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "payloadCommitment",
+          "type": "bytes32",
+          "indexed": false,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "bindingDigest",
+          "type": "bytes32",
+          "indexed": false,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "ordinal",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        },
+        {
+          "name": "amountIn",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "amountOut",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "direction",
+          "type": "uint8",
+          "indexed": false,
+          "internalType": "enum GovernedU2MarketAdapter.Direction"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "SeatAssociated",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "seat",
+          "type": "uint8",
+          "indexed": true,
+          "internalType": "uint8"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "operator",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "error",
+      "name": "BadAssociation",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "BadAttempt",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "BadEngineAuthorization",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "BadOperation",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "ECDSAInvalidSignature",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "ECDSAInvalidSignatureLength",
+      "inputs": [
+        {
+          "name": "length",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "ECDSAInvalidSignatureS",
+      "inputs": [
+        {
+          "name": "s",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "Expired",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "Unauthorized",
+      "inputs": []
+    }
+  ],
+  "qualifiedAuthority": [
+    {
+      "type": "function",
+      "name": "admit",
+      "inputs": [
+        {
+          "name": "b",
+          "type": "tuple",
+          "internalType": "struct ExecutionBindingV2.Binding",
+          "components": [
+            {
+              "name": "logicalMatchId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "attempt",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "attemptId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "scenarioId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "rulesetSha256",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "matchDomain",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "firstTurn",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "poolManager",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "hook",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "router",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "gc",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "raw",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "part",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "vault",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "controller",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "authority",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "swapOperator",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "shockOperator",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "shockScheduleRoot",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "seatsHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "routesHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "rawGenesisQty",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "rawGenesisMgc",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "partGenesisQty",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "partGenesisMgc",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "gcSupply",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ]
+        },
+        {
+          "name": "ref",
+          "type": "tuple",
+          "internalType": "struct DeploymentAuthority.AuthRef",
+          "components": [
+            {
+              "name": "authorization",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "seasonId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "stage",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "matchIndex",
+              "type": "uint32",
+              "internalType": "uint32"
+            }
+          ]
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "executeSwap",
+      "inputs": [
+        {
+          "name": "attemptId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "bindingDigest",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "op",
+          "type": "tuple",
+          "internalType": "struct SettlementCustodian.CustodianOp",
+          "components": [
+            {
+              "name": "swap",
+              "type": "tuple",
+              "internalType": "struct AgentCapitalSwapRouter.OperationSwap",
+              "components": [
+                {
+                  "name": "key",
+                  "type": "tuple",
+                  "internalType": "struct PoolKey",
+                  "components": [
+                    {
+                      "name": "currency0",
+                      "type": "address",
+                      "internalType": "Currency"
+                    },
+                    {
+                      "name": "currency1",
+                      "type": "address",
+                      "internalType": "Currency"
+                    },
+                    {
+                      "name": "fee",
+                      "type": "uint24",
+                      "internalType": "uint24"
+                    },
+                    {
+                      "name": "tickSpacing",
+                      "type": "int24",
+                      "internalType": "int24"
+                    },
+                    {
+                      "name": "hooks",
+                      "type": "address",
+                      "internalType": "contract IHooks"
+                    }
+                  ]
+                },
+                {
+                  "name": "turn",
+                  "type": "uint32",
+                  "internalType": "uint32"
+                },
+                {
+                  "name": "seat",
+                  "type": "uint8",
+                  "internalType": "uint8"
+                },
+                {
+                  "name": "intentIndex",
+                  "type": "uint32",
+                  "internalType": "uint32"
+                },
+                {
+                  "name": "logicalKey",
+                  "type": "bytes32",
+                  "internalType": "bytes32"
+                },
+                {
+                  "name": "payloadCommitment",
+                  "type": "bytes32",
+                  "internalType": "bytes32"
+                },
+                {
+                  "name": "zeroForOne",
+                  "type": "bool",
+                  "internalType": "bool"
+                },
+                {
+                  "name": "amountSpecified",
+                  "type": "int256",
+                  "internalType": "int256"
+                },
+                {
+                  "name": "minOut",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ]
+            },
+            {
+              "name": "expectedPrevQty",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "expectedPrevMgc",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "expectedAmountIn",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "expectedAmountOut",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "deadlineBlock",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "ordinal",
+              "type": "uint64",
+              "internalType": "uint64"
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "amountIn",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "amountOut",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    }
+  ]
+}

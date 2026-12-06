@@ -1,0 +1,171 @@
+{
+  "version": "particlecs-local-eip191-observed-v1",
+  "abiStatus": "ABI_PENDING",
+  "source": "isolated six-Agent pre-refusal Anvil snapshot, actual first four signed calls",
+  "vectors": [
+    {
+      "transactionHash": "0x89153d8b8d2f72e7a6c5b3bafc68024365fc0c64df257b29c8a0566d678d2c56",
+      "blockHash": "0x6bcc07b294fc1ab8be9548cbf7baa06ada858e8ed1186a8478df438049307963",
+      "chainId": 31337,
+      "adapter": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+      "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+      "direction": 0,
+      "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+      "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+      "op": {
+        "swap": {
+          "key": {
+            "currency0": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "currency1": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "fee": 0,
+            "tickSpacing": 1,
+            "hooks": "0x91e2998FEC62e606E270360450a8F60Edba1EA88"
+          },
+          "turn": 1,
+          "seat": 0,
+          "intentIndex": 0,
+          "logicalKey": "0x7f80a2b6a2a10ef23fc3adb78e714eb99671ee7af1d3ebd8305b6d82f8e52fb9",
+          "payloadCommitment": "0xbd47f92692f9e55056b5f674459c66b9759f2915f8490ce6082115d88348db5a",
+          "zeroForOne": false,
+          "amountSpecified": "-100000",
+          "minOut": "9"
+        },
+        "expectedPrevQty": "4000",
+        "expectedPrevMgc": "40000000",
+        "expectedAmountIn": "100000",
+        "expectedAmountOut": "9",
+        "deadlineBlock": "159",
+        "ordinal": "1"
+      },
+      "validUntilBlock": "159",
+      "opHash": "0xaf226aabc473b3c6366f153a747ffe25a5e14eadde7928780d079ce201609b61",
+      "body": "0x0f02f1e09289be205e1ea62157488f67b5eec9156dc11a8993b65204faba3f5c",
+      "digest": "0x1208321519324d5aded6d6b2eef7ec45c6f433c16d19f71faebcabd020124a19",
+      "signature": "0x5b189a4ed396ffb3256b23ed7487c1f8291019064cf2c7f41c7bb1935077f96c461c88b9b81e7524e061edcbe5265beb18807fab0f2afd3926383d4e15068ff81b",
+      "recoveredSigner": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc"
+    },
+    {
+      "transactionHash": "0x71a4bb3eeb7f51c23e494217bb5d24aa6a5f0d22a673b039591633aa5ff42d6b",
+      "blockHash": "0x5106177d5e17d43119a7ddaf2d693cc0d3e49d81adb48a90d762484bddc45d27",
+      "chainId": 31337,
+      "adapter": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+      "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+      "direction": 1,
+      "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+      "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+      "op": {
+        "swap": {
+          "key": {
+            "currency0": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+            "currency1": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "fee": 0,
+            "tickSpacing": 1,
+            "hooks": "0x91e2998FEC62e606E270360450a8F60Edba1EA88"
+          },
+          "turn": 1,
+          "seat": 0,
+          "intentIndex": 1,
+          "logicalKey": "0x07fae9d3454e287d663550d08f8e307c812da5b3f76a75fb306fda8bf0e500fa",
+          "payloadCommitment": "0xd9e5df9fdd682d3aafd82440545cad8b461c85b9cf558885d943c9fd1991d808",
+          "zeroForOne": true,
+          "amountSpecified": "-10",
+          "minOut": "99925"
+        },
+        "expectedPrevQty": "3991",
+        "expectedPrevMgc": "40100000",
+        "expectedAmountIn": "10",
+        "expectedAmountOut": "99925",
+        "deadlineBlock": "159",
+        "ordinal": "2"
+      },
+      "validUntilBlock": "159",
+      "opHash": "0x3a927a9f4d4c4b6c381f8ee7f5ee210d03a815c3192073ea3efbd443f06c0b10",
+      "body": "0x79efbbc254a915e5ad3eb7f0dbb16b17d92584a99e67cdfb8cf4dfc157f02070",
+      "digest": "0xa9989ecf7c45ca092559552599348c6602832a0992f2d3b9e73305d9031dfb5a",
+      "signature": "0xdd5ff9da879f071f75a629f97050c6b1a1bbe9521662d5c873a93891425937d114b2c616b19b2fc8a54054154f02203a11fa8d9611c06c2f1893024ea6fe02aa1c",
+      "recoveredSigner": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc"
+    },
+    {
+      "transactionHash": "0xc3442795b9e7f1c5741c9ce3dc13dca2a92fba1e76ac95db260ac058fb461e38",
+      "blockHash": "0x483d1bcb43528bc90c7e1c5b74f5645ff5040103478566fc73862cb5c54bee82",
+      "chainId": 31337,
+      "adapter": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+      "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+      "direction": 2,
+      "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+      "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+      "op": {
+        "swap": {
+          "key": {
+            "currency0": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "currency1": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "fee": 0,
+            "tickSpacing": 1,
+            "hooks": "0x91e2998FEC62e606E270360450a8F60Edba1EA88"
+          },
+          "turn": 1,
+          "seat": 0,
+          "intentIndex": 2,
+          "logicalKey": "0xbebb9d396c1a5425a78f58264b9f6579e76571c7520b976e704bff45a434e03c",
+          "payloadCommitment": "0x94408c8e9b7f0ba6351992d5c1fcb6c0f343f2abc614a8f715523feb0083f666",
+          "zeroForOne": false,
+          "amountSpecified": "-100000",
+          "minOut": "3"
+        },
+        "expectedPrevQty": "1500",
+        "expectedPrevMgc": "43200000",
+        "expectedAmountIn": "100000",
+        "expectedAmountOut": "3",
+        "deadlineBlock": "161",
+        "ordinal": "3"
+      },
+      "validUntilBlock": "161",
+      "opHash": "0xad5b9bada07325bdfe9453447cab00a786767eaeab6a93efe241ba2ec067ea15",
+      "body": "0xff30995321c18b0bf094e25187ec9b86e3e2640a98ec67f41f6f7ff8cb12c483",
+      "digest": "0x7e5ca0a71aeee08e3054ebc5b6da476b11910b5d6f1f6e0033f8b67beff147a8",
+      "signature": "0xd26715b80f9d9e49693b0087c0e8f35e1dd223809441c95733132c7440eecaf21b8dbbc3dca6d688be93c8a2a45e32ae6175c033419f2901cab43eee5cd18df81b",
+      "recoveredSigner": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc"
+    },
+    {
+      "transactionHash": "0x964abb27fe52ed95ade338d9b4ab7db8e750577015f0faa02966b0d8f0df3d4a",
+      "blockHash": "0x11875d58415205eb515df5563fe3786b717c16f1f222db092c39e1dcdfaa82fe",
+      "chainId": 31337,
+      "adapter": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+      "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+      "direction": 3,
+      "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+      "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+      "op": {
+        "swap": {
+          "key": {
+            "currency0": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+            "currency1": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+            "fee": 0,
+            "tickSpacing": 1,
+            "hooks": "0x91e2998FEC62e606E270360450a8F60Edba1EA88"
+          },
+          "turn": 1,
+          "seat": 0,
+          "intentIndex": 3,
+          "logicalKey": "0x1b2c1bdaa05b610737a3f7ff2e80731d27f259c9a4fd71e3747985a61dec0913",
+          "payloadCommitment": "0xc1f7bf07809918295ddd0728adeb1a23da96d28161e8610dd49d39f6470c7416",
+          "zeroForOne": true,
+          "amountSpecified": "-5",
+          "minOut": "143710"
+        },
+        "expectedPrevQty": "1497",
+        "expectedPrevMgc": "43300000",
+        "expectedAmountIn": "5",
+        "expectedAmountOut": "143710",
+        "deadlineBlock": "161",
+        "ordinal": "4"
+      },
+      "validUntilBlock": "161",
+      "opHash": "0x830ad83b1c135452df51638462c794a8adbf38c62491cc2f5ea17a9190ae5831",
+      "body": "0x689993ce7f0e837ddb71ac1b550ff4f8d24c208b44d38a20a04d4375d02e1450",
+      "digest": "0x26fc401559dff636c376aca1dde7b040c4a9fe9373ff5fcd8edcf37fa046807f",
+      "signature": "0xaa8e2b72c2777c3bb7083c7b7779b7e15b236832cbd33ecd1c3a1dd46f762a3a39119f8ab6bc34254b4a9adb440a71015dd566b3527b80f4791a17d718cf6fd81b",
+      "recoveredSigner": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc"
+    }
+  ]
+}
