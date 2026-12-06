@@ -1,9 +1,7 @@
 import { planCity } from './masterplan.ts';
-import { defaultWorld, validateWorld, expansionDistricts } from './world.ts';
-import type { WorldConfig } from './world.ts';
 import type { Point } from '../../replay/purchase-animation.ts';
 import type { Cell, RetailReplay } from '../../replay/retail.ts';
-export type BuildingKind = 'raw' | 'part' | 'factory' | 'warehouse' | 'store' | 'fulfilment' | 'tower' | 'office' | 'apartment' | 'civic' | 'townhouse' | 'hospital' | 'school' | 'museum' | 'campus' | 'parking';
+export type BuildingKind = 'raw' | 'part' | 'factory' | 'warehouse' | 'store' | 'fulfilment' | 'tower' | 'office' | 'apartment' | 'civic';
 export const CITY_SIZE = 72;
 // Continuous display mapping reserves a central civic belt between economic rows 5 and 6.
 const axis = (n: number, offset: number, gap: number) => offset + n * 3 + Math.max(0, Math.min(1, n - 5)) * gap;
@@ -25,9 +23,8 @@ export const districts = [
   { id: 'southwest', name: 'Southwest', x: 20, y: 57 },
   { id: 'southeast', name: 'Southeast', x: 50, y: 57 },
 ] as const;
-export function buildMap({ town, customers }: RetailReplay['initialState'], options: Partial<WorldConfig> = {}) {
-  const worldConfig = validateWorld({ ...defaultWorld, width: CITY_SIZE, height: CITY_SIZE, ...options });
-  const { width, height } = worldConfig;
+export function buildMap({ town, customers }: RetailReplay['initialState']) {
+  const width = CITY_SIZE, height = CITY_SIZE;
   const homes = town.homes.map((home) => ({ ...anchor(home), id: home.homeId, style: Number(home.homeId) }));
   const sites = town.retailSites.map((site) => ({ ...anchor(site), id: site.siteId }));
   const hub = anchor(town.onlineHub);
@@ -43,7 +40,6 @@ export function buildMap({ town, customers }: RetailReplay['initialState'], opti
       x: home.x + 0.35 + (index % 4) * 0.13 + Math.floor(index / 4) * 0.07,
       y: home.y + 0.83 - (index % 4) * 0.13 + Math.floor(index / 4) * 0.07 };
   });
-  return { width, height, worldConfig, homes, sites, hub, scenery, tiles, people,
-    districts: [...districts, ...expansionDistricts(worldConfig)], lots: plan.lots, landUse: plan.landUse };
+  return { width, height, homes, sites, hub, scenery, tiles, people, districts, lots: plan.lots, landUse: plan.landUse };
 }
 export type TownMap = ReturnType<typeof buildMap>;
