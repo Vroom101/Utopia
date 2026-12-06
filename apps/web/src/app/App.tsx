@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 import { ReplayError, ReplayPlayer } from '../replay/index.ts';
-import { matchingVerifierReport, p20RulesetDigest } from '../replay/retail.ts';
+import { matchingVerifierReport } from '../replay/retail.ts';
 import type { RetailReplay } from '../replay/retail.ts';
 import { loadVerifiedIdentities, persistIdentityDirectory } from '../identity/storage.ts';
 import type { AgentIdentitySnapshotV1 } from '../identity/types.ts';
@@ -211,13 +211,6 @@ export function App() {
 
         <div className="masthead-wallet"><WalletButton /></div>
         <div className="masthead-actions">
-          {loaded && (
-            <p className="synthetic-badge">
-              <span aria-hidden="true" />
-              {loaded.origin === 'BUNDLED' ? 'REPLAY' : loaded.origin === 'FIXTURE' ? 'FIXTURE' : loaded.origin === 'REMOTE' ? 'REMOTE REPLAY' : 'IMPORTED REPLAY'}
-              {loaded.retail && <small>{loaded.retail.matchManifest.rulesetSha256 === p20RulesetDigest ? 'P20 · UNCALIBRATED' : 'Ruleset 0.9'}</small>}
-            </p>
-          )}
           <div className="replay-file">
             <button type="button" className="round-icon-btn" title="Load remote replay URL" aria-label="Load remote replay URL" onClick={() => setShowRemoteModal(true)}>↗</button>
             <label className="file-picker">

@@ -19,14 +19,15 @@ export function WalletButton() {
     return () => { document.removeEventListener('keydown', close); document.removeEventListener('pointerdown', close); };
   }, [open]);
 
-  if (w.availability === 'detecting') return <span className="wallet-btn is-muted" aria-live="polite">Wallet…</span>;
+  if (w.availability === 'detecting') return <span className="wallet-btn primary is-muted" aria-live="polite">Connect Wallet</span>;
   if (w.availability === 'none') {
-    return <a className="wallet-btn" href="https://metamask.io/download/" target="_blank" rel="noopener noreferrer">Get MetaMask</a>;
+    // No injected wallet in this browser: the same button leads to the MetaMask install page.
+    return <a className="wallet-btn primary" href="https://metamask.io/download/" target="_blank" rel="noopener noreferrer" title="No wallet found: install MetaMask">Connect Wallet</a>;
   }
   if (!w.address) {
     return <div className="wallet" ref={root}>
       <button type="button" className="wallet-btn primary" onClick={() => void w.connect()} disabled={w.busy === 'connect'}>
-        {w.busy === 'connect' ? 'Check MetaMask…' : 'Connect ' + (w.walletName === 'MetaMask' || !w.walletName ? 'MetaMask' : 'wallet')}
+        {w.busy === 'connect' ? 'Check MetaMask…' : 'Connect Wallet'}
       </button>
       {w.error && <p className="wallet-error" role="alert">{w.error}</p>}
     </div>;
