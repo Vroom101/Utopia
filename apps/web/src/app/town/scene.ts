@@ -398,6 +398,12 @@ export async function initScene(
     zoomIn: () => setZoom(zoom * 1.2),
     zoomOut: () => setZoom(zoom / 1.2),
     reset,
+    /** Read-only camera state in the renderer's own world/projection units. */
+    camera: () => ({ x: world.x, y: world.y, scale: world.scale.x, w: width, h: height }),
+    /** Pan so a world point is centred. Never touches replay position. */
+    centerOn(point: Point) {
+      world.position.set(width / 2 - point.x * world.scale.x, height / 2 - point.y * world.scale.y);
+    },
     focus(selection: Selection) {
       const item = selectedItem(selection);
       if (!item?.sprite.visible) return;

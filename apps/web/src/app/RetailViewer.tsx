@@ -15,7 +15,10 @@ import { buildMap } from './town/layout.ts';
 import type { Selection } from './town/scene.ts';
 import { Town } from './town/Town.tsx';
 import { FairnessRules } from './SpectatorPanels.tsx';
-import { AgentWindow, GovernanceWindow, MarketWindow } from './Windows.tsx';
+import { AgentWindow, BuildingWindow, GovernanceWindow, MarketWindow } from './Windows.tsx';
+import { Minimap } from './Minimap.tsx';
+import { EnsOverlay } from './EnsOverlay.tsx';
+import { inspectBuilding } from './model/building.ts';
 import { PLAYBACK_SPEEDS, standings } from './model/match-summary.ts';
 import { TeamEvidencePanel } from './TeamEvidencePanel.tsx';
 import type { IdentityRoster } from './TeamEvidencePanel.tsx';
@@ -50,6 +53,7 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
   const [seat, setSeat] = useState('0');
   const [selected, select] = useState<Selection | null>(null);
   const [focus, setFocus] = useState<{ selection: Selection } | null>(null);
+  const [showEns, setShowEns] = useState(false);
   const [nativeFullscreen, setNativeFullscreen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [activity, setActivity] = useState<PurchaseFrame['kind'] | null>(null);
@@ -65,6 +69,9 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
   const map = useMemo(() => buildMap(doc.initialState), [doc]);
   const position = useMemo(() => player.seekRetail(cursor.turn, cursor.sequence), [player, cursor]);
   const posIndex = useMemo(() => getPositionIndex(position), [position]);
+  const positionRef = useRef(position);
+  positionRef.current = position;
+  const ensNames = useMemo(() => Object.fromEntries((roster ?? []).flatMap((entry, seatIndex) => entry?.ensName ? [[String(seatIndex), entry.ensName]] : [])) as Record<string, string>, [roster]);
   const nextIndex = position.events.length;
   const animation = useMemo(() => new PurchaseAnimation(doc.initialState.town, doc.initialState.customers,
     clock, (value) => {
@@ -180,7 +187,10 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
 
     <section className="map-panel" ref={panel} data-expanded={expanded || undefined}>
       <div className="map-viewport">
-        <Town map={map} focus={focus} onSelect={selectMap} frame={() => ({
+        <Town map={map} focus={focus} onSelect={selectMap} overlay={(api) => <>
+          <Minimap map={map} api={api} position={() => positionRef.current} />
+          {showEns && <EnsOverlay map={map} api={api} position={() => positionRef.current} names={ensNames} />}
+        </>} frame={() => ({
           state: position, animation: frame.current, selected, catchmentRadius: showCatchment ? rawTravel : null,
           customersVisible: completed,
         })} />
@@ -194,6 +204,8 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
           <span><i className="legend-home" />Homes</span>
           <span><i className="legend-business" />Sites &amp; Hub</span>
           <span><i className="legend-resident" />Citizens</span>
+          <label title={Object.keys(ensNames).length ? 'Show ENS names on owned stores and the hub' : 'No ENS association supplied in a roster'}>
+            <input type="checkbox" checked={showEns} disabled={!Object.keys(ensNames).length} onChange={(e) => setShowEns(e.target.checked)} /> ENS names</label>
           {rawTravel !== null && <label><input type="checkbox" checked={showCatchment}
             onChange={(e) => { setCatchment(e.target.checked); saveViewerPrefs({ showCatchment: e.target.checked }); }} /> Store catchments</label>}
         </div>
@@ -262,6 +274,8 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
             <AgentWindow doc={doc} position={position} index={posIndex} seat={seat} roster={roster} identities={identities} evidence={governance} />
           </>}
           {dockTab === 'inspect' && <>
+            <BuildingWindow info={inspectBuilding(selected, doc, position, { strategies: names, ens: ensNames })}
+              focus={() => selected && setFocus({ selection: selected })} />
             <Inspection doc={doc} position={position} index={posIndex} selected={selected} select={selectMap} focus={(selection) => setFocus({ selection })} completed={completed} />
             <Merchant doc={doc} position={position} seat={seat} />
           </>}

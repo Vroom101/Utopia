@@ -12,6 +12,7 @@ import { describeEvent } from './model/ticker.ts';
 import { standings } from './model/match-summary.ts';
 import { seatColors } from './town/layout.ts';
 import type { IdentityRoster } from './TeamEvidencePanel.tsx';
+import type { BuildingInfo } from './model/building.ts';
 
 const short = (v: string | null | undefined) => v ? v.slice(0, 10) + '…' + v.slice(-6) : '—';
 const ratio = (mgc: string | null, qty: string) => mgc === null || BigInt(qty) === 0n ? null : Number(BigInt(mgc)) / Number(BigInt(qty)) / 1000;
@@ -155,5 +156,26 @@ export function AgentWindow({ doc, position, index, seat, roster, identities, ev
       <div><dt>Strategy commitment</dt><dd title={owner?.artifactSha256}>{short(owner?.artifactSha256)}</dd></div>
       <div><dt>Submission</dt><dd>{owner?.submissionSeq ? '#' + owner.submissionSeq : row?.kind === 'BASELINE' ? 'Baseline (not a submission)' : '—'}</dd></div>
       <div><dt>Admission</dt><dd>{ens ? 'Supplied roster sidecar, checked against this replay' : preview ? 'Local identity preview — not admission' : 'No roster supplied'}</dd></div></dl>}
+  </section>;
+}
+
+const STATUS_LABEL: Record<string, string> = {
+  VACANT: 'Vacant plot', OCCUPIED: 'Occupied', ACTIVE: 'Open', PENDING: 'Opening (pending)', SUSPENDED: 'Suspended',
+  CLOSED: 'Closed — owner bankrupt', ONLINE_ACTIVE: 'Online sellers active', NO_SELLERS: 'No online sellers', RESIDENT: 'Resident',
+};
+/** Contextual inspection of the selected recorded building, from recorded position data only. */
+export function BuildingWindow({ info, focus }: { info: BuildingInfo | null; focus: () => void }) {
+  if (!info) return <section className="window building-window"><header className="window-title"><h2>Building</h2></header>
+    <p className="muted">Click a recorded store, retail site, the fulfilment hub or a resident on the map. Scenery has no economic state.</p></section>;
+  return <section className="window building-window" aria-label={info.title}>
+    <header className="window-title"><h2>{info.title}</h2><span className="chip" data-status={info.status}>{STATUS_LABEL[info.status]}</span></header>
+    {info.owners.length > 0 && <>
+      <h3>{info.owners.length > 1 ? 'Owners' : 'Owner'}</h3>
+      <ul className="plain owners">{info.owners.map((o) => <li key={o.seat}>
+        <i className="swatch" style={{ background: seatColors[Number(o.seat)] }} />Seat {o.seat} · {o.strategy}
+        {o.ensName && <b> · {o.ensName}</b>}{o.seatStatus === 'BANKRUPT' && <span className="neg"> · bankrupt</span>}</li>)}</ul></>}
+    <dl className="facts compact">{info.rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+    <p className="muted">{info.note}</p>
+    <button type="button" className="btn small" onClick={focus}>Focus on map</button>
   </section>;
 }

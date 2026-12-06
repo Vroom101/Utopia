@@ -43,6 +43,24 @@ try {
   assert.equal(await page.getByText('LIVE', { exact: true }).count(), 0);
   await page.getByRole('slider', { name: 'Replay Turn' }).fill('30');
   await page.getByText('Turn 30 / 60').waitFor();
+  // Minimap: viewport indicator navigation moves the camera but never the replay position.
+  const surface = page.locator('.map-surface');
+  await page.locator('.minimap canvas').waitFor();
+  const camBefore = await surface.evaluate((el) => el.dataset.cameraX + ',' + el.dataset.cameraY);
+  const box = await page.locator('.minimap canvas').boundingBox();
+  await page.mouse.click(box.x + box.width * 0.2, box.y + box.height * 0.3);
+  await page.waitForTimeout(400);
+  const camAfter = await surface.evaluate((el) => el.dataset.cameraX + ',' + el.dataset.cameraY);
+  assert.notEqual(camBefore, camAfter, 'minimap click pans the camera');
+  await page.getByText('Turn 30 / 60').waitFor();
+  // Building inspection: genuine hub and a vacant retail plot.
+  await page.getByRole('button', { name: /Inspect/ }).click();
+  await page.locator('#town-directory').selectOption('hub:ONLINE');
+  await page.getByRole('region', { name: 'Online fulfilment hub' }).getByText('Online sellers active').waitFor();
+  await page.locator('#town-directory').selectOption({ index: 1 });
+  await page.getByText('Vacant plot').first().waitFor();
+  assert.equal(await page.getByLabel('ENS names').isDisabled(), true, 'ENS overlay disabled without a roster');
+  results.push('minimap navigation, building inspection and ENS toggle state OK');
   await page.getByRole('button', { name: /Market/ }).click();
   await page.getByRole('tab', { name: 'PART market' }).click();
   await page.getByText('no chain reference in this replay').first().waitFor();

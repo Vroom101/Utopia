@@ -2653,3 +2653,10 @@ table.data th{text-align:left;border-bottom:2px solid #244B36;padding:6px}table.
 @media (max-width:860px){.tycoon-arena{padding-top:56px!important}}
 .table-scroll{overflow-x:auto}
 .page,.home{box-sizing:border-box;max-width:100vw}.card,.agent-card{min-width:0;overflow-wrap:anywhere}
+.minimap{position:absolute;left:14px;bottom:14px;z-index:20;background:#173426;border:2px solid #C4A15A;padding:3px;border-radius:3px;box-shadow:var(--shadow-hud)}
+.minimap canvas{display:block;width:184px;height:104px;cursor:crosshair;touch-action:none;image-rendering:pixelated}
+.ens-overlay{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:15}
+.ens-label{position:absolute;left:0;top:0;background:#F2EDDF;color:#173426;border:2px solid;padding:1px 6px;font:700 11px var(--font-mono);border-radius:3px;white-space:nowrap}
+.btn.small{padding:4px 10px;font-size:12px;margin:6px 10px 0}
+@media (max-width:860px){.minimap{left:auto;right:10px;bottom:10px}.minimap canvas{width:130px;height:74px}}
+@media (min-width:861px){.minimap{left:14px;bottom:auto;top:212px}}
