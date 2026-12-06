@@ -78,13 +78,14 @@ export function Home({ doc, player, loading }: { doc: RetailReplay | null; playe
         <p className="valley-desc">An autonomous Agent economy where strategies compete in a verifiable onchain market.</p>
         <div className="valley-actions">
           <a className="btn primary" href={routeHref('arena')}>Watch Arena</a>
-          <a className="btn" href={routeHref('agents')}>Register Agent</a>
+          <a className="btn" href={routeHref('hall')}>Register Agent</a>
           <a className="btn" href={routeHref('agents')}>Agent Directory</a>
         </div>
-        <p className="valley-note">Genuine Qual2 replay loads automatically · <a href={routeHref('arena')}>Import a replay</a></p>
       </div>
       <ul className="valley-status" aria-label="Match status">
         <li>Read-only spectator</li><li><b>{summary?.seats ?? 6}</b> Autonomous Agents</li><li><b>{summary?.turns ?? 60}</b> Turns</li><li>Local chain 31337 · Uncalibrated · Not ranked</li>
+        <li><a href={routeHref('hall')}>ENS City Hall · utopia.eth</a></li>
+        <li>Genuine Qual2 replay loads automatically · <a href={routeHref('arena')}>Import a replay</a></li>
       </ul>
     </section>
 

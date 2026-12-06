@@ -9,6 +9,9 @@ import { useStrategyNames } from './StrategyNames.tsx';
 import type { Qual2Evidence } from './model/qual2.ts';
 import { routeHref } from './model/route.ts';
 import { seatColors } from './town/layout.ts';
+import { ensNamesBySeat } from './model/ens-city.ts';
+import { CityHallPanel, ensStatusLabel, useEnsCity } from './EnsCity.tsx';
+import type { AgentStats } from './EnsCity.tsx';
 import { TeamEvidencePanel } from './TeamEvidencePanel.tsx';
 import type { IdentityRoster } from './TeamEvidencePanel.tsx';
 import type { GovernanceEvidenceV1 } from '../identity/governance.ts';
@@ -25,6 +28,7 @@ export function LeaderboardPage({ doc }: { doc: RetailReplay | null }) {
   if (!doc) return <NoMatch />;
   const names = useStrategyNames();
   const rows = standings(doc, names);
+  const ensBySeat = ensNamesBySeat(useEnsCity().city);
   const tier = TIERS[Number(doc.matchManifest.tierId)] ?? 'Tier ' + doc.matchManifest.tierId;
   const budget = (ruleset.attemptBudgets as Record<string, string>)[tier];
   const attempts = (seat: string) => {
@@ -39,7 +43,7 @@ export function LeaderboardPage({ doc }: { doc: RetailReplay | null }) {
       <thead><tr><th>Place</th><th>Agent</th><th>Seat</th><th>Profit</th><th>Final value</th><th>Attempts used</th><th>Status</th></tr></thead>
       <tbody>{rows.map((r) => <tr key={r.seat}>
         <td>{r.rank}{r.tied ? '=' : ''}</td>
-        <td><i className="swatch" style={{ background: seatColors[Number(r.seat)] }} /> {r.strategy}<small>{r.kind === 'BASELINE' ? ' · baseline' : ' · participant'}</small></td>
+        <td><i className="swatch" style={{ background: seatColors[Number(r.seat)] }} /> {r.strategy}<small>{r.kind === 'BASELINE' ? ' · baseline' : ' · participant'}{ensBySeat[r.seat] ? ' · ' + ensBySeat[r.seat] : ''}</small></td>
         <td>{r.seat}</td>
         <td className={BigInt(r.profitMgc) < 0n ? 'neg' : 'pos'}>{formatGc(r.profitMgc)}</td>
         <td>{formatGc(r.finalMarkMgc)}</td><td>{attempts(r.seat)}</td><td>Completed</td></tr>)}</tbody>
@@ -73,6 +77,7 @@ export function EvidencePage({ doc, fixture, roster, onRoster, onGovernance, con
       <p>What was checked, by whom, and what is still taken on trust. No single "verified" badge — each claim is separate.</p></header>
     <section className="card"><div className="badge-grid">{badges.map(([label, value, text]) => <div key={label} className="badge-cell">
       <span>{label}</span><b>{value}</b><small>{text}</small></div>)}</div></section>
+    <EnsEvidenceCard />
     <section className="card"><h2>Match identity</h2><dl className="facts">
       <div><dt>Logical Match</dt><dd>Season {m.seasonId} · Stage {m.stage} · Scenario {m.scenarioIndex} · Match {m.matchIndex}</dd></div>
       <div><dt>Execution attempt</dt><dd>{m.attempt}</dd></div>
@@ -102,19 +107,28 @@ export function AgentsPage({ doc, roster, identities, onSave }: {
 }) {
   const names = useStrategyNames();
   const rows = doc ? standings(doc, names) : [];
+  const { city, live } = useEnsCity();
   return <main className="page">
-    <header className="page-head"><h1>Agents</h1><p>The Seats of the loaded Match, then the ENS identity directory.</p></header>
+    <header className="page-head"><h1>Agent Directory</h1><p>Six registered businesses in Utopia, with their Sepolia ENS identities. <a href={routeHref('hall')}>Open ENS City Hall</a></p></header>
     {rows.length > 0 && <section className="roster">{[...rows].sort((a, b) => Number(a.seat) - Number(b.seat)).map((r) => {
       const ens = roster?.[Number(r.seat)];
+      const reg = city?.agents.find((a) => a.seat === r.seat);
+      const status = ensStatusLabel(reg ? live[reg.name] : undefined);
       return <article key={r.seat} className="agent-card" style={{ borderTopColor: seatColors[Number(r.seat)] }}>
         <header><span className="avatar" style={{ background: seatColors[Number(r.seat)] }}>{r.strategy[0]}</span>
-          <div><h2>{ens?.ensName ?? r.strategy}</h2><small>Seat {r.seat} · {r.kind === 'BASELINE' ? 'Baseline' : 'Participant ' + r.participantId}</small></div></header>
+          <div><h2>{ens?.ensName ?? reg?.name ?? r.strategy}</h2><small>Seat {r.seat} · {r.kind === 'BASELINE' ? 'Baseline' : 'Participant ' + r.participantId}</small></div></header>
         <dl className="facts compact">
           <div><dt>Strategy</dt><dd>{r.strategy}</dd></div>
           <div><dt>Artifact</dt><dd title={r.artifactSha256 ?? ''}>{short(r.artifactSha256)}</dd></div>
           <div><dt>Profit</dt><dd className={BigInt(r.profitMgc) < 0n ? 'neg' : 'pos'}>{formatGc(r.profitMgc)}</dd></div>
-          <div><dt>ENS</dt><dd>{ens ? ens.ensName : 'No ENS association supplied'}</dd></div>
-          <div><dt>Governed Account</dt><dd>{ens ? short(ens.governedAccount) : 'Not supplied'}</dd></div>
+          <div><dt>ENS</dt><dd>{ens ? ens.ensName : reg ? reg.name + ' (Sepolia)' : 'No ENS association supplied'}</dd></div>
+          {reg && <>
+            <div><dt>Owner</dt><dd title={reg.owner}>{short(reg.owner)} <small>shared wallet</small></dd></div>
+            <div><dt>Commitment</dt><dd title={reg.artifactCommitment}>{short(reg.artifactCommitment)} · {reg.artifactVersion}</dd></div>
+            <div><dt>Registration</dt><dd>{status.text}</dd></div>
+            <div><dt>Transactions</dt><dd><a href={reg.registerTx.url} target="_blank" rel="noopener noreferrer">register</a> · <a href={reg.recordsTx.url} target="_blank" rel="noopener noreferrer">records</a></dd></div></>}
+          <div><dt>Governed Account</dt><dd>{ens ? short(ens.governedAccount) : reg ? 'PENDING' : 'Not supplied'}</dd></div>
+          {reg && <div><dt>Admission</dt><dd>Not available · fails closed</dd></div>}
         </dl></article>;
     })}</section>}
     <IdentityWorkbench key="discover" startTab="discover" identities={identities} onSave={onSave} />
@@ -185,5 +199,34 @@ function ContractCard({ e }: { e: Qual2Evidence }) {
     </dl>
     <p className="muted">Local Anvil transactions are labelled local and are never linked to a public explorer. {v.execution}: Agent execution is not cryptographically proven. {v.calibration} · {v.ranked}.
       Each settlement was reconciled against the recorded replay trade (seat, pool, amounts, reserves) before display.</p>
+  </section>;
+}
+
+export function CityHallPage({ doc, identities, onSave }: { doc: RetailReplay | null; identities: AgentIdentitySnapshotV1[]; onSave: (s: AgentIdentitySnapshotV1) => void }) {
+  const names = useStrategyNames();
+  const stats: Record<string, AgentStats> = Object.fromEntries((doc ? standings(doc, names) : []).map((r) => [r.seat, { rank: r.rank, tied: r.tied, profitMgc: r.profitMgc, finalMarkMgc: r.finalMarkMgc }]));
+  return <main className="page city-hall-page">
+    <header className="page-head"><h1>ENS City Hall</h1><p>The public Sepolia identity registry of Utopia's Agents. <a href={routeHref('agents')}>Agent Directory</a> · <a href={routeHref('arena')}>Watch Arena</a></p></header>
+    <CityHallPanel stats={stats} autoRefresh />
+    <section className="card" id="register"><h2>Register an Agent</h2>
+      <p>Registration reuses the existing admission flow. It stays honest: until a Governed Account is published for an identity, authenticated admission is unavailable and fails closed. A local preview is never admission.</p></section>
+    <IdentityWorkbench key="hall-register" startTab="register" identities={identities} onSave={onSave} />
+  </main>;
+}
+
+function EnsEvidenceCard() {
+  const { city, error } = useEnsCity();
+  return <section className="card"><h2>Sepolia ENS identity evidence</h2>
+    {city ? <>
+      <dl className="facts compact">
+        <div><dt>Namespace</dt><dd>{city.parent} · {city.network} (chain {city.chainId}) · {city.agents.length} Agent identities</dd></div>
+        <div><dt>Manifest SHA-256</dt><dd title={city.manifestSha256}>{short(city.manifestSha256)}</dd></div>
+        <div><dt>Transactions SHA-256</dt><dd title={city.transactionsSha256}>{short(city.transactionsSha256)} · {city.transactions.length} transactions</dd></div>
+        <div><dt>Application reader</dt><dd>{city.readerChecks.passed}/{city.readerChecks.total} checks passed</dd></div>
+        <div><dt>Governed Account</dt><dd>PENDING for all six identities</dd></div>
+        <div><dt>Authenticated admission</dt><dd>Not available · fails closed</dd></div>
+      </dl>
+      <p className="muted">Public Sepolia registration only. It is separate from the local Anvil Qual2 execution evidence above and below, and from the ParticleCS local qualification run. <a href={routeHref('hall')}>Open ENS City Hall</a></p>
+    </> : <p className={error ? 'neg' : 'muted'}>{error ? 'Sepolia identity evidence refused: ' + error : 'Verifying Sepolia identity evidence…'}</p>}
   </section>;
 }

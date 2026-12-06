@@ -6,7 +6,7 @@ const VIEWER_PREFS_KEY = 'agentcapital.viewer-prefs.v1';
 const MAX_STORED_IDENTITIES = 100;
 
 export type ViewerPrefs = {
-  dockTab?: 'agents' | 'inspect' | 'markets' | 'govern' | 'integrity';
+  dockTab?: 'agents' | 'inspect' | 'markets' | 'govern' | 'integrity' | 'hall';
   showCatchment?: boolean;
   speed?: number;
 };

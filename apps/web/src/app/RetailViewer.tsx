@@ -17,7 +17,9 @@ import { Town } from './town/Town.tsx';
 import { FairnessRules } from './SpectatorPanels.tsx';
 import { AgentWindow, BuildingWindow, GovernanceWindow, MarketWindow } from './Windows.tsx';
 import { Minimap } from './Minimap.tsx';
-import { EnsOverlay } from './EnsOverlay.tsx';
+import { EnsOverlay, HallLabel } from './EnsOverlay.tsx';
+import { CityHallPanel, useEnsCity } from './EnsCity.tsx';
+import { ensNamesBySeat } from './model/ens-city.ts';
 import { inspectBuilding } from './model/building.ts';
 import { useStrategyNames } from './StrategyNames.tsx';
 import { PLAYBACK_SPEEDS, standings } from './model/match-summary.ts';
@@ -32,7 +34,7 @@ const clock = {
   cancel: (handle: number) => cancelAnimationFrame(handle),
 };
 type Position = { turn: string; sequence?: string };
-type DockTab = 'agents' | 'inspect' | 'markets' | 'govern' | 'integrity';
+type DockTab = 'agents' | 'inspect' | 'markets' | 'govern' | 'integrity' | 'hall';
 
 function poolSpotGc(reserveMgc: string, reserveQty: string): string {
   const qty = BigInt(reserveQty);
@@ -73,7 +75,9 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
   const posIndex = useMemo(() => getPositionIndex(position), [position]);
   const positionRef = useRef(position);
   positionRef.current = position;
-  const ensNames = useMemo(() => Object.fromEntries((roster ?? []).flatMap((entry, seatIndex) => entry?.ensName ? [[String(seatIndex), entry.ensName]] : [])) as Record<string, string>, [roster]);
+  const { city } = useEnsCity();
+  // An authenticated roster sidecar wins; otherwise the verified Sepolia manifest supplies the Seat -> ENS association.
+  const ensNames = useMemo(() => ({ ...ensNamesBySeat(city), ...Object.fromEntries((roster ?? []).flatMap((entry, seatIndex) => entry?.ensName ? [[String(seatIndex), entry.ensName]] : [])) }) as Record<string, string>, [roster, city]);
   const nextIndex = position.events.length;
   const animation = useMemo(() => new PurchaseAnimation(doc.initialState.town, doc.initialState.customers,
     clock, (value) => {
@@ -151,6 +155,7 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
     setExpanded(true);
   }
   function selectMap(value: Selection | null) {
+    if (value?.kind === 'hall') { changeDockTab('hall'); setDockCollapsed(false); return; }
     select(value);
     if (value?.kind === 'store') setSeat(value.id.split('/')[0]!);
     if (value) changeDockTab('inspect');
@@ -192,7 +197,8 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
       <div className="map-viewport">
         <Town map={map} focus={focus} onSelect={selectMap} overlay={(api) => <>
           <Minimap map={map} api={api} position={() => positionRef.current} />
-          {showEns && <EnsOverlay map={map} api={api} position={() => positionRef.current} names={ensNames} />}
+          {showEns && <EnsOverlay map={map} api={api} position={() => positionRef.current} names={ensNames} onPick={(s) => { setSeat(s); changeDockTab('agents'); }} />}
+          <HallLabel api={api} onOpen={() => { changeDockTab('hall'); setDockCollapsed(false); }} />
         </>} frame={() => ({
           state: position, animation: frame.current, selected, catchmentRadius: showCatchment ? rawTravel : null,
           customersVisible: completed,
@@ -267,6 +273,7 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
             <button type="button" aria-pressed={dockTab === 'markets'} onClick={() => changeDockTab('markets')}><span>↗</span> Market</button>
             <button type="button" aria-pressed={dockTab === 'govern'} onClick={() => changeDockTab('govern')}><span>⚖</span> Govern</button>
             <button type="button" aria-pressed={dockTab === 'integrity'} onClick={() => changeDockTab('integrity')}><span>◇</span> Rules</button>
+            <button type="button" aria-pressed={dockTab === 'hall'} onClick={() => changeDockTab('hall')}><span>⌂</span> City Hall</button>
           </nav>
         )}
       </div>
@@ -284,6 +291,7 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
           </>}
           {dockTab === 'markets' && <MarketWindow doc={doc} position={position} index={posIndex} seatLabel={seatLabel} tx={contractTx}
             seek={(turn, sequence) => seek({ turn, sequence })} />}
+          {dockTab === 'hall' && <CityHallPanel embedded seat={seat} onSeat={setSeat} autoRefresh stats={Object.fromEntries(standings(doc, roster_).map((r) => [r.seat, { rank: r.rank, tied: r.tied, profitMgc: r.profitMgc, finalMarkMgc: r.finalMarkMgc }]))} />}
           {dockTab === 'govern' && <GovernanceWindow doc={doc} position={position} evidence={governance} seat={seat} roster={roster} />}
           {dockTab === 'integrity' && <>
             <FairnessRules doc={doc} />

@@ -1,0 +1,25 @@
+{
+  "source": "https://github.com/CuplexUser/SimCity",
+  "commit": "e0a0ea7c66f5178f6862a844945302da42e76bb1",
+  "sourceCodeLicense": "MIT (Martin Dahl)",
+  "artLicense": "CC0 1.0 (Kenney City Kits, per upstream CREDITS.md; models re-rendered by the upstream Blender pipeline)",
+  "cells": [
+    "z:2:2:7:r0",
+    "z:1:2:2:r0",
+    "z:1:2:1:r0",
+    "z:1:2:0:r0",
+    "z:2:2:5:r0",
+    "z:1:2:0:r0",
+    "z:3:2:6:r0",
+    "z:1:1:5:r0",
+    "b:7",
+    "b:13",
+    "b:8",
+    "z:1:1:4:r0",
+    "z:1:2:2:r0",
+    "b:3",
+    "b:4",
+    "b:5"
+  ],
+  "cellPx": 256
+}

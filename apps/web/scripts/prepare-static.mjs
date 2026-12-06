@@ -12,6 +12,8 @@ await cp(resolve(root, 'out/app.css'), resolve(dist, 'out/app.css'));
 // Painted backgrounds have unconfirmed redistribution rights; they are never part of the public payload.
 const withheld = new Set(['utopia-valley-bg.png', 'valley-hero-bg.jpg', 'city-buildings.png']);
 // The native smoke replay is a development fixture, not contract-backed evidence, and is not published.
+// OpenGFX2 (GPL-2.0, compatibility unresolved) is only distributed for an explicit OPENGFX=1 checkpoint build.
+if (process.env.OPENGFX !== '1') withheld.add('opengfx2');
 const fixtures = ['exhibition-native-1'];
 await cp(resolve(root, 'assets'), resolve(dist, 'assets'), {
   recursive: true, force: true, filter: (source) => { const parts = source.split(/[\\/]/); return !withheld.has(parts.at(-1)) && !fixtures.some((name) => parts.includes(name)); },

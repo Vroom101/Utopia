@@ -5,7 +5,7 @@ import { economicPoint, seatColors, storeKey, visualPoint } from './layout.ts';
 import type { TownMap } from './layout.ts';
 import { heroGroundTexture, usingOpenGfx, loadOpenGfx, buildingTexture, cityBuildingIndex, cityBuildingTextures, ownershipTexture, personTexture, project, terrainTexture, treeTexture, vanTexture } from './art.ts';
 
-export type Selection = { kind: 'store' | 'npc' | 'site' | 'hub'; id: string };
+export type Selection = { kind: 'store' | 'npc' | 'site' | 'hub' | 'hall'; id: string };
 export interface SceneFrame {
   state: RetailPosition; animation: PurchaseFrame | null; selected: Selection | null; catchmentRadius: number | null; customersVisible: boolean;
   ownershipVisible?: boolean; selectedSeat?: string;
@@ -143,12 +143,15 @@ export async function initScene(
     // OpenGFX2 sprites keep their native scale (256px = one tile) so a one-tile building is not blown up to fill a large lot.
     const native = usingOpenGfx() && cityArt.length ? Math.max(1, art.width / 192 * 76 * 1.7) : Infinity;
     const width = Math.min(size * 40 * 0.94, native);
-    const height = width * art.height / art.width;
+    let height = width * art.height / art.width;
+    let drawWidth = width;
+    // Tall towers keep a believable height instead of being stretched across a large lot.
+    if (!usingOpenGfx() && cityArt.length && height > size * 62) { height = size * 62; drawWidth = height * art.width / art.height; }
     item.sprite.texture = art;
-    item.sprite.width = width; item.sprite.height = height;
+    item.sprite.width = drawWidth; item.sprite.height = height;
     // Put the centre of the ground diamond on the parcel anchor, not its tip.
     item.sprite.anchor.set(0.5, Math.max(0.45, 1 - size * 10 / height));
-    item.width = width; item.height = height;
+    item.width = drawWidth; item.height = height;
   }
   function addBuilding(kind: Parameters<typeof cityBuildingIndex>[0], style: number, point: Point, size: number, selection?: Selection) {
     const art = buildingArt(kind, style), item = add(art, point, 76, 76, 0.8, selection);
@@ -164,7 +167,8 @@ export async function initScene(
   }
   for (const lot of map.scenery) {
     const halfCell = lot.size % 2 === 0 ? 0.5 : 0;
-    addBuilding(lot.kind, lot.style, { x: lot.x - halfCell, y: lot.y - halfCell }, lot.size - 0.2);
+    // The civic exchange parcel is decorative; it is selectable only as the ENS City Hall landmark and carries no economic binding.
+    addBuilding(lot.kind, lot.style, { x: lot.x - halfCell, y: lot.y - halfCell }, lot.size - 0.2, lot.id === 'exchange' ? { kind: 'hall', id: 'city-hall' } : undefined);
   }
   const scaffold = texture('scaffold', () => buildingTexture({ kind: 'construction', style: 0 }));
   const siteMarker = new Graphics();
@@ -344,6 +348,7 @@ export async function initScene(
       case 'site': return sites.get(selection.id);
       case 'npc': return people.get(selection.id);
       case 'hub': return hub;
+      case 'hall': return undefined;
     }
   }
   function draw() {

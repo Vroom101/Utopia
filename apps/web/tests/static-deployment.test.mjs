@@ -40,8 +40,18 @@ test('public bundle never requests the withheld atlas', async () => {
   assert.ok(!/valley-bg|valley-hero/.test(js));
 });
 
-test('OpenGFX2 sprites ship with licence, credits, pinned upstream commit and a notice', async () => {
+test('cleared public build ships CC0 Kenney sprites with provenance and withholds GPL OpenGFX2', async () => {
+  const dir = `${root}/dist/assets/kenney-city`;
+  for (const name of ['buildings.png', 'manifest.json', 'KENNEY-LICENSE.txt', 'LICENSE-WebCity-MIT.txt', 'UPSTREAM-CREDITS.md']) await readFile(`${dir}/${name}`);
+  const manifest = JSON.parse(await readFile(`${dir}/manifest.json`, 'utf8'));
+  assert.equal(manifest.commit, 'e0a0ea7c66f5178f6862a844945302da42e76bb1');
+  assert.match(manifest.artLicense, /CC0/);
+  await assert.rejects(access(`${root}/dist/assets/opengfx2`), 'OpenGFX2 (GPL, unresolved) is not in the default public payload');
+});
+
+test('OpenGFX2 checkpoint build (OPENGFX=1 only) carries licence, credits, pinned upstream commit and a notice', async (t) => {
   const dir = `${root}/dist/assets/opengfx2`;
+  if (!(await access(dir).then(() => true, () => false))) return t.skip('not part of the default cleared payload');
   for (const name of ['buildings.png', 'terrain.png', 'van.png', 'trees.png', 'LICENSE-GPL-2.0.txt', 'CREDITS.md', 'NOTICE.md']) {
     await readFile(`${dir}/${name}`);
   }

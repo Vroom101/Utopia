@@ -2772,3 +2772,39 @@ table.data th{text-align:left;border-bottom:2px solid #244B36;padding:6px}table.
 /* better-ui polish */
 button,.btn,a.btn,[role=button],.tabs button,summary{-webkit-tap-highlight-color:transparent}
 dialog,.window,.drawer,.menu,[role=dialog],[role=menu],.arena-dock .window-body,.panel-scroll{overscroll-behavior:contain}
+
+/* ENS City Hall */
+.ens-label{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;border-width:2px}
+@media (hover:hover){.ens-label:hover{background:#fff}}
+.hall-label{position:absolute;left:0;top:0;z-index:16;pointer-events:auto;cursor:pointer;background:#173426;color:#f3ead2;border:1px solid transparent;box-shadow:0 0 0 1px #C4A15A,0 4px 10px #0a1f1599;padding:3px 10px;border-radius:14px;font:700 11px var(--font-mono);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.hall-label:hover{background:#244B36}}
+.hall-label:focus-visible,.ens-label:focus-visible{outline:2px solid #e6c26e;outline-offset:2px}
+.city-hall h3{margin:12px 0 6px;font-size:13px;color:#e6c26e}
+.city-hall-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.city-hall-agents{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.city-hall-agents button{position:relative;width:100%;text-align:left;display:grid;gap:1px;padding:6px 22px 6px 10px;background:#173426;color:#f3ead2;border:1px solid transparent;border-left:4px solid;border-radius:8px;box-shadow:0 0 0 1px #f3ead21f;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.city-hall-agents button small{color:#c9d7b8;font-size:11px}
+.city-hall-agents button[aria-pressed=true]{background:#244B36;box-shadow:0 0 0 1px #C4A15A}
+@media (hover:hover){.city-hall-agents button:hover{background:#244B36}}
+.ens-dot{position:absolute;right:8px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#7a8a7e}
+.ens-dot.ens-ok,.ens-status.ens-ok{background:#5fae5a}.ens-dot.ens-warn{background:#e6c26e}.ens-dot.ens-bad{background:#d9674c}
+.ens-status{margin:6px 0;font-size:12px;padding:5px 8px;border-radius:6px;background:#ffffff14}
+.ens-status.ens-ok{color:#bfe8b6;background:#5fae5a22}.ens-status.ens-warn{color:#f0d68c;background:#e6c26e22}.ens-status.ens-bad{color:#f1a898;background:#d9674c22}
+.pending{color:#f0d68c}
+.city-hall details{margin-top:8px}.city-hall details summary{cursor:pointer}
+.city-hall .trade-list li{display:flex;justify-content:space-between;gap:8px}
+.city-hall-register{margin-top:12px}
+.dock-content{overscroll-behavior:contain}
+.city-hall-page .city-hall{max-width:860px;margin:0 auto 16px;position:static}
+
+.valley-status li a{color:#ffe6a0}
+@media (max-width:860px){.valley-city{height:68%}.valley-status{gap:6px}.valley-status li{font-size:11px;padding:5px 10px}}
+.city-hall .city-hall-agents button,.city-hall .city-hall-agents button b{color:#f3ead2!important}
+.city-hall .city-hall-agents button small{color:#c9d7b8!important}
+.city-hall-agents button b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.city-hall .btn{background:#173426;color:#f3ead2;border:1px solid transparent;box-shadow:0 0 0 1px #C4A15A;border-radius:8px;padding:7px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.city-hall .btn:disabled{opacity:.55;cursor:progress}
+.city-hall .btn.primary{background:#f3ead2;color:#173426;text-decoration:none;display:inline-block}
+@media (prefers-reduced-motion:reduce){.hall-label,.ens-label{transition:none}}
+.valley-status li a{color:#ffe6a0!important}
+@media (max-width:860px){.valley{background:linear-gradient(#9ccbec 0,#9ccbec 40%,#5d9a4a 64%,#4a8a40 100%)!important}}

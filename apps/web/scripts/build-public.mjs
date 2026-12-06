@@ -6,6 +6,7 @@ import { resolve } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 await build({
   entryPoints: [resolve(root, 'src/app/main.tsx')], bundle: true, outfile: resolve(root, 'out/app.js'), format: 'esm',
-  // OpenGFX2 sprites (GPL-2.0, see assets/opengfx2/NOTICE.md) are on by default; OPENGFX=0 builds the procedural fallback.
-  define: { __CITY_ATLAS__: 'false', __OPENGFX__: process.env.OPENGFX === '0' ? 'false' : 'true' }, minifySyntax: true,
+  // Default public build: CC0 Kenney building sprites (assets/kenney-city) on procedural terrain. OPENGFX=1 rebuilds the preserved
+  // OpenGFX2 checkpoint (GPL-2.0, licence compatibility unresolved, see assets/opengfx2/NOTICE.md); KENNEY=0 OPENGFX=0 is the all-procedural fallback.
+  define: { __CITY_ATLAS__: 'false', __OPENGFX__: process.env.OPENGFX === '1' ? 'true' : 'false', __KENNEY__: process.env.KENNEY === '0' ? 'false' : 'true' }, minifySyntax: true,
 });

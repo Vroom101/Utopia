@@ -13,6 +13,7 @@ import type { PoolName } from './model/market.ts';
 import { describeEvent } from './model/ticker.ts';
 import { standings } from './model/match-summary.ts';
 import { seatTitle, useStrategyNames } from './StrategyNames.tsx';
+import { AgentIdentityFacts, useEnsCity } from './EnsCity.tsx';
 import { seatColors } from './town/layout.ts';
 import type { IdentityRoster } from './TeamEvidencePanel.tsx';
 import type { BuildingInfo } from './model/building.ts';
@@ -132,7 +133,9 @@ export function AgentWindow({ doc, position, index, seat, roster, identities, ev
   const online = agent.outlets.filter((o) => o.outlet.channel === 'ONLINE');
   const receipts = index.receiptsBySeat.get(seat) ?? 0n;
   const expenses = index.expensesBySeat.get(seat) ?? 0n;
-  const name = ens?.ensName ?? row?.strategy ?? 'Seat ' + seat;
+  const reg = useEnsCity().city?.agents.find((a) => a.seat === seat);
+  const liveStatus = useEnsCity().live[reg?.name ?? ''];
+  const name = ens?.ensName ?? reg?.name ?? row?.strategy ?? 'Seat ' + seat;
   return <section className="window agent-window" aria-label={`Agent ${name}`}>
     <header className="window-title">
       <h2><i className="swatch" style={{ background: seatColors[Number(seat)] }} />{name}</h2>
@@ -159,9 +162,10 @@ export function AgentWindow({ doc, position, index, seat, roster, identities, ev
     {tab === 'Transactions' && <ol className="trade-list">{mine.map((e) => <li key={e.sequence}><span><b>T{e.turn} #{e.sequence}</b> {describeEvent(e, (id) => seatTitle(names, id))!.text}</span></li>)}
       {!mine.length && <li className="muted">No recorded actions yet.</li>}</ol>}
     {tab === 'Governance' && <dl className="facts compact">
-      <div><dt>Governed Account</dt><dd>{evidence?.governedAccount ?? ens?.governedAccount ?? 'Not supplied'}</dd></div>
+      <div><dt>Governed Account</dt><dd>{evidence?.governedAccount ?? ens?.governedAccount ?? (reg ? 'PENDING · no public Account yet' : 'Not supplied')}</dd></div>
       <div><dt>Evidence</dt><dd>{evidence ? evidence.evidenceClass : 'None supplied — see the Govern tab'}</dd></div></dl>}
-    {tab === 'Identity' && <dl className="facts compact">
+    {tab === 'Identity' && reg && !ens && <AgentIdentityFacts agent={reg} result={liveStatus} stats={row ? { rank: row.rank, tied: row.tied, profitMgc: row.profitMgc, finalMarkMgc: row.finalMarkMgc } : undefined} />}
+    {tab === 'Identity' && !(reg && !ens) && <dl className="facts compact">
       <div><dt>ENS name</dt><dd>{ens?.ensName ?? 'No ENS association in a supplied roster'}</dd></div>
       <div><dt>Strategy commitment</dt><dd title={owner?.artifactSha256}>{short(owner?.artifactSha256)}</dd></div>
       <div><dt>Submission</dt><dd>{owner?.submissionSeq ? '#' + owner.submissionSeq : row?.kind === 'BASELINE' ? 'Baseline (not a submission)' : '—'}</dd></div>

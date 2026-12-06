@@ -40,7 +40,8 @@ function asTexture(surface: HTMLCanvasElement) {
 }
 
 // OpenGFX2 (GPL-2.0) sprite subset, see assets/opengfx2/. Builds define __OPENGFX__ as false to use the procedural fallback.
-const openGfxEnabled = () => typeof __OPENGFX__ === 'undefined' || __OPENGFX__;
+const openGfxEnabled = () => typeof __OPENGFX__ !== 'undefined' && __OPENGFX__;
+const kenneyEnabled = () => typeof __KENNEY__ === 'undefined' || __KENNEY__;
 interface GfxManifest { terrain: { roads: Record<string, number>; roadColumns: number; grass: number }; trees: unknown[] }
 interface OpenGfx { terrain: HTMLImageElement; van: HTMLImageElement; trees: HTMLImageElement | null; manifest: GfxManifest }
 let gfx: OpenGfx | null = null;
@@ -65,7 +66,8 @@ export async function loadOpenGfx(): Promise<OpenGfx | null> {
 
 /** Loads the building sprite atlas (4x4 cells) as display textures: OpenGFX2 when enabled, else the internal atlas preview. */
 function atlasUrl(): string | null {
-  if (typeof __OPENGFX__ === 'undefined' || __OPENGFX__) return new URL('../assets/opengfx2/buildings.png', import.meta.url).href;
+  if (openGfxEnabled()) return new URL('../assets/opengfx2/buildings.png', import.meta.url).href;
+  if (kenneyEnabled()) return new URL('../assets/kenney-city/buildings.png', import.meta.url).href;
   // Public procedural builds define __CITY_ATLAS__ as false: no atlas is requested.
   if (typeof __CITY_ATLAS__ !== 'undefined' && !__CITY_ATLAS__) return null;
   return new URL('../assets/city-buildings.png', import.meta.url).href;
@@ -503,7 +505,7 @@ export function vanTexture(owner: string) {
 
 /** Decorative hero-page ground: extends the grass beyond the Match map with a river, a bridge on an extended road and trees.
  *  Purely visual; it never touches map geometry, entities or simulation state. */
-export function heroGroundTexture(map: TownMap, ext = 34) {
+export function heroGroundTexture(map: TownMap, ext = 52) {
   const W = map.width, H = map.height;
   const offsetX = (H + ext) * 20, offsetY = ext * 20 + 14;
   const surface = canvas((W + H + 2 * ext) * 20, (W + H + 2 * ext) * 10 + 60);

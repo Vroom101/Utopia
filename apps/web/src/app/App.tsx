@@ -11,7 +11,7 @@ import { RetailViewer } from './RetailViewer.tsx';
 import { Home } from './Home.tsx';
 import { readQual2Evidence, reconcileOperations } from './model/qual2.ts';
 import type { Qual2Evidence, TxInfo } from './model/qual2.ts';
-import { AgentsPage, CompetitionsPage, EvidencePage, LeaderboardPage } from './Pages.tsx';
+import { CityHallPage, AgentsPage, CompetitionsPage, EvidencePage, LeaderboardPage } from './Pages.tsx';
 import { ROUTES, parseRoute, routeHref } from './model/route.ts';
 import type { Route } from './model/route.ts';
 import type { IdentityRoster } from './TeamEvidencePanel.tsx';
@@ -19,6 +19,7 @@ import type { GovernanceEvidenceV1 } from '../identity/governance.ts';
 import { loadPublishedQual2 } from '../replay/published-match.ts';
 import { verifyStrategyRoster, type StrategyRoster } from './model/strategy-roster.ts';
 import { StrategyNamesProvider } from './StrategyNames.tsx';
+import { EnsCityProvider } from './EnsCity.tsx';
 import './styles/tokens.css';
 import './styles/app.css';
 
@@ -184,14 +185,14 @@ export function App() {
   }
 
   const labels: Record<Route, string> = {
-    home: 'Home', arena: 'Arena', agents: 'Agents', competitions: 'Competitions', leaderboard: 'Leaderboard', evidence: 'Evidence',
+    home: 'Home', arena: 'Arena', agents: 'Agents', competitions: 'Competitions', leaderboard: 'Leaderboard', evidence: 'Evidence', hall: 'City Hall',
   };
   const doc = loaded?.retail ?? null;
   // Contract evidence belongs to the bundled Match only; any other replay never inherits it.
   const activeStrategy = loaded && strategy && strategy.loadId === loaded.id ? strategy : undefined;
   const strategyNames = activeStrategy?.roster?.names ?? NO_NAMES;
   const activeContract = loaded && contract && contract.loadId === loaded.id ? contract : undefined;
-  return <StrategyNamesProvider value={strategyNames}>
+  return <StrategyNamesProvider value={strategyNames}><EnsCityProvider strategies={strategyNames} settled={bundledState !== 'loading'}>
     <header className={'masthead' + (route === 'arena' ? '' : ' identity-masthead') + (route === 'home' ? ' valley-masthead' : '')}>
       <div className="masthead-inner">
         <a className="brand" href={routeHref('home')} aria-label="Utopia home">
@@ -268,6 +269,7 @@ export function App() {
     {route === 'home' && <Home doc={doc} player={loaded?.player ?? null} loading={bundledState === 'loading'} />}
     {route === 'agents' && <AgentsPage doc={doc} roster={roster} identities={identities} onSave={saveIdentity} />}
     {route === 'competitions' && <CompetitionsPage doc={doc} identities={identities} onSave={saveIdentity} />}
+    {route === 'hall' && <CityHallPage doc={doc} identities={identities} onSave={saveIdentity} />}
     {route === 'leaderboard' && <LeaderboardPage doc={doc} />}
     {route === 'evidence' && <EvidencePage doc={doc} fixture={loaded?.fixture ?? false} roster={roster} contract={activeContract} strategy={activeStrategy}
       onRoster={setRoster} onGovernance={setGovernance} />}
@@ -309,5 +311,5 @@ export function App() {
         )}
       </>
     )}
-  </StrategyNamesProvider>;
+  </EnsCityProvider></StrategyNamesProvider>;
 }
