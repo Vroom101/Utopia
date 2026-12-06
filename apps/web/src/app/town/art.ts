@@ -351,6 +351,18 @@ export function buildingCanvas({ kind, style, owner }: BuildingOptions) {
     return surface;
   }
 
+  if (kind === 'parking') {
+    floor(0.46, 0.44, 1, '#5d696b');
+    for (const lane of [-0.30, -0.10, 0.10, 0.30]) {
+      front(lane, lane + 0.025, 0.43, 2, 3, '#e8d9a7');
+      front(lane, lane + 0.025, -0.43, 2, 3, '#e8d9a7');
+    }
+    box(-0.12, -0.16, 0.12, 0.16, 1, 8, '#71827e');
+    box(-0.16, -0.19, 0.16, 0.19, 8, 10, '#8fa69d');
+    for (const x of [-0.08, 0.03]) box(x, 0.20, x + 0.06, 0.27, 1, 4, '#c9d1ba');
+    return surface;
+  }
+
   const fulfilment = kind === 'fulfilment';
   const high = fulfilment ? 19 : 15;
   const siding = fulfilment ? '#ced3bd' : '#b7a98c';

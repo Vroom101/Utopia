@@ -8,6 +8,8 @@ export function worldFromSearch(search: string): WorldConfig {
   return value === null ? defaultWorld : validateWorld({ ...defaultWorld, width: Number(value), height: Number(value) });
 }
 export interface WorldParcel { id: string; x: number; y: number; size: number; kind: BuildingKind; style: number; districtId: string; decorative: true; tint: number }
+type DistrictTemplate = { id: string; name: string; kinds: string[]; density: number; size: number; palette: number };
+const districtTemplates = templates as DistrictTemplate[];
 export function validateWorld(config: WorldConfig) {
   if (![config.width, config.height, config.chunkSize, config.seed].every(Number.isSafeInteger) ||
       config.width < 72 || config.height < 72 || config.chunkSize < 8 || config.chunkSize > 32) throw new Error('Invalid visual world configuration.');
@@ -19,12 +21,33 @@ const hash = (x: number, y: number, seed: number) => {
 };
 export function districtAt(x: number, y: number) {
   // District selection is coordinate-based: enlarging bounds never changes it.
-  return templates[(Math.floor(x / 32) + Math.floor(y / 32) * 3) % templates.length]!;
+  return districtTemplates[(Math.floor(x / 32) + Math.floor(y / 32) * 3) % districtTemplates.length]!;
 }
 export function isCore(x: number, y: number) { return x >= 0 && y >= 0 && x < 72 && y < 72; }
+const local = (value: number) => ((value % 32) + 32) % 32;
 export function roadAt(x: number, y: number) {
-  // Continuous arterial lattice, plus connectors into the core's perimeter.
-  return x % 16 < 2 || y % 16 < 2 || (x >= 69 && x <= 72) || (y >= 69 && y <= 72);
+  // Every district has a continuous arterial frame. Its secondary hierarchy
+  // changes by district while remaining a pure world-coordinate function.
+  const lx = local(x), ly = local(y), id = districtAt(x, y).id;
+  if (lx <= 1 || lx >= 30 || ly <= 1 || ly >= 30 || x >= 69 && x <= 72 || y >= 69 && y <= 72) return true;
+  if (id === 'residential') return lx === 10 || lx === 11 || ly === 20 || ly === 21;
+  if (id === 'commercial') return ly === 10 || ly === 11 || lx === 20 || lx === 21;
+  if (id === 'corporate') return lx === 14 || lx === 15 || ly === 14 || ly === 15;
+  if (id === 'raw' || id === 'manufacturing' || id === 'logistics') return lx === 12 || lx === 13 || ly === 22 || ly === 23;
+  if (id === 'civic') return lx === 15 || lx === 16 || ly === 15 || ly === 16;
+  return false;
+}
+function districtCenters(x0: number, y0: number, district: DistrictTemplate) {
+  const positions: [number, number][] = district.id === 'commercial' ? [[5, 5], [13, 5], [21, 5], [26, 5], [5, 13], [13, 13], [21, 13], [26, 13], [5, 25], [13, 25], [21, 25], [26, 25]]
+    : district.id === 'raw' || district.id === 'manufacturing' || district.id === 'logistics' ? [[5, 5], [13, 5], [21, 5], [26, 5], [5, 13], [21, 13], [5, 25], [13, 25], [21, 25], [26, 25]]
+      : [[5, 5], [13, 5], [21, 5], [26, 5], [5, 13], [13, 13], [21, 13], [26, 13], [5, 25], [13, 25], [21, 25], [26, 25]];
+  return positions.map(([x, y]) => ({ x: x0 + x, y: y0 + y }));
+}
+function clusterOffsets(district: DistrictTemplate): [number, number][] {
+  if (district.id === 'raw' || district.id === 'manufacturing' || district.id === 'logistics') return [[0, 0], [4, 0], [-4, 0], [0, 4], [0, -4], [4, 4], [-4, 4]];
+  if (district.id === 'corporate' || district.id === 'civic') return [[0, 0], [4, 0], [-4, 0], [0, 4], [0, -4], [4, 4], [-4, -4]];
+  if (district.id === 'commercial') return [[0, 0], [4, 0], [-4, 0], [0, 4], [0, -4], [4, 4], [-4, -4], [4, -4], [-4, 4]];
+  return [[0, 0], [4, 0], [-4, 0], [0, 4], [0, -4], [4, 4], [-4, -4], [4, -4], [-4, 4]];
 }
 export function generateChunk(cx: number, cy: number, config: WorldConfig) {
   const { chunkSize: side, seed } = config;
@@ -35,16 +58,23 @@ export function generateChunk(cx: number, cy: number, config: WorldConfig) {
       if (x < 0 || y < 0 || isCore(x, y)) continue;
       const road = roadAt(x, y), district = districtAt(x, y);
       tiles.push({ x, y, road, tree: !road && district.id === 'park' && hash(x, y, seed) % 7 === 0 });
-      // Parcel ownership follows a global 8-tile lattice, independent of chunks.
-      if (x % 6 !== 3 || y % 6 !== 3 || x < 76 && y < 76) continue;
-      const value = hash(x, y, seed);
+      // Parcel centers come from the district's block pattern, independent of
+      // chunk boundaries. This makes clusters and shopping streets stable.
+      const regionX = Math.floor(x / 32) * 32, regionY = Math.floor(y / 32) * 32;
+      const centers = districtCenters(regionX, regionY, district);
+      const cluster = clusterOffsets(district).map(([dx, dy], index) => ({ x: x - dx, y: y - dy, index }))
+        .find(candidate => centers.some(center => center.x === candidate.x && center.y === candidate.y));
+      if (isCore(x, y) || !cluster) continue;
+      const value = hash(x, y, seed), centerValue = hash(cluster.x, cluster.y, seed);
       if (!district.kinds.length || value % 100 >= district.density * 100) continue;
-      const size = district.size;
+      // A block has a primary building and smaller supporting structures. The
+      // offsets keep the same cluster when chunks unload and reload.
+      const size = cluster.index === 0 ? district.size : Math.max(2, district.size - 3);
       let fits = true;
       for (let py = y - Math.floor(size / 2); py <= y + Math.floor(size / 2); py++)
         for (let px = x - Math.floor(size / 2); px <= x + Math.floor(size / 2); px++)
           if (isCore(px, py) || roadAt(px, py) || px >= config.width || py >= config.height) fits = false;
-      if (fits) parcels.push({ id: `decor:${seed}:${x}:${y}`, x, y, size, kind: district.kinds[value % district.kinds.length] as BuildingKind,
+      if (fits) parcels.push({ id: `decor:${seed}:${x}:${y}`, x, y, size, kind: district.kinds[(centerValue + cluster.index) % district.kinds.length] as BuildingKind,
         style: value % 32, districtId: `${district.id}:${Math.floor(x / 32)}:${Math.floor(y / 32)}`, decorative: true, tint: district.palette });
     }
   }

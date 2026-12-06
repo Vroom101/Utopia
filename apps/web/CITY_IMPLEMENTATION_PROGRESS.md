@@ -6,6 +6,8 @@ Implemented configurable bounds, deterministic extension parcels and district te
 
 The extension registry now selects among twelve decorative families: apartments, townhouses, offices, towers, campuses, civic buildings, hospitals, schools, museums, storefronts, warehouses and industrial/logistics facilities. District density and palette are seeded per parcel, so expansion is varied while repeat visits remain stable.
 
+Each block center now emits a deterministic cluster of a primary building plus side structures and service buildings. Cluster offsets are district-specific: industrial districts use compact production yards, commercial districts use storefront frontage, corporate districts use tower campuses, and residential districts use townhouse/apartment groups.
+
 Chrome software WebGL measured only 4–5 animation-frame samples per three-second window, with 544–644 ms mean intervals. This is poor interactive performance and is not accepted as a final performance result. At the same expansion camera, 256 and 512 both retained 683 sprites and 36 chunks. Full results are in WORLD_SCALABILITY_REPORT.md and screenshots/world-metrics.json.
 
 The full requested project is **not complete**. Missing work includes full semantic asset manifests, modular buildings, production-facility allocation, production/manufacturing animations, continuous regional roads, richer low-detail views, unrestricted archetype extension, and performance optimization. Existing assets remain visibly repetitive in expanded districts. Current registry files are foundation schemas, not the complete proposed asset system.
