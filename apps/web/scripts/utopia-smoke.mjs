@@ -85,10 +85,13 @@ try {
 
   await page.goto(origin + '#/leaderboard'); await page.reload();
   await page.getByText('RANKED_NOT_AUTHORIZED').first().waitFor();
+  for (const name of ['Adaptive', 'Trader', 'Producer', 'Manufacturer', 'Buy and Hold', 'Idle']) await page.getByText(new RegExp('^\\s*' + name + '\\b')).first().waitFor();
   await page.goto(origin + '#/evidence'); await page.reload();
   await page.getByText('EXECUTION_NOT_VERIFIED').first().waitFor();
   await page.getByText('CONTRACT_BACKED_VERIFIED').first().waitFor();
   await page.getByText(/Local chain 31337/).first().waitFor();
+  await page.getByText('Native strategy roster').waitFor();
+  await page.getByText(/not ENS names/).waitFor();
   assert.equal(await page.locator('a[href*="etherscan"]').count(), 0);
   results.push('leaderboard and evidence OK');
 

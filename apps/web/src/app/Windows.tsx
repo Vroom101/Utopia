@@ -12,6 +12,7 @@ import type { TxInfo } from './model/qual2.ts';
 import type { PoolName } from './model/market.ts';
 import { describeEvent } from './model/ticker.ts';
 import { standings } from './model/match-summary.ts';
+import { seatTitle, useStrategyNames } from './StrategyNames.tsx';
 import { seatColors } from './town/layout.ts';
 import type { IdentityRoster } from './TeamEvidencePanel.tsx';
 import type { BuildingInfo } from './model/building.ts';
@@ -118,14 +119,15 @@ export function AgentWindow({ doc, position, index, seat, roster, identities, ev
   doc: RetailReplay; position: RetailPosition; index: PositionIndex; seat: string; roster?: IdentityRoster;
   identities: AgentIdentitySnapshotV1[]; evidence?: GovernanceEvidenceV1;
 }) {
+  const names = useStrategyNames();
   const [tab, setTab] = useState<AgentTab>('Overview');
   const agent = position.seats[Number(seat)]!;
-  const row = standings(doc).find((r) => r.seat === seat);
+  const row = standings(doc, names).find((r) => r.seat === seat);
   const owner = doc.seatOwnership[Number(seat)] as { artifactSha256?: string; participantId?: string; submissionSeq?: string } | undefined;
   const ens = roster?.[Number(seat)];
   const preview = identities.find((i) => i.participantId === owner?.participantId
     && i.submittedArtifactCommitment.toLowerCase() === owner?.artifactSha256?.toLowerCase());
-  const mine = position.events.filter((e) => (e.payload as any).seat === seat && describeEvent(e)).slice(-14).reverse();
+  const mine = position.events.filter((e) => (e.payload as any).seat === seat && describeEvent(e, (id) => seatTitle(names, id))).slice(-14).reverse();
   const stores = agent.outlets.filter((o) => o.outlet.channel === 'STORE');
   const online = agent.outlets.filter((o) => o.outlet.channel === 'ONLINE');
   const receipts = index.receiptsBySeat.get(seat) ?? 0n;
@@ -154,7 +156,7 @@ export function AgentWindow({ doc, position, index, seat, roster, identities, ev
     {tab === 'Inventory' && <dl className="facts compact">
       {Object.entries(agent.inventory).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
       <div><dt>Warehouse GOODS</dt><dd>{agent.warehouseGoodsQty}</dd></div></dl>}
-    {tab === 'Transactions' && <ol className="trade-list">{mine.map((e) => <li key={e.sequence}><span><b>T{e.turn} #{e.sequence}</b> {describeEvent(e)!.text}</span></li>)}
+    {tab === 'Transactions' && <ol className="trade-list">{mine.map((e) => <li key={e.sequence}><span><b>T{e.turn} #{e.sequence}</b> {describeEvent(e, (id) => seatTitle(names, id))!.text}</span></li>)}
       {!mine.length && <li className="muted">No recorded actions yet.</li>}</ol>}
     {tab === 'Governance' && <dl className="facts compact">
       <div><dt>Governed Account</dt><dd>{evidence?.governedAccount ?? ens?.governedAccount ?? 'Not supplied'}</dd></div>

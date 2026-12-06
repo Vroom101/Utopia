@@ -40,7 +40,7 @@ export interface StandingRow extends RankedMark {
   participantId: string;
   artifactSha256: string | null;
 }
-export function standings(doc: Pick<RetailReplay, 'events' | 'seatOwnership'>): StandingRow[] {
+export function standings(doc: Pick<RetailReplay, 'events' | 'seatOwnership'>, names?: ReadonlyMap<string, string>): StandingRow[] {
   const end = doc.events.at(-1);
   if (end?.type !== 'MATCH_END') return [];
   return rankMarks(end.payload.finalMarks as FinalMark[]).map((row) => {
@@ -50,7 +50,7 @@ export function standings(doc: Pick<RetailReplay, 'events' | 'seatOwnership'>): 
     return {
       ...row,
       kind: baseline ? 'BASELINE' : 'PARTICIPANT',
-      strategy: baseline ? owner?.baselineId ?? 'Baseline' : `Participant ${owner?.participantId ?? '?'}`,
+      strategy: names?.get(row.seat) ?? (baseline ? owner?.baselineId ?? 'Baseline' : `Participant ${owner?.participantId ?? '?'}`),
       participantId: owner?.participantId ?? 'unknown',
       artifactSha256: owner?.artifactSha256 ?? null,
     };

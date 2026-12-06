@@ -16,6 +16,8 @@ import { ROUTES, parseRoute, routeHref } from './model/route.ts';
 import type { Route } from './model/route.ts';
 import type { IdentityRoster } from './TeamEvidencePanel.tsx';
 import type { GovernanceEvidenceV1 } from '../identity/governance.ts';
+import { verifyStrategyRoster, type StrategyRoster } from './model/strategy-roster.ts';
+import { StrategyNamesProvider } from './StrategyNames.tsx';
 import './styles/tokens.css';
 import './styles/app.css';
 
@@ -32,6 +34,8 @@ function isVerifierResponse(value: unknown): boolean {
   return value !== null && typeof value === 'object' && 'ok' in value;
 }
 
+const NO_NAMES: ReadonlyMap<string, string> = new Map();
+
 export function App() {
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [turn, setTurn] = useState(0);
@@ -40,6 +44,7 @@ export function App() {
   const [route, setRoute] = useState<Route>(() => parseRoute(location.hash));
   const [bundledState, setBundledState] = useState<'loading' | 'ready' | 'failed'>('loading');
   const [contract, setContract] = useState<{ evidence?: Qual2Evidence; tx?: Map<string, TxInfo>; error?: string; loadId: number }>();
+  const [strategy, setStrategy] = useState<{ roster?: StrategyRoster; error?: string; loadId: number }>();
   const [roster, setRoster] = useState<IdentityRoster>();
   const [governance, setGovernance] = useState<GovernanceEvidenceV1>();
   const [identities, setIdentities] = useState<AgentIdentitySnapshotV1[]>([]);
@@ -76,6 +81,16 @@ export function App() {
             ? { error: 'Contract evidence does not reconcile with the replay: ' + mismatches.slice(0, 3).join('; '), loadId: id }
             : { evidence, tx: bySequence, loadId: id });
         } catch (e) { setContract({ error: e instanceof Error ? e.message : String(e), loadId: id }); }
+        try {
+          const bytes = async (name: string) => {
+            const response = await fetch(base + name, { signal: controller.signal });
+            if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
+            return new Uint8Array(await response.arrayBuffer());
+          };
+          const [rosterBytes, publicationBytes] = await Promise.all([bytes('roster/qual2-seat-roster.json'), bytes('publication-manifest.json')]);
+          const verified = await verifyStrategyRoster({ rosterBytes, publicationBytes, ref: ref as { attemptId?: unknown }, replay: replay as Parameters<typeof verifyStrategyRoster>[0]['replay'] });
+          if (id === loadId.current) setStrategy({ roster: verified, loadId: id });
+        } catch (e) { if (id === loadId.current) setStrategy({ error: e instanceof Error ? e.message : String(e), loadId: id }); }
         setBundledState('ready');
       } catch (e) {
         if (!controller.signal.aborted) { console.error('bundled match', e); setBundledState('failed'); }
@@ -170,8 +185,10 @@ export function App() {
   };
   const doc = loaded?.retail ?? null;
   // Contract evidence belongs to the bundled Match only; any other replay never inherits it.
+  const activeStrategy = loaded && strategy && strategy.loadId === loaded.id ? strategy : undefined;
+  const strategyNames = activeStrategy?.roster?.names ?? NO_NAMES;
   const activeContract = loaded && contract && contract.loadId === loaded.id ? contract : undefined;
-  return <>
+  return <StrategyNamesProvider value={strategyNames}>
     <header className={'masthead' + (route === 'arena' ? '' : ' identity-masthead')}>
       <div className="masthead-inner">
         <a className="brand" href={routeHref('home')} aria-label="Utopia home">
@@ -249,7 +266,7 @@ export function App() {
     {route === 'agents' && <AgentsPage doc={doc} roster={roster} identities={identities} onSave={saveIdentity} />}
     {route === 'competitions' && <CompetitionsPage doc={doc} identities={identities} onSave={saveIdentity} />}
     {route === 'leaderboard' && <LeaderboardPage doc={doc} />}
-    {route === 'evidence' && <EvidencePage doc={doc} fixture={loaded?.fixture ?? false} roster={roster} contract={activeContract}
+    {route === 'evidence' && <EvidencePage doc={doc} fixture={loaded?.fixture ?? false} roster={roster} contract={activeContract} strategy={activeStrategy}
       onRoster={setRoster} onGovernance={setGovernance} />}
 
     {route === 'arena' && !loaded && (
@@ -289,5 +306,5 @@ export function App() {
         )}
       </>
     )}
-  </>;
+  </StrategyNamesProvider>;
 }

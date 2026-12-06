@@ -3,7 +3,9 @@ import type { AgentIdentitySnapshotV1 } from '../identity/types.ts';
 import { formatGc } from '../replay/presentation.ts';
 import type { RetailReplay } from '../replay/retail.ts';
 import ruleset from '../../../../fixtures/golden/retail/ruleset-0.9.p20.json' with { type: 'json' };
+import type { StrategyRoster } from './model/strategy-roster.ts';
 import { standings, summarizeMatch } from './model/match-summary.ts';
+import { useStrategyNames } from './StrategyNames.tsx';
 import type { Qual2Evidence } from './model/qual2.ts';
 import { routeHref } from './model/route.ts';
 import { seatColors } from './town/layout.ts';
@@ -21,7 +23,8 @@ function NoMatch() {
 
 export function LeaderboardPage({ doc }: { doc: RetailReplay | null }) {
   if (!doc) return <NoMatch />;
-  const rows = standings(doc);
+  const names = useStrategyNames();
+  const rows = standings(doc, names);
   const tier = TIERS[Number(doc.matchManifest.tierId)] ?? 'Tier ' + doc.matchManifest.tierId;
   const budget = (ruleset.attemptBudgets as Record<string, string>)[tier];
   const attempts = (seat: string) => {
@@ -48,7 +51,8 @@ export function LeaderboardPage({ doc }: { doc: RetailReplay | null }) {
   </main>;
 }
 
-export function EvidencePage({ doc, fixture, roster, onRoster, onGovernance, contract }: {
+export function EvidencePage({ doc, fixture, roster, onRoster, onGovernance, contract, strategy }: {
+  strategy?: { roster?: StrategyRoster; error?: string };
   contract?: { evidence?: Qual2Evidence; error?: string };
   doc: RetailReplay | null; fixture: boolean; roster?: IdentityRoster;
   onRoster: (roster: IdentityRoster) => void; onGovernance: (evidence: GovernanceEvidenceV1) => void;
@@ -82,6 +86,7 @@ export function EvidencePage({ doc, fixture, roster, onRoster, onGovernance, con
     </dl></section>
     {contract?.error && <section className="card" role="alert"><h2>Contract evidence rejected</h2><p className="neg">{contract.error}</p></section>}
     {contract?.evidence && <ContractCard e={contract.evidence} />}
+    {strategy && <StrategyRosterCard strategy={strategy} />}
     <section className="card"><h2>{contract?.evidence ? 'Other sidecars (roster, governance)' : 'Chain and sponsor evidence'}</h2>
       <p>{contract?.evidence ? 'Identity roster and governance sidecars are separate evidence; none was supplied with this Match.' : 'Deployment identity, chain ID, transaction references and the contract-backed verdict come from sidecar files that belong to a specific Match. None is supplied for this replay, so none is displayed as fact. Import the Match sidecars below; each is checked against this replay.'}</p>
       <TeamEvidencePanel replay={doc} turn={String(summary.turns)} onRoster={onRoster} onGovernance={onGovernance} />
@@ -95,7 +100,8 @@ export function EvidencePage({ doc, fixture, roster, onRoster, onGovernance, con
 export function AgentsPage({ doc, roster, identities, onSave }: {
   doc: RetailReplay | null; roster?: IdentityRoster; identities: AgentIdentitySnapshotV1[]; onSave: (s: AgentIdentitySnapshotV1) => void;
 }) {
-  const rows = doc ? standings(doc) : [];
+  const names = useStrategyNames();
+  const rows = doc ? standings(doc, names) : [];
   return <main className="page">
     <header className="page-head"><h1>Agents</h1><p>The Seats of the loaded Match, then the ENS identity directory.</p></header>
     {rows.length > 0 && <section className="roster">{[...rows].sort((a, b) => Number(a.seat) - Number(b.seat)).map((r) => {
@@ -139,6 +145,21 @@ export function CompetitionsPage({ doc, identities, onSave }: {
       <p className="muted">No Qualification or Final tournament results have been supplied.</p></section>
     <IdentityWorkbench key="register" startTab="register" identities={identities} onSave={onSave} />
   </main>;
+}
+
+function StrategyRosterCard({ strategy }: { strategy: { roster?: StrategyRoster; error?: string } }) {
+  const r = strategy.roster;
+  return <section className="card"><h2>Native strategy roster</h2>
+    {r ? <>
+      <p>Verified against the sealed Qual2 publication: roster digest, publication manifest, bundle index, attempt, Seat ownership, executable digests and final profit all match. The roster is a derived artifact, not part of the sealed publication.</p>
+      <dl className="facts compact">
+        {r.seats.map((s) => <div key={s.seat}><dt>Seat {s.seat}</dt><dd>{s.name} <small>({s.policy})</small></dd></div>)}
+        <div><dt>Roster SHA-256</dt><dd title={r.sha256}>{short(r.sha256)}</dd></div>
+        <div><dt>Publication manifest</dt><dd title={r.publicationSha256}>{short(r.publicationSha256)}</dd></div>
+      </dl>
+      <p><small>Strategy names are native policy identities. They are not ENS names and do not prove authenticated participant admission.</small></p>
+    </> : <p className="neg">Strategy roster refused: {strategy.error}. Seats are shown by Participant number.</p>}
+  </section>;
 }
 
 function ContractCard({ e }: { e: Qual2Evidence }) {

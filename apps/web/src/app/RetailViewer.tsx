@@ -19,6 +19,7 @@ import { AgentWindow, BuildingWindow, GovernanceWindow, MarketWindow } from './W
 import { Minimap } from './Minimap.tsx';
 import { EnsOverlay } from './EnsOverlay.tsx';
 import { inspectBuilding } from './model/building.ts';
+import { useStrategyNames } from './StrategyNames.tsx';
 import { PLAYBACK_SPEEDS, standings } from './model/match-summary.ts';
 import { TeamEvidencePanel } from './TeamEvidencePanel.tsx';
 import type { IdentityRoster } from './TeamEvidencePanel.tsx';
@@ -158,7 +159,8 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
   const next = doc.events[nextIndex];
   const active = position.events.at(-1);
   const totalTurns = Number(ruleset.match.turns);
-  const names = useMemo(() => new Map<string, string>(standings(doc).map((row): [string, string] => [row.seat, row.strategy])), [doc]);
+  const roster_ = useStrategyNames();
+  const names = useMemo(() => new Map<string, string>(standings(doc, roster_).map((row): [string, string] => [row.seat, row.strategy])), [doc, roster_]);
   const seatLabel = (id: string) => `Seat ${id}${names.get(id) ? ' · ' + names.get(id) : ''}`;
   const rawSpot = poolSpotGc(position.pools.RAW!.reserveMgc, position.pools.RAW!.reserveQty);
   const partSpot = poolSpotGc(position.pools.PART!.reserveMgc, position.pools.PART!.reserveQty);

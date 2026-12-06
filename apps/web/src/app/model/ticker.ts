@@ -5,10 +5,10 @@ export type TickerCategory = 'market' | 'production' | 'retail' | 'charge' | 'sh
 export interface TickerRow { sequence: string; turn: string; type: string; category: TickerCategory; text: string; seat?: string }
 
 /** Readable one-line summary generated only from recorded event fields. Noise events return null. */
-export function describeEvent(event: ReplayEvent): Omit<TickerRow, 'sequence' | 'turn' | 'type'> | null {
+export function describeEvent(event: ReplayEvent, seatLabel: (seat: string) => string = (s) => `Seat ${s}`): Omit<TickerRow, 'sequence' | 'turn' | 'type'> | null {
   const p = event.payload as Record<string, any>;
   const seat = p.seat as string | undefined;
-  const who = seat !== undefined ? `Seat ${seat}` : '';
+  const who = seat !== undefined ? seatLabel(seat) : '';
   switch (event.type) {
     case 'SWAP_EXECUTED':
       return { category: 'market', seat, text: `${who} ${p.direction === 'buy' ? 'bought' : 'sold'} ${p.pool}: ${p.amountIn} in → ${p.amountOut} out` };
@@ -17,7 +17,7 @@ export function describeEvent(event: ReplayEvent): Omit<TickerRow, 'sequence' | 
     case 'JOB_STARTED':
       return { category: 'production', seat, text: `${who} started ${p.job.role} job: ${p.job.quantity} units, due Turn ${p.job.completionTurn}` };
     case 'JOB_COMPLETED':
-      return { category: 'production', seat: p.job.owner, text: `Seat ${p.job.owner} completed ${p.job.role} job #${p.job.id}: ${p.job.quantity} units` };
+      return { category: 'production', seat: p.job.owner, text: `${seatLabel(p.job.owner)} completed ${p.job.role} job #${p.job.id}: ${p.job.quantity} units` };
     case 'FACILITY_BUILT':
       return { category: 'build', seat, text: `${who} began building a ${p.role} facility` };
     case 'FACILITY_ACTIVATED':
@@ -39,10 +39,10 @@ export function describeEvent(event: ReplayEvent): Omit<TickerRow, 'sequence' | 
   }
 }
 
-export function tickerEvents(events: ReplayEvent[]): TickerRow[] {
+export function tickerEvents(events: ReplayEvent[], seatLabel?: (seat: string) => string): TickerRow[] {
   const rows: TickerRow[] = [];
   for (const event of events) {
-    const d = describeEvent(event);
+    const d = describeEvent(event, seatLabel);
     if (d) rows.push({ sequence: event.sequence, turn: event.turn, type: event.type, ...d });
   }
   return rows;

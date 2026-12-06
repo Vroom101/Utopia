@@ -16,6 +16,7 @@ const getOwnerArtifact = (doc: RetailReplay, seat: string): string | undefined =
   return owner?.artifactSha256 ?? manifest?.artifactSha256;
 };
 
+import { useStrategyNames } from './StrategyNames.tsx';
 export function AgentProfiles({ doc, position, index, seat, identities, rosterIdentity }: {
   doc: RetailReplay; position: RetailPosition; index?: PositionIndex; seat: string; identities: AgentIdentitySnapshotV1[];
   rosterIdentity?: IdentityRoster[number];
@@ -33,14 +34,15 @@ export function AgentProfiles({ doc, position, index, seat, identities, rosterId
   const salvage = Object.entries(agent.inventory).reduce((sum, [resource, quantity]) =>
     sum + BigInt(quantity) * BigInt(ruleset.salvageMgc[resource as keyof typeof ruleset.salvageMgc]), 0n);
   const markedCapital = mark?.finalMarkMgc ?? String(BigInt(agent.cashMgc) + salvage);
-  const ownerLabel = owner?.kind === '1' ? `Baseline · ${owner.baselineId ?? 'reference'}` : `Participant ${owner?.participantId ?? 'unknown'}`;
+  const strategy = useStrategyNames().get(seat);
+  const ownerLabel = strategy ?? (owner?.kind === '1' ? `Baseline · ${owner.baselineId ?? 'reference'}` : `Participant ${owner?.participantId ?? 'unknown'}`);
   const resources = Object.entries(agent.inventory);
   const storeCount = agent.outlets.filter((row) => row.outlet.channel === 'STORE').length;
   const hasOnline = agent.outlets.some((row) => row.outlet.channel === 'ONLINE');
 
   return <Panel title="Agent profile" subtitle={rosterIdentity?.ensName ?? identity?.agentName ?? ownerLabel}>
     <div className="identity-profile">
-      <div className="identity-pill">{ownerLabel} · Seat {seat}</div>
+      <div className="identity-pill">{ownerLabel} · Seat {seat}{strategy && ` · Participant ${owner?.participantId}`}</div>
       {rosterIdentity ? <>
         <div className="identity-pill">Supplied Utopia roster · Seat {seat}</div>
         <dl className="profile-facts">

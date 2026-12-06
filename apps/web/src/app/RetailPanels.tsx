@@ -9,6 +9,7 @@ import type { RetailPosition } from '../replay/retail-position.ts';
 import type { ReplayEvent } from '../replay/types.ts';
 import { seatColors, storeKey } from './town/layout.ts';
 import { describeEvent } from './model/ticker.ts';
+import { seatTitle, useStrategyNames } from './StrategyNames.tsx';
 import type { Selection } from './town/scene.ts';
 import ruleset from '../../../../fixtures/golden/retail/ruleset-0.9.p20.json' with { type: 'json' };
 
@@ -22,7 +23,8 @@ export function Panel({ title, subtitle, children, className = '', open }: {
   </details>;
 }
 
-const seatName = (doc: RetailReplay, id: string) => {
+const seatName = (doc: RetailReplay, id: string, names?: ReadonlyMap<string, string>) => {
+  if (names?.get(id)) return names.get(id)!;
   const owner = doc.seatOwnership[Number(id)];
   return owner?.kind === '1' ? owner.baselineId : 'Participant ' + owner?.participantId;
 };
@@ -38,6 +40,7 @@ function gross(sale: Purchase, position: RetailPosition): string {
 export function Competition({ doc, position, index, seat, select }: {
   doc: RetailReplay; position: RetailPosition; index?: PositionIndex; seat: string; select: (id: string) => void;
 }) {
+  const names = useStrategyNames();
   const posIndex = index ?? getPositionIndex(position);
   const finalRanks = matchStandings(position, doc.seatOwnership);
   const provisional = position.seats.filter((s) => doc.seatOwnership[Number(s.seatId)]?.kind === '0').map((s) => {
@@ -65,7 +68,7 @@ export function Competition({ doc, position, index, seat, select }: {
         return <tr key={s.seatId} data-status={s.status} className={seat === s.seatId ? 'rank-active' : ''}>
           <td className="rank">{mark?.rank ?? '—'}{mark?.shared && <small className="rank-change">SHARED</small>}</td>
           <th scope="row"><button type="button" className="agent-button" onClick={() => select(s.seatId)}>{swatch(s.seatId)}
-            <span className="agent-name">{seatName(doc, s.seatId)}
+            <span className="agent-name">{seatName(doc, s.seatId, names)}
               <small className={s.status === 'BANKRUPT' ? 'status-chip bankrupt' : 'status-chip'}>
                 {s.status}{mark && mark.rank === null ? ' · BASELINE' : ''}
               </small></span>
@@ -78,8 +81,8 @@ export function Competition({ doc, position, index, seat, select }: {
     {hasSales && <div className="share"><h3>Recorded customer spending</h3>
       <div className="share-bar">{entries.filter((s) => channelGross[s.seatId]).map((s) =>
         <button type="button" key={s.seatId} style={{ flexGrow: Number(channelGross[s.seatId]), background: seatColors[Number(s.seatId)] }}
-          onClick={() => select(s.seatId)} aria-label={seatName(doc, s.seatId) + ' ' + formatGc(String(channelGross[s.seatId]))}
-          title={seatName(doc, s.seatId) + ' · ' + formatGc(String(channelGross[s.seatId]))} />)}</div>
+          onClick={() => select(s.seatId)} aria-label={seatName(doc, s.seatId, names) + ' ' + formatGc(String(channelGross[s.seatId]))}
+          title={seatName(doc, s.seatId, names) + ' · ' + formatGc(String(channelGross[s.seatId]))} />)}</div>
     </div>}
     {ranks.length > 0 && <p className="basis">{finalRanks.length ? 'Final rank' : 'Provisional'} · Equal marked profit shares a rank. Baselines unranked.</p>}
   </Panel>;
@@ -92,6 +95,7 @@ const toolValue = (value: unknown): ReactNode => {
 };
 
 export function Merchant({ doc, position, seat }: { doc: RetailReplay; position: RetailPosition; seat: string }) {
+  const names = useStrategyNames();
   const s = position.seats[Number(seat)]!;
   const mark = position.finalMarks?.find((entry) => entry.seat === seat);
   const actions = toolRows(position, seat);
@@ -102,7 +106,7 @@ export function Merchant({ doc, position, seat }: { doc: RetailReplay; position:
     const percent = numerator / startingCash - (numerator % startingCash < 0n ? 1n : 0n);
     returnText = percent.toString() + '%';
   }
-  return <Panel title="Merchant inspection" subtitle={seatName(doc, seat) + ' · Seat ' + seat + ' · ' + s.status}>
+  return <Panel title="Merchant inspection" subtitle={seatName(doc, seat, names) + ' · Seat ' + seat + ' · ' + s.status}>
     <div className="entity-detail">
       {rows([
         ['Cash', formatGc(s.cashMgc)],
@@ -135,6 +139,7 @@ export function Inspection({ doc, position, index, selected, select, focus, comp
   doc: RetailReplay; position: RetailPosition; index?: PositionIndex; selected: Selection | null; select: (value: Selection | null) => void;
   focus: (value: Selection) => void; completed: boolean;
 }) {
+  const names = useStrategyNames();
   const posIndex = index ?? getPositionIndex(position);
   const stores = doc.initialState.town.retailSites.map(({ siteId }) => {
     const listings = position.seats.flatMap((s) => s.outlets
@@ -182,7 +187,7 @@ export function Inspection({ doc, position, index, selected, select, focus, comp
       <optgroup label="Retail sites">{stores.flatMap(({ siteId, listings }) => [
         <option value={'site:' + siteId} key={'site:' + siteId}>Retail site {siteId}</option>,
         ...listings.map(({ seat }) => <option value={'store:' + storeKey(seat, siteId)} key={storeKey(seat, siteId)}>
-          Store {siteId} · {seatName(doc, seat)}</option>),
+          Store {siteId} · {seatName(doc, seat, names)}</option>),
       ])}</optgroup>
       <option value="hub:ONLINE">Online fulfilment hub</option>
       {completed && <optgroup label="Customers">{position.customers.map((entry) =>
@@ -192,14 +197,14 @@ export function Inspection({ doc, position, index, selected, select, focus, comp
     {location && <div className="entity-detail">
       <p className="entity-meta">Economic site · ({location.x}, {location.y})</p>
       <h3>{open ? 'Physical store ' : 'Retail site '}{location.siteId}</h3>
-      {open ? <><p className="entity-owner">{swatch(open.seat)}{seatName(doc, open.seat)}</p>{listingRows(open.listing, open.seat)}</>
+      {open ? <><p className="entity-owner">{swatch(open.seat)}{seatName(doc, open.seat, names)}</p>{listingRows(open.listing, open.seat)}</>
         : <p className="inspection-hint">{stores.find((store) => store.siteId === siteId)?.listings.length ?? 0} recorded listings</p>}
     </div>}
     {selected?.kind === 'hub' && <div className="entity-detail">
       <p className="entity-meta">Economic hub · ({doc.initialState.town.onlineHub.x}, {doc.initialState.town.onlineHub.y})</p>
       <h3>Online fulfilment</h3>
       {position.seats.flatMap((s) => s.outlets.filter((o) => o.outlet.channel === 'ONLINE').map((o) =>
-        <div key={s.seatId}><h4>{swatch(s.seatId)} {seatName(doc, s.seatId)}</h4>{listingRows(o, s.seatId)}</div>))}
+        <div key={s.seatId}><h4>{swatch(s.seatId)} {seatName(doc, s.seatId, names)}</h4>{listingRows(o, s.seatId)}</div>))}
     </div>}
     {customer && home && <div className="entity-detail">
       <p className="entity-meta">Neighbourhood {home.neighbourhoodId} · Home {home.homeId} ({home.x}, {home.y})</p>
@@ -216,7 +221,7 @@ export function Inspection({ doc, position, index, selected, select, focus, comp
         const outlet = p.outlet;
         const site = outlet.channel === 'STORE' ? doc.initialState.town.retailSites.find((s) => s.siteId === outlet.siteId) : undefined;
         const distance = site ? Math.abs(Number(site.x) - Number(home.x)) + Math.abs(Number(site.y) - Number(home.y)) : null;
-        return <li key={sale.sequence}><span>{p.qty} GOODS · {seatName(doc, p.seat)}
+        return <li key={sale.sequence}><span>{p.qty} GOODS · {seatName(doc, p.seat, names)}
           <small>{outlet.channel}{distance !== null ? ' · ' + distance + ' tiles' : ''} · Turn {sale.turn}</small></span>
           <span>{formatGc(gross(sale, position))}</span></li>;
       })}</ul>
@@ -279,11 +284,12 @@ function describe(event: ReplayEvent, completed: boolean): string {
 export function Ticker({ position, select }: {
   position: RetailPosition; select: (event: ReplayEvent) => void; completed?: boolean;
 }) {
+  const names = useStrategyNames();
   const active = position.events.at(-1);
   const list = useRef<HTMLDivElement>(null);
   useEffect(() => { if (list.current) list.current.scrollTop = list.current.scrollHeight; }, [active?.sequence]);
   const rows = position.events.slice(-400).flatMap((event) => {
-    const row = describeEvent(event);
+    const row = describeEvent(event, (id) => seatTitle(names, id));
     return row ? [{ event, row }] : [];
   }).slice(-16);
   return <Panel title="Event ticker" className="event-panel" subtitle={active ? 'Recorded through event #' + active.sequence : 'Genesis'}>

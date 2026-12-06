@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import type { ReplayPlayer } from '../replay/player.ts';
 import type { RetailReplay } from '../replay/retail.ts';
 import { formatGc } from '../replay/presentation.ts';
+import { useStrategyNames } from './StrategyNames.tsx';
 import { summarizeMatch, standings } from './model/match-summary.ts';
 import { routeHref } from './model/route.ts';
 import { buildMap } from './town/layout.ts';
@@ -11,7 +12,8 @@ export function Home({ doc, player, loading }: { doc: RetailReplay | null; playe
   const map = useMemo(() => doc ? buildMap(doc.initialState) : null, [doc]);
   const position = useMemo(() => doc && player ? player.seekRetail('60') : null, [doc, player]);
   const summary = doc ? summarizeMatch(doc) : null;
-  const rows = doc ? standings(doc) : [];
+  const names = useStrategyNames();
+  const rows = doc ? standings(doc, names) : [];
   return <main className="home">
     <section className="home-hero">
       <div className="home-copy">
