@@ -1,0 +1,664 @@
+{
+  "evidenceVersion": "particlecs-agent-provisioning-v1",
+  "environment": "LOCAL_ANVIL_ONLY; SIX_OFFICIAL_ACCOUNTS_ASSOCIATED_TO_DISTINCT_U2_SEATS; CONFIGURATION_ONLY",
+  "chainId": 31337,
+  "factory": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+  "requestedCount": 6,
+  "provisionedCount": 6,
+  "rerunBehavior": "predict deterministic clone and reuse it only after official factory clone and owner checks; preserve first creation transaction in manifest",
+  "agents": [
+    {
+      "agentId": "agent-1",
+      "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+      "owner": "0xbcd4042de499d14e55001ccbb24a551f3b954096",
+      "ownerReadback": "0xBcd4042DE499D14e55001CcbB24a551F3b954096",
+      "operator": "0x2546bcd3c84621e976d8185a91a922ae77ecec30",
+      "seat": "0x08135da0a343e492fa2d4282f2ae34c6c5cc1bbe",
+      "reviewer": "0x40fc963a729c542424cd800349a7e4ecc4896624",
+      "broadcaster": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "recovery": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+      "chainId": 31337,
+      "factory": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+      "timelockSeconds": "86400",
+      "creationTransaction": "0x9214c021e6ec31f9f850bdda493f7ef5cd65f4d385eaa10701c3362d8c0ccce3",
+      "reusedOnThisRun": false,
+      "cloneVerified": true,
+      "permissionScopeStatus": "CONFIGURED_ONLY_OPERATION_SUITE_PENDING",
+      "marketPermissions": {
+        "status": "CONFIGURED_ONLY_OPERATION_SUITE_PENDING",
+        "adapter": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+        "roleHash": "0xe86f66a282f9a734e5e3d3ed6185142f234a4d48d44797c1f0f47ca4fabb59ae",
+        "operatorReadback": [
+          "0x2546BcD3c84621e976D8185a91A922aE77ECEc30"
+        ],
+        "selectorTargetsReadback": [
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ]
+        ]
+      },
+      "treasuryPermissions": "NONE; competition backing remains in SettlementCustodian",
+      "u2Governance": {
+        "status": "CONFIGURED_ONLY_OPERATION_SUITE_PENDING",
+        "completedPositiveDirections": 0,
+        "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+        "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+        "seatIndex": 0,
+        "u2KeylessSeatCustody": "0x0000000000000000000000000000000000005000",
+        "operator": "0x2546bcd3c84621e976d8185a91a922ae77ecec30",
+        "owner": "0xBcd4042DE499D14e55001CcbB24a551F3b954096",
+        "factory": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+        "guardTargetSelectors": [
+          "0x749d5dce",
+          "0x7fd54083",
+          "0x79afa135",
+          "0x80348b79"
+        ],
+        "guardTargetReadback": [
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ]
+        ],
+        "legacySelectorsUnregistered": [
+          "0x90bf7ee4",
+          "0xe209c36e",
+          "0x9579b8a8",
+          "0xfe175c0e"
+        ],
+        "operatorReadback": [
+          "0x2546BcD3c84621e976D8185a91A922aE77ECEc30"
+        ],
+        "configurationTransactions": [
+          "0x1efe89490b1a16da8af51e3bdd8cb80cc9a14397612d7fecdd441c0db1ef2b36",
+          "0xa049a45380eb5bc6b0a4ac3fed7207c1ec0136d09aafb4938cb7d7702d7c66ba"
+        ],
+        "associationTransaction": "0x74b308d9c9b2f0318720cfe5819bdb1f2450b899148ad6c15b0e4e90f16fdbd6",
+        "associationReadback": {
+          "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+          "seatCustody": "0x0000000000000000000000000000000000005000",
+          "operator": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+          "configured": true
+        },
+        "treasuryPermissions": "NONE",
+        "configurationEvidenceByComponent": {
+          "guardControllerBatch": [
+            "0x1efe89490b1a16da8af51e3bdd8cb80cc9a14397612d7fecdd441c0db1ef2b36"
+          ],
+          "runtimeRbacBatch": [
+            "0xa049a45380eb5bc6b0a4ac3fed7207c1ec0136d09aafb4938cb7d7702d7c66ba"
+          ]
+        }
+      }
+    },
+    {
+      "agentId": "agent-2",
+      "account": "0xd292988441C632e0daf527b0bce9a47e76066eeE",
+      "owner": "0x71be63f3384f5fb98995898a86b02fb2426c5788",
+      "ownerReadback": "0x71bE63f3384f5fb98995898A86B02Fb2426c5788",
+      "operator": "0xbda5747bfd65f08deb54cb465eb87d40e51b197e",
+      "seat": "0x5e661b79fe2d3f6ce70f5aac07d8cd9abb2743f1",
+      "reviewer": "0x40fc963a729c542424cd800349a7e4ecc4896624",
+      "broadcaster": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "recovery": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+      "chainId": 31337,
+      "factory": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+      "timelockSeconds": "86400",
+      "creationTransaction": "0x0a55a227af44bfc36d5dc6772647f4d65f864027e5f34b241430c718a9bfbaf5",
+      "reusedOnThisRun": false,
+      "cloneVerified": true,
+      "permissionScopeStatus": "CONFIGURED_ONLY_OPERATION_SUITE_PENDING",
+      "marketPermissions": {
+        "status": "CONFIGURED_ONLY_OPERATION_SUITE_PENDING",
+        "adapter": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+        "roleHash": "0xe86f66a282f9a734e5e3d3ed6185142f234a4d48d44797c1f0f47ca4fabb59ae",
+        "operatorReadback": [
+          "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E"
+        ],
+        "selectorTargetsReadback": [
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ]
+        ]
+      },
+      "treasuryPermissions": "NONE; competition backing remains in SettlementCustodian",
+      "u2Governance": {
+        "status": "CONFIGURED_ONLY_OPERATION_SUITE_PENDING",
+        "completedPositiveDirections": 0,
+        "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+        "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+        "seatIndex": 1,
+        "u2KeylessSeatCustody": "0x0000000000000000000000000000000000005001",
+        "operator": "0xbda5747bfd65f08deb54cb465eb87d40e51b197e",
+        "owner": "0x71bE63f3384f5fb98995898A86B02Fb2426c5788",
+        "factory": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+        "guardTargetSelectors": [
+          "0x749d5dce",
+          "0x7fd54083",
+          "0x79afa135",
+          "0x80348b79"
+        ],
+        "guardTargetReadback": [
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ]
+        ],
+        "legacySelectorsUnregistered": [
+          "0x90bf7ee4",
+          "0xe209c36e",
+          "0x9579b8a8",
+          "0xfe175c0e"
+        ],
+        "operatorReadback": [
+          "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E"
+        ],
+        "configurationTransactions": [
+          "0x24b8d618ed066534f9e436a5a41183a48599e85b71e4fb6d28e8671fceebfdc3",
+          "0x8515f418256dc4ff210a873e17e4551ce3e17fb8775b89e810e52ee41737532f"
+        ],
+        "associationTransaction": "0x58cfc0370552320cdd9bbb4ced1a707cec18da7b36c2f199917d9c06c4477724",
+        "associationReadback": {
+          "account": "0xd292988441C632e0daf527b0bce9a47e76066eeE",
+          "seatCustody": "0x0000000000000000000000000000000000005001",
+          "operator": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+          "configured": true
+        },
+        "treasuryPermissions": "NONE",
+        "configurationEvidenceByComponent": {
+          "guardControllerBatch": [
+            "0x24b8d618ed066534f9e436a5a41183a48599e85b71e4fb6d28e8671fceebfdc3"
+          ],
+          "runtimeRbacBatch": [
+            "0x8515f418256dc4ff210a873e17e4551ce3e17fb8775b89e810e52ee41737532f"
+          ]
+        }
+      }
+    },
+    {
+      "agentId": "agent-3",
+      "account": "0x09bB8D520B536d16c48B8c28011aFb356DE29660",
+      "owner": "0xfabb0ac9d68b0b445fb7357272ff202c5651694a",
+      "ownerReadback": "0xFABB0ac9d68B0B445fB7357272Ff202C5651694a",
+      "operator": "0xdd2fd4581271e230360230f9337d5c0430bf44c0",
+      "seat": "0x61097ba76cd906d2ba4fd106e757f7eb455fc295",
+      "reviewer": "0x40fc963a729c542424cd800349a7e4ecc4896624",
+      "broadcaster": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "recovery": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+      "chainId": 31337,
+      "factory": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+      "timelockSeconds": "86400",
+      "creationTransaction": "0xa851260e9c7a9eee60d0c14d2d022ccf6c4cc09d2fd9dc38094d98743c55ef5e",
+      "reusedOnThisRun": false,
+      "cloneVerified": true,
+      "permissionScopeStatus": "CONFIGURED_ONLY_OPERATION_SUITE_PENDING",
+      "marketPermissions": {
+        "status": "CONFIGURED_ONLY_OPERATION_SUITE_PENDING",
+        "adapter": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+        "roleHash": "0xe86f66a282f9a734e5e3d3ed6185142f234a4d48d44797c1f0f47ca4fabb59ae",
+        "operatorReadback": [
+          "0xdD2FD4581271e230360230F9337D5c0430Bf44C0"
+        ],
+        "selectorTargetsReadback": [
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ]
+        ]
+      },
+      "treasuryPermissions": "NONE; competition backing remains in SettlementCustodian",
+      "u2Governance": {
+        "status": "CONFIGURED_ONLY_OPERATION_SUITE_PENDING",
+        "completedPositiveDirections": 0,
+        "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+        "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+        "seatIndex": 2,
+        "u2KeylessSeatCustody": "0x0000000000000000000000000000000000005002",
+        "operator": "0xdd2fd4581271e230360230f9337d5c0430bf44c0",
+        "owner": "0xFABB0ac9d68B0B445fB7357272Ff202C5651694a",
+        "factory": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+        "guardTargetSelectors": [
+          "0x749d5dce",
+          "0x7fd54083",
+          "0x79afa135",
+          "0x80348b79"
+        ],
+        "guardTargetReadback": [
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ]
+        ],
+        "legacySelectorsUnregistered": [
+          "0x90bf7ee4",
+          "0xe209c36e",
+          "0x9579b8a8",
+          "0xfe175c0e"
+        ],
+        "operatorReadback": [
+          "0xdD2FD4581271e230360230F9337D5c0430Bf44C0"
+        ],
+        "configurationTransactions": [
+          "0x16e9e65ee388d8e2a2abb6f05fa043517e498d915dc67e045af0de32e28693d3",
+          "0xb50174baeee7379541672bfb543ccbd0498c0a45fc84a3c412757c418d83c9f0"
+        ],
+        "associationTransaction": "0x8a72c9b919b983f9d2b5aaa6a663eeeffe9fce31064e0a83c6a44c11583be47c",
+        "associationReadback": {
+          "account": "0x09bB8D520B536d16c48B8c28011aFb356DE29660",
+          "seatCustody": "0x0000000000000000000000000000000000005002",
+          "operator": "0xdD2FD4581271e230360230F9337D5c0430Bf44C0",
+          "configured": true
+        },
+        "treasuryPermissions": "NONE",
+        "configurationEvidenceByComponent": {
+          "guardControllerBatch": [
+            "0x16e9e65ee388d8e2a2abb6f05fa043517e498d915dc67e045af0de32e28693d3"
+          ],
+          "runtimeRbacBatch": [
+            "0xb50174baeee7379541672bfb543ccbd0498c0a45fc84a3c412757c418d83c9f0"
+          ]
+        }
+      }
+    },
+    {
+      "agentId": "agent-4",
+      "account": "0x4D24d511ac23AD277E04c4299a31A49DEbbeBE51",
+      "owner": "0x1cbd3b2770909d4e10f157cabc84c7264073c9ec",
+      "ownerReadback": "0x1CBd3b2770909D4e10f157cABC84C7264073C9Ec",
+      "operator": "0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199",
+      "seat": "0xdf37f81daad2b0327a0a50003740e1c935c70913",
+      "reviewer": "0x40fc963a729c542424cd800349a7e4ecc4896624",
+      "broadcaster": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "recovery": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+      "chainId": 31337,
+      "factory": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+      "timelockSeconds": "86400",
+      "creationTransaction": "0x261d90e5b510bbfaa618dc943fda3568fa5a31351595b071b35a5a8f81950a37",
+      "reusedOnThisRun": false,
+      "cloneVerified": true,
+      "permissionScopeStatus": "CONFIGURED_ONLY_OPERATION_SUITE_PENDING",
+      "marketPermissions": {
+        "status": "CONFIGURED_ONLY_OPERATION_SUITE_PENDING",
+        "adapter": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+        "roleHash": "0xe86f66a282f9a734e5e3d3ed6185142f234a4d48d44797c1f0f47ca4fabb59ae",
+        "operatorReadback": [
+          "0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199"
+        ],
+        "selectorTargetsReadback": [
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ]
+        ]
+      },
+      "treasuryPermissions": "NONE; competition backing remains in SettlementCustodian",
+      "u2Governance": {
+        "status": "CONFIGURED_ONLY_OPERATION_SUITE_PENDING",
+        "completedPositiveDirections": 0,
+        "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+        "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+        "seatIndex": 3,
+        "u2KeylessSeatCustody": "0x0000000000000000000000000000000000005003",
+        "operator": "0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199",
+        "owner": "0x1CBd3b2770909D4e10f157cABC84C7264073C9Ec",
+        "factory": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+        "guardTargetSelectors": [
+          "0x749d5dce",
+          "0x7fd54083",
+          "0x79afa135",
+          "0x80348b79"
+        ],
+        "guardTargetReadback": [
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ]
+        ],
+        "legacySelectorsUnregistered": [
+          "0x90bf7ee4",
+          "0xe209c36e",
+          "0x9579b8a8",
+          "0xfe175c0e"
+        ],
+        "operatorReadback": [
+          "0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199"
+        ],
+        "configurationTransactions": [
+          "0xe26d8f91ed856512c8f68f77f97da5235be184128002a0ed6ba10311d37f0759",
+          "0xb85e914324182ad874253360f02b1702e413161178e34dcd7ba76bfbde00c471"
+        ],
+        "associationTransaction": "0x6e53b939769540c1bff7e45398f146041dca6a7f463ba4b0a11288372c63fd3f",
+        "associationReadback": {
+          "account": "0x4D24d511ac23AD277E04c4299a31A49DEbbeBE51",
+          "seatCustody": "0x0000000000000000000000000000000000005003",
+          "operator": "0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199",
+          "configured": true
+        },
+        "treasuryPermissions": "NONE",
+        "configurationEvidenceByComponent": {
+          "guardControllerBatch": [
+            "0xe26d8f91ed856512c8f68f77f97da5235be184128002a0ed6ba10311d37f0759"
+          ],
+          "runtimeRbacBatch": [
+            "0xb85e914324182ad874253360f02b1702e413161178e34dcd7ba76bfbde00c471"
+          ]
+        }
+      }
+    },
+    {
+      "agentId": "agent-5",
+      "account": "0x44acf7C0531a08Fa58c920ef2d1A27f8354E15a6",
+      "owner": "0xdf3e18d64bc6a983f673ab319ccae4f1a57c7097",
+      "ownerReadback": "0xdF3e18d64BC6A983f673Ab319CCaE4f1a57C7097",
+      "operator": "0x09db0a93b389bef724429898f539aeb7ac2dd55f",
+      "seat": "0x553bc17a05702530097c3677091c5bb47a3a7931",
+      "reviewer": "0x40fc963a729c542424cd800349a7e4ecc4896624",
+      "broadcaster": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "recovery": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+      "chainId": 31337,
+      "factory": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+      "timelockSeconds": "86400",
+      "creationTransaction": "0x015770319ac63afb789fdd422ef32eab586e784012ded9df554bd9890ac5546b",
+      "reusedOnThisRun": false,
+      "cloneVerified": true,
+      "permissionScopeStatus": "CONFIGURED_ONLY_OPERATION_SUITE_PENDING",
+      "marketPermissions": {
+        "status": "CONFIGURED_ONLY_OPERATION_SUITE_PENDING",
+        "adapter": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+        "roleHash": "0xe86f66a282f9a734e5e3d3ed6185142f234a4d48d44797c1f0f47ca4fabb59ae",
+        "operatorReadback": [
+          "0x09DB0a93B389bEF724429898f539AEB7ac2Dd55f"
+        ],
+        "selectorTargetsReadback": [
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ]
+        ]
+      },
+      "treasuryPermissions": "NONE; competition backing remains in SettlementCustodian",
+      "u2Governance": {
+        "status": "CONFIGURED_ONLY_OPERATION_SUITE_PENDING",
+        "completedPositiveDirections": 0,
+        "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+        "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+        "seatIndex": 4,
+        "u2KeylessSeatCustody": "0x0000000000000000000000000000000000005004",
+        "operator": "0x09db0a93b389bef724429898f539aeb7ac2dd55f",
+        "owner": "0xdF3e18d64BC6A983f673Ab319CCaE4f1a57C7097",
+        "factory": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+        "guardTargetSelectors": [
+          "0x749d5dce",
+          "0x7fd54083",
+          "0x79afa135",
+          "0x80348b79"
+        ],
+        "guardTargetReadback": [
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ]
+        ],
+        "legacySelectorsUnregistered": [
+          "0x90bf7ee4",
+          "0xe209c36e",
+          "0x9579b8a8",
+          "0xfe175c0e"
+        ],
+        "operatorReadback": [
+          "0x09DB0a93B389bEF724429898f539AEB7ac2Dd55f"
+        ],
+        "configurationTransactions": [
+          "0xb6939318e01786f9ef089f4b062db934a56ce3157fb1f67f0d89667a634027c0",
+          "0x1b923f78c290648e38c686b63bcb39c9807e33192b9de36a050115f816f289cd"
+        ],
+        "associationTransaction": "0x5e614299f9b31c79cbc51ea0559993b944340158eac0333af7c0fb4d520b4c04",
+        "associationReadback": {
+          "account": "0x44acf7C0531a08Fa58c920ef2d1A27f8354E15a6",
+          "seatCustody": "0x0000000000000000000000000000000000005004",
+          "operator": "0x09DB0a93B389bEF724429898f539AEB7ac2Dd55f",
+          "configured": true
+        },
+        "treasuryPermissions": "NONE",
+        "configurationEvidenceByComponent": {
+          "guardControllerBatch": [
+            "0xb6939318e01786f9ef089f4b062db934a56ce3157fb1f67f0d89667a634027c0"
+          ],
+          "runtimeRbacBatch": [
+            "0x1b923f78c290648e38c686b63bcb39c9807e33192b9de36a050115f816f289cd"
+          ]
+        }
+      }
+    },
+    {
+      "agentId": "agent-6",
+      "account": "0x248E5B0e90ab24230317C88c0ca662A8c34B46CD",
+      "owner": "0xcd3b766ccdd6ae721141f452c550ca635964ce71",
+      "ownerReadback": "0xcd3B766CCDd6AE721141F452C550Ca635964ce71",
+      "operator": "0x02484cb50aac86eae85610d6f4bf026f30f6627d",
+      "seat": "0x87bdce72c06c21cd96219bd8521bdf1f42c78b5e",
+      "reviewer": "0x40fc963a729c542424cd800349a7e4ecc4896624",
+      "broadcaster": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "recovery": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+      "chainId": 31337,
+      "factory": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+      "timelockSeconds": "86400",
+      "creationTransaction": "0xfc2debee4ad22b26cffb48ab5bb096a0d0ca019fb291ff2f5b58ae097917bf63",
+      "reusedOnThisRun": false,
+      "cloneVerified": true,
+      "permissionScopeStatus": "CONFIGURED_ONLY_OPERATION_SUITE_PENDING",
+      "marketPermissions": {
+        "status": "CONFIGURED_ONLY_OPERATION_SUITE_PENDING",
+        "adapter": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+        "roleHash": "0xe86f66a282f9a734e5e3d3ed6185142f234a4d48d44797c1f0f47ca4fabb59ae",
+        "operatorReadback": [
+          "0x02484cb50AAC86Eae85610D6f4Bf026f30f6627D"
+        ],
+        "selectorTargetsReadback": [
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ]
+        ]
+      },
+      "treasuryPermissions": "NONE; competition backing remains in SettlementCustodian",
+      "u2Governance": {
+        "status": "CONFIGURED_ONLY_OPERATION_SUITE_PENDING",
+        "completedPositiveDirections": 0,
+        "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+        "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+        "seatIndex": 5,
+        "u2KeylessSeatCustody": "0x0000000000000000000000000000000000005005",
+        "operator": "0x02484cb50aac86eae85610d6f4bf026f30f6627d",
+        "owner": "0xcd3B766CCDd6AE721141F452C550Ca635964ce71",
+        "factory": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+        "guardTargetSelectors": [
+          "0x749d5dce",
+          "0x7fd54083",
+          "0x79afa135",
+          "0x80348b79"
+        ],
+        "guardTargetReadback": [
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ],
+          [
+            "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+          ]
+        ],
+        "legacySelectorsUnregistered": [
+          "0x90bf7ee4",
+          "0xe209c36e",
+          "0x9579b8a8",
+          "0xfe175c0e"
+        ],
+        "operatorReadback": [
+          "0x02484cb50AAC86Eae85610D6f4Bf026f30f6627D"
+        ],
+        "configurationTransactions": [
+          "0xcf1fa7f9fe5291102d7b3e1aec8f17a85d106a498872373c6f9a6c2e31e9edfa",
+          "0xf45f61ba2690bb5b6351cb60ce7219b21c49280ce503696ca29b5916f2c84ece"
+        ],
+        "associationTransaction": "0xad8d3d162a562f4429b23514e2b230b3c9bf11f462c8194efc2223443eacd40d",
+        "associationReadback": {
+          "account": "0x248E5B0e90ab24230317C88c0ca662A8c34B46CD",
+          "seatCustody": "0x0000000000000000000000000000000000005005",
+          "operator": "0x02484cb50AAC86Eae85610D6f4Bf026f30f6627D",
+          "configured": true
+        },
+        "treasuryPermissions": "NONE",
+        "configurationEvidenceByComponent": {
+          "guardControllerBatch": [
+            "0xcf1fa7f9fe5291102d7b3e1aec8f17a85d106a498872373c6f9a6c2e31e9edfa"
+          ],
+          "runtimeRbacBatch": [
+            "0xf45f61ba2690bb5b6351cb60ce7219b21c49280ce503696ca29b5916f2c84ece"
+          ]
+        }
+      }
+    }
+  ],
+  "u2Governance": {
+    "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+    "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+    "adapter": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+    "bindingAnchorTransaction": null,
+    "configuredAccountCount": 6,
+    "uniqueAccountCount": 6,
+    "uniqueOperatorCount": 6,
+    "uniqueSeatCount": 6,
+    "executionQualification": "SEPARATE_VERIFIER_EVIDENCE_REQUIRED",
+    "treasuryPermission": "NONE_FOR_AGENT_ACCOUNTS"
+  },
+  "unassociatedAccountProbe": {
+    "account": "0x61c36a8d610163660E21a8b7359e1Cac0C9133e1",
+    "owner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "operator": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+    "broadcaster": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+    "roleHash": "0xe86f66a282f9a734e5e3d3ed6185142f234a4d48d44797c1f0f47ca4fabb59ae",
+    "operatorReadback": [
+      "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+    ],
+    "selectorTargetsReadback": [
+      [
+        "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+      ],
+      [
+        "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+      ],
+      [
+        "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+      ],
+      [
+        "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+      ]
+    ],
+    "legacySelectorsUnregistered": [
+      "0x90bf7ee4",
+      "0xe209c36e",
+      "0x9579b8a8",
+      "0xfe175c0e"
+    ],
+    "transactionHashes": [
+      "0x723eba1ddaa763530ce8bde87e5fe07acbc39b555a8eff573e4b73ed340a01c3",
+      "0xf75a562ed9ebf75de9bc0267182abc585d9e6a04783564fd57da913c4a047949"
+    ],
+    "ownerReadback": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+  }
+}

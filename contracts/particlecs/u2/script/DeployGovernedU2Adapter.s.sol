@@ -9,10 +9,12 @@ contract DeployGovernedU2Adapter is Script {
     function run() external {
         address deployer = vm.envAddress("U2_DEPLOYER");
         address owner = vm.envAddress("U2_OWNER");
-        address engineTestSigner = vm.envAddress("U2_ENGINE_TEST_SIGNER");
+        address signerGovernance = vm.envAddress("U2_SIGNER_GOVERNANCE");
+        address initialEngineSigner = vm.envAddress("U2_INITIAL_ENGINE_SIGNER");
         vm.startBroadcast(deployer);
         DeploymentAuthority authority = new DeploymentAuthority(owner);
-        GovernedU2MarketAdapter adapter = new GovernedU2MarketAdapter(owner, authority, engineTestSigner);
+        GovernedU2MarketAdapter adapter =
+            new GovernedU2MarketAdapter(owner, authority, signerGovernance, initialEngineSigner);
         vm.stopBroadcast();
         vm.writeJson(vm.toString(address(authority)), "./u2/deployment-authority.address.json");
         vm.writeJson(vm.toString(address(adapter)), "./u2/governed-adapter.address.json");

@@ -2,18 +2,19 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  BasicFactory, GuardController, MetaTransactionSigner, TxAction, GUARD_CONTROLLER_FUNCTION_SELECTORS,
+  ABIS, BasicFactory, GuardController, MetaTransactionSigner, TxAction, GUARD_CONTROLLER_FUNCTION_SELECTORS,
 } from '@bloxchain/sdk';
 import type { Abi, Address, Chain, Hex } from 'viem';
 import {
-  createPublicClient, defineChain, encodeAbiParameters, encodeFunctionData, http,
-  keccak256, parseAbi, stringToBytes, toBytes, toFunctionSelector,
+  createPublicClient, defineChain, decodeEventLog, decodeFunctionData, encodeAbiParameters, encodeFunctionData, http,
+  keccak256, hashTypedData, recoverAddress, parseAbi, parseAbiParameters, stringToBytes, toBytes, toHex, toFunctionSelector,
 } from 'viem';
+import { canonicalEvidenceDirectory, authorizationTypedData, adapterCalldata, requestDigest, type EngineAuthorization } from './canonical-authorization.js';
 import { verifyU2Receipt, type U2ReceiptRow } from './u2-receipt.js';
 import { localActors, localWallet } from './local-actors.js';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)), '../..');
-const evidenceDir = process.env.PARTICLECS_EVIDENCE_DIR ?? resolve(root, 'evidence/particlecs');
+const evidenceDir = canonicalEvidenceDirectory(root, process.env.PARTICLECS_EVIDENCE_DIR);
 const evidencePath = resolve(evidenceDir, 'governed-u2-local.json');
 const evidence = JSON.parse(readFileSync(evidencePath, 'utf8')) as Record<string, any>;
 const accounts = JSON.parse(readFileSync(resolve(evidenceDir, 'agent-provisioning.json'), 'utf8')) as {
@@ -97,10 +98,17 @@ async function verifyReceipts() {
     const block = await client.getBlock({ blockNumber: receipt.blockNumber });
     const outcomes = new GuardController(client, wallet(agent.owner), agent.account, chain)
       .readInnerOutcomes(receipt, { address: agent.account });
-    return verifyU2Receipt(row, { chainId, attemptId, bindingDigest, adapter, vault: binding.vault,
+    const verified = verifyU2Receipt(row, { chainId, attemptId, bindingDigest, adapter, vault: binding.vault,
       hook: binding.hook, seats: admitted.seats, account: agent.account, operator: agent.operator,
       broadcaster: agent.broadcaster, seat }, receipt, tx, block.hash, outcomes,
     { adapter: adapterAbi, custodian: custodianAbi, hook: hookAbi });
+    if (!verified.engineAuthorization) throw new Error('Missing canonical authorization evidence');
+    const { digest, signature, epoch } = verified.engineAuthorization;
+    const recovered = await recoverAddress({ hash: digest, signature });
+    const signerAtEpoch = await client.readContract({ address: adapter, abi: adapterAbi, functionName: 'epochSigner', args: [epoch],
+      blockNumber: receipt.blockNumber }) as Address;
+    if (recovered.toLowerCase() !== signerAtEpoch.toLowerCase()) throw new Error('Engine signature recovered unexpected epoch signer');
+    return { ...verified, recoveredEngineSigner: recovered };
   }));
 }
 
@@ -141,10 +149,10 @@ async function crossSeatDenial() {
     { type: 'uint256' }, { type: 'address' }, { type: 'address' },
   ], [keccak256(toBytes('AgentCapitalSwapPayloadV1(bytes32 logicalKey,bytes32 poolId,bool zeroForOne,int256 amountSpecified,uint256 minOut,address payer,address recipient)')),
     logical, poolId, operation.swap.zeroForOne, operation.swap.amountSpecified, operation.swap.minOut, seatAddress, seatAddress]));
-  const message = await client.readContract({ address: adapter, abi: adapterAbi, functionName: 'engineAuthorizationMessage',
-    args: [direction, attemptId, bindingDigest, operation, agent0.account, deadline] } as never) as Hex;
-  const engineSig = await engineWallet.signMessage({ account: engine, message: { raw: message } });
-  const data = encodeFunctionData({ abi: adapterAbi, functionName: 'buyRaw', args: [attemptId, bindingDigest, operation, deadline, engineSig] } as never);
+  const signerEpoch = await client.readContract({ address: adapter, abi: adapterAbi, functionName: 'currentEpoch' }) as bigint;
+  const authz: EngineAuthorization = { attemptId, bindingDigest, governedAccount: agent0.account, seat, signerEpoch, op: operation };
+  const engineSig = await engineWallet.signTypedData({ account: engine, ...authorizationTypedData(chainId, adapter, authz) });
+  const data = adapterCalldata(adapterAbi, 'buyRaw', authz, engineSig);
   const guard = new GuardController(client, wallet(agent0.operator), agent0.account, chain);
   const metaParams = await guard.createMetaTxParams(agent0.account, GUARD_CONTROLLER_FUNCTION_SELECTORS.REQUEST_AND_APPROVE_EXECUTION_SELECTOR,
     TxAction.SIGN_META_REQUEST_AND_APPROVE, 3600n, 0n, agent0.operator);
@@ -170,10 +178,15 @@ async function crossSeatDenial() {
 
 const denialErrors = {
   wrongSigner: 'BadEngineAuthorization()', modifiedOperation: 'BadEngineAuthorization()',
-  failedSettlement: 'AmountMismatch()', duplicate: 'BadOperation()', wrongAttempt: 'BadAttempt()',
+  failedSettlement: 'AmountMismatch()', duplicate: 'AlreadySettled()', wrongAttempt: 'BadAttempt()',
   wrongDigest: 'BadAttempt()', wrongOrdinal: 'BadOrdinal()', expired: 'Expired()', wrongDirection: 'BadOperation()',
   fenced: 'BadAttempt()', directAuthority: 'Unauthorized()', unassociatedCaller: 'BadAssociation()',
   unassociatedAccount: 'BadAssociation()',
+  legacySignature: 'BadEngineAuthorization()', highS: 'BadEngineAuthorization()', malformed: 'BadEngineAuthorization()',
+  wrongChain: 'BadEngineAuthorization()', wrongAdapter: 'BadEngineAuthorization()', wrongAccount: 'BadEngineAuthorization()',
+  wrongPool: 'BadOperation()', nonExactInput: 'BadOperation()', minimumInt: 'BadOperation()',
+  staleEpoch: 'InvalidSignerEpoch()', futureEpoch: 'InvalidSignerEpoch()', revokedEpoch: 'InvalidSignerEpoch()',
+  rotatedDuplicate: 'AlreadySettled()', renewedSettlement: null,
 } as const;
 
 async function engineDenial(kind: keyof typeof denialErrors) {
@@ -183,7 +196,8 @@ async function engineDenial(kind: keyof typeof denialErrors) {
   const key = admitted.rawPool;
   const callAttempt = kind === 'wrongAttempt' ? keccak256(stringToBytes('wrong attempt')) : attemptId;
   const callDigest = kind === 'wrongDigest' ? keccak256(stringToBytes('wrong digest')) : bindingDigest;
-  const intentIndex = kind === 'duplicate' ? 0 : 78;
+  const duplicate = kind === 'duplicate' || kind === 'rotatedDuplicate';
+  const intentIndex = duplicate ? 0 : kind === 'revokedEpoch' ? 79 : kind === 'fenced' ? 80 : 78;
   const direction = kind === 'wrongDirection' ? 'sellRaw' : 'buyRaw';
   const hook = addr(binding.hook);
   const amountIn = 20_000n;
@@ -198,6 +212,9 @@ async function engineDenial(kind: keyof typeof denialErrors) {
     amountSpecified: -amountIn, minOut: amountOut }, expectedPrevQty: reserve[0]!, expectedPrevMgc: reserve[1]!,
     expectedAmountIn: amountIn, expectedAmountOut: kind === 'failedSettlement' ? amountOut + 1n : amountOut, deadlineBlock: deadline,
     ordinal: kind === 'wrongOrdinal' ? last + 2n : last + 1n };
+  if (kind === 'wrongPool') operation.swap.key.fee = 1;
+  if (kind === 'nonExactInput') operation.swap.amountSpecified = amountIn;
+  if (kind === 'minimumInt') operation.swap.amountSpecified = -(1n << 255n);
   const logical = keccak256(encodeAbiParameters([
     { type: 'bytes32' }, { type: 'uint256' }, { type: 'address' }, { type: 'bytes32' }, { type: 'bytes32' },
     { type: 'uint32' }, { type: 'uint8' }, { type: 'uint32' }, { type: 'uint8' },
@@ -218,19 +235,41 @@ async function engineDenial(kind: keyof typeof denialErrors) {
     abi: parseAbi(['function getSignerNonce(address) view returns (uint256)']),
     functionName: 'getSignerNonce', args: [agent.operator as Address], account: agent.operator as Address });
   const readConsumed = async () => ({
-    adapter: await client.readContract({ address: adapter, abi: adapterAbi, functionName: 'operationUsed', args: [attemptId, logical] }),
+    adapter: await client.readContract({ address: adapter, abi: adapterAbi, functionName: 'settledKey', args: [attemptId, logical] }),
     hook: await client.readContract({ address: hook, abi: hookAbi, functionName: 'consumed', args: [logical] }),
   });
   const nonceBefore = await readNonce();
   const consumedBefore = await readConsumed();
-  if (consumedBefore.adapter !== (kind === 'duplicate') || consumedBefore.hook !== (kind === 'duplicate')) throw new Error('Unexpected pre-state for denial');
+  if (consumedBefore.adapter !== duplicate || consumedBefore.hook !== duplicate) throw new Error('Unexpected pre-state for denial');
   const callerAccount = kind === 'unassociatedCaller' ? actors[7]! : agent.account;
-  const message = await client.readContract({ address: adapter, abi: adapterAbi, functionName: 'engineAuthorizationMessage',
-    args: [direction === 'buyRaw' ? 0 : 1, callAttempt, callDigest, operation, callerAccount, deadline] }) as Hex;
-  const signer = kind === 'wrongSigner' ? actors[6]! : engine;
-  const signature = await wallet(signer).signMessage({ account: signer, message: { raw: message } });
+  const currentEpoch = await client.readContract({ address: adapter, abi: adapterAbi, functionName: 'currentEpoch' }) as bigint;
+  const signerEpoch = kind === 'staleEpoch' ? currentEpoch - 1n : kind === 'futureEpoch' ? currentEpoch + 1n : currentEpoch;
+  const authz: EngineAuthorization = { attemptId: callAttempt, bindingDigest: callDigest,
+    governedAccount: kind === 'wrongAccount' ? accounts.agents[1]!.account : callerAccount,
+    seat: operation.swap.seat, signerEpoch, op: operation };
+  const activeSigner = await client.readContract({ address: adapter, abi: adapterAbi, functionName: 'activeSigner' }) as Address;
+  const signer = kind === 'wrongSigner' ? actors[6]! : kind === 'staleEpoch' ? engine : activeSigner;
+  let signature = await wallet(signer).signTypedData({ account: signer, ...authorizationTypedData(
+    kind === 'wrongChain' ? chainId + 1 : chainId, kind === 'wrongAdapter' ? addr(binding.authority) : adapter, authz) });
+  if (kind === 'malformed') signature = '0x1234';
+  if (kind === 'highS') {
+    const secp256k1Order = 0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141n;
+    const s = BigInt(`0x${signature.slice(66,130)}`);
+    const v = Number(`0x${signature.slice(130)}`);
+    if (v !== 27 && v !== 28) throw new Error('Unexpected signature recovery byte');
+    signature = `0x${signature.slice(2,66)}${toHex(secp256k1Order-s,{size:32}).slice(2)}${toHex(v === 27 ? 28 : 27,{size:1}).slice(2)}`;
+  }
+  if (kind === 'legacySignature') {
+    const buy = adapterAbi.find((item) => item.type === 'function' && item.name === 'buyRaw');
+    if (buy?.type !== 'function') throw new Error('Missing buyRaw ABI');
+    const opHash = keccak256(encodeAbiParameters([buy.inputs[3]!], [operation]));
+    const body = keccak256(encodeAbiParameters(parseAbiParameters('string,uint256,address,bytes32,bytes32,address,uint8,bytes32,uint64,uint8'),
+      ['AgentCapitalGovernedU2OperationTestOnlyV1', BigInt(chainId), adapter, attemptId, bindingDigest, callerAccount,
+        operation.swap.seat, opHash, deadline, 0]));
+    signature = await wallet(signer).signMessage({ account: signer, message: { raw: body } });
+  }
   if (kind === 'modifiedOperation') operation.expectedAmountOut += 1n;
-  const data = encodeFunctionData({ abi: adapterAbi, functionName: direction, args: [callAttempt, callDigest, operation, deadline, signature] });
+  const data = adapterCalldata(adapterAbi, direction, authz, signature);
   if (kind === 'directAuthority' || kind === 'unassociatedCaller') {
     const direct = kind === 'directAuthority';
     const target = direct ? addr(binding.authority) : adapter;
@@ -263,6 +302,32 @@ async function engineDenial(kind: keyof typeof denialErrors) {
     { from: broadcaster, gas: 10_000_000n });
   const receipt = await client.waitForTransactionReceipt({ hash: result.hash });
   const outcomes = new GuardController(client, wallet(agent.owner), agent.account, chain).readInnerOutcomes(receipt, { address: agent.account });
+  if (kind === 'renewedSettlement') {
+    const [consumedAfter, nonceAfter, protectedAfter] = await Promise.all([readConsumed(), readNonce(), balances()]);
+    const ordinal = await client.readContract({ address: addr(binding.vault), abi: custodianAbi, functionName: 'lastOrdinal' });
+    if (receipt.status !== 'success' || outcomes.length !== 1 || outcomes[0]?.statusName !== 'COMPLETED'
+      || !consumedAfter.adapter || !consumedAfter.hook || ordinal !== last + 1n || nonceAfter !== nonceBefore + 1n) {
+      throw new Error('Renewed canonical settlement did not complete');
+    }
+    const required = [[adapter, 'GovernedOperation'], [addr(binding.vault), 'Settled'], [addr(binding.hook), 'OperationSettled']] as const;
+    const settlementEvents = required.map(([emitter, eventName], i) => {
+      const abi = [adapterAbi, custodianAbi, hookAbi][i]!;
+      const matches = receipt.logs.flatMap((log) => {
+        if (log.address.toLowerCase() !== emitter.toLowerCase()) return [];
+        try {
+          const decoded = decodeEventLog({ abi, data: log.data, topics: log.topics, eventName });
+          const args = decoded.args as unknown as { logicalKey?: Hex; payloadCommitment?: Hex };
+          return decoded.eventName === eventName && args.logicalKey === logical && args.payloadCommitment === operation.swap.payloadCommitment
+            ? [{...decoded,logIndex:log.logIndex}] : [];
+        } catch { return []; }
+      });
+      if (matches.length !== 1) throw new Error(`Missing matching renewal event ${eventName}`);
+      return { emitter, ...matches[0]! };
+    });
+    return { kind, status: 'PASSED', transactionHash: receipt.transactionHash, blockHash: receipt.blockHash, gasUsed: receipt.gasUsed,
+      authorization: authz, requestDigest: requestDigest(authz), authorizationDigest: hashTypedData(authorizationTypedData(chainId, adapter, authz)),
+      engineSignature: signature, accountMetaDigest: unsigned.message, nonceBefore, nonceAfter, ordinal, outcomes, settlementEvents, protectedAfter };
+  }
   const failureSelector = outcomes.find((item) => item.statusName === 'FAILED')?.failure?.selector;
   if (receipt.status !== 'success' || !outcomes.some((item) => item.statusName === 'FAILED') || failureSelector !== keccak256(toBytes(denialErrors[kind])).slice(0, 10)) {
     throw new Error(`${kind} not refused as expected: ${String(failureSelector)}`);
@@ -276,10 +341,54 @@ async function engineDenial(kind: keyof typeof denialErrors) {
   const currentOrdinal = await client.readContract({ address: addr(binding.vault), abi: custodianAbi, functionName: 'lastOrdinal' } as never) as bigint;
   if (currentOrdinal !== last || JSON.stringify(beforeBalances, json) !== JSON.stringify(after, json)) throw new Error('Engine authorization rejection changed U2 state');
   return { status: 'PASSED', transactionHash: receipt.transactionHash, account: agent.account, operator: agent.operator,
-    kind, engineSigner: signer, expectedRevert: denialErrors[kind], failureSelector,
+    signerEpoch: authz.signerEpoch, authorizationDigest: hashTypedData(authorizationTypedData(chainId, adapter, authz)), engineSignature: signature,
+    accountMetaDigest: unsigned.message, accountSignerNonce: unsigned.params.nonce,
+    kind, engineSigner: signer, expectedRevert: denialErrors[kind], failureSelector, authorization: authz, requestDigest: requestDigest(authz),
     outerStatus: receipt.status, blockNumber: receipt.blockNumber, blockHash: receipt.blockHash, gasUsed: receipt.gasUsed,
     logicalKey: logical, nonceBefore, nonceAfter, consumedBefore, consumedAfter,
     sharedOrdinalUnchanged: currentOrdinal.toString(), balancesBefore: beforeBalances, balancesAfter: after, outcomes };
+}
+
+async function legacySelectorDenials() {
+  const original = await client.getTransaction({ hash: evidence.results[0].transactionHash });
+  const account = accounts.agents[0]!.account as Address;
+  const decoded = decodeFunctionData({ abi: ABIS.GuardController, data: original.input });
+  if (decoded.functionName !== 'requestAndApproveExecution') throw new Error('Unexpected source Account handler');
+  const before = await balances();
+  const results = [];
+  const expectedError = keccak256(toBytes('ResourceNotFound(bytes32)')).slice(0, 10);
+  for (const selector of ['0x90bf7ee4', '0xe209c36e', '0x9579b8a8', '0xfe175c0e'] as const) {
+    const meta = structuredClone(decoded.args?.[0]) as { txRecord: { params: { executionSelector: Hex } } };
+    meta.txRecord.params.executionSelector = selector;
+    // The official selector schema check precedes nonce and signature validation.
+    const data = encodeFunctionData({abi:ABIS.GuardController,functionName:'requestAndApproveExecution',args:[meta]} as never);
+    const hash = await broadcasterWallet.sendTransaction({account:broadcaster,chain,to:account,data,gas:1_000_000n});
+    const receipt = await client.waitForTransactionReceipt({hash});
+    const trace = await client.request({method:'debug_traceTransaction',params:[hash,{disableStorage:true,disableMemory:true,disableStack:true}]} as never) as {returnValue:string};
+    const expected = expectedError + selector.slice(2).padEnd(64,'0');
+    const actual = '0x'+trace.returnValue.replace(/^0x/,'');
+    if(receipt.status !== 'reverted' || actual !== expected) throw new Error(`Legacy selector reached unexpected path ${selector} ${actual}`);
+    results.push({selector,transactionHash:hash,blockHash:receipt.blockHash,outerStatus:receipt.status,protocolError:actual});
+  }
+  if (JSON.stringify(before,json) !== JSON.stringify(await balances(),json)) throw new Error('Legacy selector denial changed protected state');
+  return results;
+}
+
+async function signerLifecycle(kind: 'rotateSigner' | 'revokeEpoch', value: Address | bigint) {
+  const governance = await client.readContract({address:adapter,abi:adapterAbi,functionName:'governanceAuthority'}) as Address;
+  const hash = await wallet(governance).writeContract({account:governance,chain,address:adapter,abi:adapterAbi,functionName:kind,args:[value]});
+  const receipt = await client.waitForTransactionReceipt({hash});
+  if (receipt.status !== 'success') throw new Error(`Signer lifecycle failed: ${kind}`);
+  const name = kind === 'rotateSigner' ? 'SignerRotated' : 'EpochRevoked';
+  const events = receipt.logs.flatMap((log) => {
+    if (log.address.toLowerCase() !== adapter.toLowerCase()) return [];
+    try {
+      const event = decodeEventLog({abi:adapterAbi,data:log.data,topics:log.topics,eventName:name});
+      return event.eventName === name ? [{...event,logIndex:log.logIndex}] : [];
+    } catch { return []; }
+  });
+  if (events.length !== 1) throw new Error(`Missing signer lifecycle event: ${name}`);
+  return {kind,governance,transactionHash:hash,blockHash:receipt.blockHash,blockNumber:receipt.blockNumber,events};
 }
 
 async function main() {
@@ -307,6 +416,13 @@ async function main() {
   }
   const receipts = await verifyReceipts();
   const currentBalances = await balances();
+  const artifact = adapterArtifact as { abi: Abi; deployedBytecode?: { object: Hex } };
+  const code = await client.getCode({ address: adapter });
+  if (!code) throw new Error('Missing canonical adapter bytecode');
+  evidence.adapterReadback = { runtimeCodeHash: keccak256(code), compiledAbiHash: keccak256(toBytes(JSON.stringify(artifact.abi))),
+    governanceAuthority: await client.readContract({ address: adapter, abi: adapterAbi, functionName: 'governanceAuthority' }),
+    initialSigner: await client.readContract({ address: adapter, abi: adapterAbi, functionName: 'epochSigner', args: [1n] }),
+    initialEpoch: '1' };
   const crossSeat = await crossSeatDenial();
   const wrongSigner = await engineDenial('wrongSigner');
   const targetedDenials = [wrongSigner];
@@ -318,10 +434,28 @@ async function main() {
   evidence.status = 'GOVERNED_UNISWAP_LOCAL_PARTIAL; targeted refusal suite incomplete; ABI_PENDING';
   const save = () => writeFileSync(evidencePath, `${JSON.stringify(evidence, json, 2)}\n`);
   save();
-  for (const kind of ['failedSettlement', 'duplicate', 'modifiedOperation', 'wrongAttempt', 'wrongDigest', 'wrongOrdinal', 'expired', 'wrongDirection', 'directAuthority', 'unassociatedCaller'] as const) {
+  for (const kind of ['failedSettlement', 'duplicate', 'modifiedOperation', 'wrongAttempt', 'wrongDigest', 'wrongOrdinal', 'expired', 'wrongDirection', 'directAuthority', 'unassociatedCaller',
+    'legacySignature','highS','malformed','wrongChain','wrongAdapter','wrongAccount','wrongPool','nonExactInput','minimumInt','futureEpoch'] as const) {
     targetedDenials.push(await engineDenial(kind));
     save();
   }
+  evidence.legacySelectorDenials = await legacySelectorDenials();
+  if (accounts.unassociatedAccountProbe) {
+    if (!(await factory.isClone(accounts.unassociatedAccountProbe.account))) throw new Error('Probe is not an official Account');
+    targetedDenials.push(await engineDenial('unassociatedAccount'));
+  }
+  evidence.accountConfiguration = accounts.agents;
+  evidence.signerHistory = [await signerLifecycle('rotateSigner', actors[9]!)];
+  const oldAuthorization = await engineDenial('staleEpoch');
+  targetedDenials.push(oldAuthorization, await engineDenial('rotatedDuplicate'));
+  const renewal = await engineDenial('renewedSettlement');
+  if (!('requestDigest' in oldAuthorization) || !('requestDigest' in renewal) || oldAuthorization.requestDigest !== renewal.requestDigest
+    || oldAuthorization.authorizationDigest === renewal.authorizationDigest) throw new Error('Renewal altered reservation identity');
+  evidence.renewal = { ...renewal, renewalOf: oldAuthorization.authorizationDigest };
+  save();
+  evidence.signerHistory.push(await signerLifecycle('revokeEpoch', 2n));
+  targetedDenials.push(await engineDenial('revokedEpoch'));
+  save();
   if (process.env.PARTICLECS_U2_FENCE_AFTER_TESTS === '1') {
     const hash = await wallet(admin).writeContract({ account: admin, chain, address: addr(binding.authority), abi: authorityAbi,
       functionName: 'fence', args: [attemptId, keccak256(toBytes('local negative qualification fixture'))] });

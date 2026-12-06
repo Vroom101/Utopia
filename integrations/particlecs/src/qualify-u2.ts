@@ -13,12 +13,13 @@ import {
   stringToBytes, toBytes, toFunctionSelector,
 } from 'viem';
 import { formatAbiItem } from 'viem/utils';
+import { canonicalEvidenceDirectory, authorizationTypedData, prepareAccountCall, type EngineAuthorization } from './canonical-authorization.js';
 import { localActors, localWallet } from './local-actors.js';
 
 type Artifact = { abi: Abi };
 type Agent = { agentId: string; account: Address; owner: Address; operator: Address; seat: Address; chainId: number };
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)), '../..');
-const evidenceDir = process.env.PARTICLECS_EVIDENCE_DIR ?? resolve(root, 'evidence/particlecs');
+const evidenceDir = canonicalEvidenceDirectory(root, process.env.PARTICLECS_EVIDENCE_DIR);
 const rpcUrl = process.env.PARTICLECS_RPC_URL ?? 'http://127.0.0.1:18562';
 const chainId = 31337;
 const chain: Chain = defineChain({ id: chainId, name: 'ParticleCS U2 local qualification', nativeCurrency: { name: 'Anvil Ether', symbol: 'ETH', decimals: 18 }, rpcUrls: { default: { http: [rpcUrl] } } });
@@ -38,8 +39,8 @@ const deployment = JSON.parse(readFileSync(resolve(evidenceDir, 'u2-deployment.j
   partPool: { currency0: Address; currency1: Address; fee: number; tickSpacing: number; hooks: Address; poolId: Hex };
   seats: Address[];
 };
-const adapterAddress = JSON.parse(readFileSync(resolve(root, 'contracts/particlecs/u2/governed-adapter.address.json'), 'utf8')) as Address;
-const auth = JSON.parse(readFileSync(resolve(root, 'contracts/particlecs/u2/deployment-authority.address.json'), 'utf8')) as Address;
+const adapterAddress = deployment.binding.swapOperator as Address;
+const auth = deployment.binding.authority as Address;
 const artifact = (dir: string, file: string): Artifact => JSON.parse(readFileSync(resolve(root, 'contracts/particlecs/out-u2', dir, `${file}.json`), 'utf8')) as Artifact;
 const adapterAbi = artifact('GovernedU2MarketAdapter.sol', 'GovernedU2MarketAdapter').abi;
 const hookAbi = artifact('AgentCapitalMarketHook.sol', 'AgentCapitalMarketHook').abi;
@@ -146,9 +147,10 @@ async function execute(agent: Agent, seat: number, directionName: typeof operati
   if (out <= 0n) throw new Error(`${directionName} test amount rounds to zero output`);
   const minOut = out;
   const amountSpecified = -amountIn;
-  const deadline = BigInt(await client.getBlockNumber()) + 100n;
   const last = await client.readContract({ address: custodian, abi: custodianAbi, functionName: 'lastOrdinal' } as never) as bigint;
   const ordinal = last + 1n;
+  const inclusiveBoundary = ordinal === 1n;
+  const deadline = await client.getBlockNumber({ cacheTime: 0 }) + (inclusiveBoundary ? 1n : 100n);
   const keyArg = { currency0: key.currency0, currency1: key.currency1, fee: key.fee, tickSpacing: key.tickSpacing, hooks: key.hooks };
   const seatAccount = deployment.seats[seat]!;
   const logical = keccak256(encodeAbiParameters([
@@ -167,18 +169,21 @@ async function execute(agent: Agent, seat: number, directionName: typeof operati
     expectedPrevQty: prevQty, expectedPrevMgc: prevMgc, expectedAmountIn: amountIn,
     expectedAmountOut: out, deadlineBlock: deadline, ordinal,
   };
-  const signature = await client.readContract({ address: adapterAddress, abi: adapterAbi, functionName: 'engineAuthorizationMessage', args: [opSpec.name === 'buyRaw' ? 0 : opSpec.name === 'sellRaw' ? 1 : opSpec.name === 'buyPart' ? 2 : 3, deployment.attemptId, deployment.bindingDigest, operation, agent.account, deadline] } as never) as Hex;
-  const engineSig = await engineWallet.signMessage({ account: engine, message: { raw: signature } });
-  const callData = encodeFunctionData({ abi: adapterAbi, functionName: directionName, args: [deployment.attemptId, deployment.bindingDigest, operation, deadline, engineSig] } as never);
+  const signerEpoch = await client.readContract({ address: adapterAddress, abi: adapterAbi, functionName: 'currentEpoch' }) as bigint;
+  const authorization: EngineAuthorization = { attemptId: deployment.attemptId, bindingDigest: deployment.bindingDigest,
+    governedAccount: agent.account, seat, signerEpoch, op: operation };
+  const signature = await engineWallet.signTypedData({ account: engine, ...authorizationTypedData(chainId, adapterAddress, authorization) });
   const guard = new GuardController(client, wallet(agent.operator), agent.account, chain);
-  const metaParams = await guard.createMetaTxParams(agent.account, GUARD_CONTROLLER_FUNCTION_SELECTORS.REQUEST_AND_APPROVE_EXECUTION_SELECTOR,
-    TxAction.SIGN_META_REQUEST_AND_APPROVE, 3600n, 0n, agent.operator);
-  const unsigned = await guard.generateUnsignedMetaTransactionForNew(agent.operator, adapterAddress, 0n, 8_000_000n,
-    opSpec.operationType, opSpec.selector, `0x${callData.slice(10)}` as Hex, metaParams);
-  const signed = await new MetaTransactionSigner(client, wallet(agent.operator), agent.account, chain).signMetaTransactionWithWallet(unsigned);
-  const result = await new GuardController(client, broadcasterWallet, agent.account, chain).requestAndApproveExecution(signed as never,
+  const prepared = await prepareAccountCall({ chainId, adapter: adapterAddress, abi: adapterAbi, direction: directionName,
+    authorization, engineSignature: signature, operator: agent.operator, guard, innerGas: 8_000_000n,
+    metaSigner: new MetaTransactionSigner(client, wallet(agent.operator), agent.account, chain) });
+  const contractDigest = await client.readContract({ address: adapterAddress, abi: adapterAbi, functionName: 'engineAuthorizationDigest',
+    args: [deployment.attemptId, deployment.bindingDigest, signerEpoch, operation, agent.account] });
+  if (contractDigest !== prepared.authorizationDigest) throw new Error('Solidity / TypeScript authorization mismatch');
+  const result = await new GuardController(client, broadcasterWallet, agent.account, chain).requestAndApproveExecution(prepared.signedAccountMeta as never,
     { from: broadcaster, gas: 10_000_000n });
   const receipt = await client.waitForTransactionReceipt({ hash: result.hash });
+  if (inclusiveBoundary && receipt.blockNumber !== deadline) throw new Error('Inclusive deadline test missed its target block');
   const outcomes = new GuardController(client, wallet(agent.owner), agent.account, chain).readInnerOutcomes(receipt, { address: agent.account });
   if (receipt.status !== 'success' || !outcomes.some((item) => item.statusName === 'COMPLETED') || outcomes.some((item) => item.statusName === 'FAILED')) {
     throw new Error(`${agent.agentId}.${directionName} failed: ${JSON.stringify(outcomes)}`);
@@ -197,6 +202,8 @@ async function execute(agent: Agent, seat: number, directionName: typeof operati
     logicalKey: logical, payloadCommitment: payload, ordinal: ordinal.toString(), amountIn: amountIn.toString(), amountOut: out.toString(),
     reservesBefore: { qty: prevQty.toString(), mgc: prevMgc.toString() }, reservesAfter: { qty: newQty.toString(), mgc: newMgc.toString() },
     transactionHash: receipt.transactionHash, blockNumber: receipt.blockNumber.toString(), blockHash: block.hash,
+    signerEpoch, deadlineBlock: deadline, authorizationDigest: prepared.authorizationDigest, engineSignature: prepared.engineSignature,
+    accountMetaDigest: prepared.accountMetaDigest, accountSignerNonce: prepared.accountSignerNonce,
     accountSelector: opSpec.selector, target: adapterAddress, u2EventsInSameReceipt: true, accountOutcomes: outcomes };
 }
 
@@ -259,11 +266,11 @@ async function main() {
     if (totalBefore !== totalAfter) throw new Error(`Custody conservation failed for ${before.address}`);
   }
   mkdirSync(evidenceDir, { recursive: true });
-  const output = { evidenceVersion: 'utopia-governed-u2-sidecar-v1', environment: 'LOCAL_ANVIL_ONLY; TEST_ENGINE_AUTHORIZATION_PROVISIONAL; NOT_COMPLETE_MATCH_INTEGRATION', chainId,
+  const output = { evidenceVersion: 'utopia-governance-evidence/v1', environment: 'LOCAL_ANVIL_ONLY; CANONICAL_EIP712; ABI_PENDING; NOT_COMPLETE_MATCH_INTEGRATION', chainId,
     deployment: { authority: auth, adapter: adapterAddress, ...deployment }, setup, results,
     qualificationScope: allAgents ? 'SIX_ACCOUNTS' : 'FIRST_ACCOUNT',
     sharedOrdinalAfter: lastOrdinal.toString(), protectedCustodyBefore: beforeCustody, protectedCustodyAfter: afterCustody,
-    engineAuthorization: { mechanism: 'provisional test-only ECDSA signer using EIP-191 over keccak256(abi.encode("AgentCapitalGovernedU2OperationTestOnlyV1", chainId, adapter, attemptId, bindingDigest, account, seat, keccak256(abi.encode(CustodianOp)), validUntilBlock, direction))', signer: engine, validUntilBlock: 'inclusive, constrained by operation deadlineBlock', productionApproved: false },
+    engineAuthorization: { mechanism: 'EngineSwapAuthorizationV1 EIP-712', signer: engine, initialEpoch: '1', abiStatus: 'ABI_PENDING' },
     status: `GOVERNED_UNISWAP_LOCAL_PARTIAL; ${results.length} positive operations executed through official BasicAccounts and actual U2` };
   writeFileSync(resolve(evidenceDir, 'governed-u2-local.json'), `${JSON.stringify(output, json, 2)}\n`);
   console.log(JSON.stringify(output, json, 2));
