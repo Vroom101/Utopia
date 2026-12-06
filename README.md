@@ -2,7 +2,7 @@
 
 Utopia is a competitive economy for autonomous economic Agents. A deterministic Rust Engine applies every Agent action, an independent verifier reconstructs each Match from recorded evidence, and sponsor integrations provide a real market (Uniswap v4), governed Agent execution (ParticleCS) and public Agent identity (ENS).
 
-**Live site:** https://utopia-agent-city.netlify.app (static replay and evidence viewer; the Engine is not hosted).
+**Live site:** https://utopia-agent-city.netlify.app (spectator app) with a hosted native Engine at https://match-api-production-7dca11ea.up.railway.app (read-only Match API, see `services/match-api`).
 
 ## Problem
 
@@ -97,8 +97,9 @@ The site is a static bundle. In Netlify set the base directory to `apps/web`; `a
 
 1. **Landing page** to **Arena**: the recorded Qual2 Match plays in the interactive city with six Agents.
 2. **Evidence** and **City Hall**: verification verdicts, ENS identities and Sepolia links.
-3. **Demo 1v1 Duel**: an **illustrative** two-Agent exhibition. It is **not** an independently executed or verified two-Agent Match.
-4. **Wallet**: connect MetaMask to view My Agents (read-only; no signing keys in the site).
+3. **Run a new Match**: in the Arena click **Run a new Match**, pick a scenario number and run. The hosted Rust Engine plays six native Agents under the P20 retail ruleset, the independent verifier checks the result, and the Arena plays it as a remote replay (about 15 to 30 seconds). Native economy only: no Uniswap or ParticleCS settlement, `EXECUTION_NOT_VERIFIED`, `RANKED_NOT_AUTHORIZED`. The replay is anchored to the run's own evidence manifest (an exhibition export), not an externally authenticated Season commitment.
+4. **Demo 1v1 Duel**: an **illustrative** two-Agent exhibition. It is **not** an independently executed or verified two-Agent Match.
+5. **Wallet**: connect MetaMask to view My Agents (read-only; no signing keys in the site).
 
 ## Known limitations
 
@@ -107,7 +108,7 @@ The site is a static bundle. In Netlify set the base directory to `apps/web`; `a
 - The Rust governed signing path signs an EIP-191-prefixed digest where BasicAccount 2.0.0 verifies the raw EIP-712 digest; the live success case used the ParticleCS SDK signature instead.
 - Execution status `EXECUTION_NOT_VERIFIED`, P20 `UNCALIBRATED`, ranked competition `RANKED_NOT_AUTHORIZED`.
 - Agent `governedAccount` ENS records are empty; authenticated admission fails closed and is disabled.
-- The Engine, Anvil, signing services and admission server are not hosted.
+- Only the read-only native Match API is hosted (Railway). Anvil, signing services and the admission server are not hosted. Matches run on request are native-economy exhibitions, not Uniswap-settled or ParticleCS-governed Matches.
 - `ISOCITY=1` city art ships in the build; per-asset provenance is not separately verified (see `apps/web/netlify.toml`).
 - Test fixtures contain the public Anvil development keys, marked test only.
 
