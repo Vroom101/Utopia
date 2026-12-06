@@ -12,6 +12,7 @@ RUN cargo build --release --locked -p match-runner -p native-agent -p verifier
 FROM node:22-slim
 WORKDIR /app
 COPY --from=build /src/target/release/match-runner /src/target/release/native-agent /src/target/release/verifier /app/bin/
+COPY --from=build /src/fixtures/golden/retail/ruleset-0.9.p20.json /app/ruleset-0.9.p20.json
 COPY services/match-api/server.mjs /app/server.mjs
 ENV PORT=8080 MATCH_BIN_DIR=/app/bin
 USER node
