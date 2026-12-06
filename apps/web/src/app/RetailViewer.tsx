@@ -14,7 +14,9 @@ import { Competition, Evidence, Inspection, Merchant, Ticker } from './RetailPan
 import { buildMap } from './town/layout.ts';
 import type { Selection } from './town/scene.ts';
 import { Town } from './town/Town.tsx';
-import { AgentProfiles, FairnessRules, GovernancePresentation, MarketDashboard } from './SpectatorPanels.tsx';
+import { FairnessRules } from './SpectatorPanels.tsx';
+import { AgentWindow, GovernanceWindow, MarketWindow } from './Windows.tsx';
+import { PLAYBACK_SPEEDS, standings } from './model/match-summary.ts';
 import { TeamEvidencePanel } from './TeamEvidencePanel.tsx';
 import type { IdentityRoster } from './TeamEvidencePanel.tsx';
 import type { GovernanceEvidenceV1 } from '../identity/governance.ts';
@@ -26,7 +28,7 @@ const clock = {
   cancel: (handle: number) => cancelAnimationFrame(handle),
 };
 type Position = { turn: string; sequence?: string };
-type DockTab = 'agents' | 'inspect' | 'markets' | 'integrity';
+type DockTab = 'agents' | 'inspect' | 'markets' | 'govern' | 'integrity';
 
 function poolSpotGc(reserveMgc: string, reserveQty: string): string {
   const qty = BigInt(reserveQty);
@@ -34,9 +36,10 @@ function poolSpotGc(reserveMgc: string, reserveQty: string): string {
   return formatGc(String(BigInt(reserveMgc) / qty));
 }
 
-export function RetailViewer({ doc, player, fixture, standaloneReport, identities = [] }: {
-  doc: RetailReplay; player: ReplayPlayer; fixture: boolean; standaloneReport?: RetailReplay['verification'];
-  identities?: AgentIdentitySnapshotV1[];
+export function RetailViewer({ doc, player, fixture, standaloneReport, identities = [], roster, governance, onRoster, onGovernance }: {
+  doc: RetailReplay; player: ReplayPlayer; fixture: boolean; origin?: string; standaloneReport?: RetailReplay['verification'];
+  identities?: AgentIdentitySnapshotV1[]; roster?: IdentityRoster; governance?: GovernanceEvidenceV1;
+  onRoster: (roster: IdentityRoster) => void; onGovernance: (evidence: GovernanceEvidenceV1) => void;
 }) {
   const initialPrefs = useMemo(() => loadViewerPrefs(), []);
   const [cursor, setCursor] = useState<Position>({ turn: '0' });
@@ -45,8 +48,6 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
   const [reduced, reduce] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [showCatchment, setCatchment] = useState(() => initialPrefs.showCatchment ?? false);
   const [seat, setSeat] = useState('0');
-  const [roster, setRoster] = useState<IdentityRoster>();
-  const [governance, setGovernance] = useState<GovernanceEvidenceV1>();
   const [selected, select] = useState<Selection | null>(null);
   const [focus, setFocus] = useState<{ selection: Selection } | null>(null);
   const [nativeFullscreen, setNativeFullscreen] = useState(false);
@@ -149,13 +150,15 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
   const next = doc.events[nextIndex];
   const active = position.events.at(-1);
   const totalTurns = Number(ruleset.match.turns);
+  const names = useMemo(() => new Map<string, string>(standings(doc).map((row): [string, string] => [row.seat, row.strategy])), [doc]);
+  const seatLabel = (id: string) => `Seat ${id}${names.get(id) ? ' · ' + names.get(id) : ''}`;
   const rawSpot = poolSpotGc(position.pools.RAW!.reserveMgc, position.pools.RAW!.reserveQty);
   const partSpot = poolSpotGc(position.pools.PART!.reserveMgc, position.pools.PART!.reserveQty);
 
   return <main className="tycoon-arena">
     <header className="tycoon-top-hud">
       <div className="tycoon-city-pill">
-        <h1>Retail Town <span className={'match-state' + (playing ? ' is-playing' : '')}>{playing ? 'REPLAYING' : 'PAUSED'}</span></h1>
+        <h1>Utopia Arena <span className={'match-state' + (playing ? ' is-playing' : '')}>{playing ? 'REPLAY · PLAYING' : 'REPLAY · PAUSED'}</span></h1>
         <div className="map-stats">
           <span><b>{doc.initialState.town.width} × {doc.initialState.town.height}</b></span>
           <span><b>{map.people.length}</b> citizens</span>
@@ -230,7 +233,7 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
         <span className="event-sequence" aria-live="polite">{active ? '#' + active.sequence : 'Genesis'}</span>
         <label className="speed-select">Speed
           <select value={speed} onChange={(e) => { const v = Number(e.target.value); setSpeed(v); saveViewerPrefs({ speed: v }); }}>
-            <option value={1}>1×</option><option value={2}>2×</option><option value={4}>4×</option>
+            {PLAYBACK_SPEEDS.map((value) => <option key={value} value={value}>{value}×</option>)}
           </select>
         </label>
         <label className="motion-toggle"><input type="checkbox" checked={reduced}
@@ -246,7 +249,8 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
           <nav className="dock-tabs" aria-label="Arena panels">
             <button type="button" aria-pressed={dockTab === 'agents'} onClick={() => changeDockTab('agents')}><span>♟</span> Agents</button>
             <button type="button" aria-pressed={dockTab === 'inspect'} onClick={() => changeDockTab('inspect')}><span>⌖</span> Inspect</button>
-            <button type="button" aria-pressed={dockTab === 'markets'} onClick={() => changeDockTab('markets')}><span>↗</span> Markets</button>
+            <button type="button" aria-pressed={dockTab === 'markets'} onClick={() => changeDockTab('markets')}><span>↗</span> Market</button>
+            <button type="button" aria-pressed={dockTab === 'govern'} onClick={() => changeDockTab('govern')}><span>⚖</span> Govern</button>
             <button type="button" aria-pressed={dockTab === 'integrity'} onClick={() => changeDockTab('integrity')}><span>◇</span> Rules</button>
           </nav>
         )}
@@ -255,18 +259,19 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
         <div className="dock-content">
           {dockTab === 'agents' && <>
             <Competition doc={doc} position={position} index={posIndex} seat={seat} select={setSeat} />
-            <AgentProfiles doc={doc} position={position} index={posIndex} seat={seat} identities={identities} rosterIdentity={roster?.[Number(seat)]} />
+            <AgentWindow doc={doc} position={position} index={posIndex} seat={seat} roster={roster} identities={identities} evidence={governance} />
           </>}
           {dockTab === 'inspect' && <>
             <Inspection doc={doc} position={position} index={posIndex} selected={selected} select={selectMap} focus={(selection) => setFocus({ selection })} completed={completed} />
             <Merchant doc={doc} position={position} seat={seat} />
           </>}
-          {dockTab === 'markets' && <MarketDashboard doc={doc} position={position} index={posIndex} />}
+          {dockTab === 'markets' && <MarketWindow doc={doc} position={position} index={posIndex} seatLabel={seatLabel}
+            seek={(turn, sequence) => seek({ turn, sequence })} />}
+          {dockTab === 'govern' && <GovernanceWindow doc={doc} position={position} evidence={governance} seat={seat} roster={roster} />}
           {dockTab === 'integrity' && <>
             <FairnessRules doc={doc} />
             <Evidence doc={doc} fixture={fixture} standaloneReport={standaloneReport} />
-            <TeamEvidencePanel replay={doc} turn={cursor.turn} onRoster={setRoster} onGovernance={setGovernance} />
-            <GovernancePresentation evidence={governance} />
+            <TeamEvidencePanel replay={doc} turn={cursor.turn} onRoster={onRoster} onGovernance={onGovernance} />
           </>}
         </div>
       )}

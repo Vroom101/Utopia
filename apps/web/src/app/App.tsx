@@ -8,7 +8,12 @@ import type { AgentIdentitySnapshotV1 } from '../identity/types.ts';
 import { fetchReplayJson } from '../replay/remote-source.ts';
 import { IsoCanvas } from './IsoCanvas.tsx';
 import { RetailViewer } from './RetailViewer.tsx';
-import { IdentityWorkbench } from '../identity/IdentityWorkbench.tsx';
+import { Home } from './Home.tsx';
+import { AgentsPage, CompetitionsPage, EvidencePage, LeaderboardPage } from './Pages.tsx';
+import { ROUTES, parseRoute, routeHref } from './model/route.ts';
+import type { Route } from './model/route.ts';
+import type { IdentityRoster } from './TeamEvidencePanel.tsx';
+import type { GovernanceEvidenceV1 } from '../identity/governance.ts';
 import './styles/tokens.css';
 import './styles/app.css';
 
@@ -16,86 +21,13 @@ type Loaded = {
   id: number;
   player: ReplayPlayer;
   fixture: boolean;
-  origin: 'FIXTURE' | 'LOCAL' | 'REMOTE';
+  origin: 'FIXTURE' | 'LOCAL' | 'REMOTE' | 'BUNDLED';
   retail: RetailReplay | null;
   standaloneReport?: RetailReplay['verification'];
 };
-type Page = 'arena' | 'register' | 'discover';
 
 function isVerifierResponse(value: unknown): boolean {
   return value !== null && typeof value === 'object' && 'ok' in value;
-}
-
-function TycoonTitleLogo() {
-  return (
-    <div className="tycoon-logo-lockup">
-      <h1 className="sr-only">Utopia Retail Tycoon</h1>
-      <svg className="tycoon-logo-svg" viewBox="0 0 680 185" role="img" aria-label="Utopia Retail Tycoon">
-        <defs>
-          <linearGradient id="logo-face" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#edffc8" />
-            <stop offset="48%" stopColor="#a9e86f" />
-            <stop offset="100%" stopColor="#62ad4b" />
-          </linearGradient>
-          <linearGradient id="logo-ribbon" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#1b5e38" />
-            <stop offset="50%" stopColor="#2a804c" />
-            <stop offset="100%" stopColor="#1b5e38" />
-          </linearGradient>
-          <filter id="logo-shadow" x="-10%" y="-10%" width="120%" height="135%">
-            <feDropShadow dx="0" dy="4" stdDeviation="0" floodColor="#164126" floodOpacity="0.9" />
-            <feDropShadow dx="0" dy="9" stdDeviation="8" floodColor="#123423" floodOpacity="0.28" />
-          </filter>
-        </defs>
-
-        {/* Subtle skyline crown perched above the wordmark */}
-        <g transform="translate(278, 8)" opacity="0.96">
-          <rect x="48" y="8" width="16" height="24" rx="2" fill="#7cd4f5" stroke="#0b2c22" strokeWidth="2.5" />
-          <polygon points="56,0 60,8 52,8" fill="#f5be4f" stroke="#0b2c22" strokeWidth="2" />
-          <polygon points="24,18 36,10 48,18 48,32 24,32" fill="#f4b56a" stroke="#0b2c22" strokeWidth="2.5" />
-          <polygon points="64,16 78,9 92,16 92,32 64,32" fill="#6be088" stroke="#0b2c22" strokeWidth="2.5" />
-          <rect x="96" y="19" width="16" height="13" rx="2" fill="#f9e29c" stroke="#0b2c22" strokeWidth="2.5" />
-          <rect x="10" y="21" width="14" height="11" rx="2" fill="#82e0aa" stroke="#0b2c22" strokeWidth="2.5" />
-        </g>
-
-        {/* Sculpted 3D game wordmark */}
-        <text
-          x="340"
-          y="108"
-          textAnchor="middle"
-          fontFamily='"Arial Rounded MT Bold", "Trebuchet MS", "Segoe UI", sans-serif'
-          fontWeight="900"
-          fontSize="72"
-          letterSpacing="-2.2"
-          fill="url(#logo-face)"
-          stroke="#0b2c22"
-          strokeWidth="8"
-          strokeLinejoin="round"
-          paintOrder="stroke fill"
-          filter="url(#logo-shadow)"
-        >
-          Utopia
-        </text>
-
-        {/* Cozy meadow-green tycoon ribbon badge */}
-        <g transform="translate(205, 128)" filter="url(#logo-shadow)">
-          <rect x="0" y="0" width="270" height="36" rx="18" fill="#f2f7df" stroke="#47804a" strokeWidth="2" />
-          <text
-            x="135"
-            y="24"
-            textAnchor="middle"
-            fontFamily='"Trebuchet MS", "Segoe UI", sans-serif'
-            fontWeight="800"
-            fontSize="14"
-            letterSpacing="3.2"
-            fill="#285838"
-          >
-            RETAIL VALLEY
-          </text>
-        </g>
-      </svg>
-    </div>
-  );
 }
 
 export function App() {
@@ -103,7 +35,10 @@ export function App() {
   const [turn, setTurn] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [fixture, setFixture] = useState(false);
-  const [page, setPage] = useState<Page>('arena');
+  const [route, setRoute] = useState<Route>(() => parseRoute(location.hash));
+  const [bundledState, setBundledState] = useState<'loading' | 'ready' | 'failed'>('loading');
+  const [roster, setRoster] = useState<IdentityRoster>();
+  const [governance, setGovernance] = useState<GovernanceEvidenceV1>();
   const [identities, setIdentities] = useState<AgentIdentitySnapshotV1[]>([]);
   const [remoteReplayUrl, setRemoteReplayUrl] = useState('');
   const [remoteReportUrl, setRemoteReportUrl] = useState('');
@@ -111,6 +46,32 @@ export function App() {
   const [showRemoteModal, setShowRemoteModal] = useState(false);
   const loadId = useRef(0);
   const remoteRequest = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    const sync = () => setRoute(parseRoute(location.hash));
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const id = ++loadId.current;
+    (async () => {
+      const base = new URL('assets/matches/exhibition-native-1/', document.baseURI).href;
+      try {
+        const [replay, report] = await Promise.all([
+          fetchReplayJson(base + 'replay.json', 32 * 1024 * 1024, controller.signal),
+          fetchReplayJson(base + 'verifier_output.json', 8 * 1024 * 1024, controller.signal),
+        ]);
+        if (id !== loadId.current) return;
+        await loadInputs([replay, report], 'BUNDLED', id);
+        setBundledState('ready');
+      } catch (e) {
+        if (!controller.signal.aborted) { console.error('bundled match', e); setBundledState('failed'); }
+      }
+    })();
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -193,33 +154,34 @@ export function App() {
     }
   }
 
+  const labels: Record<Route, string> = {
+    home: 'Home', arena: 'Arena', agents: 'Agents', competitions: 'Competitions', leaderboard: 'Leaderboard', evidence: 'Evidence',
+  };
+  const doc = loaded?.retail ?? null;
   return <>
-    <header className={'masthead' + (page === 'arena' ? '' : ' identity-masthead')}>
+    <header className={'masthead' + (route === 'arena' ? '' : ' identity-masthead')}>
       <div className="masthead-inner">
-        <div className="brand">
+        <a className="brand" href={routeHref('home')} aria-label="Utopia home">
           <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
           <span className="brand-name">Utopia</span>
-          <span className="brand-context">Tycoon</span>
-        </div>
+        </a>
 
         <nav className="primary-nav" aria-label="Main navigation">
-          <button type="button" aria-current={page === 'arena' ? 'page' : undefined} onClick={() => setPage('arena')}>Arena</button>
-          <button type="button" aria-current={page === 'register' ? 'page' : undefined} onClick={() => setPage('register')}>Register</button>
-          <button type="button" aria-current={page === 'discover' ? 'page' : undefined} onClick={() => setPage('discover')}>Agent directory</button>
+          {ROUTES.map((name) => <a key={name} href={routeHref(name)} aria-current={route === name ? 'page' : undefined}>{labels[name]}</a>)}
         </nav>
 
         <div className="masthead-actions">
           {loaded && (
             <p className="synthetic-badge">
               <span aria-hidden="true" />
-              {loaded.origin === 'FIXTURE' ? 'FIXTURE' : loaded.origin === 'REMOTE' ? 'REMOTE REPLAY' : 'IMPORTED REPLAY'}
+              {loaded.origin === 'BUNDLED' ? 'REPLAY' : loaded.origin === 'FIXTURE' ? 'FIXTURE' : loaded.origin === 'REMOTE' ? 'REMOTE REPLAY' : 'IMPORTED REPLAY'}
               {loaded.retail && <small>{loaded.retail.matchManifest.rulesetSha256 === p20RulesetDigest ? 'P20 · UNCALIBRATED' : 'Ruleset 0.9'}</small>}
             </p>
           )}
           <div className="replay-file">
             <button type="button" className="round-icon-btn" title="Load remote replay URL" aria-label="Load remote replay URL" onClick={() => setShowRemoteModal(true)}>↗</button>
             <label className="file-picker">
-              Open replay / report
+              Open replay
               <input type="file" multiple accept=".json,application/json" onChange={onFile} />
             </label>
             <label className="fixture-input">
@@ -270,58 +232,19 @@ export function App() {
       </div>
     )}
 
-    {page !== 'arena' && (
-      <IdentityWorkbench
-        key={page}
-        startTab={page === 'register' ? 'register' : 'discover'}
-        identities={identities}
-        onSave={saveIdentity}
-      />
+    {route === 'home' && <Home doc={doc} player={loaded?.player ?? null} loading={bundledState === 'loading'} />}
+    {route === 'agents' && <AgentsPage doc={doc} roster={roster} identities={identities} onSave={saveIdentity} />}
+    {route === 'competitions' && <CompetitionsPage doc={doc} identities={identities} onSave={saveIdentity} />}
+    {route === 'leaderboard' && <LeaderboardPage doc={doc} />}
+    {route === 'evidence' && <EvidencePage doc={doc} fixture={loaded?.fixture ?? false} roster={roster}
+      onRoster={setRoster} onGovernance={setGovernance} />}
+
+    {route === 'arena' && !loaded && (
+      <main className="page"><section className="card"><h1>Arena</h1>
+        <p>{bundledState === 'loading' ? 'Loading the recorded Match…' : 'The bundled Match could not be loaded. Open a replay file or load a replay URL.'}</p></section></main>
     )}
 
-    {page === 'arena' && !loaded && (
-      <main className="tycoon-title-screen">
-        <img className="tycoon-bg-img" src="./assets/utopia-valley-bg.png" alt="" aria-hidden="true" />
-        <div className="tycoon-sky-scrim" aria-hidden="true" />
-
-        <div className="quest-badge-card">
-          <div className="quest-badge-text">
-            <strong>Ruleset 0.9 P20<br />Town Spectator</strong>
-            <label className="quest-play-pill">
-              • LOAD REPLAY •
-              <input type="file" multiple accept=".json,application/json" onChange={onFile} />
-            </label>
-          </div>
-          <div className="quest-emblem" aria-hidden="true">🏙️</div>
-        </div>
-
-        <div className="tycoon-hero-center">
-          <TycoonTitleLogo />
-          <div className="tycoon-cta-stack">
-            <label className="tycoon-main-pill">
-              Open Match Replay
-              <input type="file" multiple accept=".json,application/json" onChange={onFile} />
-            </label>
-            <span className="tycoon-cta-dot" aria-hidden="true" />
-            <div className="tycoon-secondary-pills">
-              <button type="button" className="tycoon-mini-pill" onClick={() => setShowRemoteModal(true)}>Paste Replay URL</button>
-              <button type="button" className="tycoon-mini-pill" onClick={() => setPage('register')}>ENSv2 City Hall</button>
-            </div>
-          </div>
-        </div>
-
-        <div className="tycoon-bottom-bar">
-          <div className="tycoon-spec-pills">
-            <span className="tycoon-spec-pill"><span className="empty-pulse" aria-hidden="true" /> Spectator mode · Read-only</span>
-            <span className="tycoon-spec-pill"><b>6</b> Autonomous Merchants</span>
-            <span className="tycoon-spec-pill"><b>60</b> Turns</span>
-            <span className="tycoon-spec-pill"><b>P20</b> Uncalibrated</span>
-          </div>
-        </div>
-      </main>
-    )}
-
-    {page === 'arena' && loaded && (
+    {route === 'arena' && loaded && (
       <>
         {loaded.retail && (
           <RetailViewer
@@ -329,17 +252,19 @@ export function App() {
             player={loaded.player}
             doc={loaded.retail}
             fixture={loaded.fixture}
+            origin={loaded.origin}
             standaloneReport={loaded.standaloneReport}
             identities={identities}
+            roster={roster}
+            governance={governance}
+            onRoster={setRoster}
+            onGovernance={setGovernance}
           />
         )}
         {!loaded.retail && (
-          <main className="identity-page">
-            <section className="panel" style={{ padding: '20px', display: 'grid', gap: '12px' }}>
-              <div>
-                <p className="map-region">LEGACY REPLAY VIEWER</p>
-                <h1>Ruleset 0.8 replay</h1>
-              </div>
+          <main className="page">
+            <section className="card">
+              <h1>Ruleset 0.8 replay</h1>
               <label style={{ display: 'grid', gap: '6px', maxWidth: '400px' }}>
                 <span className="turn-count">Turn {turn} / 60</span>
                 <input type="range" min={0} max={60} value={turn} onChange={(e) => setTurn(Number(e.target.value))} />

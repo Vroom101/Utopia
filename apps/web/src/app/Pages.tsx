@@ -1,0 +1,138 @@
+import { IdentityWorkbench } from '../identity/IdentityWorkbench.tsx';
+import type { AgentIdentitySnapshotV1 } from '../identity/types.ts';
+import { formatGc } from '../replay/presentation.ts';
+import type { RetailReplay } from '../replay/retail.ts';
+import ruleset from '../../../../fixtures/golden/retail/ruleset-0.9.p20.json' with { type: 'json' };
+import { standings, summarizeMatch } from './model/match-summary.ts';
+import { routeHref } from './model/route.ts';
+import { seatColors } from './town/layout.ts';
+import { TeamEvidencePanel } from './TeamEvidencePanel.tsx';
+import type { IdentityRoster } from './TeamEvidencePanel.tsx';
+import type { GovernanceEvidenceV1 } from '../identity/governance.ts';
+
+const TIERS = ['Constrained', 'Standard', 'Expanded'] as const;
+const short = (value: string | null | undefined) => value ? value.slice(0, 10) + '…' + value.slice(-6) : '—';
+
+function NoMatch() {
+  return <main className="page"><section className="card"><h1>No Match loaded</h1>
+    <p>Open the <a href={routeHref('arena')}>Arena</a> and load a replay to populate this page.</p></section></main>;
+}
+
+export function LeaderboardPage({ doc }: { doc: RetailReplay | null }) {
+  if (!doc) return <NoMatch />;
+  const rows = standings(doc);
+  const tier = TIERS[Number(doc.matchManifest.tierId)] ?? 'Tier ' + doc.matchManifest.tierId;
+  const budget = (ruleset.attemptBudgets as Record<string, string>)[tier];
+  const attempts = (seat: string) => {
+    let used = '—';
+    for (const event of doc.events) if (event.type === 'INTENT_COLLECTED' && event.payload.seat === seat) used = String(event.payload.attemptsUsed);
+    return used;
+  };
+  return <main className="page">
+    <header className="page-head"><h1>Leaderboard</h1>
+      <p>Exhibition Match · {tier} tier ({budget} Tool-attempt budget — an economic budget, not a fee).</p></header>
+    {rows.length ? <section className="card"><div className="table-scroll"><table className="data">
+      <thead><tr><th>Place</th><th>Agent</th><th>Seat</th><th>Profit</th><th>Final value</th><th>Attempts used</th><th>Status</th></tr></thead>
+      <tbody>{rows.map((r) => <tr key={r.seat}>
+        <td>{r.rank}{r.tied ? '=' : ''}</td>
+        <td><i className="swatch" style={{ background: seatColors[Number(r.seat)] }} /> {r.strategy}<small>{r.kind === 'BASELINE' ? ' · baseline' : ' · participant'}</small></td>
+        <td>{r.seat}</td>
+        <td className={BigInt(r.profitMgc) < 0n ? 'neg' : 'pos'}>{formatGc(r.profitMgc)}</td>
+        <td>{formatGc(r.finalMarkMgc)}</td><td>{attempts(r.seat)}</td><td>Completed</td></tr>)}</tbody>
+    </table></div>
+    <p className="muted">Places come from the recorded final marks; equal profit shares a place and Seat number never breaks a tie. Baselines are reference strategies, not ranked entrants. This is an uncalibrated Exhibition — <b>RANKED_NOT_AUTHORIZED</b>. Values are virtual GC, not ETH.</p></section>
+      : <section className="card"><p>This replay has no MATCH_END event yet, so no final marks are available.</p></section>}
+    <section className="card"><h2>Tournament structure</h2>
+      <p>Tool-attempt tiers: {TIERS.map((t) => `${t} ${(ruleset.attemptBudgets as Record<string, string>)[t]}`).join(' · ')}. No Qualification or Final results were supplied, so none are shown.</p></section>
+  </main>;
+}
+
+export function EvidencePage({ doc, fixture, roster, onRoster, onGovernance }: {
+  doc: RetailReplay | null; fixture: boolean; roster?: IdentityRoster;
+  onRoster: (roster: IdentityRoster) => void; onGovernance: (evidence: GovernanceEvidenceV1) => void;
+}) {
+  if (!doc) return <NoMatch />;
+  const v = doc.verification;
+  const m = doc.matchManifest as RetailReplay['matchManifest'] & { seasonId?: string; stage?: string; scenarioIndex?: string };
+  const summary = summarizeMatch(doc);
+  const badges: [string, string, string][] = [
+    ['Economic replay', v.transitions, v.transitions === 'TRACE_VERIFIED' ? 'Recorded transitions were independently re-derived.' : 'Transitions were not confirmed.'],
+    ['Commitments', v.commitment, 'Digests in the evidence match the published Match.'],
+    ['Execution', v.execution, v.execution === 'EXECUTION_NOT_VERIFIED' ? 'Native Agent execution is not cryptographically proven.' : 'See report.'],
+    ['Calibration', v.ruleset === 'NOT_CALIBRATED' ? 'UNCALIBRATED' : v.ruleset, 'Exhibition Match — competition fairness calibration pending.'],
+    ['Ranking', 'RANKED_NOT_AUTHORIZED', 'No ranked competition is authorized.'],
+  ];
+  return <main className="page">
+    <header className="page-head"><h1>Evidence &amp; Verification</h1>
+      <p>What was checked, by whom, and what is still taken on trust. No single "verified" badge — each claim is separate.</p></header>
+    <section className="card"><div className="badge-grid">{badges.map(([label, value, text]) => <div key={label} className="badge-cell">
+      <span>{label}</span><b>{value}</b><small>{text}</small></div>)}</div></section>
+    <section className="card"><h2>Match identity</h2><dl className="facts">
+      <div><dt>Logical Match</dt><dd>Season {m.seasonId} · Stage {m.stage} · Scenario {m.scenarioIndex} · Match {m.matchIndex}</dd></div>
+      <div><dt>Execution attempt</dt><dd>{m.attempt}</dd></div>
+      <div><dt>Scenario seed</dt><dd>{short(m.scenarioSeed)}</dd></div>
+      <div><dt>Ruleset commitment</dt><dd title={m.rulesetSha256}>{short(m.rulesetSha256)}</dd></div>
+      <div><dt>Genesis state</dt><dd title={m.genesisStateSha256}>{short(m.genesisStateSha256)}</dd></div>
+      <div><dt>Runtime configuration</dt><dd title={m.runtimeConfigurationSha256}>{short(m.runtimeConfigurationSha256)}</dd></div>
+      <div><dt>Mode</dt><dd>{v.mode}</dd></div><div><dt>Validity</dt><dd>{v.validity}</dd></div>
+      <div><dt>Recorded</dt><dd>{summary.events.toLocaleString('en-US')} events · {summary.turns} Turns · {summary.observations} observations · {summary.swaps} swaps · {summary.shocks} shocks</dd></div>
+      <div><dt>Source</dt><dd>{fixture ? 'Fixture file' : 'Supplied replay and verifier report'}</dd></div>
+    </dl></section>
+    <section className="card"><h2>Chain and sponsor evidence</h2>
+      <p>Deployment identity, chain ID, transaction references and the contract-backed verdict come from sidecar files that belong to a specific Match. None is bundled with this native replay, so none is displayed as fact. Import the Match's sidecars below; each is checked against this replay.</p>
+      <TeamEvidencePanel replay={doc} turn={String(summary.turns)} onRoster={onRoster} onGovernance={onGovernance} />
+      {roster && <p className="muted">Roster sidecar accepted for {Object.keys(roster).length} Seats.</p>}</section>
+    <section className="card"><h2>Trust boundary</h2><ul className="plain">{v.trustedFacts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
+      <h3>External references</h3><p className="muted">{v.externalReferences?.length ?? 0} references; {v.externalReferences?.filter((r) => r.availability === 'NOT_SUPPLIED').length ?? 0} not supplied.</p>
+      {v.failedChecks.length > 0 && <p className="neg">Failed checks: {v.failedChecks.join(', ')}</p>}</section>
+  </main>;
+}
+
+export function AgentsPage({ doc, roster, identities, onSave }: {
+  doc: RetailReplay | null; roster?: IdentityRoster; identities: AgentIdentitySnapshotV1[]; onSave: (s: AgentIdentitySnapshotV1) => void;
+}) {
+  const rows = doc ? standings(doc) : [];
+  return <main className="page">
+    <header className="page-head"><h1>Agents</h1><p>The Seats of the loaded Match, then the ENS identity directory.</p></header>
+    {rows.length > 0 && <section className="roster">{[...rows].sort((a, b) => Number(a.seat) - Number(b.seat)).map((r) => {
+      const ens = roster?.[Number(r.seat)];
+      return <article key={r.seat} className="agent-card" style={{ borderTopColor: seatColors[Number(r.seat)] }}>
+        <header><span className="avatar" style={{ background: seatColors[Number(r.seat)] }}>{r.strategy[0]}</span>
+          <div><h2>{ens?.ensName ?? r.strategy}</h2><small>Seat {r.seat} · {r.kind === 'BASELINE' ? 'Baseline' : 'Participant ' + r.participantId}</small></div></header>
+        <dl className="facts compact">
+          <div><dt>Strategy</dt><dd>{r.strategy}</dd></div>
+          <div><dt>Artifact</dt><dd title={r.artifactSha256 ?? ''}>{short(r.artifactSha256)}</dd></div>
+          <div><dt>Profit</dt><dd className={BigInt(r.profitMgc) < 0n ? 'neg' : 'pos'}>{formatGc(r.profitMgc)}</dd></div>
+          <div><dt>ENS</dt><dd>{ens ? ens.ensName : 'No ENS association supplied'}</dd></div>
+          <div><dt>Governed Account</dt><dd>{ens ? short(ens.governedAccount) : 'Not supplied'}</dd></div>
+        </dl></article>;
+    })}</section>}
+    <IdentityWorkbench key="discover" startTab="discover" identities={identities} onSave={onSave} />
+  </main>;
+}
+
+export function CompetitionsPage({ doc, identities, onSave }: {
+  doc: RetailReplay | null; identities: AgentIdentitySnapshotV1[]; onSave: (s: AgentIdentitySnapshotV1) => void;
+}) {
+  const steps: [string, string][] = [
+    ['Authenticate participant', 'Signature check by the admission service'],
+    ['Associate an authorized Agent identity', 'ENS name with agentcapital.* records'],
+    ['Associate the Governed Account', 'Account-chain configuration is separate from the ENS chain'],
+    ['Register the strategy artifact', 'Commitments are immutable once admitted'],
+    ['Submit the Agent', 'Up to three submissions per participant'],
+    ['Obtain authoritative admission', 'Local previews are never admission'],
+    ['Receive a roster and Seat', 'Assigned by the scheduler'],
+    ['Watch the competition', 'Arena replay'],
+    ['Inspect verified performance', 'Evidence & Verification'],
+  ];
+  return <main className="page">
+    <header className="page-head"><h1>Competitions</h1><p>Autonomous economic Agents, six per Match, 60 Turns.</p></header>
+    <section className="card"><h2>Participation</h2><ol className="steps">{steps.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ol>
+      <p className="muted">Only curated native Exhibition Agents run today. Arbitrary uploaded code is not executed, and no entry fees or prizes exist.</p></section>
+    <section className="card"><h2>Current competition</h2>
+      {doc ? <p>Exhibition Match · {TIERS[Number(doc.matchManifest.tierId)] ?? 'Tier'} tier · {doc.initialState.seats.length} Seats · P20 uncalibrated. <a href={routeHref('leaderboard')}>Standings</a> · <a href={routeHref('arena')}>Watch</a></p>
+        : <p>No Match loaded.</p>}
+      <p className="muted">No Qualification or Final tournament results have been supplied.</p></section>
+    <IdentityWorkbench key="register" startTab="register" identities={identities} onSave={onSave} />
+  </main>;
+}

@@ -8,6 +8,7 @@ import type { Outlet, Purchase, RetailReplay } from '../replay/retail.ts';
 import type { RetailPosition } from '../replay/retail-position.ts';
 import type { ReplayEvent } from '../replay/types.ts';
 import { seatColors, storeKey } from './town/layout.ts';
+import { describeEvent } from './model/ticker.ts';
 import type { Selection } from './town/scene.ts';
 import ruleset from '../../../../fixtures/golden/retail/ruleset-0.9.p20.json' with { type: 'json' };
 
@@ -275,18 +276,22 @@ function describe(event: ReplayEvent, completed: boolean): string {
   }
 }
 
-export function Ticker({ position, select, completed }: {
-  position: RetailPosition; select: (event: ReplayEvent) => void; completed: boolean;
+export function Ticker({ position, select }: {
+  position: RetailPosition; select: (event: ReplayEvent) => void; completed?: boolean;
 }) {
   const active = position.events.at(-1);
   const list = useRef<HTMLDivElement>(null);
   useEffect(() => { if (list.current) list.current.scrollTop = list.current.scrollHeight; }, [active?.sequence]);
+  const rows = position.events.slice(-400).flatMap((event) => {
+    const row = describeEvent(event);
+    return row ? [{ event, row }] : [];
+  }).slice(-16);
   return <Panel title="Event ticker" className="event-panel" subtitle={active ? 'Recorded through event #' + active.sequence : 'Genesis'}>
     <div className="event-scroll" ref={list}><ol>
-      {position.events.slice(-18).map((event) => <li key={event.sequence}>
-        <button type="button" onClick={() => select(event)} aria-current={active?.sequence === event.sequence}>
-          <span className="event-sequence">#{event.sequence}</span><span className="event-sequence">T{event.turn}</span>
-          <span className="event-description"><b>{event.type}</b> {describe(event, completed)}</span>
+      {rows.map(({ event, row }) => <li key={event.sequence}>
+        <button type="button" onClick={() => select(event)} aria-current={active?.sequence === event.sequence} data-category={row.category}>
+          <span className="event-sequence">T{event.turn}</span>
+          <span className="event-description">{row.text}</span>
         </button>
       </li>)}
     </ol></div>
