@@ -1,0 +1,9 @@
+/out/
+/out-u2/
+/cache/
+/cache-u2/
+/broadcast/
+/lib/
+.env
+.env.*
+!.env.example

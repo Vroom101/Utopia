@@ -1,0 +1,158 @@
+{
+  "evidenceVersion": "particlecs-local-account-v1",
+  "environment": "LOCAL_ANVIL_ONLY",
+  "chainId": 31337,
+  "rpcUrl": "http://127.0.0.1:18562",
+  "packages": {
+    "sdk": "2.0.2",
+    "contracts": "2.0.0",
+    "viem": "2.58.10"
+  },
+  "deployments": {
+    "EngineBlox": {
+      "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "transactionHash": "0x2b5eeb041a5d9f63230c2d2bf6dcc907e7e396bb6c42fe9444e934bc725b081f",
+      "gasUsed": "5364137",
+      "blockNumber": "1"
+    },
+    "GuardControllerDefinitions": {
+      "address": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "transactionHash": "0xae84cf4c2663c4338b3e9b6a7d9604a37446c91ebc8b8085f65cdc1261297fad",
+      "gasUsed": "2425975",
+      "blockNumber": "2"
+    },
+    "RuntimeRBACDefinitions": {
+      "address": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "transactionHash": "0x437f707f15386d8e422b2174f162cf2b38ebbdc4e7971cfe9701292f2d540059",
+      "gasUsed": "1243843",
+      "blockNumber": "3"
+    },
+    "SecureOwnableDefinitions": {
+      "address": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+      "transactionHash": "0xf3df4fc193ca2f7e3d8dd2a2113edda4baf19e9032803a2ab6b8b26f082e3fa9",
+      "gasUsed": "2862808",
+      "blockNumber": "4"
+    },
+    "BasicAccountImplementation": {
+      "address": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
+      "transactionHash": "0x18e515aacf6aededd94409f4ba79343489edace3bf2a08afc02a3eace3d97b31",
+      "gasUsed": "4641446",
+      "blockNumber": "5"
+    },
+    "BasicFactory": {
+      "address": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+      "transactionHash": "0x488c5a9e867bfcda01790dacc4c5f65411978ffbc4cdacd659fb4acf52b3f567",
+      "gasUsed": "484768",
+      "blockNumber": "6"
+    }
+  },
+  "account": {
+    "address": "0x61c36a8d610163660E21a8b7359e1Cac0C9133e1",
+    "transactionHash": "0x1e8c7342c47288f983dc12b5159744a826f8f24e74e6d955e7a5c7f4af00acac",
+    "blockNumber": "7",
+    "gasUsed": "16152497",
+    "owner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "broadcasters": [
+      "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+    ],
+    "recovery": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+    "timeLockPeriodSec": "86400",
+    "initialized": true,
+    "isFactoryClone": true,
+    "accountInterface": true,
+    "roles": [
+      {
+        "roleHash": "0xb19546dff01e856fb3f010c267a7b1c60363cf8a4664e21cc89c26224620214e",
+        "role": [
+          "OWNER_ROLE",
+          "0xb19546dff01e856fb3f010c267a7b1c60363cf8a4664e21cc89c26224620214e",
+          "1",
+          "1",
+          true
+        ],
+        "wallets": [
+          "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+        ]
+      },
+      {
+        "roleHash": "0x4a20cc833c13f0b7e71c8c74810a8f97737829513da1fbb806c0d9d370cf497e",
+        "role": [
+          "BROADCASTER_ROLE",
+          "0x4a20cc833c13f0b7e71c8c74810a8f97737829513da1fbb806c0d9d370cf497e",
+          "3",
+          "1",
+          true
+        ],
+        "wallets": [
+          "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+        ]
+      },
+      {
+        "roleHash": "0x0acf805600123ef007091da3b3ffb39474074c656c127aa68cb0ffec232a8ff8",
+        "role": [
+          "RECOVERY_ROLE",
+          "0x0acf805600123ef007091da3b3ffb39474074c656c127aa68cb0ffec232a8ff8",
+          "1",
+          "1",
+          true
+        ],
+        "wallets": [
+          "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65"
+        ]
+      }
+    ],
+    "identities": {
+      "administrator": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "broadcaster": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "operator": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+      "reviewer": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+      "recovery": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65"
+    },
+    "supportedFunctions": [
+      "0xe85b3c5e",
+      "0x805f14ab",
+      "0x97b292fa",
+      "0x532abced",
+      "0x4420bbdc",
+      "0xde0df793",
+      "0xc696bdee",
+      "0x0be9292f",
+      "0x6b15b619",
+      "0x07c5f46d",
+      "0xd8cb519d",
+      "0xa9059cbb",
+      "0xdfcd4035",
+      "0xb8fa7b40",
+      "0xfffb6f27",
+      "0xc6e4e631",
+      "0x2ae694e4",
+      "0x12fb28ec",
+      "0xd2a7e022",
+      "0x987f9928",
+      "0x538cdba8",
+      "0xb7d254d6",
+      "0x5f861ebf",
+      "0x720ea2ba",
+      "0x383a01aa",
+      "0x62544d90",
+      "0xf864d684",
+      "0x29fc22cd",
+      "0x9ce5606e",
+      "0x949ab909"
+    ],
+    "supportedOperationTypes": [
+      "0xeeb7406de275528a8c3e79965e4991f35f388c6d0f8cce4bba477b90742e360b",
+      "0x2b9e88690b050042faa396871659a885042376b371933328b1b4a670edb9a061",
+      "0xcf75e20795739cdb1d16f5746c866bb7a87b7ee92d82c32cefa2b116c1ef14c2",
+      "0xef56a5615f8bbcee22a92e99498b521e2ea125732645878882b5cd32f413d28f",
+      "0xe24d44a191ef8d85246f55e6af92a50eac5a8eebeb30d6037150b06f93bb12e5",
+      "0x40cc0376ca6b16a60a08eaa48e282d7600a51397dbd34880beb01aac0dfb72e3",
+      "0xb23d8fa2f62c8a954db45521d1249908693b29ffd3d2dab6348898c4198996b2",
+      "0xae23396f8eb008d2f5f9673f91ccf20bf248201a6e0dbeaf46c421777ad8dc5b",
+      "0x032398090b003ba6aff30213cf16b7307ece6fbd6d969286006538a576526983",
+      "0x06e0fdee0e8a4d2e629ae3d26c7bc6342072096facbcbe06d204d6051d97c50f"
+    ],
+    "guardInterface": true
+  },
+  "officialArtifactManifest": "0x4c491629a9b41220c053baa1fd6a8ddc2e59dcd56f844389a21720ea261e8ba8"
+}

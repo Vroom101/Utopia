@@ -1,0 +1,53 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+cache_path = "cache"
+libs = ["lib", "../../integrations/particlecs/node_modules"]
+solc_version = "0.8.30"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+bytecode_hash = "none"
+remappings = [
+  "@bloxchain/contracts/=../../integrations/particlecs/node_modules/@bloxchain/contracts/",
+  "@openzeppelin/=../../integrations/particlecs/node_modules/@openzeppelin/"
+]
+
+[profile.default.invariant]
+runs = 128
+depth = 32
+fail_on_revert = true
+
+# Actual U2 integration compiles the owner-approved contracts directly from the
+# separate detached reference worktree. Only ParticleCS-owned adapter/test code
+# lives under u2/. Dependency pins are recorded in the U2 handoff.
+[profile.u2]
+src = "u2/src"
+test = "u2/test"
+script = "u2/script"
+out = "out-u2"
+cache_path = "cache-u2"
+libs = ["lib", "../../integrations/particlecs/node_modules"]
+solc_version = "0.8.26"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+auto_detect_remappings = false
+allow_paths = ["C:/Users/HP/OneDrive/Desktop/Utopia-U2-Reference/contracts/uniswap-v4"]
+remappings = [
+  "@bloxchain/contracts/=../../integrations/particlecs/node_modules/@bloxchain/contracts/",
+  "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+  "@openzeppelin/uniswap-hooks/=lib/uniswap-hooks/",
+  "@uniswap/v4-core/=lib/v4-core/",
+  "@uniswap/v4-periphery/=lib/v4-periphery/",
+  "solmate/=lib/solmate/",
+  "@agentcapital/u2/=../../../Utopia-U2-Reference/contracts/uniswap-v4/src/"
+]
+fs_permissions = [
+  { access = "read-write", path = "./u2" },
+  { access = "read-write", path = "../../evidence/particlecs" },
+  { access = "read", path = "../../../Utopia-U2-Reference/contracts/uniswap-v4" }
+]

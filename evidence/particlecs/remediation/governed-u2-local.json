@@ -1,0 +1,989 @@
+{
+  "evidenceVersion": "utopia-governed-u2-sidecar-v1",
+  "environment": "LOCAL_ANVIL_ONLY; TEST_ENGINE_AUTHORIZATION_PROVISIONAL; NOT_COMPLETE_MATCH_INTEGRATION",
+  "chainId": 31337,
+  "deployment": {
+    "authority": "0xed17543171C1459714cdC6519b58fFcC29A3C3c9",
+    "adapter": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+    "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+    "binding": {
+      "attempt": 0,
+      "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+      "authority": "0xed17543171C1459714cdC6519b58fFcC29A3C3c9",
+      "chainId": 31337,
+      "controller": "0x235285Aa92832210A2BD2CdBA9F9F0b6d096020b",
+      "firstTurn": 1,
+      "gc": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+      "gcSupply": "229000000",
+      "hook": "0x91e2998FEC62e606E270360450a8F60Edba1EA88",
+      "logicalMatchId": "0x5fa1a9478ff0230c96aad8430a2cde2710aa82f4c6705744ca15ee6fbf19cdbb",
+      "matchDomain": "0xf0b4959e33248b5ce032e03485fc8883215ba806e54ade131f1374577656f6f7",
+      "part": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+      "partGenesisMgc": "43200000",
+      "partGenesisQty": "1500",
+      "poolManager": "0x0Cf17D5DcDA9cF25889cEc9ae5610B0FB9725F65",
+      "raw": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+      "rawGenesisMgc": "40000000",
+      "rawGenesisQty": "4000",
+      "router": "0xCf66440425bB62bFC727D7143A6C9B6a2D2EaC7C",
+      "routesHash": "0x251e4c86b258aaa582af3a6b580ad0efb39c43d5fb9db22fc93051550789d830",
+      "rulesetSha256": "0xbe40ebe16b9adff3fba42a3f1861b07dfd0754813a476b0c83f0197fa87e1efb",
+      "scenarioId": "0x0f612c9df0ea1b7df0f9aacb84bd7e17a799ea932dec170724c07de6e0573e52",
+      "seatsHash": "0x1f45288a9bee7b9782b763a0ee534b02dfef51d480e57419b02887ff509c05aa",
+      "shockOperator": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "shockScheduleRoot": "0xefaa0059243b834561bf8a50d1ce2df843c86bbab254b0da940c8712a8b33d69",
+      "swapOperator": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+      "vault": "0x26812E14457D7Ff2a1F4B02105b42e3705D5da90"
+    },
+    "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+    "controllerDeployer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "create2Factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+    "owner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "partPool": {
+      "currency0": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+      "currency1": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+      "fee": 0,
+      "hooks": "0x91e2998FEC62e606E270360450a8F60Edba1EA88",
+      "poolId": "0x8177e5a4300d1a8c7cda531b4d0ff8bdbe768517782adf0890c3f1402be8abfb",
+      "tickSpacing": 1
+    },
+    "rawPool": {
+      "currency0": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+      "currency1": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+      "fee": 0,
+      "hooks": "0x91e2998FEC62e606E270360450a8F60Edba1EA88",
+      "poolId": "0x2c8f4d0da2ea884bd7ab06f0cc055d72d4e1713e8bf18fd5ed2dde79b9e07d0e",
+      "tickSpacing": 1
+    },
+    "seats": [
+      "0x0000000000000000000000000000000000005000",
+      "0x0000000000000000000000000000000000005001",
+      "0x0000000000000000000000000000000000005002",
+      "0x0000000000000000000000000000000000005003",
+      "0x0000000000000000000000000000000000005004",
+      "0x0000000000000000000000000000000000005005"
+    ]
+  },
+  "setup": [
+    {
+      "agentId": "agent-1",
+      "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+      "operator": "0x2546bcd3c84621e976d8185a91a922ae77ecec30",
+      "provisionSeatIdentity": "0x08135da0a343e492fa2d4282f2ae34c6c5cc1bbe",
+      "seatIndex": 0,
+      "keylessU2Seat": "0x0000000000000000000000000000000000005000",
+      "factory": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+      "associationTransaction": null,
+      "reusedAssociation": true,
+      "associationReadback": {
+        "seatAccount": "0x0000000000000000000000000000000000005000",
+        "operator": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+        "configured": true
+      },
+      "configuredTargets": [
+        [
+          "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+        ],
+        [
+          "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+        ],
+        [
+          "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+        ],
+        [
+          "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+        ]
+      ],
+      "operatorRoleReadback": [
+        "0x2546BcD3c84621e976D8185a91A922aE77ECEc30"
+      ]
+    },
+    {
+      "agentId": "agent-2",
+      "account": "0xd292988441C632e0daf527b0bce9a47e76066eeE",
+      "operator": "0xbda5747bfd65f08deb54cb465eb87d40e51b197e",
+      "provisionSeatIdentity": "0x5e661b79fe2d3f6ce70f5aac07d8cd9abb2743f1",
+      "seatIndex": 1,
+      "keylessU2Seat": "0x0000000000000000000000000000000000005001",
+      "factory": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+      "associationTransaction": null,
+      "reusedAssociation": true,
+      "associationReadback": {
+        "seatAccount": "0x0000000000000000000000000000000000005001",
+        "operator": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+        "configured": true
+      },
+      "configuredTargets": [
+        [
+          "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+        ],
+        [
+          "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+        ],
+        [
+          "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+        ],
+        [
+          "0x677df0cb865368207999F2862Ece576dC56D8dF6"
+        ]
+      ],
+      "operatorRoleReadback": [
+        "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "direction": "buyRaw",
+      "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+      "operator": "0x2546bcd3c84621e976d8185a91a922ae77ecec30",
+      "broadcaster": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "seat": 0,
+      "seatCustodyAddress": "0x0000000000000000000000000000000000005000",
+      "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+      "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+      "logicalKey": "0x7f80a2b6a2a10ef23fc3adb78e714eb99671ee7af1d3ebd8305b6d82f8e52fb9",
+      "payloadCommitment": "0xbd47f92692f9e55056b5f674459c66b9759f2915f8490ce6082115d88348db5a",
+      "ordinal": "1",
+      "amountIn": "100000",
+      "amountOut": "9",
+      "reservesBefore": {
+        "qty": "4000",
+        "mgc": "40000000"
+      },
+      "reservesAfter": {
+        "qty": "3991",
+        "mgc": "40100000"
+      },
+      "transactionHash": "0x107ef0425bb2723eb825afb04d3b479a7c24a7b569f52f88f5acd29b6e6cf66d",
+      "blockNumber": "60",
+      "blockHash": "0x6111cbd5ad3ef865681f0291bd9f7426fb153e6d19c335fe6745516b6d6b8cca",
+      "accountSelector": "0x90bf7ee4",
+      "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+      "u2EventsInSameReceipt": true,
+      "accountOutcomes": [
+        {
+          "txId": "3",
+          "status": 5,
+          "statusName": "COMPLETED",
+          "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+          "functionHash": "0x90bf7ee4",
+          "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+          "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+          "operationType": "0x5c4d55e75498c525efe6db933bf67ac71d030c1ef56bbf92395f11fba32a064f",
+          "result": "0x00000000000000000000000000000000000000000000000000000000000186a00000000000000000000000000000000000000000000000000000000000000009"
+        }
+      ]
+    },
+    {
+      "direction": "sellRaw",
+      "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+      "operator": "0x2546bcd3c84621e976d8185a91a922ae77ecec30",
+      "broadcaster": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "seat": 0,
+      "seatCustodyAddress": "0x0000000000000000000000000000000000005000",
+      "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+      "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+      "logicalKey": "0x07fae9d3454e287d663550d08f8e307c812da5b3f76a75fb306fda8bf0e500fa",
+      "payloadCommitment": "0xd9e5df9fdd682d3aafd82440545cad8b461c85b9cf558885d943c9fd1991d808",
+      "ordinal": "2",
+      "amountIn": "10",
+      "amountOut": "99925",
+      "reservesBefore": {
+        "qty": "3991",
+        "mgc": "40100000"
+      },
+      "reservesAfter": {
+        "qty": "4001",
+        "mgc": "40000075"
+      },
+      "transactionHash": "0x67eaa9241fa07650ff76523f8562fac420c0e5a359f46281ba1916e3be06b394",
+      "blockNumber": "61",
+      "blockHash": "0xceaaef12601b5561ca217d6a28309ff5becea0c13e77c8d9f5acb5ceb24d1699",
+      "accountSelector": "0xe209c36e",
+      "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+      "u2EventsInSameReceipt": true,
+      "accountOutcomes": [
+        {
+          "txId": "4",
+          "status": 5,
+          "statusName": "COMPLETED",
+          "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+          "functionHash": "0xe209c36e",
+          "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+          "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+          "operationType": "0x90a410dcf5572367bda71067f42053e438bda56ab640fbb20873edd78cf94651",
+          "result": "0x000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000018655"
+        }
+      ]
+    },
+    {
+      "direction": "buyPart",
+      "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+      "operator": "0x2546bcd3c84621e976d8185a91a922ae77ecec30",
+      "broadcaster": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "seat": 0,
+      "seatCustodyAddress": "0x0000000000000000000000000000000000005000",
+      "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+      "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+      "logicalKey": "0xbebb9d396c1a5425a78f58264b9f6579e76571c7520b976e704bff45a434e03c",
+      "payloadCommitment": "0x94408c8e9b7f0ba6351992d5c1fcb6c0f343f2abc614a8f715523feb0083f666",
+      "ordinal": "3",
+      "amountIn": "100000",
+      "amountOut": "3",
+      "reservesBefore": {
+        "qty": "1500",
+        "mgc": "43200000"
+      },
+      "reservesAfter": {
+        "qty": "1497",
+        "mgc": "43300000"
+      },
+      "transactionHash": "0x4c0847c74108da2b292d8650912a8e6c0685b49d04f6f8e511664c454725dd8f",
+      "blockNumber": "62",
+      "blockHash": "0x03d02b6e3cc6e5bb3c462935eaaf48ed435466de4f907ed0d7dd649af56a1a31",
+      "accountSelector": "0x9579b8a8",
+      "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+      "u2EventsInSameReceipt": true,
+      "accountOutcomes": [
+        {
+          "txId": "5",
+          "status": 5,
+          "statusName": "COMPLETED",
+          "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+          "functionHash": "0x9579b8a8",
+          "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+          "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+          "operationType": "0x0d437353debaf97d1eb0b137d47e477297c1faa7322d8ef42f9476f2a3db6d64",
+          "result": "0x00000000000000000000000000000000000000000000000000000000000186a00000000000000000000000000000000000000000000000000000000000000003"
+        }
+      ]
+    },
+    {
+      "direction": "sellPart",
+      "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+      "operator": "0x2546bcd3c84621e976d8185a91a922ae77ecec30",
+      "broadcaster": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "seat": 0,
+      "seatCustodyAddress": "0x0000000000000000000000000000000000005000",
+      "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+      "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+      "logicalKey": "0x1b2c1bdaa05b610737a3f7ff2e80731d27f259c9a4fd71e3747985a61dec0913",
+      "payloadCommitment": "0xc1f7bf07809918295ddd0728adeb1a23da96d28161e8610dd49d39f6470c7416",
+      "ordinal": "4",
+      "amountIn": "5",
+      "amountOut": "143710",
+      "reservesBefore": {
+        "qty": "1497",
+        "mgc": "43300000"
+      },
+      "reservesAfter": {
+        "qty": "1502",
+        "mgc": "43156290"
+      },
+      "transactionHash": "0x7ae62b71a66c10d11db0282b6649c652b1363b7b3280e304c29d45ab20a84a65",
+      "blockNumber": "63",
+      "blockHash": "0xd5556584309cd67f20a96f4400422f3feaf9de7b5304367387fface32f57b966",
+      "accountSelector": "0xfe175c0e",
+      "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+      "u2EventsInSameReceipt": true,
+      "accountOutcomes": [
+        {
+          "txId": "6",
+          "status": 5,
+          "statusName": "COMPLETED",
+          "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+          "functionHash": "0xfe175c0e",
+          "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+          "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+          "operationType": "0xbae13d7069e1142420a485cdc9c813590c3b63e37ca0f7986aa2a4f7c4c5e456",
+          "result": "0x0000000000000000000000000000000000000000000000000000000000000005000000000000000000000000000000000000000000000000000000000002315e"
+        }
+      ]
+    }
+  ],
+  "sharedOrdinalAfter": "4",
+  "protectedCustodyBefore": [
+    {
+      "address": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+      "custodian": "145800000",
+      "poolManager": "83200000"
+    },
+    {
+      "address": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+      "custodian": "12000",
+      "poolManager": "4000"
+    },
+    {
+      "address": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+      "custodian": "4500",
+      "poolManager": "1500"
+    }
+  ],
+  "protectedCustodyAfter": [
+    {
+      "address": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+      "custodian": "145843635",
+      "poolManager": "83156365"
+    },
+    {
+      "address": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+      "custodian": "11999",
+      "poolManager": "4001"
+    },
+    {
+      "address": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+      "custodian": "4498",
+      "poolManager": "1502"
+    }
+  ],
+  "engineAuthorization": {
+    "mechanism": "provisional test-only ECDSA signer using EIP-191 over keccak256(abi.encode(\"AgentCapitalGovernedU2OperationTestOnlyV1\", chainId, adapter, attemptId, bindingDigest, account, seat, keccak256(abi.encode(CustodianOp)), validUntilBlock, direction))",
+    "signer": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+    "validUntilBlock": "inclusive, constrained by operation deadlineBlock",
+    "productionApproved": false
+  },
+  "status": "GOVERNED_UNISWAP_LOCAL_PARTIAL; four successful official BasicAccount executions and two actual refusals verified; test-only Engine signer is provisional and the complete Engine-driven Match remains unqualified",
+  "receiptVerification": [
+    {
+      "transactionHash": "0x107ef0425bb2723eb825afb04d3b479a7c24a7b569f52f88f5acd29b6e6cf66d",
+      "blockNumber": "60",
+      "blockHash": "0x6111cbd5ad3ef865681f0291bd9f7426fb153e6d19c335fe6745516b6d6b8cca",
+      "gasUsed": "1274100",
+      "accountOutcome": {
+        "txId": "3",
+        "status": 5,
+        "statusName": "COMPLETED",
+        "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+        "functionHash": "0x90bf7ee4",
+        "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+        "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+        "operationType": "0x5c4d55e75498c525efe6db933bf67ac71d030c1ef56bbf92395f11fba32a064f",
+        "result": "0x00000000000000000000000000000000000000000000000000000000000186a00000000000000000000000000000000000000000000000000000000000000009"
+      },
+      "governedOperation": {
+        "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+        "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+        "operator": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+        "seat": 0,
+        "logicalKey": "0x7f80a2b6a2a10ef23fc3adb78e714eb99671ee7af1d3ebd8305b6d82f8e52fb9",
+        "payloadCommitment": "0xbd47f92692f9e55056b5f674459c66b9759f2915f8490ce6082115d88348db5a",
+        "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+        "ordinal": "1",
+        "amountIn": "100000",
+        "amountOut": "9",
+        "direction": 0,
+        "logIndex": 12
+      },
+      "settlementEvent": {
+        "logicalKey": "0x7f80a2b6a2a10ef23fc3adb78e714eb99671ee7af1d3ebd8305b6d82f8e52fb9",
+        "payloadCommitment": "0xbd47f92692f9e55056b5f674459c66b9759f2915f8490ce6082115d88348db5a",
+        "ordinal": "1",
+        "seat": 0,
+        "tokenIn": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+        "amountIn": "100000",
+        "tokenOut": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+        "amountOut": "9",
+        "logIndex": 11
+      },
+      "operationSettledEvent": {
+        "logicalKey": "0x7f80a2b6a2a10ef23fc3adb78e714eb99671ee7af1d3ebd8305b6d82f8e52fb9",
+        "payloadCommitment": "0xbd47f92692f9e55056b5f674459c66b9759f2915f8490ce6082115d88348db5a",
+        "turn": 1,
+        "seat": 0,
+        "intentIndex": 0,
+        "amountIn": "100000",
+        "amountOut": "9",
+        "logIndex": 4
+      },
+      "sameTransaction": true
+    },
+    {
+      "transactionHash": "0x67eaa9241fa07650ff76523f8562fac420c0e5a359f46281ba1916e3be06b394",
+      "blockNumber": "61",
+      "blockHash": "0xceaaef12601b5561ca217d6a28309ff5becea0c13e77c8d9f5acb5ceb24d1699",
+      "gasUsed": "1297168",
+      "accountOutcome": {
+        "txId": "4",
+        "status": 5,
+        "statusName": "COMPLETED",
+        "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+        "functionHash": "0xe209c36e",
+        "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+        "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+        "operationType": "0x90a410dcf5572367bda71067f42053e438bda56ab640fbb20873edd78cf94651",
+        "result": "0x000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000018655"
+      },
+      "governedOperation": {
+        "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+        "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+        "operator": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+        "seat": 0,
+        "logicalKey": "0x07fae9d3454e287d663550d08f8e307c812da5b3f76a75fb306fda8bf0e500fa",
+        "payloadCommitment": "0xd9e5df9fdd682d3aafd82440545cad8b461c85b9cf558885d943c9fd1991d808",
+        "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+        "ordinal": "2",
+        "amountIn": "10",
+        "amountOut": "99925",
+        "direction": 1,
+        "logIndex": 12
+      },
+      "settlementEvent": {
+        "logicalKey": "0x07fae9d3454e287d663550d08f8e307c812da5b3f76a75fb306fda8bf0e500fa",
+        "payloadCommitment": "0xd9e5df9fdd682d3aafd82440545cad8b461c85b9cf558885d943c9fd1991d808",
+        "ordinal": "2",
+        "seat": 0,
+        "tokenIn": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+        "amountIn": "10",
+        "tokenOut": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+        "amountOut": "99925",
+        "logIndex": 11
+      },
+      "operationSettledEvent": {
+        "logicalKey": "0x07fae9d3454e287d663550d08f8e307c812da5b3f76a75fb306fda8bf0e500fa",
+        "payloadCommitment": "0xd9e5df9fdd682d3aafd82440545cad8b461c85b9cf558885d943c9fd1991d808",
+        "turn": 1,
+        "seat": 0,
+        "intentIndex": 1,
+        "amountIn": "10",
+        "amountOut": "99925",
+        "logIndex": 4
+      },
+      "sameTransaction": true
+    },
+    {
+      "transactionHash": "0x4c0847c74108da2b292d8650912a8e6c0685b49d04f6f8e511664c454725dd8f",
+      "blockNumber": "62",
+      "blockHash": "0x03d02b6e3cc6e5bb3c462935eaaf48ed435466de4f907ed0d7dd649af56a1a31",
+      "gasUsed": "1277033",
+      "accountOutcome": {
+        "txId": "5",
+        "status": 5,
+        "statusName": "COMPLETED",
+        "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+        "functionHash": "0x9579b8a8",
+        "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+        "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+        "operationType": "0x0d437353debaf97d1eb0b137d47e477297c1faa7322d8ef42f9476f2a3db6d64",
+        "result": "0x00000000000000000000000000000000000000000000000000000000000186a00000000000000000000000000000000000000000000000000000000000000003"
+      },
+      "governedOperation": {
+        "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+        "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+        "operator": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+        "seat": 0,
+        "logicalKey": "0xbebb9d396c1a5425a78f58264b9f6579e76571c7520b976e704bff45a434e03c",
+        "payloadCommitment": "0x94408c8e9b7f0ba6351992d5c1fcb6c0f343f2abc614a8f715523feb0083f666",
+        "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+        "ordinal": "3",
+        "amountIn": "100000",
+        "amountOut": "3",
+        "direction": 2,
+        "logIndex": 12
+      },
+      "settlementEvent": {
+        "logicalKey": "0xbebb9d396c1a5425a78f58264b9f6579e76571c7520b976e704bff45a434e03c",
+        "payloadCommitment": "0x94408c8e9b7f0ba6351992d5c1fcb6c0f343f2abc614a8f715523feb0083f666",
+        "ordinal": "3",
+        "seat": 0,
+        "tokenIn": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+        "amountIn": "100000",
+        "tokenOut": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+        "amountOut": "3",
+        "logIndex": 11
+      },
+      "operationSettledEvent": {
+        "logicalKey": "0xbebb9d396c1a5425a78f58264b9f6579e76571c7520b976e704bff45a434e03c",
+        "payloadCommitment": "0x94408c8e9b7f0ba6351992d5c1fcb6c0f343f2abc614a8f715523feb0083f666",
+        "turn": 1,
+        "seat": 0,
+        "intentIndex": 2,
+        "amountIn": "100000",
+        "amountOut": "3",
+        "logIndex": 4
+      },
+      "sameTransaction": true
+    },
+    {
+      "transactionHash": "0x7ae62b71a66c10d11db0282b6649c652b1363b7b3280e304c29d45ab20a84a65",
+      "blockNumber": "63",
+      "blockHash": "0xd5556584309cd67f20a96f4400422f3feaf9de7b5304367387fface32f57b966",
+      "gasUsed": "1297102",
+      "accountOutcome": {
+        "txId": "6",
+        "status": 5,
+        "statusName": "COMPLETED",
+        "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+        "functionHash": "0xfe175c0e",
+        "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+        "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+        "operationType": "0xbae13d7069e1142420a485cdc9c813590c3b63e37ca0f7986aa2a4f7c4c5e456",
+        "result": "0x0000000000000000000000000000000000000000000000000000000000000005000000000000000000000000000000000000000000000000000000000002315e"
+      },
+      "governedOperation": {
+        "attemptId": "0xd7ab6e3cae22a6858cac39fe9222b58435c2fb7e5c7f6c95be1792c88c137040",
+        "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+        "operator": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+        "seat": 0,
+        "logicalKey": "0x1b2c1bdaa05b610737a3f7ff2e80731d27f259c9a4fd71e3747985a61dec0913",
+        "payloadCommitment": "0xc1f7bf07809918295ddd0728adeb1a23da96d28161e8610dd49d39f6470c7416",
+        "bindingDigest": "0x16d9eea076631ad57a34d6968c4b6b6990003c1a37a8099c515738daa19ddbf4",
+        "ordinal": "4",
+        "amountIn": "5",
+        "amountOut": "143710",
+        "direction": 3,
+        "logIndex": 12
+      },
+      "settlementEvent": {
+        "logicalKey": "0x1b2c1bdaa05b610737a3f7ff2e80731d27f259c9a4fd71e3747985a61dec0913",
+        "payloadCommitment": "0xc1f7bf07809918295ddd0728adeb1a23da96d28161e8610dd49d39f6470c7416",
+        "ordinal": "4",
+        "seat": 0,
+        "tokenIn": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+        "amountIn": "5",
+        "tokenOut": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+        "amountOut": "143710",
+        "logIndex": 11
+      },
+      "operationSettledEvent": {
+        "logicalKey": "0x1b2c1bdaa05b610737a3f7ff2e80731d27f259c9a4fd71e3747985a61dec0913",
+        "payloadCommitment": "0xc1f7bf07809918295ddd0728adeb1a23da96d28161e8610dd49d39f6470c7416",
+        "turn": 1,
+        "seat": 0,
+        "intentIndex": 3,
+        "amountIn": "5",
+        "amountOut": "143710",
+        "logIndex": 4
+      },
+      "sameTransaction": true
+    }
+  ],
+  "finalProtectedBalanceReadback": {
+    "tokens": [
+      {
+        "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+        "totalSupply": "229000000",
+        "custodian": "145843635",
+        "poolManagerERC20": "83156365",
+        "keylessSeatBalances": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "poolManagerERC6909ClaimForHook": "83156365"
+      },
+      {
+        "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+        "totalSupply": "16000",
+        "custodian": "11999",
+        "poolManagerERC20": "4001",
+        "keylessSeatBalances": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "poolManagerERC6909ClaimForHook": "4001"
+      },
+      {
+        "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+        "totalSupply": "6000",
+        "custodian": "4498",
+        "poolManagerERC20": "1502",
+        "keylessSeatBalances": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "poolManagerERC6909ClaimForHook": "1502"
+      }
+    ],
+    "currentReserves": {
+      "raw": [
+        "4001",
+        "40000075"
+      ],
+      "part": [
+        "1502",
+        "43156290"
+      ]
+    },
+    "erc6909BackingChecks": [
+      {
+        "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+        "expected": "83156365"
+      },
+      {
+        "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+        "expected": "4001"
+      },
+      {
+        "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+        "expected": "1502"
+      }
+    ]
+  },
+  "crossSeatIsolation": {
+    "status": "PASSED",
+    "transactionHash": "0x8346ba4ba780e2c2c42b84f4a363aa22c012b67c752953d8c83ee7eb798e41eb",
+    "callerAccount": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+    "callerSeat": 0,
+    "substitutedSeat": 1,
+    "otherSeatAccount": "0xd292988441C632e0daf527b0bce9a47e76066eeE",
+    "outcomes": [
+      {
+        "txId": "7",
+        "status": 6,
+        "statusName": "FAILED",
+        "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+        "functionHash": "0x90bf7ee4",
+        "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+        "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+        "operationType": "0x5c4d55e75498c525efe6db933bf67ac71d030c1ef56bbf92395f11fba32a064f",
+        "result": "0x2c6ee68d",
+        "failure": {
+          "kind": "revert",
+          "errorName": "Unknown",
+          "args": {},
+          "selector": "0x2c6ee68d",
+          "raw": "0x2c6ee68d",
+          "message": "Inner call reverted with undecodable data 0x2c6ee68d"
+        }
+      }
+    ],
+    "expectedRevert": "GovernedU2MarketAdapter.BadAssociation()",
+    "failureSelector": "0x2c6ee68d",
+    "sharedOrdinalUnchanged": "4",
+    "balancesBefore": {
+      "tokens": [
+        {
+          "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+          "totalSupply": "229000000",
+          "custodian": "145843635",
+          "poolManagerERC20": "83156365",
+          "keylessSeatBalances": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "poolManagerERC6909ClaimForHook": "83156365"
+        },
+        {
+          "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+          "totalSupply": "16000",
+          "custodian": "11999",
+          "poolManagerERC20": "4001",
+          "keylessSeatBalances": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "poolManagerERC6909ClaimForHook": "4001"
+        },
+        {
+          "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+          "totalSupply": "6000",
+          "custodian": "4498",
+          "poolManagerERC20": "1502",
+          "keylessSeatBalances": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "poolManagerERC6909ClaimForHook": "1502"
+        }
+      ],
+      "currentReserves": {
+        "raw": [
+          "4001",
+          "40000075"
+        ],
+        "part": [
+          "1502",
+          "43156290"
+        ]
+      },
+      "erc6909BackingChecks": [
+        {
+          "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+          "expected": "83156365"
+        },
+        {
+          "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+          "expected": "4001"
+        },
+        {
+          "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+          "expected": "1502"
+        }
+      ]
+    },
+    "balancesAfter": {
+      "tokens": [
+        {
+          "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+          "totalSupply": "229000000",
+          "custodian": "145843635",
+          "poolManagerERC20": "83156365",
+          "keylessSeatBalances": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "poolManagerERC6909ClaimForHook": "83156365"
+        },
+        {
+          "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+          "totalSupply": "16000",
+          "custodian": "11999",
+          "poolManagerERC20": "4001",
+          "keylessSeatBalances": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "poolManagerERC6909ClaimForHook": "4001"
+        },
+        {
+          "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+          "totalSupply": "6000",
+          "custodian": "4498",
+          "poolManagerERC20": "1502",
+          "keylessSeatBalances": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "poolManagerERC6909ClaimForHook": "1502"
+        }
+      ],
+      "currentReserves": {
+        "raw": [
+          "4001",
+          "40000075"
+        ],
+        "part": [
+          "1502",
+          "43156290"
+        ]
+      },
+      "erc6909BackingChecks": [
+        {
+          "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+          "expected": "83156365"
+        },
+        {
+          "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+          "expected": "4001"
+        },
+        {
+          "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+          "expected": "1502"
+        }
+      ]
+    }
+  },
+  "unauthenticatedEngineRejection": {
+    "status": "PASSED",
+    "transactionHash": "0x330cc6fb9c64f19494f77f657066517f79b496c7d5b30dc47307db672ef634a8",
+    "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+    "operator": "0x2546bcd3c84621e976d8185a91a922ae77ecec30",
+    "wrongSigner": "0x976ea74026e726554db657fa54763abd0c3a0aa9",
+    "expectedRevert": "GovernedU2MarketAdapter.BadEngineAuthorization()",
+    "failureSelector": "0x875a5be9",
+    "sharedOrdinalUnchanged": "4",
+    "balancesBefore": {
+      "tokens": [
+        {
+          "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+          "totalSupply": "229000000",
+          "custodian": "145843635",
+          "poolManagerERC20": "83156365",
+          "keylessSeatBalances": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "poolManagerERC6909ClaimForHook": "83156365"
+        },
+        {
+          "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+          "totalSupply": "16000",
+          "custodian": "11999",
+          "poolManagerERC20": "4001",
+          "keylessSeatBalances": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "poolManagerERC6909ClaimForHook": "4001"
+        },
+        {
+          "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+          "totalSupply": "6000",
+          "custodian": "4498",
+          "poolManagerERC20": "1502",
+          "keylessSeatBalances": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "poolManagerERC6909ClaimForHook": "1502"
+        }
+      ],
+      "currentReserves": {
+        "raw": [
+          "4001",
+          "40000075"
+        ],
+        "part": [
+          "1502",
+          "43156290"
+        ]
+      },
+      "erc6909BackingChecks": [
+        {
+          "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+          "expected": "83156365"
+        },
+        {
+          "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+          "expected": "4001"
+        },
+        {
+          "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+          "expected": "1502"
+        }
+      ]
+    },
+    "balancesAfter": {
+      "tokens": [
+        {
+          "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+          "totalSupply": "229000000",
+          "custodian": "145843635",
+          "poolManagerERC20": "83156365",
+          "keylessSeatBalances": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "poolManagerERC6909ClaimForHook": "83156365"
+        },
+        {
+          "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+          "totalSupply": "16000",
+          "custodian": "11999",
+          "poolManagerERC20": "4001",
+          "keylessSeatBalances": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "poolManagerERC6909ClaimForHook": "4001"
+        },
+        {
+          "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+          "totalSupply": "6000",
+          "custodian": "4498",
+          "poolManagerERC20": "1502",
+          "keylessSeatBalances": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "poolManagerERC6909ClaimForHook": "1502"
+        }
+      ],
+      "currentReserves": {
+        "raw": [
+          "4001",
+          "40000075"
+        ],
+        "part": [
+          "1502",
+          "43156290"
+        ]
+      },
+      "erc6909BackingChecks": [
+        {
+          "token": "0xeABcF97a9056E01e0a0D32355108979B51003502",
+          "expected": "83156365"
+        },
+        {
+          "token": "0x17016Dc12061e906164E59cf0dd7857ba4369C1c",
+          "expected": "4001"
+        },
+        {
+          "token": "0x6Fd6c3aF308a13E5D57263bB4eDaA5ca84112c14",
+          "expected": "1502"
+        }
+      ]
+    },
+    "outcomes": [
+      {
+        "txId": "8",
+        "status": 6,
+        "statusName": "FAILED",
+        "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+        "functionHash": "0x90bf7ee4",
+        "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+        "target": "0x677df0cb865368207999F2862Ece576dC56D8dF6",
+        "operationType": "0x5c4d55e75498c525efe6db933bf67ac71d030c1ef56bbf92395f11fba32a064f",
+        "result": "0x875a5be9",
+        "failure": {
+          "kind": "revert",
+          "errorName": "Unknown",
+          "args": {},
+          "selector": "0x875a5be9",
+          "raw": "0x875a5be9",
+          "message": "Inner call reverted with undecodable data 0x875a5be9"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+# ParticleCS test report
+
+## Targeted remediation regression
+
+- `npm run test:u2-evidence`: exit 0, six tests passed, zero failed or skipped. Coverage includes configuration-only status, matching attribution, substituted identities, altered signed fields, missing/spoofed/duplicate adapter events, and a failed Account outcome under an outer successful receipt.
+- `npm run build`: exit 0. Default and U2-profile `forge fmt --check` and `forge build`: exit 0. Default `forge test`: exit 0, two passed. U2-profile `forge test`: exit 0, zero discovered.
+- Fresh isolated Anvil `npm run test:integration`: exit 0. The official Account exercised four independent market directions, the delayed treasury lifecycle, and eight more independent market operations across two Agents. The suite also exercised the existing refusal cases. This run wrote evidence to an ignored review directory via `PARTICLECS_EVIDENCE_DIR`.
+- A separate fresh Anvil replayed 28 deployment and admission transactions from the approved fixture. `npm run provision:account`, `npm run provision:agents` (six), `npm run provision:u2-agents`, `npm run qualify:u2`, and `npm run verify:u2` each exited 0. The pre-trade manifest recorded six configurations and zero execution claims, then qualification reused two existing Seat bindings. Four Agent 1 transactions settled and passed the stricter receipt verifier. The cross-Seat and wrong-signer transactions produced inner failures and preserved protected state. Earlier deployment attempts hit an immediate receipt lookup race, and an earlier valid deployment exposed the duplicate Seat association issue. The final run waited for deployment receipts and tested the corrected qualification path.
+- Fresh run records are under `evidence/particlecs/remediation/`. The historical sidecar, treasury and independent market evidence remain separate. Use a separate `PARTICLECS_EVIDENCE_DIR` with the SDK scripts when preserving a previous run.
+
+## Commands and actual outcomes
+
+The checkpoint review reran `npm run build` and `forge fmt --check`, `forge build` and `forge test` with both default and U2 Foundry profiles. All exited 0. Default Foundry executed 2 tests, both passed. The U2 profile discovered 0 tests. Offline review decoded all 27 archived admission fields, recomputed the binding digest and matched the four retained U2 settlement records to their corresponding sidecar rows. The historical Anvil is stopped. See the [checkpoint review](PARTICLECS_REVIEW.md) for evidence attribution defects and the negative-case matrix.
+
+| Command / workflow | Outcome |
+| --- | --- |
+| `forge fmt --check contracts/particlecs/src contracts/particlecs/test` | Exit 0 |
+| `forge build --root contracts/particlecs` | Exit 0; Solc 0.8.30 |
+| `forge test --root contracts/particlecs` | Exit 0; 2 passed, 0 failed, 0 skipped (independent local fixture) |
+| `forge fmt --check --profile u2` | Exit 0 |
+| `forge build --profile u2` | Exit 0; Solc 0.8.26, via-IR |
+| `forge test --profile u2` | Exit 0, **0 tests discovered**; does not count as U2 coverage |
+| `npm run build` | Exit 0; strict TypeScript build |
+| `npm run demo:combined` (earlier isolated Anvil) | Exit 0; T12 official Account, market + delayed treasury lifecycle reconciled |
+| Earlier six-Agent fixture qualification | Exit 0; six official Accounts, 24 independent-fixture market receipts, cross-Seat rejection; separate from U2 |
+| `npm run qualify:u2` (fresh Anvil, chain 31337) | Exit 0; four actual governed U2/Uniswap directions through official BasicAccount; same-receipt U2 events |
+| `npm run verify:u2` | Exit 0; decoded four settlement receipts, backing and reserve checks; actual cross-Seat and wrong Engine signer Account requests rejected with unchanged protected state |
+| `npm run provision:u2-agents` | Exit 0; six actual Account configs/associations read back; two-Account rerun reused clones |
+
+U2 positive tx hashes: buy RAW `0xb4726dd1c6b2819d935624e50bbe935490e1fb9a2f8a39fdd1146a01f76e84ef`; sell RAW `0xa4c8c303718c4cd0c090db3e7820b76c065d5454c9066e289e140fa18d293a79`; buy PART `0x15411acee3b76d335a17b367af66209d6b580729dce7d4a4958f0788b76268d5`; sell PART `0xda07a234e97c7e36e4d7365662aae75fb5cf165d37ddfcc196b593d4947e7356`. Exact inputs/outputs, reserves, ordinals, receipt events, block hashes and rejection evidence are in `evidence/particlecs/governed-u2-local.json`.
+
+| Local transaction | Gas used |
+| --- | ---: |
+| DeploymentAuthority deployment | 4,751,861 |
+| Governed adapter deployment | 2,567,387 |
+| Buy RAW | 1,274,138 |
+| Sell RAW | 1,297,118 |
+| Buy PART | 1,277,007 |
+| Sell PART | 1,297,090 |
+
+The U2 fixture uses the actual approved U2 contracts and PoolManager. Engine authorization is a clearly labeled provisional local EIP-191 signer, not an approved production Engine mechanism. Therefore actual local U2 directions passed, while production combined Engine/Match qualification remains pending.
+
+## Not passed or not executed
+
+- Fresh live regression in this review did not complete. The initial isolated copy's `npm run test:integration` exited -4058 (Windows ENOENT) for its package manifest across sandbox sessions. The workspace retry did not finish preparing the copy and was stopped. A loopback connection to the newly started Anvil also timed out. The owned Anvil was stopped. No fresh U2 qualification or ERC-1271 call is counted.
+
+- The remaining owner-specified U2 negative cases (wrong attempt/digest/payload, replay/ordinal/deadline, direction, direct Authority/Custodian, fenced/completed attempt, and failed underlying settlement) are not yet implemented as an automated suite.
+- Agents 2–6 have verified config/Seat associations but no U2 operations executed.
+- `forge test --profile u2` discovers no Solidity tests; live SDK/Account workflows are scripts, not a repeatable automated regression harness yet.
+- No HTTPS Sepolia RPC estimates or public transaction; no public one-day treasury wait.
+- Independent financial review remains pending.
+
+No unavailable or undiscovered tests are counted as passed. Local governance, actual local U2, complete Engine-driven Match integration and public deployment are distinct qualification scopes.

@@ -1,0 +1,884 @@
+{
+  "evidenceVersion": "particlecs-agent-market-qualification-v1",
+  "environment": "LOCAL_ANVIL_ONLY; NOT_U2_OR_UNISWAP",
+  "chainId": 31337,
+  "requestedCount": 6,
+  "attemptId": "0x26e25376cf993c5510dd89c17b390c8449f1ba5161f45ea1ee6706d4969947c2",
+  "results": [
+    {
+      "agentId": "agent-1",
+      "account": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+      "owner": "0xbcd4042de499d14e55001ccbb24a551f3b954096",
+      "operator": "0x2546bcd3c84621e976d8185a91a922ae77ecec30",
+      "seat": "0x08135da0a343e492fa2d4282f2ae34c6c5cc1bbe",
+      "chainId": 31337,
+      "factory": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+      "cloneVerified": true,
+      "marketRoleHash": "0x6b45ece391a99ab94d61ee0784cef9f4dc421e07b2a6f551f3331e29d144d039",
+      "operatorRoleReadback": [
+        "0x2546BcD3c84621e976D8185a91A922aE77ECEc30"
+      ],
+      "marketTargetsReadback": [
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ],
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ],
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ],
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ]
+      ],
+      "attemptId": "0x26e25376cf993c5510dd89c17b390c8449f1ba5161f45ea1ee6706d4969947c2",
+      "bindingDigest": "0x82289b300b0a36637449d6ab776cd339842ec730a74e168910836f33dac69d1d",
+      "seatId": 0,
+      "associationTx": null,
+      "associationReadback": [
+        "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+        "0x08135Da0A343E492FA2d4282F2AE34c6c5CC1BbE",
+        "0x82289b300b0a36637449d6ab776cd339842ec730a74e168910836f33dac69d1d",
+        0,
+        true
+      ],
+      "allowedOperations": [
+        {
+          "name": "buyRaw",
+          "transactionHash": "0x0b562f9203e8dbbffae105d7ca57b1e28c23641818077f5f41bc41f1e2812984",
+          "operationDigest": "0x3e6f614bb3bf9d97eaacee83803c6a44f95d5d17e4516a156563975bc39d5ec7",
+          "logicalOperationKey": "0x298a15fabaf859c4c275ae4f0e352df87de3bb5d5c6a45c39581fdb204a486dc",
+          "seatId": 0,
+          "ordinal": "9",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "8",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+              "functionHash": "0x74acb9a3",
+              "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0xb12740d5db0b3b5fa70805c984690b0cce56543cef28f9fe908a1902f448f90d",
+              "result": "0x00000000000000000000000000000000000000000000000000000000000000c8"
+            }
+          ]
+        },
+        {
+          "name": "sellRaw",
+          "transactionHash": "0x90069510b530f94ac915eb778ec125b06273145e130de981936c2985f07132f5",
+          "operationDigest": "0x59d6af8027fb63dda8a933f669bfe161ea7fc316263191b6aca1eb55d01fb9d2",
+          "logicalOperationKey": "0xeccbfd00eed8852c6cad562f479f510ec1c2316d825a80d5301ceac0d5568b42",
+          "seatId": 0,
+          "ordinal": "10",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "9",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+              "functionHash": "0xc663bbc2",
+              "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0x543e4255276c1a20ad27b7f4e2392d3b1bc7557028f79a72c6319fe2524970c6",
+              "result": "0x0000000000000000000000000000000000000000000000000000000000000032"
+            }
+          ]
+        },
+        {
+          "name": "buyPart",
+          "transactionHash": "0x505a6e4761b8549ffaf5bc82d94798f51ba2ba91b06fe0aa5ec527adf637d2a4",
+          "operationDigest": "0x48ee7408ad7a6c57a14cf2e3c271b481ebe393668c340df23ef713be8bd49b9f",
+          "logicalOperationKey": "0x53da0b9050837040c46416c7290dcf07248d1a7563168aa855daca09df7fc55a",
+          "seatId": 0,
+          "ordinal": "11",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "10",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+              "functionHash": "0x6791d436",
+              "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0xe3fb8325a319952991023933344371ee055264fe90f0ad4354e80c212254d708",
+              "result": "0x00000000000000000000000000000000000000000000000000000000000000c8"
+            }
+          ]
+        },
+        {
+          "name": "sellPart",
+          "transactionHash": "0x4b9dbee63da0461be961b82fe938a940aba5f27aab49592f1f5678f7063a3ea4",
+          "operationDigest": "0x775bf55295cd6ef9f6858eb3e4656989c88e990e970477282d2435a1fe82b3bc",
+          "logicalOperationKey": "0x1c25a4b92d3695f8d1dfa49b126fa23687862de307514b072f8a56be9cd6fd18",
+          "seatId": 0,
+          "ordinal": "12",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "11",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+              "functionHash": "0x9dd4b524",
+              "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0x4d83a1744adbf3f49c58ef8d4f873bb5180946d9213fb91c0530373840755339",
+              "result": "0x0000000000000000000000000000000000000000000000000000000000000032"
+            }
+          ]
+        }
+      ],
+      "balancesBefore": {
+        "gc": "1900",
+        "raw": "100",
+        "part": "100"
+      },
+      "balancesAfter": {
+        "gc": "1800",
+        "raw": "200",
+        "part": "200"
+      }
+    },
+    {
+      "agentId": "agent-2",
+      "account": "0xd292988441C632e0daf527b0bce9a47e76066eeE",
+      "owner": "0x71be63f3384f5fb98995898a86b02fb2426c5788",
+      "operator": "0xbda5747bfd65f08deb54cb465eb87d40e51b197e",
+      "seat": "0x5e661b79fe2d3f6ce70f5aac07d8cd9abb2743f1",
+      "chainId": 31337,
+      "factory": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+      "cloneVerified": true,
+      "marketRoleHash": "0x6b45ece391a99ab94d61ee0784cef9f4dc421e07b2a6f551f3331e29d144d039",
+      "operatorRoleReadback": [
+        "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E"
+      ],
+      "marketTargetsReadback": [
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ],
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ],
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ],
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ]
+      ],
+      "attemptId": "0x26e25376cf993c5510dd89c17b390c8449f1ba5161f45ea1ee6706d4969947c2",
+      "bindingDigest": "0x7ac6ddcb99755488f25b77d57d1cd2a7cc94dc1e4f8445a938ea424f404712e5",
+      "seatId": 1,
+      "associationTx": null,
+      "associationReadback": [
+        "0xd292988441C632e0daf527b0bce9a47e76066eeE",
+        "0x5E661B79FE2D3F6cE70F5AAC07d8Cd9abb2743F1",
+        "0x7ac6ddcb99755488f25b77d57d1cd2a7cc94dc1e4f8445a938ea424f404712e5",
+        1,
+        true
+      ],
+      "allowedOperations": [
+        {
+          "name": "buyRaw",
+          "transactionHash": "0x5e1fda8fd24ac25a4b5522346f223b1e56b228230f1d49146361f51a27568142",
+          "operationDigest": "0x9ab9b15c93089053565a9cbcc6274de66db184b4f07011709581608437e92358",
+          "logicalOperationKey": "0x78d47f2e954e2539883b72740557184a4fdce007e7c3badf737e2a1c9cc814e5",
+          "seatId": 1,
+          "ordinal": "13",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "7",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0xd292988441c632e0daf527b0bce9a47e76066eee",
+              "functionHash": "0x74acb9a3",
+              "requester": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0xb12740d5db0b3b5fa70805c984690b0cce56543cef28f9fe908a1902f448f90d",
+              "result": "0x00000000000000000000000000000000000000000000000000000000000000c8"
+            }
+          ]
+        },
+        {
+          "name": "sellRaw",
+          "transactionHash": "0x0f3a847b1f9ea22efdcc7796017dbf40b30c88220990fd25b89a119634a897bf",
+          "operationDigest": "0xe8039c96894f34b385f3a86c00eb9859e9293d272adc7db55ae1e93bd06abf70",
+          "logicalOperationKey": "0xe53fff03c1feac191e612690e3e16b7de7f57917b91d8fff08f511186e291840",
+          "seatId": 1,
+          "ordinal": "14",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "8",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0xd292988441c632e0daf527b0bce9a47e76066eee",
+              "functionHash": "0xc663bbc2",
+              "requester": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0x543e4255276c1a20ad27b7f4e2392d3b1bc7557028f79a72c6319fe2524970c6",
+              "result": "0x0000000000000000000000000000000000000000000000000000000000000032"
+            }
+          ]
+        },
+        {
+          "name": "buyPart",
+          "transactionHash": "0xf3a08c64e4adcc405322aa65df7cbd49039a923b55b881ca35c7b245a91efcbf",
+          "operationDigest": "0xb43b6dd1cb6f6e3a43db9bb89210aeacd9bf20b8bf0830ea7faa643443e5e192",
+          "logicalOperationKey": "0x23a17acc11c1090ab1a630a7924024e26a1e6d675a04f5044121ec190047ea29",
+          "seatId": 1,
+          "ordinal": "15",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "9",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0xd292988441c632e0daf527b0bce9a47e76066eee",
+              "functionHash": "0x6791d436",
+              "requester": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0xe3fb8325a319952991023933344371ee055264fe90f0ad4354e80c212254d708",
+              "result": "0x00000000000000000000000000000000000000000000000000000000000000c8"
+            }
+          ]
+        },
+        {
+          "name": "sellPart",
+          "transactionHash": "0x8536d1816b52e4c955cc236a2c499549a6fadce08087d8ef35ce1745f8ff2470",
+          "operationDigest": "0xa6e78aa24ddcd69754d6c2e19f7395aee9d3802d2f5010d82791af63bf2b852c",
+          "logicalOperationKey": "0xc7e916b79c5f6d2e635f46269cc921fdded978292ca083e4987f554ff1d4c109",
+          "seatId": 1,
+          "ordinal": "16",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "10",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0xd292988441c632e0daf527b0bce9a47e76066eee",
+              "functionHash": "0x9dd4b524",
+              "requester": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0x4d83a1744adbf3f49c58ef8d4f873bb5180946d9213fb91c0530373840755339",
+              "result": "0x0000000000000000000000000000000000000000000000000000000000000032"
+            }
+          ]
+        }
+      ],
+      "balancesBefore": {
+        "gc": "1900",
+        "raw": "100",
+        "part": "100"
+      },
+      "balancesAfter": {
+        "gc": "1800",
+        "raw": "200",
+        "part": "200"
+      }
+    },
+    {
+      "agentId": "agent-3",
+      "account": "0x09bB8D520B536d16c48B8c28011aFb356DE29660",
+      "owner": "0xfabb0ac9d68b0b445fb7357272ff202c5651694a",
+      "operator": "0xdd2fd4581271e230360230f9337d5c0430bf44c0",
+      "seat": "0x61097ba76cd906d2ba4fd106e757f7eb455fc295",
+      "chainId": 31337,
+      "factory": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+      "cloneVerified": true,
+      "marketRoleHash": "0x6b45ece391a99ab94d61ee0784cef9f4dc421e07b2a6f551f3331e29d144d039",
+      "operatorRoleReadback": [
+        "0xdD2FD4581271e230360230F9337D5c0430Bf44C0"
+      ],
+      "marketTargetsReadback": [
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ],
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ],
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ],
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ]
+      ],
+      "attemptId": "0x26e25376cf993c5510dd89c17b390c8449f1ba5161f45ea1ee6706d4969947c2",
+      "bindingDigest": "0x0a02648733addce6116aa3a60b8667bcaf399e11f2e02ef191211afce340a7e5",
+      "seatId": 2,
+      "associationTx": "0x1be9549cb97785694fa151445190d2ad29fe8c43f2ec0b24a6cb4720b3c41443",
+      "associationReadback": [
+        "0x09bB8D520B536d16c48B8c28011aFb356DE29660",
+        "0x61097BA76cD906d2ba4FD106E757f7Eb455fc295",
+        "0x0a02648733addce6116aa3a60b8667bcaf399e11f2e02ef191211afce340a7e5",
+        2,
+        true
+      ],
+      "allowedOperations": [
+        {
+          "name": "buyRaw",
+          "transactionHash": "0x1146bad83040caeb552cf07cd0cb59ba34ffd545d0555d3d83c69d414c015ebd",
+          "operationDigest": "0xd9140ddf8fb0d6b25ec6cc2fd23ac0637a71625fe8d298c87719ae2c5fa2d57e",
+          "logicalOperationKey": "0x686f98125cd8700de708b8da7556656a75364cd95813eac0c2d474f8bb5e7810",
+          "seatId": 2,
+          "ordinal": "17",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "3",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0x09bb8d520b536d16c48b8c28011afb356de29660",
+              "functionHash": "0x74acb9a3",
+              "requester": "0xdD2FD4581271e230360230F9337D5c0430Bf44C0",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0xb12740d5db0b3b5fa70805c984690b0cce56543cef28f9fe908a1902f448f90d",
+              "result": "0x00000000000000000000000000000000000000000000000000000000000000c8"
+            }
+          ]
+        },
+        {
+          "name": "sellRaw",
+          "transactionHash": "0x22c8b67ab156a66d526f4cbb082dd09e5fba0774140782cc6a6e29cfb43299c4",
+          "operationDigest": "0x6d8416e3919cb02815edaab3a5a6b02cba751f4bea10f540d5ac17043a6b542f",
+          "logicalOperationKey": "0x2f5d98631ac156b6a7464bf55538c4437aaf3f82ffd856687b03010863802965",
+          "seatId": 2,
+          "ordinal": "18",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "4",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0x09bb8d520b536d16c48b8c28011afb356de29660",
+              "functionHash": "0xc663bbc2",
+              "requester": "0xdD2FD4581271e230360230F9337D5c0430Bf44C0",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0x543e4255276c1a20ad27b7f4e2392d3b1bc7557028f79a72c6319fe2524970c6",
+              "result": "0x0000000000000000000000000000000000000000000000000000000000000032"
+            }
+          ]
+        },
+        {
+          "name": "buyPart",
+          "transactionHash": "0x404d07c66a6777e56d0ce259c9118830cd6b59a031e25e25f28e03d039c99964",
+          "operationDigest": "0x3966304f0d67951f1f2c788215dc354e8df67fe1e67050ccf532202c309b43cd",
+          "logicalOperationKey": "0xcded46e597548abd825d6f12ac9d6611c92c42759827c6ea77cb194958b694a4",
+          "seatId": 2,
+          "ordinal": "19",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "5",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0x09bb8d520b536d16c48b8c28011afb356de29660",
+              "functionHash": "0x6791d436",
+              "requester": "0xdD2FD4581271e230360230F9337D5c0430Bf44C0",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0xe3fb8325a319952991023933344371ee055264fe90f0ad4354e80c212254d708",
+              "result": "0x00000000000000000000000000000000000000000000000000000000000000c8"
+            }
+          ]
+        },
+        {
+          "name": "sellPart",
+          "transactionHash": "0x2bcfb41a8ac677ba9d10be7aa9bb20fccbbb847649b234a5ea2661e16c7bd637",
+          "operationDigest": "0x88e0a3c74acee542d5283cd76a9f60a80724983d3b1c9f9f2487370eac9bc5ab",
+          "logicalOperationKey": "0x73df5d2dc494893dc505641f671cac2b0b19d001caa12abcd81a82fffbb03095",
+          "seatId": 2,
+          "ordinal": "20",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "6",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0x09bb8d520b536d16c48b8c28011afb356de29660",
+              "functionHash": "0x9dd4b524",
+              "requester": "0xdD2FD4581271e230360230F9337D5c0430Bf44C0",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0x4d83a1744adbf3f49c58ef8d4f873bb5180946d9213fb91c0530373840755339",
+              "result": "0x0000000000000000000000000000000000000000000000000000000000000032"
+            }
+          ]
+        }
+      ],
+      "balancesBefore": {
+        "gc": "1000",
+        "raw": "0",
+        "part": "0"
+      },
+      "balancesAfter": {
+        "gc": "900",
+        "raw": "100",
+        "part": "100"
+      }
+    },
+    {
+      "agentId": "agent-4",
+      "account": "0x4D24d511ac23AD277E04c4299a31A49DEbbeBE51",
+      "owner": "0x1cbd3b2770909d4e10f157cabc84c7264073c9ec",
+      "operator": "0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199",
+      "seat": "0xdf37f81daad2b0327a0a50003740e1c935c70913",
+      "chainId": 31337,
+      "factory": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+      "cloneVerified": true,
+      "marketRoleHash": "0x6b45ece391a99ab94d61ee0784cef9f4dc421e07b2a6f551f3331e29d144d039",
+      "operatorRoleReadback": [
+        "0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199"
+      ],
+      "marketTargetsReadback": [
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ],
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ],
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ],
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ]
+      ],
+      "attemptId": "0x26e25376cf993c5510dd89c17b390c8449f1ba5161f45ea1ee6706d4969947c2",
+      "bindingDigest": "0x64a12d8d67950857e959e1750d1bea0aee104f9ae9aa2ad962f6db4530c01c22",
+      "seatId": 3,
+      "associationTx": "0x09f8f7762759dd0cf0a51f9aaa8b1da00322e565fffe82139ca43e3602d41fe7",
+      "associationReadback": [
+        "0x4D24d511ac23AD277E04c4299a31A49DEbbeBE51",
+        "0xDf37F81dAAD2b0327A0A50003740e1C935C70913",
+        "0x64a12d8d67950857e959e1750d1bea0aee104f9ae9aa2ad962f6db4530c01c22",
+        3,
+        true
+      ],
+      "allowedOperations": [
+        {
+          "name": "buyRaw",
+          "transactionHash": "0xd22733c368316465b79309274074cfec124279b85c302dcd737dae76050db243",
+          "operationDigest": "0x2476b97864facbe8b45383469e08fb1e50600a3178031265416fc3d606704e0b",
+          "logicalOperationKey": "0x4393ee92e7fee6f57f4fe3173d020cb3fe9cfff8efc3c2ff84c57906c1324cc8",
+          "seatId": 3,
+          "ordinal": "21",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "3",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0x4d24d511ac23ad277e04c4299a31a49debbebe51",
+              "functionHash": "0x74acb9a3",
+              "requester": "0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0xb12740d5db0b3b5fa70805c984690b0cce56543cef28f9fe908a1902f448f90d",
+              "result": "0x00000000000000000000000000000000000000000000000000000000000000c8"
+            }
+          ]
+        },
+        {
+          "name": "sellRaw",
+          "transactionHash": "0x77c893091520a619222f6fe7a5f84b4bfc357c0dcc6dda8c7765cc0da6600c46",
+          "operationDigest": "0xa015ecf4d1954bfaea2d52ee8954e8a8beb8aa5ae83c2d89964997e589996497",
+          "logicalOperationKey": "0xdb9cc23783779d989495b5448790c46272f447bee05074ddf39c331d91ad4f23",
+          "seatId": 3,
+          "ordinal": "22",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "4",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0x4d24d511ac23ad277e04c4299a31a49debbebe51",
+              "functionHash": "0xc663bbc2",
+              "requester": "0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0x543e4255276c1a20ad27b7f4e2392d3b1bc7557028f79a72c6319fe2524970c6",
+              "result": "0x0000000000000000000000000000000000000000000000000000000000000032"
+            }
+          ]
+        },
+        {
+          "name": "buyPart",
+          "transactionHash": "0x98bfdc3f251563f19ef25569e60ae2537caceeefa437585b9483ddb6c21df5e7",
+          "operationDigest": "0xea12f6841c90d80b4fb3cf76420a645755e5038734709fff8ea8727263b0d137",
+          "logicalOperationKey": "0x1a23a382685c82751c3b126631939f1d567820481cd54f8ad42ec2c411b7bde5",
+          "seatId": 3,
+          "ordinal": "23",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "5",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0x4d24d511ac23ad277e04c4299a31a49debbebe51",
+              "functionHash": "0x6791d436",
+              "requester": "0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0xe3fb8325a319952991023933344371ee055264fe90f0ad4354e80c212254d708",
+              "result": "0x00000000000000000000000000000000000000000000000000000000000000c8"
+            }
+          ]
+        },
+        {
+          "name": "sellPart",
+          "transactionHash": "0xbe79a794c8cfef2d78b276988af2328e9fba0f77fcbc0219378d1c20715c40ad",
+          "operationDigest": "0x92fadedb7b5c1b5f6256254d54fa1b3d6741d48d1b774d2050a462ed6064203b",
+          "logicalOperationKey": "0xb624db1cc40a6c6e89723df1e14af2935835b58c43e734b08721263900ee5647",
+          "seatId": 3,
+          "ordinal": "24",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "6",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0x4d24d511ac23ad277e04c4299a31a49debbebe51",
+              "functionHash": "0x9dd4b524",
+              "requester": "0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0x4d83a1744adbf3f49c58ef8d4f873bb5180946d9213fb91c0530373840755339",
+              "result": "0x0000000000000000000000000000000000000000000000000000000000000032"
+            }
+          ]
+        }
+      ],
+      "balancesBefore": {
+        "gc": "1000",
+        "raw": "0",
+        "part": "0"
+      },
+      "balancesAfter": {
+        "gc": "900",
+        "raw": "100",
+        "part": "100"
+      }
+    },
+    {
+      "agentId": "agent-5",
+      "account": "0x44acf7C0531a08Fa58c920ef2d1A27f8354E15a6",
+      "owner": "0xdf3e18d64bc6a983f673ab319ccae4f1a57c7097",
+      "operator": "0x09db0a93b389bef724429898f539aeb7ac2dd55f",
+      "seat": "0x553bc17a05702530097c3677091c5bb47a3a7931",
+      "chainId": 31337,
+      "factory": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+      "cloneVerified": true,
+      "marketRoleHash": "0x6b45ece391a99ab94d61ee0784cef9f4dc421e07b2a6f551f3331e29d144d039",
+      "operatorRoleReadback": [
+        "0x09DB0a93B389bEF724429898f539AEB7ac2Dd55f"
+      ],
+      "marketTargetsReadback": [
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ],
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ],
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ],
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ]
+      ],
+      "attemptId": "0x26e25376cf993c5510dd89c17b390c8449f1ba5161f45ea1ee6706d4969947c2",
+      "bindingDigest": "0xbce77f3df6c35d7eea3daa7d810be6ffc71553327d731bbc0284e962e25cfb55",
+      "seatId": 4,
+      "associationTx": "0xbd883c6e73354bd65ab88f885c095024ff45a5d20997ccc8d96e01c3da4ba740",
+      "associationReadback": [
+        "0x44acf7C0531a08Fa58c920ef2d1A27f8354E15a6",
+        "0x553BC17A05702530097c3677091C5BB47a3a7931",
+        "0xbce77f3df6c35d7eea3daa7d810be6ffc71553327d731bbc0284e962e25cfb55",
+        4,
+        true
+      ],
+      "allowedOperations": [
+        {
+          "name": "buyRaw",
+          "transactionHash": "0x85f16cc3cfd8c8a2ec467653e28d036a042d76731d5f17b3a27416167a7b2df2",
+          "operationDigest": "0x3903df668b0ac38b8346bb239a4a8d712a3d278858a45675f39214589798d908",
+          "logicalOperationKey": "0xde7a3a0c90bd397f9b7e2d1851e4a099a5585bca2069bfde408796400d129e41",
+          "seatId": 4,
+          "ordinal": "25",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "3",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0x44acf7c0531a08fa58c920ef2d1a27f8354e15a6",
+              "functionHash": "0x74acb9a3",
+              "requester": "0x09DB0a93B389bEF724429898f539AEB7ac2Dd55f",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0xb12740d5db0b3b5fa70805c984690b0cce56543cef28f9fe908a1902f448f90d",
+              "result": "0x00000000000000000000000000000000000000000000000000000000000000c8"
+            }
+          ]
+        },
+        {
+          "name": "sellRaw",
+          "transactionHash": "0xfd7d2bb068c889929adc1fffb85919aa3169ec96c8a1c6288bfed718a98fa32f",
+          "operationDigest": "0x2e794ed8098b906e194b4d7822377682c907aa2c91cc9b1fd5599a6d0ed4fa51",
+          "logicalOperationKey": "0xab566e9a90ee4353a731164126f0cdc714d4b3aaf69626ea322723374dbc89a9",
+          "seatId": 4,
+          "ordinal": "26",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "4",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0x44acf7c0531a08fa58c920ef2d1a27f8354e15a6",
+              "functionHash": "0xc663bbc2",
+              "requester": "0x09DB0a93B389bEF724429898f539AEB7ac2Dd55f",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0x543e4255276c1a20ad27b7f4e2392d3b1bc7557028f79a72c6319fe2524970c6",
+              "result": "0x0000000000000000000000000000000000000000000000000000000000000032"
+            }
+          ]
+        },
+        {
+          "name": "buyPart",
+          "transactionHash": "0x51ee830fc565bdf02885269858e33bb6804408df3e6e8fcc00a501b1d4200918",
+          "operationDigest": "0x231bf1bffcc8e1fc428cee1d5c5780000839cee60efcac05b67d0be10099c88f",
+          "logicalOperationKey": "0xb852090cc03b0eb5f1c84e8ff76c7d8fc52cb8871bf6f7679cef8cc2905fd8b0",
+          "seatId": 4,
+          "ordinal": "27",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "5",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0x44acf7c0531a08fa58c920ef2d1a27f8354e15a6",
+              "functionHash": "0x6791d436",
+              "requester": "0x09DB0a93B389bEF724429898f539AEB7ac2Dd55f",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0xe3fb8325a319952991023933344371ee055264fe90f0ad4354e80c212254d708",
+              "result": "0x00000000000000000000000000000000000000000000000000000000000000c8"
+            }
+          ]
+        },
+        {
+          "name": "sellPart",
+          "transactionHash": "0x233f55641b3608223a8534e16f6d04162ac4ea1382edebdc29ad85e1d0cf4228",
+          "operationDigest": "0x47a68aa4951b2f9b7c7dd6acd22d997663b22aa654316fc1af2d896262e49852",
+          "logicalOperationKey": "0x2553a026ee9591f131c40051d3815b99c3ba74b955d4172549f27761e303dfc8",
+          "seatId": 4,
+          "ordinal": "28",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "6",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0x44acf7c0531a08fa58c920ef2d1a27f8354e15a6",
+              "functionHash": "0x9dd4b524",
+              "requester": "0x09DB0a93B389bEF724429898f539AEB7ac2Dd55f",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0x4d83a1744adbf3f49c58ef8d4f873bb5180946d9213fb91c0530373840755339",
+              "result": "0x0000000000000000000000000000000000000000000000000000000000000032"
+            }
+          ]
+        }
+      ],
+      "balancesBefore": {
+        "gc": "1000",
+        "raw": "0",
+        "part": "0"
+      },
+      "balancesAfter": {
+        "gc": "900",
+        "raw": "100",
+        "part": "100"
+      }
+    },
+    {
+      "agentId": "agent-6",
+      "account": "0x248E5B0e90ab24230317C88c0ca662A8c34B46CD",
+      "owner": "0xcd3b766ccdd6ae721141f452c550ca635964ce71",
+      "operator": "0x02484cb50aac86eae85610d6f4bf026f30f6627d",
+      "seat": "0x87bdce72c06c21cd96219bd8521bdf1f42c78b5e",
+      "chainId": 31337,
+      "factory": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+      "cloneVerified": true,
+      "marketRoleHash": "0x6b45ece391a99ab94d61ee0784cef9f4dc421e07b2a6f551f3331e29d144d039",
+      "operatorRoleReadback": [
+        "0x02484cb50AAC86Eae85610D6f4Bf026f30f6627D"
+      ],
+      "marketTargetsReadback": [
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ],
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ],
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ],
+        [
+          "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+        ]
+      ],
+      "attemptId": "0x26e25376cf993c5510dd89c17b390c8449f1ba5161f45ea1ee6706d4969947c2",
+      "bindingDigest": "0x443b50659f7c4380dd705d3bae1cf50bfea9e3e5a41508ff6c1d0899f98e1843",
+      "seatId": 5,
+      "associationTx": "0x3c7aceffa52135589777e8a13f3f251836b012f41005aa5b591478f5bc73a690",
+      "associationReadback": [
+        "0x248E5B0e90ab24230317C88c0ca662A8c34B46CD",
+        "0x87BdCE72c06C21cd96219BD8521bDF1F42C78b5e",
+        "0x443b50659f7c4380dd705d3bae1cf50bfea9e3e5a41508ff6c1d0899f98e1843",
+        5,
+        true
+      ],
+      "allowedOperations": [
+        {
+          "name": "buyRaw",
+          "transactionHash": "0x405ee32014a7c580713ee9ca934400a1c80ad71e12ce5737240f30c0b2d2654f",
+          "operationDigest": "0x90643509c2fde442260e7798050e75835e711e395bdc2dc8cb6135f21ff0c5ce",
+          "logicalOperationKey": "0xaa1c920d524bad5974c8a8509a22487371c52f5e08797e0fc87d867bb9ad2325",
+          "seatId": 5,
+          "ordinal": "29",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "3",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0x248e5b0e90ab24230317c88c0ca662a8c34b46cd",
+              "functionHash": "0x74acb9a3",
+              "requester": "0x02484cb50AAC86Eae85610D6f4Bf026f30f6627D",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0xb12740d5db0b3b5fa70805c984690b0cce56543cef28f9fe908a1902f448f90d",
+              "result": "0x00000000000000000000000000000000000000000000000000000000000000c8"
+            }
+          ]
+        },
+        {
+          "name": "sellRaw",
+          "transactionHash": "0xb12fc2b41e9d370844c1f40f487dd09ab8532866de1e00915941fb7886e93ebe",
+          "operationDigest": "0xe6cf3ba5985fc0bf67dd41444b0dbf241316f3efd742d99c004ceff2dede9fcb",
+          "logicalOperationKey": "0xb868253626fd94f0ccd76a22621cd9ba24f9008e6c15bf43de17ec6da37ab6e3",
+          "seatId": 5,
+          "ordinal": "30",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "4",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0x248e5b0e90ab24230317c88c0ca662a8c34b46cd",
+              "functionHash": "0xc663bbc2",
+              "requester": "0x02484cb50AAC86Eae85610D6f4Bf026f30f6627D",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0x543e4255276c1a20ad27b7f4e2392d3b1bc7557028f79a72c6319fe2524970c6",
+              "result": "0x0000000000000000000000000000000000000000000000000000000000000032"
+            }
+          ]
+        },
+        {
+          "name": "buyPart",
+          "transactionHash": "0xd524fbc655f6f1f1bcbbafb256f33b018a6e8fb23485dd92d54f8e3fe1f5bf97",
+          "operationDigest": "0x9d0a5d6dbce2d68bba160779fcc6de8ef43b16db82eea4972f371f09fa77c4ae",
+          "logicalOperationKey": "0x73bc1bf1397f2c3f2a538f7f7b322a2ef8f5b9537d5c32e6b6311eb7c74826b8",
+          "seatId": 5,
+          "ordinal": "31",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "5",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0x248e5b0e90ab24230317c88c0ca662a8c34b46cd",
+              "functionHash": "0x6791d436",
+              "requester": "0x02484cb50AAC86Eae85610D6f4Bf026f30f6627D",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0xe3fb8325a319952991023933344371ee055264fe90f0ad4354e80c212254d708",
+              "result": "0x00000000000000000000000000000000000000000000000000000000000000c8"
+            }
+          ]
+        },
+        {
+          "name": "sellPart",
+          "transactionHash": "0x2c44eab49eed002ed15b01d129f3ec3a5684c820ef5c1f4eedfec0ef598d2064",
+          "operationDigest": "0x0e9e40114d492aded59eb7946caa521719f4eff1007066dd233daf1fdfb3443d",
+          "logicalOperationKey": "0x43764f330a2f45ef84f88429623855b2a43dbab56c8ce80b04eb5d1fb267e74f",
+          "seatId": 5,
+          "ordinal": "32",
+          "status": "success",
+          "outcomes": [
+            {
+              "txId": "6",
+              "status": 5,
+              "statusName": "COMPLETED",
+              "address": "0x248e5b0e90ab24230317c88c0ca662a8c34b46cd",
+              "functionHash": "0x9dd4b524",
+              "requester": "0x02484cb50AAC86Eae85610D6f4Bf026f30f6627D",
+              "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+              "operationType": "0x4d83a1744adbf3f49c58ef8d4f873bb5180946d9213fb91c0530373840755339",
+              "result": "0x0000000000000000000000000000000000000000000000000000000000000032"
+            }
+          ]
+        }
+      ],
+      "balancesBefore": {
+        "gc": "1000",
+        "raw": "0",
+        "part": "0"
+      },
+      "balancesAfter": {
+        "gc": "900",
+        "raw": "100",
+        "part": "100"
+      }
+    },
+    {
+      "crossSeatIsolation": {
+        "status": "PASSED",
+        "callerAccount": "0x85FdC019CED2E45cf702ecc3ccBdfd01C7D78269",
+        "callerSeat": "0x08135da0a343e492fa2d4282f2ae34c6c5cc1bbe",
+        "substitutedAccount": "0xd292988441C632e0daf527b0bce9a47e76066eeE",
+        "substitutedSeat": "0x5e661b79fe2d3f6ce70f5aac07d8cd9abb2743f1",
+        "transactionHash": "0x0e0d0e658c85e3cb58fe80929005640c3a4d7415e96c1ac2b0c158768395c000",
+        "innerOutcomes": [
+          {
+            "txId": "12",
+            "status": 6,
+            "statusName": "FAILED",
+            "address": "0x85fdc019ced2e45cf702ecc3ccbdfd01c7d78269",
+            "functionHash": "0x74acb9a3",
+            "requester": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+            "target": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e",
+            "operationType": "0xb12740d5db0b3b5fa70805c984690b0cce56543cef28f9fe908a1902f448f90d",
+            "result": "0x456db081",
+            "failure": {
+              "kind": "revert",
+              "errorName": "Unknown",
+              "args": {},
+              "selector": "0x456db081",
+              "raw": "0x456db081",
+              "message": "Inner call reverted with undecodable data 0x456db081"
+            }
+          }
+        ],
+        "balancesBefore": [
+          "1800",
+          "200",
+          "200"
+        ],
+        "balancesAfter": [
+          "1800",
+          "200",
+          "200"
+        ]
+      }
+    }
+  ]
+}
