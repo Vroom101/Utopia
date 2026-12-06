@@ -1,0 +1,74 @@
+{
+  "format": "particlecs-sepolia-publication-template/v1",
+  "status": "PENDING_PUBLIC_DEPLOYMENT",
+  "provenance": "PRODUCER_READ_ONLY_RPC",
+  "chainId": 11155111,
+  "factory": "0xd0B7fb73518a6F02A06213c909EcB9F410C48Da8",
+  "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+  "compiledAbiArrayKeccak256": "0x994074d2d113f59a6ad5a83e50fedaa56e6649a8048f727d08943527bc23a32a",
+  "canonicalVectorSha256": "e7cb0aa89cff1c2663641c2485277a16fbf420e63327e036528e7c7ef17860d8",
+  "adapter": {
+    "address": null,
+    "deploymentReceipt": null,
+    "runtimeCodeHash": null,
+    "governanceAuthorityReadback": null,
+    "initialSignerReadback": null
+  },
+  "accounts": [
+    {
+      "seatIndex": 0,
+      "account": null,
+      "mintReceipt": null,
+      "permissionReceipts": null,
+      "seatAssociation": null
+    },
+    {
+      "seatIndex": 1,
+      "account": null,
+      "mintReceipt": null,
+      "permissionReceipts": null,
+      "seatAssociation": null
+    },
+    {
+      "seatIndex": 2,
+      "account": null,
+      "mintReceipt": null,
+      "permissionReceipts": null,
+      "seatAssociation": null
+    },
+    {
+      "seatIndex": 3,
+      "account": null,
+      "mintReceipt": null,
+      "permissionReceipts": null,
+      "seatAssociation": null
+    },
+    {
+      "seatIndex": 4,
+      "account": null,
+      "mintReceipt": null,
+      "permissionReceipts": null,
+      "seatAssociation": null
+    },
+    {
+      "seatIndex": 5,
+      "account": null,
+      "mintReceipt": null,
+      "permissionReceipts": null,
+      "seatAssociation": null
+    }
+  ],
+  "admission": null,
+  "settlement": null,
+  "refusal": null,
+  "totalActualGasFeeWei": null,
+  "finalizedBlock": null,
+  "receiptRequirements": [
+    "canonical transaction hash",
+    "block number and hash",
+    "status and confirmations",
+    "effective gas price and gas used",
+    "explorer URL"
+  ],
+  "broadcast": "PUBLIC_BROADCAST_NOT_AUTHORIZED"
+}

@@ -1,0 +1,310 @@
+{
+  "format": "particlecs-sepolia-preparation/v1",
+  "publicBroadcast": "PUBLIC_BROADCAST_NOT_AUTHORIZED",
+  "abiStatus": "ABI_PENDING",
+  "status": "SEPOLIA_PREPARATION_BLOCKED_BY_UNRESOLVED_APPROVAL_INPUTS",
+  "configSha256": "799b41ee676b1b8484cf07a4c27436e4e529e699eb5639866c3e82f2df27225c",
+  "unresolved": [
+    "roles.fundingWallets",
+    "roles.deploymentOwner",
+    "roles.adapterDeployer",
+    "roles.broadcaster",
+    "roles.treasuryReviewer",
+    "roles.f1Orchestrator",
+    "roles.shockOperator",
+    "roles.sharedU2Deployer",
+    "roles.sharedAdmissionOwner",
+    "sharedU2.manifestReference",
+    "sharedU2.approvedExecutionConfig",
+    "sharedU2.binding",
+    "sharedU2.bindingDigest",
+    "sharedU2.logicalMatchId",
+    "sharedU2.attemptId",
+    "sharedU2.scenarioId",
+    "sharedU2.rulesetSha256",
+    "sharedU2.authority",
+    "sharedU2.adapter",
+    "sharedU2.controller",
+    "sharedU2.custodian",
+    "sharedU2.router",
+    "sharedU2.hook",
+    "sharedU2.gc",
+    "sharedU2.raw",
+    "sharedU2.part",
+    "agents[0].agentId",
+    "agents[0].owner",
+    "agents[0].operator",
+    "agents[0].recovery",
+    "agents[0].governedAccount",
+    "agents[0].keylessSeat",
+    "agents[0].configurationReceiptHashes",
+    "agents[1].agentId",
+    "agents[1].owner",
+    "agents[1].operator",
+    "agents[1].recovery",
+    "agents[1].governedAccount",
+    "agents[1].keylessSeat",
+    "agents[1].configurationReceiptHashes",
+    "agents[2].agentId",
+    "agents[2].owner",
+    "agents[2].operator",
+    "agents[2].recovery",
+    "agents[2].governedAccount",
+    "agents[2].keylessSeat",
+    "agents[2].configurationReceiptHashes",
+    "agents[3].agentId",
+    "agents[3].owner",
+    "agents[3].operator",
+    "agents[3].recovery",
+    "agents[3].governedAccount",
+    "agents[3].keylessSeat",
+    "agents[3].configurationReceiptHashes",
+    "agents[4].agentId",
+    "agents[4].owner",
+    "agents[4].operator",
+    "agents[4].recovery",
+    "agents[4].governedAccount",
+    "agents[4].keylessSeat",
+    "agents[4].configurationReceiptHashes",
+    "agents[5].agentId",
+    "agents[5].owner",
+    "agents[5].operator",
+    "agents[5].recovery",
+    "agents[5].governedAccount",
+    "agents[5].keylessSeat",
+    "agents[5].configurationReceiptHashes",
+    "budget.fundingTransfers",
+    "demonstration.authorizedOperationReference",
+    "demonstration.refusalOperationReference",
+    "demonstration.selectedSeatIndex"
+  ],
+  "blockers": [
+    "Funding wallet address missing; reported balance has not been verified",
+    "Owner deployment manifest and role inputs are incomplete"
+  ],
+  "dependencies": {
+    "@bloxchain/contracts": "2.0.0",
+    "@bloxchain/sdk": "2.0.2",
+    "viem": "2.58.10"
+  },
+  "sources": {
+    "bloxchain": "https://github.com/PracticalParticle/Bloxchain-Protocol/blob/main/official-deployed-addresses.json",
+    "uniswap": "https://developers.uniswap.org/docs/protocols/v4/deployments"
+  },
+  "addressCatalog": {
+    "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+    "basicFactory": "0xd0B7fb73518a6F02A06213c909EcB9F410C48Da8",
+    "basicAccount": "0xcD82b509a099B69e612eBC8c20bBe9f900b17402",
+    "GuardControllerDefinitions": "0xC3978841885f8C6f7B408B7264C63842d66D0b2C",
+    "RuntimeRBACDefinitions": "0xeBF95EA80E5A5576f49b1458bAbbe5694E01C895",
+    "SecureOwnableDefinitions": "0x45Daf8A1ad56F9D6095Df38E562DDDcDBc2652e7",
+    "EngineBlox": "0x3500b5A7B73d691b32Cec7BB7346DC16E78808a3"
+  },
+  "officialMint": {
+    "function": "cloneBloxDeterministic(address,address,address,uint256,uint256,bytes32)",
+    "sender": "initialOwner",
+    "initialization": "Atomic; constructor implementation pinned by official factory",
+    "catalogObservedGas": 76742295,
+    "sdkSendGasLimit": "100000000",
+    "estimateReadySeats": []
+  },
+  "configuration": {
+    "roles": {
+      "fundingWallets": null,
+      "deploymentOwner": null,
+      "adapterDeployer": null,
+      "broadcaster": null,
+      "treasuryReviewer": null,
+      "f1Orchestrator": null,
+      "shockOperator": null,
+      "sharedU2Deployer": null,
+      "sharedAdmissionOwner": null
+    },
+    "canonical": {
+      "implementationCommit": "8058cf5fb82500702eb120cc09032435436609e1",
+      "vectorSha256": "e7cb0aa89cff1c2663641c2485277a16fbf420e63327e036528e7c7ef17860d8",
+      "abiArrayKeccak256": "0x994074d2d113f59a6ad5a83e50fedaa56e6649a8048f727d08943527bc23a32a",
+      "governanceAuthority": "0xD43cE01161818B11a06E28614c74551f7FBEF66c",
+      "engineSigner": "0xc29db1CCAcCED794b6A7E8A2fB11d3baE845Cb26",
+      "initialEpoch": 1
+    },
+    "sharedU2": {
+      "manifestSupplied": false,
+      "executionConfigSupplied": false,
+      "bindingSupplied": false,
+      "logicalMatchId": null,
+      "attemptId": null,
+      "bindingDigest": null,
+      "scenarioId": null,
+      "rulesetSha256": null,
+      "authority": null,
+      "adapter": null,
+      "controller": null,
+      "custodian": null,
+      "router": null,
+      "hook": null,
+      "gc": null,
+      "raw": null,
+      "part": null
+    },
+    "agents": [
+      {
+        "seatIndex": 0,
+        "agentId": null,
+        "owner": null,
+        "operator": null,
+        "recovery": null,
+        "governedAccount": null,
+        "keylessSeat": null,
+        "mintIndex": "0",
+        "mintSalt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "timeLockPeriodSec": "86400",
+        "configurationReceiptHashes": null
+      },
+      {
+        "seatIndex": 1,
+        "agentId": null,
+        "owner": null,
+        "operator": null,
+        "recovery": null,
+        "governedAccount": null,
+        "keylessSeat": null,
+        "mintIndex": "0",
+        "mintSalt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "timeLockPeriodSec": "86400",
+        "configurationReceiptHashes": null
+      },
+      {
+        "seatIndex": 2,
+        "agentId": null,
+        "owner": null,
+        "operator": null,
+        "recovery": null,
+        "governedAccount": null,
+        "keylessSeat": null,
+        "mintIndex": "0",
+        "mintSalt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "timeLockPeriodSec": "86400",
+        "configurationReceiptHashes": null
+      },
+      {
+        "seatIndex": 3,
+        "agentId": null,
+        "owner": null,
+        "operator": null,
+        "recovery": null,
+        "governedAccount": null,
+        "keylessSeat": null,
+        "mintIndex": "0",
+        "mintSalt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "timeLockPeriodSec": "86400",
+        "configurationReceiptHashes": null
+      },
+      {
+        "seatIndex": 4,
+        "agentId": null,
+        "owner": null,
+        "operator": null,
+        "recovery": null,
+        "governedAccount": null,
+        "keylessSeat": null,
+        "mintIndex": "0",
+        "mintSalt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "timeLockPeriodSec": "86400",
+        "configurationReceiptHashes": null
+      },
+      {
+        "seatIndex": 5,
+        "agentId": null,
+        "owner": null,
+        "operator": null,
+        "recovery": null,
+        "governedAccount": null,
+        "keylessSeat": null,
+        "mintIndex": "0",
+        "mintSalt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "timeLockPeriodSec": "86400",
+        "configurationReceiptHashes": null
+      }
+    ],
+    "executionEnabled": false
+  },
+  "observation": {
+    "chainId": 11155111,
+    "genesisHash": "0x25a5cc106eea7138acab33231d7160d69cb777ee0c2c553fcddf5138993e6dd9",
+    "expectedGenesisConfigured": true,
+    "blockNumber": "12282300",
+    "blockHash": "0xba1dd39a6988c6c1800bb67f91d050ac0862e4231b283990ac350c424e7c200c",
+    "timestamp": "1796560596",
+    "finalizedBlockNumber": "12282300",
+    "finalizedBlockHash": "0xba1dd39a6988c6c1800bb67f91d050ac0862e4231b283990ac350c424e7c200c",
+    "feeBlockNumber": "12282368",
+    "feeBlockHash": "0xae32e3b2f608e0785a61d3d3c91a5fbb0c2496871a0441809675504924429dbe",
+    "feeBlockTimestamp": "1796561508",
+    "baseFeeWei": "231287",
+    "suggestedPriorityFeeWei": "2",
+    "blockGasLimit": "199804309",
+    "contracts": {
+      "poolManager": {
+        "address": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+        "byteLength": 24009,
+        "runtimeCodeHash": "0x09930125a49f5b95caf8052991cc14d1240dca8b43f42b899115b86867e4bce1"
+      },
+      "basicFactory": {
+        "address": "0xd0B7fb73518a6F02A06213c909EcB9F410C48Da8",
+        "byteLength": 1919,
+        "runtimeCodeHash": "0x3823949c8494f7ca4fba953bbd199c4c3f2c4284ebf0de5d519857a07c121a8c"
+      },
+      "basicAccount": {
+        "address": "0xcD82b509a099B69e612eBC8c20bBe9f900b17402",
+        "byteLength": 21053,
+        "runtimeCodeHash": "0xbc19cb62a87e3377559bf79e909d8e3e71d6e2621de1df57fe4e4a01e7e9adfd"
+      },
+      "GuardControllerDefinitions": {
+        "address": "0xC3978841885f8C6f7B408B7264C63842d66D0b2C",
+        "byteLength": 10933,
+        "runtimeCodeHash": "0x8b15196c2906eccf0923e2d59414b32d2b32b2d5c1f4c959c30d83a2bdf742db"
+      },
+      "RuntimeRBACDefinitions": {
+        "address": "0xeBF95EA80E5A5576f49b1458bAbbe5694E01C895",
+        "byteLength": 5465,
+        "runtimeCodeHash": "0xa3a2eb42879e69e868491e49b07901ccfc8a93721454888afdb39005ae1d4675"
+      },
+      "SecureOwnableDefinitions": {
+        "address": "0x45Daf8A1ad56F9D6095Df38E562DDDcDBc2652e7",
+        "byteLength": 12951,
+        "runtimeCodeHash": "0x54b084bde0e6c14fa81170704708e8eefe057560fe685a86d378b288fac2f7f2"
+      },
+      "EngineBlox": {
+        "address": "0x3500b5A7B73d691b32Cec7BB7346DC16E78808a3",
+        "byteLength": 24516,
+        "runtimeCodeHash": "0x417a57b54862fbe843a73d6114e0517f84db602477d6dfa4e42209d1e97bf7c1"
+      }
+    },
+    "factoryImplementation": "0xcD82b509a099B69e612eBC8c20bBe9f900b17402",
+    "templateErc165": true,
+    "poolManagerExtsload": "0x0000000000000000000000005b73c5498c1e3b4dba84de0f1833c4a029d90519",
+    "balances": {
+      "0xc29db1ccacced794b6a7e8a2fb11d3bae845cb26": "0",
+      "0xd43ce01161818b11a06e28614c74551f7fbef66c": "0"
+    },
+    "source": "Sepolia JSON-RPC (read-only, URL omitted); code/state pinned to finalized observation block, base fee from head, tip is node fee suggestion"
+  },
+  "historicalMint": null,
+  "mintProbe": null,
+  "mintReadback": {},
+  "adapterConstructorArgs": [
+    null,
+    null,
+    "0xD43cE01161818B11a06E28614c74551f7FBEF66c",
+    "0xc29db1CCAcCED794b6A7E8A2fB11d3baE845Cb26"
+  ],
+  "adapterEstimate": null,
+  "permissionInputs": [],
+  "simulationLimits": [
+    "Synthetic official mint estimate: RPC Request failed.",
+    "Historical official mint readback: Invalid parameters were provided to the RPC method.",
+    "Adapter creation needs the actual deployer, owner, approved bytecode and deployed Authority.",
+    "Public setup and demos need Person A’s approved manifest, actual targets and calldata. Local gas excludes Sepolia state creation repricing."
+  ]
+}

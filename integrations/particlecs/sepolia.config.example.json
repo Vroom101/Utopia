@@ -1,0 +1,157 @@
+{
+  "format": "particlecs-sepolia-config/v1",
+  "executionEnabled": false,
+  "network": {
+    "chainId": 11155111,
+    "name": "Ethereum Sepolia",
+    "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+    "bloxchainCatalog": "createx-v1.1.0",
+    "basicFactory": "0xd0b7fb73518a6f02a06213c909ecb9f410c48da8",
+    "basicAccount": "0xcd82b509a099b69e612ebc8c20bbe9f900b17402",
+    "genesisHash": "0x25a5cc106eea7138acab33231d7160d69cb777ee0c2c553fcddf5138993e6dd9"
+  },
+  "confirmationPolicy": {
+    "dependentConfirmations": 3,
+    "publicationBlockTag": "finalized"
+  },
+  "canonical": {
+    "implementationCommit": "8058cf5fb82500702eb120cc09032435436609e1",
+    "vectorSha256": "e7cb0aa89cff1c2663641c2485277a16fbf420e63327e036528e7c7ef17860d8",
+    "abiArrayKeccak256": "0x994074d2d113f59a6ad5a83e50fedaa56e6649a8048f727d08943527bc23a32a",
+    "governanceAuthority": "0xD43cE01161818B11a06E28614c74551f7FBEF66c",
+    "engineSigner": "0xc29db1CCAcCED794b6A7E8A2fB11d3baE845Cb26",
+    "initialEpoch": 1
+  },
+  "budget": {
+    "ceilingWei": "350000000000000000",
+    "reportedBalanceWei": "499988760000000000",
+    "maximumFeePerGasWei": null,
+    "priorityFeeCapWei": null,
+    "fundingTransfers": null
+  },
+  "roles": {
+    "fundingWallets": null,
+    "deploymentOwner": null,
+    "adapterDeployer": null,
+    "broadcaster": null,
+    "treasuryReviewer": null,
+    "f1Orchestrator": null,
+    "shockOperator": null,
+    "sharedU2Deployer": null,
+    "sharedAdmissionOwner": null
+  },
+  "sharedU2": {
+    "manifestReference": null,
+    "approvedExecutionConfig": null,
+    "binding": null,
+    "bindingDigest": null,
+    "logicalMatchId": null,
+    "attemptId": null,
+    "scenarioId": null,
+    "rulesetSha256": null,
+    "authority": null,
+    "adapter": null,
+    "controller": null,
+    "custodian": null,
+    "router": null,
+    "hook": null,
+    "gc": null,
+    "raw": null,
+    "part": null
+  },
+  "agents": [
+    {
+      "seatIndex": 0,
+      "agentId": null,
+      "owner": null,
+      "operator": null,
+      "recovery": null,
+      "governedAccount": null,
+      "keylessSeat": null,
+      "mintIndex": "0",
+      "mintSalt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "timeLockPeriodSec": "86400",
+      "configurationReceiptHashes": null
+    },
+    {
+      "seatIndex": 1,
+      "agentId": null,
+      "owner": null,
+      "operator": null,
+      "recovery": null,
+      "governedAccount": null,
+      "keylessSeat": null,
+      "mintIndex": "0",
+      "mintSalt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "timeLockPeriodSec": "86400",
+      "configurationReceiptHashes": null
+    },
+    {
+      "seatIndex": 2,
+      "agentId": null,
+      "owner": null,
+      "operator": null,
+      "recovery": null,
+      "governedAccount": null,
+      "keylessSeat": null,
+      "mintIndex": "0",
+      "mintSalt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "timeLockPeriodSec": "86400",
+      "configurationReceiptHashes": null
+    },
+    {
+      "seatIndex": 3,
+      "agentId": null,
+      "owner": null,
+      "operator": null,
+      "recovery": null,
+      "governedAccount": null,
+      "keylessSeat": null,
+      "mintIndex": "0",
+      "mintSalt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "timeLockPeriodSec": "86400",
+      "configurationReceiptHashes": null
+    },
+    {
+      "seatIndex": 4,
+      "agentId": null,
+      "owner": null,
+      "operator": null,
+      "recovery": null,
+      "governedAccount": null,
+      "keylessSeat": null,
+      "mintIndex": "0",
+      "mintSalt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "timeLockPeriodSec": "86400",
+      "configurationReceiptHashes": null
+    },
+    {
+      "seatIndex": 5,
+      "agentId": null,
+      "owner": null,
+      "operator": null,
+      "recovery": null,
+      "governedAccount": null,
+      "keylessSeat": null,
+      "mintIndex": "0",
+      "mintSalt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "timeLockPeriodSec": "86400",
+      "configurationReceiptHashes": null
+    }
+  ],
+  "demonstration": {
+    "authorizedOperationReference": null,
+    "refusalOperationReference": null,
+    "selectedSeatIndex": null,
+    "expandedDirections": [
+      "sellRaw",
+      "buyPart",
+      "sellPart"
+    ],
+    "fullMatchTraceReference": "c46be96382f00ad2e92c144de39d9c715bfa38ae:docs/integrations/uniswap/evidence/U3U4_QUAL/qual2-final/contract-match-v1",
+    "fullMatchSwaps": 41,
+    "fullMatchShocks": 4,
+    "fullMatchMaxShockGas": 153545,
+    "fullMatchCompletionGas": 53629
+  }
+}
