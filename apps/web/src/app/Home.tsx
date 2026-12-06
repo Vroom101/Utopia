@@ -37,6 +37,8 @@ function Scenery() {
     <circle cx="1180" cy="110" r="150" fill="url(#sun)" />
     <g className="valley-clouds" fill="#fff" opacity=".85">{CLOUDS.map(([x, y, k], i) => <g key={i} transform={`translate(${x} ${y}) scale(${k})`} className={'cloud c' + i}>
       <ellipse cx="0" cy="0" rx="70" ry="16" /><ellipse cx="-26" cy="-12" rx="34" ry="16" /><ellipse cx="22" cy="-16" rx="40" ry="20" /></g>)}</g>
+    <g className="valley-birds" fill="none" stroke="#2c4a3a" strokeWidth="1.6" strokeLinecap="round">{[[0, 150, 1], [1, 190, 0.8], [2, 130, 0.7]].map(([i, y, k]) =>
+      <path key={i} className={'bird b' + i} d="M0 0 q6 -7 12 0 q6 -7 12 0" transform={`translate(0 ${y}) scale(${k})`} />)}</g>
     <path d={ridge(11, 250, 70, 0.16)} fill="#a9bfd6" />
     <path d={ridge(23, 290, 60, 0.12)} fill="#86a6bb" />
     <path d={ridge(37, 325, 44, 0.1)} fill="#6a9a8b" />

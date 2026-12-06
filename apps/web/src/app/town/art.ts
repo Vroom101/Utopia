@@ -3,7 +3,7 @@ import type { BuildingKind, TownMap } from './layout.ts';
 import type { Point } from '../../replay/purchase-animation.ts';
 
 type Pair = [number, number];
-const grass = ['#6f9f5d', '#76a460', '#73a05b', '#7ba662', '#71a463'];
+const grass = ['#5fb34a', '#68b94f', '#62b04a', '#6ec054', '#5aab47'];
 export const project = ({ x, y }: Point): Pair => [Math.round((x - y) * 20), Math.round((x + y) * 10)];
 export const shore = '#315e63';
 
@@ -130,7 +130,7 @@ export function terrainTexture(map: TownMap) {
     const point = (dx: number, dy: number): Pair => [x + (dx - dy) * 20, y + (dx + dy) * 10];
     const patch = (left: number, top: number, right: number, bottom: number, shade: string) =>
       polygon(ctx, [point(left, top), point(right, top), point(right, bottom), point(left, bottom)], shade);
-    const color = tile.terrain === 'grass' ? '#81966f' : tile.terrain === 'road' ? '#aeb4af'
+    const color = tile.terrain === 'grass' ? '#6fae55' : tile.terrain === 'road' ? '#aeb4af'
       : tile.terrain === 'yard' ? '#949b96' : tile.terrain === 'parking' ? '#687678'
         : tile.terrain === 'plaza' ? '#c6c3b6' : '#b5bab3';
     const g = gfx;

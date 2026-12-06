@@ -5,6 +5,7 @@ import { economicPoint, seatColors, storeKey, visualPoint } from './layout.ts';
 import type { TownMap } from './layout.ts';
 import { heroGroundTexture, usingOpenGfx, loadOpenGfx, buildingTexture, cityBuildingIndex, cityBuildingTextures, ownershipTexture, personTexture, project, terrainTexture, treeTexture, vanTexture } from './art.ts';
 
+const TINTS = [0xffd9c7, 0xc9e8ff, 0xfff0b8, 0xd6f0c2, 0xffc7d9, 0xe0d2ff, 0xffe0b0, 0xbff0e6, 0xffffff, 0xf4d3a8];
 export type Selection = { kind: 'store' | 'npc' | 'site' | 'hub' | 'hall'; id: string };
 export interface SceneFrame {
   state: RetailPosition; animation: PurchaseFrame | null; selected: Selection | null; catchmentRadius: number | null; customersVisible: boolean;
@@ -157,6 +158,9 @@ export async function initScene(
     const art = buildingArt(kind, style), item = add(art, point, 76, 76, 0.8, selection);
     sizeBuilding(item, art, size);
     item.sprite.zIndex += size * 10;
+    // Cleared CC0 sprites are neutral; a deterministic pastel tint per parcel gives each block its own colour.
+    if (!usingOpenGfx() && cityArt.length && kind !== 'civic') item.sprite.tint = TINTS[(Math.round(point.x * 7 + point.y * 13) % TINTS.length + TINTS.length) % TINTS.length]!;
+    else if (kind === 'civic') item.sprite.tint = 0xfff1c8;
     return item;
   }
   for (const tile of map.tiles) {

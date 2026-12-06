@@ -2808,3 +2808,10 @@ dialog,.window,.drawer,.menu,[role=dialog],[role=menu],.arena-dock .window-body,
 @media (prefers-reduced-motion:reduce){.hall-label,.ens-label{transition:none}}
 .valley-status li a{color:#ffe6a0!important}
 @media (max-width:860px){.valley{background:linear-gradient(#9ccbec 0,#9ccbec 40%,#5d9a4a 64%,#4a8a40 100%)!important}}
+
+.valley-birds .bird{animation:bird-fly 38s linear infinite;offset-path:none}
+.valley-birds .b1{animation-duration:46s;animation-delay:-14s}.valley-birds .b2{animation-duration:54s;animation-delay:-30s}
+@keyframes bird-fly{from{translate:-60px 0}to{translate:1500px -30px}}
+.valley-sky circle[fill="url(#sun)"]{animation:sun-glow 6s ease-in-out infinite alternate;transform-origin:1180px 110px}
+@keyframes sun-glow{from{opacity:.75;transform:scale(.96)}to{opacity:1;transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.valley-birds .bird,.valley-sky circle{animation:none}}
