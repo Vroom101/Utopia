@@ -38,7 +38,8 @@ export function LeaderboardPage({ doc }: { doc: RetailReplay | null }) {
   };
   return <main className="page">
     <header className="page-head"><h1>Leaderboard</h1>
-      <p>Exhibition Match · {tier} tier ({budget} Tool-attempt budget — an economic budget, not a fee).</p></header>
+      <p>Exhibition Match · {tier} tier ({budget} Tool-attempt budget — an economic budget, not a fee).</p>
+      <p><a className="btn" href={routeHref('compare')}>Head-to-head: compare two Agents</a></p></header>
     {rows.length ? <section className="card"><div className="table-scroll"><table className="data">
       <thead><tr><th>Place</th><th>Agent</th><th>Seat</th><th>Profit</th><th>Final value</th><th>Attempts used</th><th>Status</th></tr></thead>
       <tbody>{rows.map((r) => <tr key={r.seat}>

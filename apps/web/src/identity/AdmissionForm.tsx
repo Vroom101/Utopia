@@ -3,6 +3,8 @@ import type { FormEvent } from 'react';
 import { admissionSigningTextV2 } from './admission-v2.ts';
 import type { IdentityAdmissionV2Message } from './admission-v2.ts';
 import type { AgentIdentitySnapshotV1 } from './types.ts';
+import { useWallet } from '../app/wallet/WalletContext.tsx';
+import { sameAddress, walletErrorMessage } from '../app/wallet/wallet.ts';
 
 type ResponseBody =
   | { status: 'CHALLENGE_ISSUED'; message: IdentityAdmissionV2Message }
@@ -38,6 +40,19 @@ export function AdmissionForm({ snapshot }: { snapshot: AgentIdentitySnapshotV1 
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('Local identity preview');
   const [receipt, setReceipt] = useState<{ submissionId: string; seatId: string }>();
+  const wallet = useWallet();
+  const [signError, setSignError] = useState('');
+  async function signWithWallet() {
+    if (!challenge) return;
+    setSignError('');
+    // The server verifies this EIP-191 signature against the challenge's authorized ENS controller, so only that account can sign.
+    if (!sameAddress(wallet.address, challenge.authorizedEnsController)) {
+      setSignError(`Connect the ENS controller ${challenge.authorizedEnsController} in MetaMask to sign.`);
+      return;
+    }
+    try { setControllerSignature(await wallet.signMessage(admissionSigningTextV2(challenge))); }
+    catch (reason) { setSignError(walletErrorMessage(reason)); }
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -77,10 +92,14 @@ export function AdmissionForm({ snapshot }: { snapshot: AgentIdentitySnapshotV1 
     <p role="status">{status}</p>
     {receipt ? <p>Roster assignment · Seat {receipt.seatId} · Submission {receipt.submissionId}</p> : <>
       {!challenge ? <label>ENS controller address<input required value={controller}
-        onChange={(event) => setController(event.target.value)} placeholder="0x…" /></label> : <>
+        onChange={(event) => setController(event.target.value)} placeholder="0x…" />
+        {wallet.address && controller.toLowerCase() !== wallet.address.toLowerCase() &&
+          <button type="button" className="identity-action" onClick={() => setController(wallet.address!)}>Use connected wallet</button>}</label> : <>
         <label>Message to sign in your wallet<textarea readOnly rows={5} value={admissionSigningTextV2(challenge)} /></label>
         <label>ENS controller signature<input required value={controllerSignature}
           onChange={(event) => setControllerSignature(event.target.value)} /></label>
+        {wallet.address && <button type="button" className="identity-action" disabled={busy} onClick={() => void signWithWallet()}>Sign with MetaMask</button>}
+        {signError && <p role="alert">{signError}</p>}
         <label>Governed Account signature<input required value={accountSignature}
           onChange={(event) => setAccountSignature(event.target.value)} /></label>
         <button type="button" className="identity-action" disabled={busy} onClick={() => {

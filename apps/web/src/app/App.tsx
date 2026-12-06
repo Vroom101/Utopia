@@ -12,7 +12,10 @@ import { Home } from './Home.tsx';
 import { readQual2Evidence, reconcileOperations } from './model/qual2.ts';
 import type { Qual2Evidence, TxInfo } from './model/qual2.ts';
 import { CityHallPage, AgentsPage, CompetitionsPage, EvidencePage, LeaderboardPage } from './Pages.tsx';
-import { ROUTES, parseRoute, routeHref } from './model/route.ts';
+import { NAV_ROUTES, parseRoute, routeHref } from './model/route.ts';
+import { HeadToHeadPage, MyAgentsPage } from './PlayerPages.tsx';
+import { WalletButton } from './wallet/WalletButton.tsx';
+import { WalletProvider } from './wallet/WalletContext.tsx';
 import type { Route } from './model/route.ts';
 import type { IdentityRoster } from './TeamEvidencePanel.tsx';
 import type { GovernanceEvidenceV1 } from '../identity/governance.ts';
@@ -186,13 +189,14 @@ export function App() {
 
   const labels: Record<Route, string> = {
     home: 'Home', arena: 'Arena', agents: 'Agents', competitions: 'Competitions', leaderboard: 'Leaderboard', evidence: 'Evidence', hall: 'City Hall',
+    compare: 'Head-to-head', me: 'My Agents',
   };
   const doc = loaded?.retail ?? null;
   // Contract evidence belongs to the bundled Match only; any other replay never inherits it.
   const activeStrategy = loaded && strategy && strategy.loadId === loaded.id ? strategy : undefined;
   const strategyNames = activeStrategy?.roster?.names ?? NO_NAMES;
   const activeContract = loaded && contract && contract.loadId === loaded.id ? contract : undefined;
-  return <StrategyNamesProvider value={strategyNames}><EnsCityProvider strategies={strategyNames} settled={bundledState !== 'loading'}>
+  return <WalletProvider><StrategyNamesProvider value={strategyNames}><EnsCityProvider strategies={strategyNames} settled={bundledState !== 'loading'}>
     <header className={'masthead' + (route === 'arena' ? '' : ' identity-masthead') + (route === 'home' ? ' valley-masthead' : '')}>
       <div className="masthead-inner">
         <a className="brand" href={routeHref('home')} aria-label="Utopia home">
@@ -201,9 +205,10 @@ export function App() {
         </a>
 
         <nav className="primary-nav" aria-label="Main navigation">
-          {ROUTES.map((name) => <a key={name} href={routeHref(name)} aria-current={route === name ? 'page' : undefined}>{labels[name]}</a>)}
+          {NAV_ROUTES.map((name) => <a key={name} href={routeHref(name)} aria-current={route === name ? 'page' : undefined}>{labels[name]}</a>)}
         </nav>
 
+        <div className="masthead-wallet"><WalletButton /></div>
         <div className="masthead-actions">
           {loaded && (
             <p className="synthetic-badge">
@@ -271,6 +276,8 @@ export function App() {
     {route === 'competitions' && <CompetitionsPage doc={doc} identities={identities} onSave={saveIdentity} />}
     {route === 'hall' && <CityHallPage doc={doc} identities={identities} onSave={saveIdentity} />}
     {route === 'leaderboard' && <LeaderboardPage doc={doc} />}
+    {route === 'me' && <MyAgentsPage doc={doc} />}
+    {route === 'compare' && <HeadToHeadPage doc={doc} />}
     {route === 'evidence' && <EvidencePage doc={doc} fixture={loaded?.fixture ?? false} roster={roster} contract={activeContract} strategy={activeStrategy}
       onRoster={setRoster} onGovernance={setGovernance} />}
 
@@ -311,5 +318,5 @@ export function App() {
         )}
       </>
     )}
-  </EnsCityProvider></StrategyNamesProvider>;
+  </EnsCityProvider></StrategyNamesProvider></WalletProvider>;
 }
