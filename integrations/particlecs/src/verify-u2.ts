@@ -7,7 +7,7 @@ import {
 import type { Abi, Address, Chain, Hex } from 'viem';
 import {
   createPublicClient, defineChain, encodeAbiParameters, encodeFunctionData, http,
-  keccak256, stringToBytes, toBytes, toFunctionSelector,
+  keccak256, parseAbi, stringToBytes, toBytes, toFunctionSelector,
 } from 'viem';
 import { verifyU2Receipt, type U2ReceiptRow } from './u2-receipt.js';
 import { localActors, localWallet } from './local-actors.js';
@@ -16,7 +16,9 @@ const root = resolve(fileURLToPath(new URL('..', import.meta.url)), '../..');
 const evidenceDir = process.env.PARTICLECS_EVIDENCE_DIR ?? resolve(root, 'evidence/particlecs');
 const evidencePath = resolve(evidenceDir, 'governed-u2-local.json');
 const evidence = JSON.parse(readFileSync(evidencePath, 'utf8')) as Record<string, any>;
-const accounts = JSON.parse(readFileSync(resolve(evidenceDir, 'agent-provisioning.json'), 'utf8')) as { agents: Array<any> };
+const accounts = JSON.parse(readFileSync(resolve(evidenceDir, 'agent-provisioning.json'), 'utf8')) as {
+  agents: Array<any>; unassociatedAccountProbe?: { account: Address; operator: Address; owner: Address };
+};
 const seed = JSON.parse(readFileSync(resolve(evidenceDir, 'basic-account.json'), 'utf8')) as any;
 const rpcUrl = process.env.PARTICLECS_RPC_URL ?? 'http://127.0.0.1:18562';
 const chainId = 31337;
@@ -76,10 +78,13 @@ async function balances() {
 
 async function verifyReceipts() {
   const rows = evidence.results as U2ReceiptRow[];
-  if (rows.length !== 4 || new Set(rows.map((row) => row.direction)).size !== 4
-    || new Set(rows.map((row) => row.transactionHash.toLowerCase())).size !== 4
-    || rows.some((row) => row.account.toLowerCase() !== accounts.agents[0]?.account.toLowerCase())) {
-    throw new Error('Expected four distinct directions and receipts for the qualified fixture Account');
+  const qualified = accounts.agents.slice(0, evidence.qualificationScope === 'SIX_ACCOUNTS' ? 6 : 1);
+  if (rows.length !== 4 * qualified.length
+    || new Set(rows.map((row) => row.transactionHash.toLowerCase())).size !== rows.length
+    || new Set(rows.map((row) => row.logicalKey.toLowerCase())).size !== rows.length
+    || rows.some((row, index) => BigInt(row.ordinal) !== BigInt(index + 1))
+    || qualified.some((agent) => new Set(rows.filter((row) => row.account.toLowerCase() === agent.account.toLowerCase()).map((row) => row.direction)).size !== 4)) {
+    throw new Error('Expected each qualified Account to have four distinct directions, receipts and consecutive shared ordinals');
   }
   return Promise.all(rows.map(async (row) => {
     const seat = accounts.agents.findIndex((agent) => agent.account.toLowerCase() === row.account.toLowerCase());
@@ -163,26 +168,41 @@ async function crossSeatDenial() {
     sharedOrdinalUnchanged: currentOrdinal.toString(), balancesBefore: beforeBalances, balancesAfter: after };
 }
 
-async function unauthenticatedEngineDenial() {
-  const agent = accounts.agents[0]!;
+const denialErrors = {
+  wrongSigner: 'BadEngineAuthorization()', modifiedOperation: 'BadEngineAuthorization()',
+  failedSettlement: 'AmountMismatch()', duplicate: 'BadOperation()', wrongAttempt: 'BadAttempt()',
+  wrongDigest: 'BadAttempt()', wrongOrdinal: 'BadOrdinal()', expired: 'Expired()', wrongDirection: 'BadOperation()',
+  fenced: 'BadAttempt()', directAuthority: 'Unauthorized()', unassociatedCaller: 'BadAssociation()',
+  unassociatedAccount: 'BadAssociation()',
+} as const;
+
+async function engineDenial(kind: keyof typeof denialErrors) {
+  const agent = kind === 'unassociatedAccount' ? accounts.unassociatedAccountProbe : accounts.agents[0]!;
+  if (!agent) throw new Error('Missing official Account probe configuration');
   const beforeBalances = await balances();
   const key = admitted.rawPool;
+  const callAttempt = kind === 'wrongAttempt' ? keccak256(stringToBytes('wrong attempt')) : attemptId;
+  const callDigest = kind === 'wrongDigest' ? keccak256(stringToBytes('wrong digest')) : bindingDigest;
+  const intentIndex = kind === 'duplicate' ? 0 : 78;
+  const direction = kind === 'wrongDirection' ? 'sellRaw' : 'buyRaw';
   const hook = addr(binding.hook);
   const amountIn = 20_000n;
-  const deadline = BigInt(await client.getBlockNumber()) + 100n;
+  const block = await client.getBlockNumber();
+  const deadline = kind === 'expired' ? block - 1n : block + 100n;
   const reserve = await client.readContract({ address: hook, abi: hookAbi, functionName: 'reserves', args: [key.poolId] } as never) as readonly bigint[];
   const amountOut = (amountIn * 997n * reserve[0]!) / (reserve[1]! * 1000n + amountIn * 997n);
   const last = await client.readContract({ address: addr(binding.vault), abi: custodianAbi, functionName: 'lastOrdinal' } as never) as bigint;
   const operation: any = { swap: { key: { currency0: key.currency0, currency1: key.currency1, fee: key.fee,
-    tickSpacing: key.tickSpacing, hooks: key.hooks }, turn: 1, seat: 0, intentIndex: 78,
+    tickSpacing: key.tickSpacing, hooks: key.hooks }, turn: 1, seat: 0, intentIndex,
     logicalKey: '0x0', payloadCommitment: '0x0', zeroForOne: binding.gc.toLowerCase() === key.currency0.toLowerCase(),
     amountSpecified: -amountIn, minOut: amountOut }, expectedPrevQty: reserve[0]!, expectedPrevMgc: reserve[1]!,
-    expectedAmountIn: amountIn, expectedAmountOut: amountOut, deadlineBlock: deadline, ordinal: last + 1n };
+    expectedAmountIn: amountIn, expectedAmountOut: kind === 'failedSettlement' ? amountOut + 1n : amountOut, deadlineBlock: deadline,
+    ordinal: kind === 'wrongOrdinal' ? last + 2n : last + 1n };
   const logical = keccak256(encodeAbiParameters([
     { type: 'bytes32' }, { type: 'uint256' }, { type: 'address' }, { type: 'bytes32' }, { type: 'bytes32' },
     { type: 'uint32' }, { type: 'uint8' }, { type: 'uint32' }, { type: 'uint8' },
   ], [keccak256(toBytes('AgentCapitalLogicalOperationV1(uint256 chainId,address hook,bytes32 matchDomain,bytes32 scenarioId,uint32 turn,uint8 seat,uint32 intentIndex,uint8 opType)')),
-    BigInt(chainId), hook, binding.matchDomain, binding.scenarioId, 1, 0, 78, 1]));
+    BigInt(chainId), hook, binding.matchDomain, binding.scenarioId, 1, 0, intentIndex, 1]));
   const poolId = keccak256(encodeAbiParameters([{ type: 'tuple', components: [
     { name: 'currency0', type: 'address' }, { name: 'currency1', type: 'address' }, { name: 'fee', type: 'uint24' },
     { name: 'tickSpacing', type: 'int24' }, { name: 'hooks', type: 'address' },
@@ -194,32 +214,71 @@ async function unauthenticatedEngineDenial() {
   ], [keccak256(toBytes('AgentCapitalSwapPayloadV1(bytes32 logicalKey,bytes32 poolId,bool zeroForOne,int256 amountSpecified,uint256 minOut,address payer,address recipient)')),
     logical, poolId, operation.swap.zeroForOne, operation.swap.amountSpecified, operation.swap.minOut,
     admitted.seats[0], admitted.seats[0]]));
+  const readNonce = () => client.readContract({ address: agent.account as Address,
+    abi: parseAbi(['function getSignerNonce(address) view returns (uint256)']),
+    functionName: 'getSignerNonce', args: [agent.operator as Address], account: agent.operator as Address });
+  const readConsumed = async () => ({
+    adapter: await client.readContract({ address: adapter, abi: adapterAbi, functionName: 'operationUsed', args: [attemptId, logical] }),
+    hook: await client.readContract({ address: hook, abi: hookAbi, functionName: 'consumed', args: [logical] }),
+  });
+  const nonceBefore = await readNonce();
+  const consumedBefore = await readConsumed();
+  if (consumedBefore.adapter !== (kind === 'duplicate') || consumedBefore.hook !== (kind === 'duplicate')) throw new Error('Unexpected pre-state for denial');
+  const callerAccount = kind === 'unassociatedCaller' ? actors[7]! : agent.account;
   const message = await client.readContract({ address: adapter, abi: adapterAbi, functionName: 'engineAuthorizationMessage',
-    args: [0, attemptId, bindingDigest, operation, agent.account, deadline] } as never) as Hex;
-  const wrongEngine = actors[6]!;
-  const wrongSig = await localWallet(wrongEngine, chain, rpcUrl).signMessage({ account: wrongEngine, message: { raw: message } });
-  const data = encodeFunctionData({ abi: adapterAbi, functionName: 'buyRaw', args: [attemptId, bindingDigest, operation, deadline, wrongSig] } as never);
-  const spec = adapterAbi.find((item) => item.type === 'function' && item.name === 'buyRaw')!;
-  if (spec.type !== 'function') throw new Error('buyRaw ABI missing');
+    args: [direction === 'buyRaw' ? 0 : 1, callAttempt, callDigest, operation, callerAccount, deadline] }) as Hex;
+  const signer = kind === 'wrongSigner' ? actors[6]! : engine;
+  const signature = await wallet(signer).signMessage({ account: signer, message: { raw: message } });
+  if (kind === 'modifiedOperation') operation.expectedAmountOut += 1n;
+  const data = encodeFunctionData({ abi: adapterAbi, functionName: direction, args: [callAttempt, callDigest, operation, deadline, signature] });
+  if (kind === 'directAuthority' || kind === 'unassociatedCaller') {
+    const direct = kind === 'directAuthority';
+    const target = direct ? addr(binding.authority) : adapter;
+    const input = direct ? encodeFunctionData({ abi: authorityAbi, functionName: 'executeSwap', args: [attemptId, bindingDigest, operation] }) : data;
+    const caller = actors[7]!;
+    const hash = await wallet(caller).sendTransaction({ account: caller, chain, to: target, data: input, gas: 8_000_000n });
+    const receipt = await client.waitForTransactionReceipt({ hash });
+    const trace = await client.request({ method: 'debug_traceTransaction', params: [hash, { disableStorage: true, disableMemory: true, disableStack: true }] } as never) as { returnValue: string };
+    const selector = `0x${trace.returnValue.replace(/^0x/, '').slice(0, 8)}`;
+    const after = await balances();
+    const ordinalAfter = await client.readContract({ address: addr(binding.vault), abi: custodianAbi, functionName: 'lastOrdinal' }) as bigint;
+    const consumedAfter = await readConsumed();
+    const nonceAfter = await readNonce();
+    if (receipt.status !== 'reverted' || selector !== keccak256(toBytes(denialErrors[kind])).slice(0, 10)
+      || ordinalAfter !== last || nonceAfter !== nonceBefore || JSON.stringify(consumedBefore) !== JSON.stringify(consumedAfter)
+      || JSON.stringify(beforeBalances, json) !== JSON.stringify(after, json)) throw new Error(`Direct denial check failed: ${kind} ${selector}`);
+    return { status: 'PASSED', kind, caller, transactionHash: hash, blockHash: receipt.blockHash, outerStatus: receipt.status,
+      failureSelector: selector, gasUsed: receipt.gasUsed, nonceBefore, nonceAfter, consumedBefore, consumedAfter,
+      sharedOrdinalUnchanged: ordinalAfter, balancesBefore: beforeBalances, balancesAfter: after };
+  }
+  const spec = adapterAbi.find((item) => item.type === 'function' && item.name === direction);
+  if (spec?.type !== 'function') throw new Error('Direction ABI missing');
   const guard = new GuardController(client, wallet(agent.operator), agent.account, chain);
   const metaParams = await guard.createMetaTxParams(agent.account, GUARD_CONTROLLER_FUNCTION_SELECTORS.REQUEST_AND_APPROVE_EXECUTION_SELECTOR,
     TxAction.SIGN_META_REQUEST_AND_APPROVE, 3600n, 0n, agent.operator);
   const unsigned = await guard.generateUnsignedMetaTransactionForNew(agent.operator, adapter, 0n, 8_000_000n,
-    keccak256(stringToBytes('PARTICLECS_U2_BUYRAW')), toFunctionSelector(spec), `0x${data.slice(10)}` as Hex, metaParams);
+    keccak256(stringToBytes(`PARTICLECS_U2_${direction.toUpperCase()}`)), toFunctionSelector(spec), `0x${data.slice(10)}` as Hex, metaParams);
   const signed = await new MetaTransactionSigner(client, wallet(agent.operator), agent.account, chain).signMetaTransactionWithWallet(unsigned);
   const result = await new GuardController(client, broadcasterWallet, agent.account, chain).requestAndApproveExecution(signed as never,
     { from: broadcaster, gas: 10_000_000n });
   const receipt = await client.waitForTransactionReceipt({ hash: result.hash });
   const outcomes = new GuardController(client, wallet(agent.owner), agent.account, chain).readInnerOutcomes(receipt, { address: agent.account });
   const failureSelector = outcomes.find((item) => item.statusName === 'FAILED')?.failure?.selector;
-  if (receipt.status !== 'success' || !outcomes.some((item) => item.statusName === 'FAILED') || failureSelector !== '0x875a5be9') {
-    throw new Error(`Unauthenticated Engine operation not refused as expected: ${String(failureSelector)}`);
+  if (receipt.status !== 'success' || !outcomes.some((item) => item.statusName === 'FAILED') || failureSelector !== keccak256(toBytes(denialErrors[kind])).slice(0, 10)) {
+    throw new Error(`${kind} not refused as expected: ${String(failureSelector)}`);
   }
-  const after = await balances();
+  const [nonceAfter, consumedAfter, after] = await Promise.all([readNonce(), readConsumed(), balances()]);
+  if (nonceAfter !== nonceBefore + 1n || JSON.stringify(consumedBefore) !== JSON.stringify(consumedAfter)) {
+    throw new Error('Expected Account nonce consumption and unchanged adapter and hook consumption state');
+  }
+  const marketEmitters = [adapter, binding.vault, binding.hook].map((address) => String(address).toLowerCase());
+  if (receipt.logs.some((log) => marketEmitters.includes(log.address.toLowerCase()))) throw new Error('Reverted market call retained a market log');
   const currentOrdinal = await client.readContract({ address: addr(binding.vault), abi: custodianAbi, functionName: 'lastOrdinal' } as never) as bigint;
   if (currentOrdinal !== last || JSON.stringify(beforeBalances, json) !== JSON.stringify(after, json)) throw new Error('Engine authorization rejection changed U2 state');
   return { status: 'PASSED', transactionHash: receipt.transactionHash, account: agent.account, operator: agent.operator,
-    wrongSigner: wrongEngine, expectedRevert: 'GovernedU2MarketAdapter.BadEngineAuthorization()', failureSelector,
+    kind, engineSigner: signer, expectedRevert: denialErrors[kind], failureSelector,
+    outerStatus: receipt.status, blockNumber: receipt.blockNumber, blockHash: receipt.blockHash, gasUsed: receipt.gasUsed,
+    logicalKey: logical, nonceBefore, nonceAfter, consumedBefore, consumedAfter,
     sharedOrdinalUnchanged: currentOrdinal.toString(), balancesBefore: beforeBalances, balancesAfter: after, outcomes };
 }
 
@@ -231,17 +290,48 @@ async function main() {
     || live.vault.toLowerCase() !== String(binding.vault).toLowerCase() || live.hook.toLowerCase() !== String(binding.hook).toLowerCase()
     || live.chainId !== BigInt(chainId)) throw new Error('Current U2 admission does not match receipt verification scope');
   const factory = new BasicFactory(client, undefined, seed.deployments.BasicFactory.address, chain, 16_777_216n);
-  for (const agent of accounts.agents.slice(0, 2)) if (!(await factory.isClone(agent.account))) throw new Error(`Account not official factory clone: ${agent.account}`);
+  for (const agent of accounts.agents) if (!(await factory.isClone(agent.account))) throw new Error(`Account not official factory clone: ${agent.account}`);
+  if (process.env.PARTICLECS_U2_UNASSOCIATED_PROBE === '1') {
+    const probe = accounts.unassociatedAccountProbe;
+    if (!probe || !(await factory.isClone(probe.account))) throw new Error('Missing genuine official Account probe');
+    const association = await client.readContract({ address: adapter, abi: adapterAbi, functionName: 'association',
+      args: [attemptId, probe.account] }) as { configured: boolean };
+    if (association.configured) throw new Error('Official Account probe must remain unassociated');
+    const denial = await engineDenial('unassociatedAccount');
+    const probeEvidence = { version: 'particlecs-unassociated-account-probe-v1', abiStatus: 'ABI_PENDING',
+      chainId, attemptId, bindingDigest, factory: seed.deployments.BasicFactory.address, probe, denial };
+    writeFileSync(resolve(evidenceDir, 'unassociated-account-probe.json'), `${JSON.stringify(probeEvidence, json, 2)}\n`);
+    console.log(JSON.stringify({ account: probe.account, transactionHash: denial.transactionHash,
+      failureSelector: denial.failureSelector }, json, 2));
+    return;
+  }
   const receipts = await verifyReceipts();
   const currentBalances = await balances();
   const crossSeat = await crossSeatDenial();
-  const engineDenial = await unauthenticatedEngineDenial();
+  const wrongSigner = await engineDenial('wrongSigner');
+  const targetedDenials = [wrongSigner];
   evidence.receiptVerification = receipts;
   evidence.finalProtectedBalanceReadback = currentBalances;
   evidence.crossSeatIsolation = crossSeat;
-  evidence.unauthenticatedEngineRejection = engineDenial;
-  evidence.status = 'GOVERNED_UNISWAP_LOCAL_PARTIAL; four successful official BasicAccount executions and two actual refusals verified; test-only Engine signer is provisional and the complete Engine-driven Match remains unqualified';
-  writeFileSync(evidencePath, `${JSON.stringify(evidence, json, 2)}\n`);
+  evidence.unauthenticatedEngineRejection = wrongSigner;
+  evidence.targetedDenials = targetedDenials;
+  evidence.status = 'GOVERNED_UNISWAP_LOCAL_PARTIAL; targeted refusal suite incomplete; ABI_PENDING';
+  const save = () => writeFileSync(evidencePath, `${JSON.stringify(evidence, json, 2)}\n`);
+  save();
+  for (const kind of ['failedSettlement', 'duplicate', 'modifiedOperation', 'wrongAttempt', 'wrongDigest', 'wrongOrdinal', 'expired', 'wrongDirection', 'directAuthority', 'unassociatedCaller'] as const) {
+    targetedDenials.push(await engineDenial(kind));
+    save();
+  }
+  if (process.env.PARTICLECS_U2_FENCE_AFTER_TESTS === '1') {
+    const hash = await wallet(admin).writeContract({ account: admin, chain, address: addr(binding.authority), abi: authorityAbi,
+      functionName: 'fence', args: [attemptId, keccak256(toBytes('local negative qualification fixture'))] });
+    const receipt = await client.waitForTransactionReceipt({ hash });
+    if (receipt.status !== 'success') throw new Error('Local fixture fence reverted');
+    evidence.fixtureFence = { transactionHash: hash, blockHash: receipt.blockHash };
+    targetedDenials.push(await engineDenial('fenced'));
+  }
+  evidence.status = `GOVERNED_UNISWAP_LOCAL_PARTIAL; ${receipts.length} official BasicAccount executions and targeted refusals verified; ABI_PENDING`;
+  save();
   console.log(JSON.stringify({ verifiedReceiptCount: receipts.length, crossSeatIsolation: crossSeat, finalProtectedBalanceReadback: currentBalances }, json, 2));
 }
 main().catch((error: unknown) => { console.error(error); process.exitCode = 1; });

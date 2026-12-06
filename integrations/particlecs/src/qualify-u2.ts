@@ -204,8 +204,10 @@ async function main() {
   if (await client.getChainId() !== chainId || seed.chainId !== chainId) throw new Error('Local chain mismatch');
   if (agents.agents.length < 2 || deployment.binding.chainId !== chainId || String(deployment.binding.swapOperator).toLowerCase() !== adapterAddress.toLowerCase()) throw new Error('U2 deployment/admission mismatch');
   const factory = new BasicFactory(client, undefined, seed.deployments.BasicFactory!.address, chain, 16_777_216n);
+  const allAgents = process.env.PARTICLECS_U2_ALL_AGENTS === '1';
+  if (allAgents && agents.agents.length !== 6) throw new Error('Expected six provisioned Accounts');
   const setup = [];
-  for (let i = 0; i < 2; i++) {
+  for (let i = 0; i < (allAgents ? 6 : 2); i++) {
     const agent = agents.agents[i]!;
     if (!(await factory.isClone(agent.account))) throw new Error(`${agent.agentId} is not an official BasicFactory clone`);
     const config = await configure(agent);
@@ -236,13 +238,16 @@ async function main() {
     poolManager: await client.readContract({ address: address as Address, abi: tokenAbi, functionName: 'balanceOf', args: [deployment.binding.poolManager] } as never) as bigint,
   })));
   const results = [];
-  const agent = agents.agents[0]!;
-  results.push(await execute(agent, 0, 'buyRaw', 100_000n, 0));
-  results.push(await execute(agent, 0, 'sellRaw', 10n, 1));
-  results.push(await execute(agent, 0, 'buyPart', 100_000n, 2));
-  results.push(await execute(agent, 0, 'sellPart', 5n, 3));
+  const seats = allAgents ? [0, 1, 2, 3, 4, 5] : [0];
+  for (const seat of seats) {
+    const agent = agents.agents[seat]!;
+    results.push(await execute(agent, seat, 'buyRaw', 100_000n, 0));
+    results.push(await execute(agent, seat, 'sellRaw', 10n, 1));
+    results.push(await execute(agent, seat, 'buyPart', 100_000n, 2));
+    results.push(await execute(agent, seat, 'sellPart', 5n, 3));
+  }
   const lastOrdinal = await client.readContract({ address: deployment.binding.vault as Address, abi: custodianAbi, functionName: 'lastOrdinal' } as never) as bigint;
-  if (lastOrdinal !== 4n) throw new Error(`Expected shared U2 ordinal 4, got ${lastOrdinal}`);
+  if (lastOrdinal !== BigInt(results.length)) throw new Error(`Expected shared U2 ordinal ${results.length}, got ${lastOrdinal}`);
   const afterCustody = await Promise.all([deployment.binding.gc, deployment.binding.raw, deployment.binding.part].map(async (address) => ({
     address: address as Address,
     custodian: await client.readContract({ address: address as Address, abi: tokenAbi, functionName: 'balanceOf', args: [deployment.binding.vault] } as never) as bigint,
@@ -256,9 +261,10 @@ async function main() {
   mkdirSync(evidenceDir, { recursive: true });
   const output = { evidenceVersion: 'utopia-governed-u2-sidecar-v1', environment: 'LOCAL_ANVIL_ONLY; TEST_ENGINE_AUTHORIZATION_PROVISIONAL; NOT_COMPLETE_MATCH_INTEGRATION', chainId,
     deployment: { authority: auth, adapter: adapterAddress, ...deployment }, setup, results,
+    qualificationScope: allAgents ? 'SIX_ACCOUNTS' : 'FIRST_ACCOUNT',
     sharedOrdinalAfter: lastOrdinal.toString(), protectedCustodyBefore: beforeCustody, protectedCustodyAfter: afterCustody,
     engineAuthorization: { mechanism: 'provisional test-only ECDSA signer using EIP-191 over keccak256(abi.encode("AgentCapitalGovernedU2OperationTestOnlyV1", chainId, adapter, attemptId, bindingDigest, account, seat, keccak256(abi.encode(CustodianOp)), validUntilBlock, direction))', signer: engine, validUntilBlock: 'inclusive, constrained by operation deadlineBlock', productionApproved: false },
-    status: 'GOVERNED_UNISWAP_LOCAL_PARTIAL; four positive operations executed through official BasicAccount and actual U2 path only if this script completes' };
+    status: `GOVERNED_UNISWAP_LOCAL_PARTIAL; ${results.length} positive operations executed through official BasicAccounts and actual U2` };
   writeFileSync(resolve(evidenceDir, 'governed-u2-local.json'), `${JSON.stringify(output, json, 2)}\n`);
   console.log(JSON.stringify(output, json, 2));
 }

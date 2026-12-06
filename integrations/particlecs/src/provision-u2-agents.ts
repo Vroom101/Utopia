@@ -185,6 +185,14 @@ async function main() {
     uniqueOperatorCount: new Set(configured.map((item) => item.operator.toLowerCase())).size,
     uniqueSeatCount: new Set(configured.map((item) => item.u2KeylessSeatCustody.toLowerCase())).size,
     executionQualification: 'SEPARATE_VERIFIER_EVIDENCE_REQUIRED', treasuryPermission: 'NONE_FOR_AGENT_ACCOUNTS' };
+  if (process.env.PARTICLECS_U2_UNASSOCIATED_PROBE === '1') {
+    const probe = { account: seed.account.address as Address, owner: seed.account.owner as Address, operator: actors[2]!, broadcaster };
+    if (!(await factory.isClone(probe.account))) throw new Error('Probe Account is not an official factory clone');
+    const association = await client.readContract({ address: adapter, abi: adapterAbi, functionName: 'association',
+      args: [deployment.attemptId, probe.account] }) as { configured: boolean };
+    if (association.configured) throw new Error('Probe Account must remain unassociated');
+    manifest.unassociatedAccountProbe = { ...probe, ...await configure(probe) };
+  }
   writeFileSync(resolve(evidenceDir, 'agent-provisioning.json'), `${JSON.stringify(manifest, serialize, 2)}\n`);
   console.log(JSON.stringify(manifest.u2Governance, serialize, 2));
 }

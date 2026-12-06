@@ -1,5 +1,15 @@
 # ParticleCS test report
 
+## Post-commit six-Agent sprint
+
+- Focused checkpoint validation checked each of the 24 operation rows against its Account, operator, broadcaster, Seat, selector, block/hash and matching adapter/Custodian/Hook events. It also checked all 14 unique refusal records, reserve transitions, protected backing/supplies and the D6 nonce/rollback result. Secret and RPC URL checks found no issues. The canonical draft was reconciled separately without changing its implementation or the existing provisional ABI. See [canonical reconciliation](D1_CANONICAL_RECONCILIATION.md).
+
+- `npm run build`: exit 0. `npm run test:u2-evidence`: exit 0, six passed, none failed or skipped.
+- On a fresh local Anvil with `PARTICLECS_U2_ALL_AGENTS=1`, official Account provisioning, six-Agent provisioning, U2 association, `npm run qualify:u2` and `npm run verify:u2` each exited 0 for the six-Agent positive suite. The 24 successful swaps are four per Account and include 20 new operations for Agents 2–6. The verifier checked consecutive ordinals, exact signed Account attribution, same-receipt U2 events and terminal backing. See `evidence/particlecs/sprint-six/` for per-operation gas and receipts.
+- This uses the provisional test signer against the pinned `da6b5df` U2 fixture. See [D1/D6 handoff](D1_D6_HANDOFF.md) for the source comparison and the outstanding shared-interface decisions. **ABI_PENDING**.
+- A second fresh fixture, with `PARTICLECS_U2_FENCE_AFTER_TESTS=1`, passed `npm run verify:u2` (exit 0) after the 24-positive suite. It exercised 12 targeted refusals and the cross-Seat case. Account nonce advanced on the failed inner settlement, while all protected U2 state remained unchanged. See `evidence/particlecs/sprint-six/targeted-denials.json`.
+- A separate restored pre-refusal Anvil used `PARTICLECS_U2_UNASSOCIATED_PROBE=1` for `npm run provision:u2-agents` and `npm run verify:u2` (both exit 0). The unassociated official Account produced an outer-success/inner-FAILED `BadAssociation()` refusal. This is a separate chain capture from the fenced fixture. See `evidence/particlecs/sprint-six/unassociated-account-probe.json`.
+
 ## Targeted remediation regression
 
 - `npm run test:u2-evidence`: exit 0, six tests passed, zero failed or skipped. Coverage includes configuration-only status, matching attribution, substituted identities, altered signed fields, missing/spoofed/duplicate adapter events, and a failed Account outcome under an outer successful receipt.
