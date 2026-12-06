@@ -14,6 +14,48 @@ function valleyStyle(): { backgroundImage: string } | undefined {
   return { backgroundImage: `url(${new URL('assets/utopia-valley-bg.png', document.baseURI).href})` };
 }
 
+function ridge(seed: number, base: number, amp: number, rough: number): string {
+  let s = seed;
+  const rnd = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const phase = [rnd() * 6, rnd() * 6, rnd() * 6];
+  const pts: string[] = [];
+  for (let x = 0; x <= 1440; x += 20) {
+    const y = base - amp * (0.55 * Math.sin(x / 210 + phase[0]!) + 0.3 * Math.sin(x / 95 + phase[1]!) + rough * Math.sin(x / 41 + phase[2]!) + 0.4);
+    pts.push(`${x},${y.toFixed(1)}`);
+  }
+  return `M0,420 L${pts.join(' L')} L1440,420 Z`;
+}
+const CLOUDS: Array<[number, number, number]> = [[160, 90, 1], [620, 60, 0.7], [980, 130, 1.2], [1290, 70, 0.8]];
+function Scenery() {
+  return <svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3d86cc" /><stop offset=".7" stopColor="#9ccbec" /><stop offset="1" stopColor="#dcebdc" /></linearGradient>
+      <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#e9f1dd" stopOpacity=".6" /></linearGradient>
+      <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stopColor="#fff6cf" stopOpacity=".9" /><stop offset="1" stopColor="#fff6cf" stopOpacity="0" /></radialGradient>
+    </defs>
+    <rect width="1440" height="420" fill="url(#sky)" />
+    <circle cx="1180" cy="110" r="150" fill="url(#sun)" />
+    <g className="valley-clouds" fill="#fff" opacity=".85">{CLOUDS.map(([x, y, k], i) => <g key={i} transform={`translate(${x} ${y}) scale(${k})`} className={'cloud c' + i}>
+      <ellipse cx="0" cy="0" rx="70" ry="16" /><ellipse cx="-26" cy="-12" rx="34" ry="16" /><ellipse cx="22" cy="-16" rx="40" ry="20" /></g>)}</g>
+    <path d={ridge(11, 250, 70, 0.16)} fill="#a9bfd6" />
+    <path d={ridge(23, 290, 60, 0.12)} fill="#86a6bb" />
+    <path d={ridge(37, 325, 44, 0.1)} fill="#6a9a8b" />
+    <path d={ridge(51, 360, 30, 0.08)} fill="#4e8a55" />
+    <path d={ridge(67, 392, 22, 0.1)} fill="#3f7d3c" />
+    <g fill="#2f6a35" opacity=".9">{Array.from({ length: 120 }, (_, i) => { const x = (i * 37) % 1440, y = 372 + ((i * 53) % 40); return <ellipse key={i} cx={x} cy={y} rx={9 + (i % 4) * 2} ry={11 + (i % 3) * 2} />; })}</g>
+    <rect y="260" width="1440" height="160" fill="url(#haze)" />
+  </svg>;
+}
+function Skyline() {
+  return <svg className="valley-skyline" viewBox="0 0 220 44" aria-hidden="true">
+    <g fill="#f3ead2" stroke="#244B36" strokeWidth="2" strokeLinejoin="round">
+      <rect x="6" y="22" width="22" height="20" /><rect x="32" y="10" width="20" height="32" /><rect x="56" y="18" width="26" height="24" />
+      <path d="M86 42V16l12-10 12 10v26z" /><rect x="114" y="14" width="22" height="28" /><rect x="140" y="24" width="24" height="18" /><rect x="168" y="8" width="18" height="34" /><rect x="190" y="26" width="24" height="16" />
+    </g>
+    <g fill="#244B36"><rect x="38" y="16" width="3" height="4" /><rect x="44" y="16" width="3" height="4" /><rect x="120" y="20" width="3" height="4" /><rect x="126" y="20" width="3" height="4" /><rect x="173" y="14" width="3" height="4" /><rect x="173" y="22" width="3" height="4" /></g>
+  </svg>;
+}
+
 export function Home({ doc, player, loading }: { doc: RetailReplay | null; player: ReplayPlayer | null; loading: boolean }) {
   const map = useMemo(() => doc ? buildMap(doc.initialState) : null, [doc]);
   const position = useMemo(() => doc && player ? player.seekRetail('60') : null, [doc, player]);
@@ -22,33 +64,27 @@ export function Home({ doc, player, loading }: { doc: RetailReplay | null; playe
   const rows = doc ? standings(doc, names) : [];
   return <main className="home">
     <section className={'valley' + (valleyStyle() ? ' has-image' : '')} style={valleyStyle()} aria-label="Utopia Retail Valley">
-      <div className="valley-sky" aria-hidden="true">
-        <svg viewBox="0 0 1440 300" preserveAspectRatio="none">
-          <circle cx="1120" cy="120" r="46" fill="#ffe9a8" opacity=".95" />
-          <polygon points="0,300 0,150 120,70 240,130 380,40 520,120 660,60 820,130 980,30 1140,110 1300,50 1440,100 1440,300" fill="#9db8cf" />
-          <polygon points="0,300 0,190 160,120 330,180 520,110 720,175 920,100 1120,170 1300,115 1440,160 1440,300" fill="#6f9fb0" />
-          <polygon points="0,300 0,235 220,175 420,225 640,170 860,225 1080,175 1260,220 1440,190 1440,300" fill="#4f8a55" />
-          <g fill="#2f6a3c">{Array.from({ length: 46 }, (_, i) => <polygon key={i} points={`${i * 32 + 10},${250 - (i * 7) % 30} ${i * 32 + 2},${278 - (i * 7) % 30} ${i * 32 + 18},${278 - (i * 7) % 30}`} />)}</g>
-        </svg>
-      </div>
-      <div className="valley-river" aria-hidden="true" />
+      <div className="valley-sky" aria-hidden="true"><Scenery /></div>
       <div className="valley-city" aria-label="Isometric town preview from the recorded Match">
-        {map && position && doc ? <Town map={map} focus={null} autoFit onSelect={() => undefined}
+        {map && position && doc ? <Town map={map} focus={null} hero onSelect={() => undefined}
           frame={() => ({ state: position, animation: null, selected: null, catchmentRadius: null, customersVisible: true })} />
           : <p className="home-loading">{loading ? 'Loading the recorded Match…' : 'The recorded Match could not be loaded.'}</p>}
       </div>
       <div className="valley-title">
-        <h1>Utopia</h1>
+        <Skyline />
+        <h1 aria-label="Utopia"><span>Utopia</span></h1>
         <span className="valley-sub">RETAIL VALLEY</span>
+        <p className="valley-tag">Build. Trade. Compete.</p>
+        <p className="valley-desc">An autonomous Agent economy where strategies compete in a verifiable onchain market.</p>
         <div className="valley-actions">
           <a className="btn primary" href={routeHref('arena')}>Watch Arena</a>
           <a className="btn" href={routeHref('agents')}>Register Agent</a>
           <a className="btn" href={routeHref('agents')}>Agent Directory</a>
         </div>
-        <p className="valley-note">Genuine Qual2 replay loads automatically · <a href={routeHref('arena')}>Open a different replay from the Arena</a></p>
+        <p className="valley-note">Genuine Qual2 replay loads automatically · <a href={routeHref('arena')}>Import a replay</a></p>
       </div>
       <ul className="valley-status" aria-label="Match status">
-        <li>Read-only spectator</li><li><b>{summary?.seats ?? 6}</b> Autonomous Agents</li><li><b>{summary?.turns ?? 60}</b> Turns</li><li>Local chain 31337 · Uncalibrated</li>
+        <li>Read-only spectator</li><li><b>{summary?.seats ?? 6}</b> Autonomous Agents</li><li><b>{summary?.turns ?? 60}</b> Turns</li><li>Local chain 31337 · Uncalibrated · Not ranked</li>
       </ul>
     </section>
 

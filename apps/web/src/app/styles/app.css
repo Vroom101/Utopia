@@ -171,8 +171,10 @@ button:disabled {
   white-space: nowrap;
 }
 
+@media (hover:hover){
 .primary-nav button:hover {
   color: #ffffff;
+}
 }
 
 .primary-nav button[aria-current="page"] {
@@ -248,9 +250,11 @@ button:disabled {
   backdrop-filter: blur(8px);
 }
 
+@media (hover:hover){
 .round-icon-btn:hover {
   background: rgba(255, 255, 255, 0.18);
   border-color: #ffffff;
+}
 }
 
 .file-picker {
@@ -275,9 +279,11 @@ button:disabled {
   backdrop-filter: blur(8px);
 }
 
+@media (hover:hover){
 .file-picker:hover {
   background: #ffffff;
   color: #102b1c;
+}
 }
 
 .file-picker input {
@@ -389,8 +395,10 @@ input[type="checkbox"] {
   cursor: pointer;
 }
 
+@media (hover:hover){
 .quest-play-pill:hover {
   background: var(--gold);
+}
 }
 
 .quest-play-pill input {
@@ -466,9 +474,11 @@ input[type="checkbox"] {
   cursor: pointer;
 }
 
+@media (hover:hover){
 .tycoon-main-pill:hover {
   background: #ffffff;
   color: #0e2416;
+}
 }
 
 .tycoon-main-pill input {
@@ -506,9 +516,11 @@ input[type="checkbox"] {
   backdrop-filter: blur(8px);
 }
 
+@media (hover:hover){
 .tycoon-mini-pill:hover {
   background: rgba(24, 58, 38, 0.85);
   border-color: var(--gold);
+}
 }
 
 /* Floating subtle bottom game status strip over foreground foliage */
@@ -903,9 +915,11 @@ input[type="checkbox"] {
   backdrop-filter: blur(10px);
 }
 
+@media (hover:hover){
 .fullscreen-button:hover {
   border-color: var(--gold);
   background: var(--forest-hover);
+}
 }
 
 .map-tools {
@@ -934,8 +948,10 @@ input[type="checkbox"] {
   font: 700 16px/1 var(--font-mono);
 }
 
+@media (hover:hover){
 .map-tools button:hover {
   background: var(--forest-hover);
+}
 }
 
 .map-tools .fit-button {
@@ -1066,8 +1082,10 @@ input[type="checkbox"] {
   font-size: 10.5px;
 }
 
+@media (hover:hover){
 .event-scroll button:hover {
   background: rgba(255, 255, 255, 0.06);
+}
 }
 
 .event-scroll button[aria-current="true"] {
@@ -1214,10 +1232,12 @@ input[type="checkbox"] {
   font-size: 11px;
 }
 
+@media (hover:hover){
 .transport button:hover:not(:disabled),
 .transport select:hover {
   background: var(--forest-hover);
   border-color: var(--leaf);
+}
 }
 
 .transport .play-button {
@@ -1329,9 +1349,11 @@ input[type="checkbox"] {
   font-weight: 700;
 }
 
+@media (hover:hover){
 .dock-tabs button:hover {
   background: rgba(255, 255, 255, 0.06);
   color: #fff;
+}
 }
 
 .dock-tabs button[aria-pressed="true"] {
@@ -1453,8 +1475,10 @@ details[open] > .panel-heading::after {
   height: 34px;
 }
 
+@media (hover:hover){
 .standings tbody tr:hover {
   background: rgba(255, 255, 255, 0.04);
+}
 }
 
 .standings tbody tr[data-status="BANKRUPT"] {
@@ -1500,8 +1524,10 @@ details[open] > .panel-heading::after {
   font-weight: 600;
 }
 
+@media (hover:hover){
 .agent-button:hover {
   color: var(--gold);
+}
 }
 
 .swatch {
@@ -2398,7 +2424,7 @@ details[open] > .panel-heading::after {
 .identity-masthead .brand-context { color: #52718a; }
 .identity-masthead .brand-divider { background: rgba(67, 108, 143, .28); }
 .identity-masthead .primary-nav button { color: #365875; }
-.identity-masthead .primary-nav button:hover { background: rgba(255,255,255,.52); color: #102f4a; }
+@media (hover:hover){.identity-masthead .primary-nav button:hover { background: rgba(255,255,255,.52); color: #102f4a; }}
 .identity-masthead .primary-nav button[aria-current="page"] {
   color: #173c5c;
   background: rgba(255,255,255,.78);
@@ -2567,7 +2593,7 @@ body{background:var(--cream,#F2EDDF);color:var(--dk);}
 .brand-name{font-family:var(--font-display);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:18px}
 .primary-nav{display:flex;gap:2px;flex:1;flex-wrap:wrap}
 .primary-nav a{padding:6px 12px;text-decoration:none;font-weight:600;font-size:14px;border-radius:3px;border:1px solid transparent}
-.primary-nav a:hover{background:rgba(255,255,255,.12)}
+@media (hover:hover){.primary-nav a:hover{background:rgba(255,255,255,.12)}}
 .primary-nav a[aria-current=page]{background:#173426;border-color:#C4A15A;color:#F2EDDF}
 .masthead-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px}
 .masthead .file-picker,.masthead .round-icon-btn{border:1px solid #C4A15A;background:transparent;padding:4px 10px;border-radius:3px;cursor:pointer}
@@ -2630,7 +2656,7 @@ table.data th{text-align:left;border-bottom:2px solid #244B36;padding:6px}table.
 .spark{width:100%;height:56px;background:#E7DFCA;border-radius:3px}.spark polyline{stroke:#244B36}.shock-dot{fill:#a8443a}
 .trade-list{list-style:none;padding:0;margin-block:4px;max-height:260px;overflow:auto;display:grid;gap:3px}
 .trade-list button{width:100%;text-align:left;display:grid;gap:1px;background:#E7DFCA;border:1px solid rgba(36,75,54,.28);padding:4px 8px;cursor:pointer;color:var(--dk);border-radius:3px}
-.trade-list button:hover{border-color:#C4A15A}.trade-list small{color:var(--dk-muted);font-size:11px}
+@media (hover:hover){.trade-list button:hover{border-color:#C4A15A}.trade-list small{color:var(--dk-muted);font-size:11px}}
 .notice{background:#f3e3b8;border:1px solid #C4A15A;padding:6px 8px;border-radius:3px}
 .stages{list-style:none;padding:0;display:grid;gap:4px}.stages li{display:flex;gap:8px;align-items:flex-start;border:1px solid rgba(36,75,54,.28);padding:6px;border-radius:3px;background:#E7DFCA}
 .stages small{display:block;color:var(--dk-muted)}.stage-n{background:#244B36;color:#F2EDDF;width:20px;height:20px;display:grid;place-items:center;border-radius:3px;flex:none}
@@ -2714,3 +2740,35 @@ table.data th{text-align:left;border-bottom:2px solid #244B36;padding:6px}table.
 /* Landing: the interactive town fills the valley (no mask) */
 .valley-city{-webkit-mask-image:none!important;mask-image:none!important;left:0;right:0;width:100%;height:64%;bottom:0;transform:none}
 .valley-river{display:none}
+
+/* ---- Hero redesign: continuous valley ---- */
+.valley{background:linear-gradient(#9ccbec 0,#9ccbec 50%,#3f7d3c 66%,#2f6a35 100%)!important}
+.valley.has-image{background-image:none!important}
+.valley-sky{position:absolute;left:0;right:0;top:0;bottom:auto;height:62%}
+.valley-sky svg{width:100%;height:100%;display:block}
+.valley-city{z-index:2;height:62%;pointer-events:auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22%)!important;mask-image:linear-gradient(to bottom,transparent 0,#000 22%)!important}
+.valley-city canvas{background:transparent}
+.valley-title{top:clamp(64px,9vh,100px);pointer-events:none}
+.valley-title>*{pointer-events:auto}
+.valley-skyline{display:block;margin:0 auto 4px;width:170px;height:auto;filter:drop-shadow(0 2px 0 #0003)}
+.valley-title h1{font-size:clamp(60px,9vw,118px);letter-spacing:.01em;color:#f3ead2;-webkit-text-stroke:0;text-shadow:0 2px 0 #244B36,0 4px 0 #1d3d2c,0 6px 0 #173426,0 12px 22px #0a1f1566;font-weight:700}
+.valley-title h1 span{color:#f6eed6}
+.valley-sub{background:#244B36;color:#f3ead2;border:0;box-shadow:0 0 0 2px #f3ead2,0 0 0 3px #244B36,0 6px 14px #0a1f1566;font-size:13px;padding:6px 28px;margin-top:14px}
+.valley-tag{margin:16px 0 0;font-family:var(--font-display);font-size:26px;font-weight:600;color:#fff;text-shadow:0 2px 6px #0a1f1599}
+.valley-desc{margin:6px auto 0;max-width:560px;color:#f7f5e6;font-size:15px;line-height:1.45;text-shadow:0 1px 4px #0a1f15aa}
+.valley-actions{margin-top:20px}
+.valley-actions .btn{background:#173426e6;color:#f3ead2;border:1px solid transparent;box-shadow:0 0 0 1px #f3ead2aa,0 4px 12px #0a1f1566;border-radius:30px;padding:10px 22px 10px 24px;font-weight:600;transition:transform .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+.valley-actions .btn.primary{background:#f3ead2;color:#173426;box-shadow:0 0 0 1px #fff,0 6px 18px #0a1f1577;padding:12px 32px}
+@media (hover:hover){.valley-actions .btn:hover{transform:translateY(-1px);box-shadow:0 0 0 1px #fff,0 8px 20px #0a1f1588}}
+.valley-actions .btn:active{transform:translateY(1px)}
+.valley-note{color:#f7f5e6}
+.cloud{animation:cloud-drift 90s linear infinite alternate}
+.cloud.c1{animation-duration:120s}.cloud.c2{animation-duration:100s}.cloud.c3{animation-duration:140s}
+@keyframes cloud-drift{from{translate:-60px 0}to{translate:80px 0}}
+@media (prefers-reduced-motion:reduce){.cloud{animation:none}}
+@media (max-width:860px){.valley-title h1{font-size:64px}.valley-tag{font-size:20px}.valley-desc{font-size:13px;padding:0 18px}.valley-city{height:56%}.valley-skyline{width:120px}}
+.valley-note{text-shadow:0 1px 3px #0a1f15,0 0 10px #0a1f15cc}
+
+/* better-ui polish */
+button,.btn,a.btn,[role=button],.tabs button,summary{-webkit-tap-highlight-color:transparent}
+dialog,.window,.drawer,.menu,[role=dialog],[role=menu],.arena-dock .window-body,.panel-scroll{overscroll-behavior:contain}

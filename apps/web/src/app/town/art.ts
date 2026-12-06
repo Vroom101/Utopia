@@ -499,3 +499,112 @@ export function vanTexture(owner: string) {
   return asTexture(surface);
 }
 
+
+
+/** Decorative hero-page ground: extends the grass beyond the Match map with a river, a bridge on an extended road and trees.
+ *  Purely visual; it never touches map geometry, entities or simulation state. */
+export function heroGroundTexture(map: TownMap, ext = 34) {
+  const W = map.width, H = map.height;
+  const offsetX = (H + ext) * 20, offsetY = ext * 20 + 14;
+  const surface = canvas((W + H + 2 * ext) * 20, (W + H + 2 * ext) * 10 + 60);
+  const ctx = surface.getContext('2d')!;
+  ctx.translate(offsetX, offsetY);
+  ctx.imageSmoothingQuality = 'high';
+  let seed = 90210;
+  const rand = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const g = gfx;
+  const inMap = (x: number, y: number) => x >= 0 && y >= 0 && x < W && y < H;
+  const riverX = (y: number) => W + 9 + 5 * Math.sin(y * 0.11) + 2.6 * Math.sin(y * 0.29 + 1);
+  const roadRow = (() => {
+    const edge = map.tiles.filter((t) => t.terrain === 'road' && t.x === W - 1).map((t) => t.y);
+    return edge.length ? edge.reduce((a, b) => Math.abs(b - H / 2) < Math.abs(a - H / 2) ? b : a) : Math.round(H / 2);
+  })();
+  const kind = (x: number, y: number): 'water' | 'bank' | 'land' => {
+    const d = Math.abs(x - riverX(y));
+    return d < 2 ? 'water' : d < 2.9 ? 'bank' : 'land';
+  };
+  const at = (x: number, y: number): Pair => [(x - y) * 20, (x + y) * 10];
+  const diamond = (x: number, y: number, scale: number, color: string) => {
+    const [cx, cy] = at(x, y);
+    polygon(ctx, [[cx, cy - 10 * scale], [cx + 20 * scale, cy], [cx, cy + 10 * scale], [cx - 20 * scale, cy]], color);
+  };
+  const tiles: Pair[] = [];
+  for (let y = -ext; y < H + ext; y++) for (let x = -ext; x < W + ext; x++) if (!inMap(x, y)) tiles.push([x, y]);
+  tiles.sort((a, b) => a[0] + a[1] - (b[0] + b[1]));
+  for (const [x, y] of tiles) {
+    const [cx, cy] = at(x, y);
+    const variant = (x * 29 + y * 41 + x * y * 7) % 101;
+    if (g) ctx.drawImage(g.terrain, (variant % 9 === 0 ? 1 : 0) * 128, 0, 128, 64, cx - 20.4, cy - 10.2, 40.8, 20.4);
+    else diamond(x, y, 1.02, grass[variant % grass.length]!);
+  }
+  // soft rolling light and shade across the meadows
+  ctx.save();
+  const outer: Pair[] = [at(-ext, -ext), at(W + ext, -ext), at(W + ext, H + ext), at(-ext, H + ext)];
+  ctx.beginPath(); outer.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.clip();
+  for (let i = 0; i < 90; i++) {
+    const [px, py] = at(-ext + rand() * (W + 2 * ext), -ext + rand() * (H + 2 * ext));
+    const r = 140 + rand() * 420, light = i % 2 === 0;
+    const gradient = ctx.createRadialGradient(px, py, 0, px, py, r);
+    gradient.addColorStop(0, light ? 'rgba(190,230,110,0.2)' : 'rgba(18,60,28,0.2)');
+    gradient.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = gradient; ctx.fillRect(px - r, py - r, r * 2, r * 2);
+  }
+  ctx.restore();
+  // river with banks
+  for (const [x, y] of tiles) {
+    const k = kind(x, y);
+    if (k === 'bank') diamond(x, y, 1.0, tint('#a99a62', ((x * 7 + y * 3) % 5) * 3));
+  }
+  for (const [x, y] of tiles) {
+    if (kind(x, y) !== 'water') continue;
+    diamond(x, y, 1.04, tint('#4f9bc0', ((x * 5 + y * 11) % 7) * 2 - 6));
+    if ((x * 3 + y * 5) % 4 === 0) {
+      const [cx, cy] = at(x, y);
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(cx - 9, cy + 1); ctx.lineTo(cx + 4, cy - 4); ctx.stroke();
+    }
+  }
+  // extended road and bridge on the map's own road row
+  for (let x = W; x < W + ext; x++) {
+    const water = kind(x, roadRow) !== 'land';
+    const [cx, cy] = at(x, roadRow);
+    if (water) {
+      diamond(x, roadRow, 1.0, '#8d8a80');
+      ctx.strokeStyle = '#4d4a42'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(cx, cy - 10); ctx.lineTo(cx + 20, cy); ctx.moveTo(cx, cy + 10); ctx.lineTo(cx - 20, cy); ctx.stroke();
+      ctx.strokeStyle = '#d9d2bd'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(cx - 20, cy - 3); ctx.lineTo(cx, cy - 13); ctx.lineTo(cx + 20, cy - 3); ctx.stroke();
+    } else if (g) {
+      ctx.drawImage(g.terrain, (g.manifest.terrain.roads['10']! % g.manifest.terrain.roadColumns) * 128,
+        (1 + Math.floor(g.manifest.terrain.roads['10']! / g.manifest.terrain.roadColumns)) * 64, 128, 64, cx - 20.4, cy - 10.2, 40.8, 20.4);
+    } else diamond(x, roadRow, 0.8, '#5a666d');
+  }
+  // forests: clustered trees, plus scattered singles
+  const trees: Array<[number, number, number]> = [];
+  const free = (x: number, y: number) => !inMap(x, y) && kind(x, y) === 'land' && !(Math.abs(y - roadRow) < 1.2 && x >= W);
+  const clusters = Array.from({ length: 26 }, () => [-ext + rand() * (W + 2 * ext), -ext + rand() * (H + 2 * ext), 3 + rand() * 5] as const);
+  for (const [cx0, cy0, radius] of clusters) for (let i = 0; i < 38; i++) {
+    const a = rand() * 6.283, d = Math.sqrt(rand()) * radius;
+    const x = cx0 + Math.cos(a) * d, y = cy0 + Math.sin(a) * d;
+    if (free(Math.round(x), Math.round(y))) trees.push([x, y, Math.floor(rand() * 4)]);
+  }
+  for (let i = 0; i < 260; i++) {
+    const x = -ext + rand() * (W + 2 * ext), y = -ext + rand() * (H + 2 * ext);
+    if (free(Math.round(x), Math.round(y))) trees.push([x, y, Math.floor(rand() * 4)]);
+  }
+  trees.sort((a, b) => a[0] + a[1] - (b[0] + b[1]));
+  for (const [x, y, variant] of trees) {
+    const [px, py] = at(x, y);
+    ctx.fillStyle = 'rgba(10,40,20,0.22)';
+    ctx.beginPath(); ctx.ellipse(px + 3, py + 1, 9, 4, 0, 0, 6.283); ctx.fill();
+    if (g?.trees) {
+      const count = g.manifest.trees.length, cell = g.trees.naturalWidth / count, h = g.trees.naturalHeight;
+      const scale = 0.55 + (variant % 3) * 0.12;
+      ctx.drawImage(g.trees, (variant % count) * cell, 0, cell, h, px - cell * scale / 2, py - h * scale + 2, cell * scale, h * scale);
+    } else {
+      polygon(ctx, [[px, py - 30], [px + 11, py - 3], [px - 11, py - 3]], tint('#3f7a3e', (variant % 3) * 10 - 10));
+      rect(ctx, px - 1.5, py - 4, 3, 5, '#6b5334');
+    }
+  }
+  return { texture: asTexture(surface), x: -offsetX, y: -offsetY };
+}

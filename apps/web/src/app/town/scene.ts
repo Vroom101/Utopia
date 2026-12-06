@@ -3,7 +3,7 @@ import type { PurchaseFrame, Point } from '../../replay/purchase-animation.ts';
 import type { RetailPosition } from '../../replay/retail-position.ts';
 import { economicPoint, seatColors, storeKey, visualPoint } from './layout.ts';
 import type { TownMap } from './layout.ts';
-import { usingOpenGfx, loadOpenGfx, buildingTexture, cityBuildingIndex, cityBuildingTextures, ownershipTexture, personTexture, project, terrainTexture, treeTexture, vanTexture } from './art.ts';
+import { heroGroundTexture, usingOpenGfx, loadOpenGfx, buildingTexture, cityBuildingIndex, cityBuildingTextures, ownershipTexture, personTexture, project, terrainTexture, treeTexture, vanTexture } from './art.ts';
 
 export type Selection = { kind: 'store' | 'npc' | 'site' | 'hub'; id: string };
 export interface SceneFrame {
@@ -65,6 +65,7 @@ export async function initScene(
   onSelect: (selection: Selection | null) => void,
   onZoom: (zoom: number) => void,
   signal: AbortSignal,
+  options: { hero?: boolean } = {},
 ) {
   const app = new Application();
   await app.init({ width: 1, height: 1, antialias: true, backgroundAlpha: 0, preference: 'webgl', powerPreference: 'low-power' });
@@ -98,6 +99,13 @@ export async function initScene(
   cityArt.forEach((entry, index) => textures.set('city-art:' + index, entry));
   const terrain = terrainTexture(map);
   textures.set('terrain', terrain.texture);
+  if (options.hero) {
+    const surround = heroGroundTexture(map);
+    textures.set('hero-ground', surround.texture);
+    const sprite = new Sprite(surround.texture);
+    sprite.position.set(surround.x, surround.y);
+    ground.addChild(sprite);
+  }
   const floor = new Sprite(terrain.texture);
   floor.position.set(terrain.x, terrain.y);
   floor.scale.set(terrain.scale);
