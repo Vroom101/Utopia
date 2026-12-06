@@ -20,11 +20,15 @@ const browser = await chromium.launch({
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'],
 });
 const results = [];
+const replay = JSON.parse(await readFile(new URL('../dist/assets/matches/qual2/replay-viewer-input.json', import.meta.url), 'utf8'));
+const count = (type) => replay.events.filter((e) => e.type === type).length;
+const expected = { events: replay.events.length, swaps: count('SWAP_EXECUTED'), shocks: count('SHOCK_APPLIED') };
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const problems = [];
   page.on('pageerror', (e) => problems.push(String(e)));
-  page.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) problems.push(m.text()); });
+  page.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()); });
+  page.on('response', (r) => { if (r.status() >= 400) problems.push('HTTP ' + r.status() + ' ' + r.url()); });
   page.on('requestfailed', (r) => { if (!/ABORTED/.test(r.failure()?.errorText ?? '')) problems.push('REQFAIL ' + r.url()); });
 
   for (const route of ['home', 'arena', 'agents', 'competitions', 'leaderboard', 'evidence']) {
@@ -35,7 +39,8 @@ try {
   }
   await page.goto(origin + '#/home'); await page.reload();
   await page.getByText('Real replay data').waitFor();
-  assert.ok(await page.locator('.home-metrics').innerText().then((t) => /2,922/.test(t) && /34/.test(t)));
+  const metrics = await page.locator('.home-metrics').innerText();
+  assert.ok(metrics.includes(expected.events.toLocaleString('en-US')) && metrics.includes(String(expected.swaps)), 'home metrics come from the Qual2 replay');
 
   await page.goto(origin + '#/arena'); await page.reload();
   await page.getByRole('slider', { name: 'Replay Turn' }).waitFor();
@@ -59,11 +64,18 @@ try {
   await page.getByRole('region', { name: 'Online fulfilment hub' }).getByText('Online sellers active').waitFor();
   await page.locator('#town-directory').selectOption({ index: 1 });
   await page.getByText('Vacant plot').first().waitFor();
+  await page.getByRole('slider', { name: 'Replay Turn' }).fill('60');
+  await page.locator('#town-directory').selectOption('store:5/8');
+  await page.getByRole('region', { name: 'Physical store 8' }).getByText('Open', { exact: true }).waitFor();
+  await page.getByRole('slider', { name: 'Replay Turn' }).fill('30');
   assert.equal(await page.getByLabel('ENS names').isDisabled(), true, 'ENS overlay disabled without a roster');
   results.push('minimap navigation, building inspection and ENS toggle state OK');
   await page.getByRole('button', { name: /Market/ }).click();
+  await page.getByRole('tab', { name: 'RAW market' }).click();
+  await page.getByText(/Local chain 31337 \(not public\) · tx 0x/).first().waitFor();
+  await page.getByText(/Supply shock INJECT/).first().waitFor();
+  assert.equal(await page.locator('a[href*="etherscan"]').count(), 0, 'no public explorer link for local transactions');
   await page.getByRole('tab', { name: 'PART market' }).click();
-  await page.getByText('no chain reference in this replay').first().waitFor();
   await page.getByRole('button', { name: /Govern/ }).click();
   await page.getByText('Evidence not supplied').first().waitFor();
   await page.getByRole('button', { name: /Play/ }).click();
@@ -75,6 +87,9 @@ try {
   await page.getByText('RANKED_NOT_AUTHORIZED').first().waitFor();
   await page.goto(origin + '#/evidence'); await page.reload();
   await page.getByText('EXECUTION_NOT_VERIFIED').first().waitFor();
+  await page.getByText('CONTRACT_BACKED_VERIFIED').first().waitFor();
+  await page.getByText(/Local chain 31337/).first().waitFor();
+  assert.equal(await page.locator('a[href*="etherscan"]').count(), 0);
   results.push('leaderboard and evidence OK');
 
   await page.setViewportSize({ width: 390, height: 844 });

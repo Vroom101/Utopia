@@ -4,6 +4,7 @@ import { formatGc } from '../replay/presentation.ts';
 import type { RetailReplay } from '../replay/retail.ts';
 import ruleset from '../../../../fixtures/golden/retail/ruleset-0.9.p20.json' with { type: 'json' };
 import { standings, summarizeMatch } from './model/match-summary.ts';
+import type { Qual2Evidence } from './model/qual2.ts';
 import { routeHref } from './model/route.ts';
 import { seatColors } from './town/layout.ts';
 import { TeamEvidencePanel } from './TeamEvidencePanel.tsx';
@@ -47,7 +48,8 @@ export function LeaderboardPage({ doc }: { doc: RetailReplay | null }) {
   </main>;
 }
 
-export function EvidencePage({ doc, fixture, roster, onRoster, onGovernance }: {
+export function EvidencePage({ doc, fixture, roster, onRoster, onGovernance, contract }: {
+  contract?: { evidence?: Qual2Evidence; error?: string };
   doc: RetailReplay | null; fixture: boolean; roster?: IdentityRoster;
   onRoster: (roster: IdentityRoster) => void; onGovernance: (evidence: GovernanceEvidenceV1) => void;
 }) {
@@ -78,8 +80,10 @@ export function EvidencePage({ doc, fixture, roster, onRoster, onGovernance }: {
       <div><dt>Recorded</dt><dd>{summary.events.toLocaleString('en-US')} events · {summary.turns} Turns · {summary.observations} observations · {summary.swaps} swaps · {summary.shocks} shocks</dd></div>
       <div><dt>Source</dt><dd>{fixture ? 'Fixture file' : 'Supplied replay and verifier report'}</dd></div>
     </dl></section>
-    <section className="card"><h2>Chain and sponsor evidence</h2>
-      <p>Deployment identity, chain ID, transaction references and the contract-backed verdict come from sidecar files that belong to a specific Match. None is bundled with this native replay, so none is displayed as fact. Import the Match's sidecars below; each is checked against this replay.</p>
+    {contract?.error && <section className="card" role="alert"><h2>Contract evidence rejected</h2><p className="neg">{contract.error}</p></section>}
+    {contract?.evidence && <ContractCard e={contract.evidence} />}
+    <section className="card"><h2>{contract?.evidence ? 'Other sidecars (roster, governance)' : 'Chain and sponsor evidence'}</h2>
+      <p>{contract?.evidence ? 'Identity roster and governance sidecars are separate evidence; none was supplied with this Match.' : 'Deployment identity, chain ID, transaction references and the contract-backed verdict come from sidecar files that belong to a specific Match. None is supplied for this replay, so none is displayed as fact. Import the Match sidecars below; each is checked against this replay.'}</p>
       <TeamEvidencePanel replay={doc} turn={String(summary.turns)} onRoster={onRoster} onGovernance={onGovernance} />
       {roster && <p className="muted">Roster sidecar accepted for {Object.keys(roster).length} Seats.</p>}</section>
     <section className="card"><h2>Trust boundary</h2><ul className="plain">{v.trustedFacts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
@@ -135,4 +139,30 @@ export function CompetitionsPage({ doc, identities, onSave }: {
       <p className="muted">No Qualification or Final tournament results have been supplied.</p></section>
     <IdentityWorkbench key="register" startTab="register" identities={identities} onSave={onSave} />
   </main>;
+}
+
+function ContractCard({ e }: { e: Qual2Evidence }) {
+  const v = e.verification;
+  return <section className="card contract-card"><h2>Contract-backed settlement evidence</h2>
+    <div className="badge-grid">
+      <div className="badge-cell"><span>Independent verification</span><b>{v.overall}</b><small>Trusted local RPC profile: chain data is not finality-checked.</small></div>
+      <div className="badge-cell"><span>A · native replay</span><b>{v.A_nativeReplay}</b><small>Economic parity with the native Engine.</small></div>
+      <div className="badge-cell"><span>B · contract reconciliation</span><b>{v.B_contractReconciliation}</b><small>Every settlement matches the recorded trades.</small></div>
+      <div className="badge-cell"><span>C · chain evidence</span><b>{v.C_chainEvidence}</b><small>Admission, ordering and completion on chain.</small></div>
+    </div>
+    <dl className="facts">
+      <div><dt>Chain</dt><dd>{e.chain.label} · chain ID {e.chainId}</dd></div>
+      <div><dt>Settlements</dt><dd>{e.counts.swaps} swaps + {e.counts.shocks} shocks = {e.counts.settlementTxs} transactions over {e.counts.turns} Turns; {e.counts.rejectedIntents} rejected intents; {e.counts.revertedTouchingTxs} reverted</dd></div>
+      <div><dt>Admission tx</dt><dd title={e.admissionTx}>{short(e.admissionTx)} (local)</dd></div>
+      <div><dt>Completion tx</dt><dd title={e.completionTx}>{short(e.completionTx)} (local)</dd></div>
+      <div><dt>Attempt ID</dt><dd title={e.attemptId}>{short(e.attemptId)}</dd></div>
+      <div><dt>Binding digest</dt><dd title={e.bindingDigest}>{short(e.bindingDigest)}</dd></div>
+      <div><dt>Authority contract</dt><dd title={e.authority}>{short(e.authority)}</dd></div>
+      <div><dt>Orchestrator acknowledgement</dt><dd>{e.anchorAck.verified ? 'VERIFIED' : 'NOT VERIFIED'} · signer {short(e.anchorAck.signer)}</dd></div>
+      <div><dt>Evidence bundle</dt><dd title={e.bundleSha256}>{short(e.bundleSha256)}</dd></div>
+      <div><dt>Report capture digest</dt><dd title={e.captureSha256}>{short(e.captureSha256)}</dd></div>
+    </dl>
+    <p className="muted">Local Anvil transactions are labelled local and are never linked to a public explorer. {v.execution}: Agent execution is not cryptographically proven. {v.calibration} · {v.ranked}.
+      Each settlement was reconciled against the recorded replay trade (seat, pool, amounts, reserves) before display.</p>
+  </section>;
 }

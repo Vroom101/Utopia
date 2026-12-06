@@ -9,6 +9,8 @@ import { fetchReplayJson } from '../replay/remote-source.ts';
 import { IsoCanvas } from './IsoCanvas.tsx';
 import { RetailViewer } from './RetailViewer.tsx';
 import { Home } from './Home.tsx';
+import { readQual2Evidence, reconcileOperations } from './model/qual2.ts';
+import type { Qual2Evidence, TxInfo } from './model/qual2.ts';
 import { AgentsPage, CompetitionsPage, EvidencePage, LeaderboardPage } from './Pages.tsx';
 import { ROUTES, parseRoute, routeHref } from './model/route.ts';
 import type { Route } from './model/route.ts';
@@ -37,6 +39,7 @@ export function App() {
   const [fixture, setFixture] = useState(false);
   const [route, setRoute] = useState<Route>(() => parseRoute(location.hash));
   const [bundledState, setBundledState] = useState<'loading' | 'ready' | 'failed'>('loading');
+  const [contract, setContract] = useState<{ evidence?: Qual2Evidence; tx?: Map<string, TxInfo>; error?: string; loadId: number }>();
   const [roster, setRoster] = useState<IdentityRoster>();
   const [governance, setGovernance] = useState<GovernanceEvidenceV1>();
   const [identities, setIdentities] = useState<AgentIdentitySnapshotV1[]>([]);
@@ -57,14 +60,22 @@ export function App() {
     const controller = new AbortController();
     const id = ++loadId.current;
     (async () => {
-      const base = new URL('assets/matches/exhibition-native-1/', document.baseURI).href;
+      const base = new URL('assets/matches/qual2/', document.baseURI).href;
       try {
-        const [replay, report] = await Promise.all([
-          fetchReplayJson(base + 'replay.json', 32 * 1024 * 1024, controller.signal),
-          fetchReplayJson(base + 'verifier_output.json', 8 * 1024 * 1024, controller.signal),
+        const get = (name: string, mb = 8) => fetchReplayJson(base + name, mb * 1024 * 1024, controller.signal);
+        const [replay, report, ref, verification, operations] = await Promise.all([
+          get('replay-viewer-input.json', 32), get('viewer-report.json'), get('contract-evidence-ref.json'), get('report.json'), get('operations.json'),
         ]);
         if (id !== loadId.current) return;
         await loadInputs([replay, report], 'BUNDLED', id);
+        try {
+          const evidence = readQual2Evidence({ ref, report: verification, operations });
+          const events = (replay as { events: Parameters<typeof reconcileOperations>[1] }).events;
+          const { mismatches, bySequence } = reconcileOperations(evidence.operations, events);
+          setContract(mismatches.length
+            ? { error: 'Contract evidence does not reconcile with the replay: ' + mismatches.slice(0, 3).join('; '), loadId: id }
+            : { evidence, tx: bySequence, loadId: id });
+        } catch (e) { setContract({ error: e instanceof Error ? e.message : String(e), loadId: id }); }
         setBundledState('ready');
       } catch (e) {
         if (!controller.signal.aborted) { console.error('bundled match', e); setBundledState('failed'); }
@@ -158,6 +169,8 @@ export function App() {
     home: 'Home', arena: 'Arena', agents: 'Agents', competitions: 'Competitions', leaderboard: 'Leaderboard', evidence: 'Evidence',
   };
   const doc = loaded?.retail ?? null;
+  // Contract evidence belongs to the bundled Match only; any other replay never inherits it.
+  const activeContract = loaded && contract && contract.loadId === loaded.id ? contract : undefined;
   return <>
     <header className={'masthead' + (route === 'arena' ? '' : ' identity-masthead')}>
       <div className="masthead-inner">
@@ -236,7 +249,7 @@ export function App() {
     {route === 'agents' && <AgentsPage doc={doc} roster={roster} identities={identities} onSave={saveIdentity} />}
     {route === 'competitions' && <CompetitionsPage doc={doc} identities={identities} onSave={saveIdentity} />}
     {route === 'leaderboard' && <LeaderboardPage doc={doc} />}
-    {route === 'evidence' && <EvidencePage doc={doc} fixture={loaded?.fixture ?? false} roster={roster}
+    {route === 'evidence' && <EvidencePage doc={doc} fixture={loaded?.fixture ?? false} roster={roster} contract={activeContract}
       onRoster={setRoster} onGovernance={setGovernance} />}
 
     {route === 'arena' && !loaded && (
@@ -256,6 +269,7 @@ export function App() {
             standaloneReport={loaded.standaloneReport}
             identities={identities}
             roster={roster}
+            contractTx={activeContract?.tx}
             governance={governance}
             onRoster={setRoster}
             onGovernance={setGovernance}

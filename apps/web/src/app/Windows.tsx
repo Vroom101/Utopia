@@ -6,7 +6,9 @@ import type { RetailReplay } from '../replay/retail.ts';
 import type { GovernanceEvidenceV1 } from '../identity/governance.ts';
 import type { AgentIdentitySnapshotV1 } from '../identity/types.ts';
 import { authorizationPath } from './model/governance-path.ts';
-import { poolHistory, tradeRows } from './model/market.ts';
+import { poolHistory, shockRows, tradeRows } from './model/market.ts';
+import { chainRef } from './model/explorer.ts';
+import type { TxInfo } from './model/qual2.ts';
 import type { PoolName } from './model/market.ts';
 import { describeEvent } from './model/ticker.ts';
 import { standings } from './model/match-summary.ts';
@@ -30,7 +32,8 @@ function Spark({ values, shocks }: { values: (number | null)[]; shocks: boolean[
 }
 
 /** In-game Uniswap market window: reserves, price history and every recorded trade; click a trade to jump to it. */
-export function MarketWindow({ doc, position, index, seatLabel, seek }: {
+export function MarketWindow({ doc, position, index, seatLabel, seek, tx }: {
+  tx?: Map<string, TxInfo>;
   doc: RetailReplay; position: RetailPosition; index: PositionIndex;
   seatLabel: (seat: string) => string; seek: (turn: string, sequence: string) => void;
 }) {
@@ -38,7 +41,7 @@ export function MarketWindow({ doc, position, index, seatLabel, seek }: {
   const current = position.pools[pool]!;
   const initial = doc.initialState.pools[pool]!;
   const history = poolHistory(position.events, pool);
-  const trades = tradeRows(position.events).filter((t) => t.pool === pool).reverse();
+  const trades = tradeRows(position.events, tx).filter((t) => t.pool === pool).reverse();
   const price = ratio(current.reserveMgc, current.reserveQty);
   const start = ratio(initial.reserveMgc, initial.reserveQty);
   return <section className="window market-window" aria-label="Uniswap resource market">
@@ -53,12 +56,17 @@ export function MarketWindow({ doc, position, index, seatLabel, seek }: {
     <h3>Price history</h3>
     <Spark values={history.map((p) => ratio(p.reserveMgc, p.reserveQty))} shocks={history.map((p) => p.kind === 'shock')} />
     {pool === 'RAW' && <p className="muted">{index.shockCount} recorded supply shock{index.shockCount === 1 ? '' : 's'} (dots) change the RAW reserve; GC reserve is unchanged.</p>}
+    {pool === 'RAW' && tx && <ol className="trade-list shock-list">{shockRows(position.events, tx).map((s) => <li key={s.sequence}><button type="button" onClick={() => seek(s.turn, s.sequence)}>
+      <b>T{s.turn} · Supply shock {s.direction}</b><span>{s.realizedQty} RAW · reserve {s.previousQty} → {s.newQty}</span>
+      {s.transactionReference && <small title={s.transactionReference}>Local chain 31337 (not public) · tx {short(s.transactionReference)}</small>}</button></li>)}</ol>}
     <h3>Trades · {trades.length}</h3>
     <ol className="trade-list">
       {trades.slice(0, 40).map((t) => <li key={t.sequence}><button type="button" onClick={() => seek(t.turn, t.sequence)}>
         <b>T{t.turn} · {seatLabel(t.seat)}</b>
         <span>{t.direction} · {t.direction === 'buy' ? `${formatGc(t.amountIn)} → ${t.amountOut} ${t.pool}` : `${t.amountIn} ${t.pool} → ${formatGc(t.amountOut)}`}</span>
-        <small>Engine-recorded · no chain reference in this replay</small></button></li>)}
+        {t.transactionReference
+          ? <small title={t.transactionReference}>{chainRef(31337, t.transactionReference).label} · tx {short(t.transactionReference)} · ordinal {t.ordinal}</small>
+          : <small>Engine-recorded · no chain reference in this replay</small>}</button></li>)}
       {!trades.length && <li className="muted">No {pool} trades recorded yet.</li>}
     </ol>
     <p className="muted">GOODS are sold to town residents by the Engine; they do not clear through Uniswap.</p>

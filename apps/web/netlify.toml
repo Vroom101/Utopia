@@ -1,5 +1,5 @@
 [build]
-  command = "corepack pnpm install --frozen-lockfile && corepack pnpm build && corepack pnpm deploy:prepare"
+  command = "corepack pnpm install --frozen-lockfile && corepack pnpm build:public && corepack pnpm deploy:prepare"
   publish = "dist"
 
 [[redirects]]

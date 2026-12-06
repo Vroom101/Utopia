@@ -50,7 +50,7 @@ export function standings(doc: Pick<RetailReplay, 'events' | 'seatOwnership'>): 
     return {
       ...row,
       kind: baseline ? 'BASELINE' : 'PARTICIPANT',
-      strategy: baseline ? owner?.baselineId ?? 'Baseline' : 'Participant submission',
+      strategy: baseline ? owner?.baselineId ?? 'Baseline' : `Participant ${owner?.participantId ?? '?'}`,
       participantId: owner?.participantId ?? 'unknown',
       artifactSha256: owner?.artifactSha256 ?? null,
     };

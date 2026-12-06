@@ -39,7 +39,8 @@ function poolSpotGc(reserveMgc: string, reserveQty: string): string {
   return formatGc(String(BigInt(reserveMgc) / qty));
 }
 
-export function RetailViewer({ doc, player, fixture, standaloneReport, identities = [], roster, governance, onRoster, onGovernance }: {
+export function RetailViewer({ doc, player, fixture, standaloneReport, identities = [], roster, governance, onRoster, onGovernance, contractTx }: {
+  contractTx?: Map<string, import('./model/qual2.ts').TxInfo>;
   doc: RetailReplay; player: ReplayPlayer; fixture: boolean; origin?: string; standaloneReport?: RetailReplay['verification'];
   identities?: AgentIdentitySnapshotV1[]; roster?: IdentityRoster; governance?: GovernanceEvidenceV1;
   onRoster: (roster: IdentityRoster) => void; onGovernance: (evidence: GovernanceEvidenceV1) => void;
@@ -279,7 +280,7 @@ export function RetailViewer({ doc, player, fixture, standaloneReport, identitie
             <Inspection doc={doc} position={position} index={posIndex} selected={selected} select={selectMap} focus={(selection) => setFocus({ selection })} completed={completed} />
             <Merchant doc={doc} position={position} seat={seat} />
           </>}
-          {dockTab === 'markets' && <MarketWindow doc={doc} position={position} index={posIndex} seatLabel={seatLabel}
+          {dockTab === 'markets' && <MarketWindow doc={doc} position={position} index={posIndex} seatLabel={seatLabel} tx={contractTx}
             seek={(turn, sequence) => seek({ turn, sequence })} />}
           {dockTab === 'govern' && <GovernanceWindow doc={doc} position={position} evidence={governance} seat={seat} roster={roster} />}
           {dockTab === 'integrity' && <>

@@ -63,7 +63,7 @@ test('standings: shared ranks on equal profit, no seat tie-break, baselines labe
   assert.equal(real.length, 6);
   const seat0 = real.find((r) => r.seat === '0');
   assert.equal(seat0.kind, 'PARTICIPANT');
-  assert.equal(seat0.strategy, 'Participant submission');
+  assert.equal(seat0.strategy, 'Participant 1');
   assert.equal(real.find((r) => r.seat === '1').strategy, 'Producer');
   assert.equal(real.find((r) => r.seat === '1').kind, 'BASELINE');
   assert.deepEqual(summary.standings({ ...replay, events: replay.events.slice(0, 100) }), []);

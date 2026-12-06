@@ -41,6 +41,8 @@ function asTexture(surface: HTMLCanvasElement) {
 
 /** Loads the original isometric city-builder sprite atlas as downsampled display textures. */
 export async function cityBuildingTextures(): Promise<Texture[]> {
+  // Public builds define __CITY_ATLAS__ as false: the atlas is never requested and procedural art is used.
+  if (typeof __CITY_ATLAS__ !== 'undefined' && !__CITY_ATLAS__) return [];
   const image = new Image();
   image.decoding = 'async';
   image.src = new URL('../assets/city-buildings.png', import.meta.url).href;

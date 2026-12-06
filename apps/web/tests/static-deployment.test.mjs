@@ -4,13 +4,12 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { access, readFile, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { build } from 'esbuild';
 
 const execFileAsync = promisify(execFile);
 const root = fileURLToPath(new URL('..', import.meta.url));
 
 test('static production package contains root-loadable bundles, route fallback, and active art assets', async () => {
-  await build({ entryPoints: [`${root}/src/app/main.tsx`], bundle: true, outfile: `${root}/out/app.js`, format: 'esm' });
+  await execFileAsync(process.execPath, ['scripts/build-public.mjs'], { cwd: root });
   await execFileAsync(process.execPath, ['scripts/prepare-static.mjs'], { cwd: root });
 
   const html = await readFile(`${root}/dist/index.html`, 'utf8');
@@ -21,14 +20,22 @@ test('static production package contains root-loadable bundles, route fallback, 
   assert.match(hostConfig, /from\s*=\s*"\/\*"[\s\S]*to\s*=\s*"\/index\.html"[\s\S]*status\s*=\s*200/);
 
   for (const path of [
-    'dist/out/app.js', 'dist/out/app.css', 'dist/assets/city-buildings.png',
-    'dist/assets/matches/exhibition-native-1/replay.json',
+    'dist/out/app.js', 'dist/out/app.css',
+    'dist/assets/matches/qual2/replay-viewer-input.json', 'dist/assets/matches/qual2/operations.json',
+    'dist/assets/matches/qual2/publication-manifest.json',
   ]) {
     await access(`${root}/${path}`);
     assert.ok((await stat(`${root}/${path}`)).size > 0, `${path} should not be empty`);
   }
 
-  for (const path of ['dist/assets/utopia-valley-bg.png', 'dist/assets/valley-hero-bg.jpg']) {
-    await assert.rejects(access(`${root}/${path}`), `${path} has unconfirmed redistribution rights and must not ship`);
+  for (const path of ['dist/assets/utopia-valley-bg.png', 'dist/assets/valley-hero-bg.jpg', 'dist/assets/city-buildings.png',
+    'dist/assets/matches/exhibition-native-1/replay.json']) {
+    await assert.rejects(access(`${root}/${path}`), `${path} has unconfirmed redistribution rights or is a development fixture, and must not ship`);
   }
+});
+
+test('public bundle never requests the withheld atlas', async () => {
+  const js = await readFile(`${root}/dist/out/app.js`, 'utf8');
+  assert.ok(!/city-buildings\.png/.test(js), 'public bundle must not reference city-buildings.png');
+  assert.ok(!/valley-bg|valley-hero/.test(js));
 });

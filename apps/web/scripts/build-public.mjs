@@ -1,0 +1,10 @@
+// Public deployment bundle: the city-buildings.png atlas has unconfirmed redistribution rights, so this build
+// never references it and the renderer uses its original procedural building art instead.
+import { build } from 'esbuild';
+import { resolve } from 'node:path';
+
+const root = resolve(import.meta.dirname, '..');
+await build({
+  entryPoints: [resolve(root, 'src/app/main.tsx')], bundle: true, outfile: resolve(root, 'out/app.js'), format: 'esm',
+  define: { __CITY_ATLAS__: 'false' }, minifySyntax: true,
+});
