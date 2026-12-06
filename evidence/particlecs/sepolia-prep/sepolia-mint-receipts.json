@@ -1,0 +1,148 @@
+{
+  "chainId": 11155111,
+  "factory": "0xd0B7fb73518a6F02A06213c909EcB9F410C48Da8",
+  "implementation": "0xcD82b509a099B69e612eBC8c20bBe9f900b17402",
+  "head": "12283133",
+  "finalizedBlock": "12283045",
+  "finalizedBlockHash": "0xd97026c78309142b4def39967c79ac2b1669f0316b8542623723b42dce21d8b1",
+  "results": [
+    {
+      "seat": 0,
+      "creationTransaction": "0x7a4bbcfe5b8ee909d86614c84dbf334cbca6e43e81f21f0a9256b16e6045e710",
+      "blockNumber": "12283057",
+      "blockHash": "0x20c4371282303e50ac87a07b2af798de56ce220c6168b54914a7fe2d1343ac38",
+      "confirmations": "77",
+      "finalized": false,
+      "actualGasFeeWei": "4291351723077",
+      "gasUsed": "76742283",
+      "effectiveGasPriceWei": "55919",
+      "status": "VERIFIED_MINT",
+      "account": "0x195046b7CD5046ab0790E520eAea468283Be479b",
+      "owner": "0x4f678b2CD7Ae401A61984b1DBf72C7E85258c713",
+      "plannedOperator": "0xb9971a54416e65dc972a61c699e423c76e9abcbf",
+      "broadcasters": [
+        "0x0c11b5e58199683711Eb6BC2Ac51697b0e782F71"
+      ],
+      "recovery": "0xC7a195C43bEcD0334d136f5FddDbf237C9EfE53e",
+      "timelockSec": "86400",
+      "factoryLineage": true,
+      "runtimeCodeHash": "0x8f415efe8883f963d1b599f3bc9dbf8429859498f13e643144b1de0cddd59890",
+      "configurationReadbackBlockTag": "latest"
+    },
+    {
+      "seat": 1,
+      "creationTransaction": "0xd15c8963e9cc3a0e3e1b8604ee16c1452ca9224c9a73984df2c43956f7526135",
+      "blockNumber": "12282928",
+      "blockHash": "0x6f376c2a2e806bc65efa2f7e24fd9f8eb7126bd194d0663f0ec0a5ae8c2029c9",
+      "confirmations": "206",
+      "finalized": true,
+      "gasUsed": "76742283",
+      "effectiveGasPriceWei": "453769",
+      "actualGasFeeWei": "34823269014627",
+      "matchesPastedHash": true,
+      "status": "VERIFIED_MINT",
+      "account": "0x62f4173199D61E1Ca289734a635C9ADeA2DE2Bd6",
+      "owner": "0x06b13062Fb8be954305a42699d94BB7685D9Cf09",
+      "plannedOperator": "0x8264a89b99488e1595c3696079be087837e97929",
+      "broadcasters": [
+        "0x0c11b5e58199683711Eb6BC2Ac51697b0e782F71"
+      ],
+      "recovery": "0xC7a195C43bEcD0334d136f5FddDbf237C9EfE53e",
+      "timelockSec": "86400",
+      "factoryLineage": true,
+      "runtimeCodeHash": "0x8f415efe8883f963d1b599f3bc9dbf8429859498f13e643144b1de0cddd59890"
+    },
+    {
+      "seat": 2,
+      "creationTransaction": "0x9af471d3833723bee7551ef95dc3eaab2fabc16c837acacbd02e76c0736a97e3",
+      "blockNumber": "12282928",
+      "blockHash": "0x6f376c2a2e806bc65efa2f7e24fd9f8eb7126bd194d0663f0ec0a5ae8c2029c9",
+      "confirmations": "206",
+      "finalized": true,
+      "gasUsed": "76742283",
+      "effectiveGasPriceWei": "453769",
+      "actualGasFeeWei": "34823269014627",
+      "matchesPastedHash": true,
+      "status": "VERIFIED_MINT",
+      "account": "0xdfB5Adf437fe59Caa4c4d7F0FE2a257d685F1ec4",
+      "owner": "0x8D6c9d2EeEee5445F044f066606089458Deedea0",
+      "plannedOperator": "0xf67b7f6608934403a564da3f6c7dc749c7f9af07",
+      "broadcasters": [
+        "0x0c11b5e58199683711Eb6BC2Ac51697b0e782F71"
+      ],
+      "recovery": "0xC7a195C43bEcD0334d136f5FddDbf237C9EfE53e",
+      "timelockSec": "86400",
+      "factoryLineage": true,
+      "runtimeCodeHash": "0x8f415efe8883f963d1b599f3bc9dbf8429859498f13e643144b1de0cddd59890"
+    },
+    {
+      "seat": 3,
+      "creationTransaction": "0xc694f125159033f47b1b495964f1a7e1ff8b685fee3d67a7d8c4dd85198d477f",
+      "blockNumber": "12282929",
+      "blockHash": "0x3464121f341f65ba984fe2be7d54b06c51bc589ba1fa21c913f3b1bd5804de44",
+      "confirmations": "205",
+      "finalized": true,
+      "gasUsed": "76742283",
+      "effectiveGasPriceWei": "481977",
+      "actualGasFeeWei": "36988015333491",
+      "matchesPastedHash": true,
+      "status": "VERIFIED_MINT",
+      "account": "0x40F5c00081F1D52537d1F1dF1D3B6b36F4C88740",
+      "owner": "0xfC0d08b775f83215325c10D557a91dDAAB2dB0D8",
+      "plannedOperator": "0x4c30ac662eb875fa187c5eb71d8b9fe8e1a539f2",
+      "broadcasters": [
+        "0x0c11b5e58199683711Eb6BC2Ac51697b0e782F71"
+      ],
+      "recovery": "0xC7a195C43bEcD0334d136f5FddDbf237C9EfE53e",
+      "timelockSec": "86400",
+      "factoryLineage": true,
+      "runtimeCodeHash": "0x8f415efe8883f963d1b599f3bc9dbf8429859498f13e643144b1de0cddd59890"
+    },
+    {
+      "seat": 4,
+      "creationTransaction": "0xdb67742bcd465c5f36911f389974cf74d5beba291dc5aa67553153827d454a08",
+      "blockNumber": "12282929",
+      "blockHash": "0x3464121f341f65ba984fe2be7d54b06c51bc589ba1fa21c913f3b1bd5804de44",
+      "confirmations": "205",
+      "finalized": true,
+      "gasUsed": "76742283",
+      "effectiveGasPriceWei": "481977",
+      "actualGasFeeWei": "36988015333491",
+      "matchesPastedHash": true,
+      "status": "VERIFIED_MINT",
+      "account": "0x210e7324dB6b6839Ec3B9b0c8585e4cDE186a021",
+      "owner": "0xBB252Dc6180215040FD57E033Ec8abE9d673A080",
+      "plannedOperator": "0x3c9ab5011355084bad0e4e8ffc86913e2d8631c1",
+      "broadcasters": [
+        "0x0c11b5e58199683711Eb6BC2Ac51697b0e782F71"
+      ],
+      "recovery": "0xC7a195C43bEcD0334d136f5FddDbf237C9EfE53e",
+      "timelockSec": "86400",
+      "factoryLineage": true,
+      "runtimeCodeHash": "0x8f415efe8883f963d1b599f3bc9dbf8429859498f13e643144b1de0cddd59890"
+    },
+    {
+      "seat": 5,
+      "creationTransaction": "0x53d33d8f838fe68cf6db8e24ac5461a4da3aa4616f730fbcf57de38900bfa500",
+      "blockNumber": "12282930",
+      "blockHash": "0x6ebb9e4174aa408c1adc1758c1b492fe16c55f9f39d65fb52dea934c0c2b8eba",
+      "confirmations": "204",
+      "finalized": true,
+      "gasUsed": "76742283",
+      "effectiveGasPriceWei": "517552",
+      "actualGasFeeWei": "39718122051216",
+      "matchesPastedHash": true,
+      "status": "VERIFIED_MINT",
+      "account": "0x7e0A4F93A994b76253E03f3Fe8Ce3721A7d6d34b",
+      "owner": "0xBfA37A4f09FD08a20267cCD3E4fd479d1687F41e",
+      "plannedOperator": "0x69ae36b39f6554ecec6e1047c4a577ccdfe3c6b4",
+      "broadcasters": [
+        "0x0c11b5e58199683711Eb6BC2Ac51697b0e782F71"
+      ],
+      "recovery": "0xC7a195C43bEcD0334d136f5FddDbf237C9EfE53e",
+      "timelockSec": "86400",
+      "factoryLineage": true,
+      "runtimeCodeHash": "0x8f415efe8883f963d1b599f3bc9dbf8429859498f13e643144b1de0cddd59890"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Utopia / AgentCapital — Bloxchain sponsor feedback
+
+Utopia uses official Bloxchain BasicAccounts to govern autonomous agents. The canonical local demo exercised all four exact-input Uniswap v4 directions across six Accounts through the admitted U2 adapter. The sponsor example uses one authorized RAW purchase and one wrong-Engine-signer refusal. The refusal left reserves, protected balances, replay flags, and the shared settlement ordinal unchanged. The separate Sepolia run verified six genuine BasicAccount mints. Public governed settlement and Seat associations are pending. [Local execution evidence](evidence/particlecs/canonical-local/governance-evidence.json) · [Sepolia mint evidence](evidence/particlecs/sepolia-prep/sepolia-account-mint-handoff.json)
+
+The Account's inner outcome was essential to verification. The wrong-signer request had a successful outer receipt and an inner `FAILED=6` outcome. The successful request had `COMPLETED=5` and matching adapter, Custodian, and Hook events. SDK examples that show both cases, including the Account nonce and economic replay state, would make it easier for integrators to distinguish submitted transactions from completed economic operations.
+
+The supported BasicAccount clone does not expose ERC-1271; a direct interface call returned the protocol's `NotSupported()` error. Identity integrations should rely on the official Account ownership, role/guard readback and supported Bloxchain transaction authorization workflow, with the trust assumptions documented.
+
+On Sepolia, factory initialization can consume substantial state-creation gas. A finalized official mint used 76,742,295 total gas with a 100,000,000 limit. The public RPC returned inconsistent simulation results for identical calls during preparation. Documenting the network-specific envelope and exposing the underlying initialization error would make mint preflight easier to diagnose. Independent financial review remains pending.
