@@ -1,44 +1,39 @@
-// Writes agentcapital.governedAccount for the Agent identities once Person B publishes real public Accounts.
-//   node scripts/ensv2/set-governed-accounts.mjs accounts.json simulate     # read-only simulation, no key
-//   node scripts/ensv2/set-governed-accounts.mjs accounts.json broadcast    # signs with the encrypted keystore (password typed locally)
-// accounts.json: { "accountChainId": 11155111, "accounts": { "idle": "0x...", "holder": "0x...", ... } }  (one to six labels)
-// The ENS chain (Sepolia) and the Account chain are independent. Set UTOPIA_ACCOUNT_RPC_URL to verify deployed Account code on its own chain.
+// Writes agentcapital.governedAccount once Person B publishes real PUBLIC Sepolia BasicAccounts.
+//   node scripts/ensv2/set-governed-accounts.mjs accounts.json validate     # read-only checks only
+//   node scripts/ensv2/set-governed-accounts.mjs accounts.json simulate     # validate, then simulate the ENS writes (no key)
+//   node scripts/ensv2/set-governed-accounts.mjs accounts.json broadcast    # validate, then sign with the encrypted keystore (password typed locally)
+// accounts.json (utopia.governed-accounts.v2):
+//   { "accountChainId": 11155111, "factory": "<official BasicFactory>", "adapter": "0x..", "attemptId": "0x..32", "bindingDigest": "0x..32",
+//     "accounts": { "idle": { "account": "0x..", "owner": "0x..", "operator": "0x..", "creationTransaction": "0x..", "associationTransaction": "0x.." }, ... } }
+// Validation (validate-governed-accounts.mjs) runs FIRST and any failure aborts: Account chain, official BasicFactory lineage, ownership,
+// permissions, Seat association, and rejection of every local Anvil address. The ENS chain (Sepolia) and Account chain are independent RPCs.
 import { createDecipheriv, scryptSync } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
-import { bytesToHex, concat, createPublicClient, createWalletClient, encodeFunctionData, getAddress, http, isAddress, isAddressEqual, keccak256, parseAbi, toHex, zeroAddress } from 'viem';
+import { bytesToHex, concat, createPublicClient, createWalletClient, encodeFunctionData, getAddress, http, isAddressEqual, keccak256, parseAbi, toHex, zeroAddress } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
-import { sepolia, anvil } from 'viem/chains';
+import { sepolia } from 'viem/chains';
 import { normalize, packetToBytes } from 'viem/ens';
+import { validateGovernedAccounts } from './validate-governed-accounts.mjs';
 
 const [file, mode] = process.argv.slice(2);
-if (!file || !['simulate', 'broadcast'].includes(mode)) throw new Error('Usage: set-governed-accounts.mjs <accounts.json> simulate|broadcast');
+if (!file || !['validate', 'simulate', 'broadcast'].includes(mode)) throw new Error('Usage: set-governed-accounts.mjs <accounts.json> validate|simulate|broadcast');
 const WALLET = getAddress('0x775c599edC5cD1ECa91A41A44Aa10CF8d70d50b1');
-const LABELS = ['idle', 'holder', 'producer', 'manufacturer', 'trader', 'adaptive'];
 const KEY = 'agentcapital.governedAccount';
 const RPC = process.env.UTOPIA_SEPOLIA_RPC_URL ?? 'https://ethereum-sepolia-rpc.publicnode.com';
 const input = JSON.parse(readFileSync(file, 'utf8'));
-const accountChainId = input.accountChainId;
-if (![11155111, 31337].includes(accountChainId)) throw new Error('accountChainId must be 11155111 or 31337.');
-const entries = Object.entries(input.accounts ?? {});
-if (entries.length < 1 || entries.length > 6) throw new Error('Supply one to six accounts.');
-const seen = new Set();
-for (const [label, addr] of entries) {
-  if (!LABELS.includes(label)) throw new Error(`Unknown label ${label}.`);
-  if (!isAddress(addr) || isAddressEqual(addr, zeroAddress)) throw new Error(`${label}: Governed Account must be a non-zero EVM address.`);
-  if (isAddressEqual(addr, WALLET)) throw new Error(`${label}: the ENS owner wallet is not a Governed Account.`);
-  if (seen.has(addr.toLowerCase())) throw new Error(`${label}: Governed Accounts must be unique per Agent.`);
-  seen.add(addr.toLowerCase());
-}
 const ens = createPublicClient({ chain: sepolia, transport: http(RPC) });
 if (await ens.getChainId() !== 11155111) throw new Error('ENS RPC is not Sepolia.');
-const accountRpc = process.env.UTOPIA_ACCOUNT_RPC_URL ?? (accountChainId === 11155111 ? RPC : null);
-if (!accountRpc) throw new Error('Set UTOPIA_ACCOUNT_RPC_URL for the Account chain.');
-const acct = createPublicClient({ chain: accountChainId === 31337 ? anvil : sepolia, transport: http(accountRpc) });
-if (await acct.getChainId() !== accountChainId) throw new Error('Account RPC chain mismatch.');
-for (const [label, addr] of entries) { const code = await acct.getCode({ address: addr }); if (!code || code === '0x') throw new Error(`${label}: no deployed Account code at ${addr} on chain ${accountChainId}.`); }
+const accountRpc = process.env.UTOPIA_ACCOUNT_RPC_URL ?? RPC;
+const acct = createPublicClient({ chain: sepolia, transport: http(accountRpc) });
+const verdict = await validateGovernedAccounts(input, { accountClient: acct, ensWallet: WALLET });
+for (const r of verdict.rows) console.log(`${Object.values(r.checks).every(Boolean) ? 'VALID  ' : 'INVALID'} ${r.label}.utopia.eth seat ${r.seat} account ${r.account}`);
+if (!verdict.ok) { console.error('\nVALIDATION FAILED, nothing prepared:\n - ' + verdict.errors.join('\n - ')); process.exit(2); }
+console.log('All Account validations passed.');
+if (mode === 'validate') process.exit(0);
+const entries = Object.entries(input.accounts).map(([label, row]) => [label, row.account]);
 
 const resolverAbi = parseAbi(['function setText(bytes name,string key,string value)', 'function multicall(bytes[] data) returns (bytes[])']);
 const registry = '0xd4ebcbbdf463c9c45784603db0ddd499bc44a8b4';

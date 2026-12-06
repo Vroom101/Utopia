@@ -11,7 +11,7 @@ the operator has not supplied a real session authenticator.
 |---|---|---|
 | `UTOPIA_ADMISSION_ADAPTER` | yes | `server/admission-adapter.mjs` |
 | `UTOPIA_AUTH_MODULE` | **yes, no default** | Operator module exporting `authenticate(request)`. It returns the trusted `{participantId, competitionId, matchId, agentId, seatId, ensChainId, accountChainId, governedAccount}` from login and scheduler data, or `null`. |
-| `UTOPIA_ACCOUNT_VERIFIER_MODULE` | no | Exports `verifyAccount(client, input)`. Default is the ERC-1271 check (`verifyGovernedAccount`), which fails closed when the Account has no deployed code. |
+| `UTOPIA_ACCOUNT_VERIFIER_MODULE` | no (but required for any real BasicAccount) | Exports `verifyAccount(client, input)`. The default is the ERC-1271 check (`verifyGovernedAccount`). **Official BasicAccounts do not support ERC-1271** (`isValidSignature` reverts `NotSupported()`, per Person B's handoff 8058cf5), so the default rejects every real BasicAccount and admission **fails closed**. A qualified custom Account verifier must verify the Account's actual authorization **signature** (the Bloxchain meta-transaction workflow). Ownership, role or permission readback (`validate-governed-accounts.mjs`) is evidence about the Account, **never a substitute for signature verification**, and must not be used to replace it. The authorization interface is to be agreed with Person A and Person B. |
 | `UTOPIA_ENS_RPC_URL` | yes | Sepolia (11155111) RPC for ENS reads. |
 | `UTOPIA_ACCOUNT_RPC_URL` | yes | Account-chain RPC. It is a separate client when `UTOPIA_ACCOUNT_CHAIN_ID=31337`. |
 | `UTOPIA_ACCOUNT_CHAIN_ID` | no (11155111) | `11155111` or `31337`. |
@@ -30,6 +30,6 @@ With a deny-all authenticator the server starts, returns `401 AUTHENTICATION_REQ
 
 ## Still required before live intake
 1. A real `authenticate` module (participant login plus Seat/Match assignment from the scheduler). `AUTHENTICATION_PENDING`.
-2. Person B's public Governed Accounts and their ERC-1271 behaviour, so the default verifier or an agreed equivalent can be qualified. `ACCOUNT_ASSOCIATION_PENDING`.
+2. Person B's public Governed Accounts and an agreed non-ERC-1271 Account verifier (see `UTOPIA_ACCOUNT_VERIFIER_MODULE`). `ACCOUNT_ASSOCIATION_PENDING`.
 3. The six `agentcapital.governedAccount` records (`scripts/ensv2/set-governed-accounts.mjs`, owner-approved).
 4. A persistent host with HTTPS and a reverse proxy, and the frontend hosting URL for `UTOPIA_FRONTEND_ORIGIN`.
