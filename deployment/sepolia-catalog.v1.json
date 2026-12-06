@@ -1,0 +1,20 @@
+{
+  "format": "agentcapital-official-catalog/v1",
+  "id": "sepolia-official-2026-12-06",
+  "chainId": 11155111,
+  "status": "DOCUMENTATION_CONFIRMED",
+  "sources": {
+    "uniswap": "https://developers.uniswap.org/docs/protocols/v4/deployments#sepolia-11155111",
+    "ens": "https://docs.ens.domains/learn/deployments/#sepolia-ensv2",
+    "bloxchain": "https://github.com/PracticalParticle/Bloxchain-Protocol/blob/main/official-deployed-addresses.json"
+  },
+  "addresses": {
+    "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+    "ensUniversalResolver": "0x6d80F2172CFdEc5730fE683860C33d26fC42e6F1",
+    "ensRootRegistry": "0xb458d6a3a77919449d03e7a6903c26827c1ec43f",
+    "ensPublicResolverV2": "0xdc4a563d00f5c3012b699794eb9e13a561be386f",
+    "basicFactory": "0xd0B7fb73518a6F02A06213c909EcB9F410C48Da8",
+    "basicAccountImplementation": "0xcD82b509a099B69e612eBC8c20bBe9f900b17402",
+    "createXFactory": "0xba5Ed099633D3B313e4D5F7bdc1305d3c28ba5Ed"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "agents": 2,
+    "swaps": 2,
+    "shocks": 1,
+    "governedAccounts": 1,
+    "governedOperations": 3,
+    "ensIdentities": 2
+  },
+  "gasPerOperation": {
+    "deployment": 11757174,
+    "marketInit": 3708495,
+    "admission": 1623001,
+    "swap": 324193,
+    "shock": 206322,
+    "completion": 79429,
+    "accountProvision": 76742295,
+    "governanceConfig": null,
+    "governedOverhead": null,
+    "ensIdentity": null
+  },
+  "priceGwei": "1",
+  "contingencyPercent": 25
+}

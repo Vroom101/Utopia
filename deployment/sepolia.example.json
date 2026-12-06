@@ -1,0 +1,56 @@
+{
+  "format": "agentcapital-deployment/v1",
+  "network": "sepolia",
+  "chainId": 11155111,
+  "executionMode": "contract-backed",
+  "rpcRef": "AGENTCAPITAL_SEPOLIA_RPC",
+  "catalog": "sepolia-official-2026-12-06",
+  "contracts": {
+    "poolManager": null,
+    "deploymentAuthority": null,
+    "marketHook": null,
+    "swapRouter": null,
+    "settlementCustodian": null,
+    "shockVault": null,
+    "gc": null,
+    "raw": null,
+    "part": null,
+    "governedMarketAdapter": null,
+    "basicFactory": null
+  },
+  "ens": null,
+  "signers": {
+    "owner": {
+      "kind": "keystore",
+      "ref": "AGENTCAPITAL_OWNER_SIGNER",
+      "address": null
+    },
+    "swapOperator": {
+      "kind": "keystore",
+      "ref": "AGENTCAPITAL_SWAP_SIGNER",
+      "address": null
+    },
+    "shockOperator": {
+      "kind": "keystore",
+      "ref": "AGENTCAPITAL_SHOCK_SIGNER",
+      "address": null
+    }
+  },
+  "identity": {
+    "attemptId": null,
+    "bindingDigest": null
+  },
+  "policy": {
+    "confirmations": 3,
+    "deadlineBlocks": 30,
+    "txTimeoutSeconds": 300,
+    "rpcTimeoutSeconds": 7,
+    "minimumSignerWei": 1000000000000000,
+    "minimumFreeBytes": 268435456
+  },
+  "paths": {
+    "manifest": "runtime/deployment-manifest.json",
+    "evidence": "runtime/private-evidence",
+    "journal": "runtime/journal"
+  }
+}
