@@ -101,7 +101,7 @@ export function DuelPage({ doc, player, loading }: { doc: RetailReplay | null; p
             {leader === x && <span className="duel-badge">{done ? 'Winner' : 'Leading'}</span>}
           </section>)}
         </div>
-        {done && <p className="duel-result" role="status">{leader ? <><b>{ens(leader.s)}</b> wins this exhibition duel on recorded marked profit ({gc(leader.f.profitMgc)}).</> : 'The duel ends level.'} Result shown from the demo data above; not a verified 1v1 Match.</p>}
+        {done && <p className="duel-result" role="status">{leader ? <><b>{ens(leader.s)}</b> wins this exhibition duel on recorded marked profit ({gc(leader.f.profitMgc)}).</> : 'The duel ends level.'}</p>}
         <div className="duel-city" aria-label="Recorded city at the current turn">
           <Town map={map} focus={null} onSelect={() => undefined}
             frame={() => ({ state: position, animation: null, selected: null, catchmentRadius: null, customersVisible: true })} />
